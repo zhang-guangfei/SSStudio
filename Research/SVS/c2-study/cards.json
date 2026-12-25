@@ -1,0 +1,274 @@
+{
+  "scope": "固定十个内置女性预设和四组各十张原厂女性人物卡。所有转换只在内存执行。",
+  "inputs": {
+    "builtInLocationsUnderAbdata": [
+      "custom",
+      "localization/00/defdata/custom",
+      "localization/01/defdata/custom",
+      "localization/02/defdata/custom",
+      "localization/03/defdata/custom"
+    ],
+    "families": [
+      "presets_f_00",
+      "presets_f_00_02"
+    ],
+    "textAsset": "ill_Default_Female",
+    "factory": "DefaultData/[0-3]/chara/female/SV_F_00[0-9].png"
+  },
+  "versions": {
+    "node": "v22.22.0",
+    "unityPy": "1.25.4",
+    "msgpack": "1.2.4"
+  },
+  "structure": {
+    "presets_f_00": {
+      "count": 5,
+      "structure": {
+        "code": {
+          "100": 2,
+          "200": 3
+        },
+        "containerVersion": {
+          "0.0.0": 5
+        },
+        "blockNames": {
+          "Custom,Coordinate,Parameter,Status,Graphic,About,GameParameter_SV,GameInfo_SV": 5
+        },
+        "blocks": {
+          "8": 5
+        },
+        "blockVersions": {
+          "0.0.0": 5
+        },
+        "faceVersion": {
+          "0.0.2": 5
+        },
+        "bodyVersion": {
+          "0.0.5": 5
+        },
+        "faceArrayLength": {
+          "51": 5
+        },
+        "bodyArrayLength": {
+          "40": 5
+        },
+        "outfits": {
+          "3": 5
+        },
+        "outfitVersions": {
+          "0.0.0,0.0.1,0.0.0,0.0.1,0.0.1": 5
+        },
+        "activeOutfitIndex": {
+          "0": 3,
+          "1": 2
+        },
+        "steamLimitedFlag": {
+          "true": 5
+        }
+      },
+      "distinctEditableShapes": 1
+    },
+    "presets_f_00_02": {
+      "count": 5,
+      "structure": {
+        "code": {
+          "100": 2,
+          "200": 3
+        },
+        "containerVersion": {
+          "0.0.0": 5
+        },
+        "blockNames": {
+          "Custom,Coordinate,Parameter,Status,Graphic,About,GameParameter_SV,GameInfo_SV": 5
+        },
+        "blocks": {
+          "8": 5
+        },
+        "blockVersions": {
+          "0.0.0": 5
+        },
+        "faceVersion": {
+          "0.0.2": 5
+        },
+        "bodyVersion": {
+          "0.0.5": 5
+        },
+        "faceArrayLength": {
+          "51": 5
+        },
+        "bodyArrayLength": {
+          "40": 5
+        },
+        "outfits": {
+          "3": 5
+        },
+        "outfitVersions": {
+          "0.0.0,0.0.1,0.0.0,0.0.1,0.0.1": 5
+        },
+        "activeOutfitIndex": {
+          "0": 3,
+          "1": 2
+        },
+        "steamLimitedFlag": {
+          "false": 5
+        }
+      },
+      "distinctEditableShapes": 1
+    },
+    "DefaultData": {
+      "count": 40,
+      "structure": {
+        "code": {
+          "100": 10,
+          "200": 30
+        },
+        "containerVersion": {
+          "0.0.0": 40
+        },
+        "blockNames": {
+          "Custom,Coordinate,Parameter,Status,Graphic,About,GameParameter_SV,GameInfo_SV": 40
+        },
+        "blocks": {
+          "8": 40
+        },
+        "blockVersions": {
+          "0.0.0": 40
+        },
+        "faceVersion": {
+          "0.0.2": 40
+        },
+        "bodyVersion": {
+          "0.0.5": 40
+        },
+        "faceArrayLength": {
+          "51": 4,
+          "52": 36
+        },
+        "bodyArrayLength": {
+          "40": 40
+        },
+        "outfits": {
+          "3": 40
+        },
+        "outfitVersions": {
+          "0.0.0,0.0.1,0.0.0,0.0.1,0.0.1": 40
+        },
+        "activeOutfitIndex": {
+          "0": 39,
+          "1": 1
+        },
+        "steamLimitedFlag": {
+          "false": 40
+        }
+      },
+      "distinctEditableShapes": 10
+    }
+  },
+  "interpretation": {
+    "versions": "外层 code、格式版本和 isSteamLimited 是不同字段。各结构项按文件计数。",
+    "outfitVersions": "各套依次为服装、饰品、面妆、发型、指甲及身体彩绘。每张卡内三套的版本序列均一致。",
+    "defaultSelectionUnique": false,
+    "limit": "两系列均有显式女性默认标识。仅凭文件、格式版本或安装并存状态无法唯一判定新建界面实际选用的系列或语言。没有启动游戏验证加载与渲染。"
+  },
+  "comparison": {
+    "betweenFamiliesByLocation": {
+      "custom": {
+        "face51": 26,
+        "body40": 22,
+        "extra6": 3,
+        "total97": 51
+      },
+      "localization/00/defdata/custom": {
+        "face51": 26,
+        "body40": 22,
+        "extra6": 3,
+        "total97": 51
+      },
+      "localization/01/defdata/custom": {
+        "face51": 26,
+        "body40": 22,
+        "extra6": 3,
+        "total97": 51
+      },
+      "localization/02/defdata/custom": {
+        "face51": 26,
+        "body40": 22,
+        "extra6": 3,
+        "total97": 51
+      },
+      "localization/03/defdata/custom": {
+        "face51": 26,
+        "body40": 22,
+        "extra6": 3,
+        "total97": 51
+      }
+    },
+    "distinctEditableShapesAcrossBuiltIns": 2,
+    "factoryMatchingAnyBuiltInFace51Body40": 0,
+    "comparisonBasis": "按数值比较前 51 个脸形、40 个身体和 6 个附加项。未知脸形第 52 项单独校验原字节。"
+  },
+  "tests": {
+    "adapter": "atelier/src/cards.mjs",
+    "procedure": "每份经 Python 核实 PNG 和块目录，调用前端 readCard / saveOriginal。无改动逐字节比较。联合改名、全部形变和四项主色，逐字节对照仅改名版本加预期字段变化，复读并再次无改动保存。",
+    "paletteScope": "第一眼第一层、主肤色、当前搭配第一发件与唇色，仅 RGB。保留透明度、其他部件及其他搭配。",
+    "byFamily": {
+      "presets_f_00": {
+        "read": 5,
+        "noEditExact": 5,
+        "shapeFields": 485,
+        "rgbTriplets": 20,
+        "rgbChannels": 60,
+        "nameRoundTrip": 5,
+        "changedFileLength": 5,
+        "mixedEditExact": 5,
+        "thumbnailsUnchanged": 5,
+        "extraFaceSlotUnchanged": 0,
+        "secondSaveExact": 5,
+        "originalUnchanged": 5
+      },
+      "presets_f_00_02": {
+        "read": 5,
+        "noEditExact": 5,
+        "shapeFields": 485,
+        "rgbTriplets": 20,
+        "rgbChannels": 60,
+        "nameRoundTrip": 5,
+        "changedFileLength": 5,
+        "mixedEditExact": 5,
+        "thumbnailsUnchanged": 5,
+        "extraFaceSlotUnchanged": 0,
+        "secondSaveExact": 5,
+        "originalUnchanged": 5
+      },
+      "DefaultData": {
+        "read": 40,
+        "noEditExact": 40,
+        "shapeFields": 3880,
+        "rgbTriplets": 160,
+        "rgbChannels": 480,
+        "nameRoundTrip": 40,
+        "changedFileLength": 40,
+        "mixedEditExact": 40,
+        "thumbnailsUnchanged": 40,
+        "extraFaceSlotUnchanged": 36,
+        "secondSaveExact": 40,
+        "originalUnchanged": 40
+      }
+    },
+    "totals": {
+      "read": 50,
+      "noEditExact": 50,
+      "shapeFields": 4850,
+      "rgbTriplets": 200,
+      "rgbChannels": 600,
+      "nameRoundTrip": 50,
+      "changedFileLength": 50,
+      "mixedEditExact": 50,
+      "thumbnailsUnchanged": 50,
+      "secondSaveExact": 50,
+      "originalUnchanged": 50,
+      "extraFaceSlotUnchanged": 36
+    },
+    "passed": true
+  }
+}

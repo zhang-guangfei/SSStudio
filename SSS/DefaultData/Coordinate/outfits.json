@@ -1,0 +1,14 @@
+[
+  {
+    "name": "常服",
+    "icon": "Shirt"
+  },
+  {
+    "name": "职业装",
+    "icon": "SquareStack"
+  },
+  {
+    "name": "泳装",
+    "icon": "Droplets"
+  }
+]

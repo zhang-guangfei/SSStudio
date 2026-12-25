@@ -1,0 +1,626 @@
+{
+  "abdata_inventory": {
+    "(root)": {
+      "bytes": 230886,
+      "files": 46
+    },
+    "abdata": {
+      "bytes": 26398704137,
+      "files": 1251
+    },
+    "action": {
+      "bytes": 679991040,
+      "files": 44
+    },
+    "adv": {
+      "bytes": 237143728,
+      "files": 269
+    },
+    "chara": {
+      "bytes": 8548661795,
+      "files": 348
+    },
+    "chara/ao_*": {
+      "bytes": 863954336,
+      "files": 57
+    },
+    "chara/bo_*": {
+      "bytes": 1078812864,
+      "files": 16
+    },
+    "chara/body": {
+      "bytes": 57580639,
+      "files": 7
+    },
+    "chara/clothes": {
+      "bytes": 112544,
+      "files": 1
+    },
+    "chara/co_*": {
+      "bytes": 4562695008,
+      "files": 58
+    },
+    "chara/etc.unity3d": {
+      "bytes": 34112,
+      "files": 1
+    },
+    "chara/hand": {
+      "bytes": 695632,
+      "files": 1
+    },
+    "chara/head": {
+      "bytes": 65330080,
+      "files": 10
+    },
+    "chara/mt_*": {
+      "bytes": 1897616276,
+      "files": 38
+    },
+    "chara/thumb": {
+      "bytes": 21830304,
+      "files": 159
+    },
+    "craft": {
+      "bytes": 2538145632,
+      "files": 75
+    },
+    "custom": {
+      "bytes": 145835328,
+      "files": 19
+    },
+    "custom/animation": {
+      "bytes": 3573952,
+      "files": 2
+    },
+    "custom/coorde": {
+      "bytes": 711888,
+      "files": 2
+    },
+    "custom/list": {
+      "bytes": 154096,
+      "files": 9
+    },
+    "etcetra": {
+      "bytes": 125455088,
+      "files": 16
+    },
+    "gamedata": {
+      "bytes": 499599536,
+      "files": 6
+    },
+    "h": {
+      "bytes": 4858296336,
+      "files": 94
+    },
+    "hscene": {
+      "bytes": 653952,
+      "files": 1
+    },
+    "list": {
+      "bytes": 805824,
+      "files": 21
+    },
+    "list/characustom": {
+      "bytes": 480160,
+      "files": 16
+    },
+    "list/h": {
+      "bytes": 15216,
+      "files": 1
+    },
+    "list/mouthpattern": {
+      "bytes": 5280,
+      "files": 1
+    },
+    "list/shakecorrect": {
+      "bytes": 5056,
+      "files": 1
+    },
+    "list/shapecorrect": {
+      "bytes": 5664,
+      "files": 1
+    },
+    "localization": {
+      "bytes": 1435144672,
+      "files": 167
+    },
+    "map": {
+      "bytes": 4934502112,
+      "files": 33
+    },
+    "sound": {
+      "bytes": 2394238208,
+      "files": 112
+    }
+  },
+  "chara_textures_excluding_thumb": {
+    "dimensions": {
+      "1024x1024": 1618,
+      "1024x256": 4,
+      "1024x512": 7,
+      "128x128": 38,
+      "16x16": 19,
+      "2048x1024": 1,
+      "2048x2048": 884,
+      "256x2048": 1,
+      "256x256": 89,
+      "32x32": 19,
+      "4096x4096": 2,
+      "4x4": 51,
+      "512x1024": 2,
+      "512x128": 1,
+      "512x512": 802,
+      "64x64": 40,
+      "72x72": 1,
+      "8x8": 2
+    },
+    "formats": {
+      "BC7": 478,
+      "DXT1": 1708,
+      "DXT5": 818,
+      "DXT5Crunched": 2,
+      "RGB24": 285,
+      "RGBA32": 290
+    }
+  },
+  "errors": {},
+  "largest_focus_bundle": {
+    "bytes": 956174688,
+    "path": "chara/co_top_000_00.unity3d"
+  },
+  "missing_samples": [],
+  "objects_by_group": {
+    "chara": {
+      "AnimationClip": 2,
+      "Animator": 11,
+      "AnimatorController": 1,
+      "AssetBundle": 348,
+      "Avatar": 6,
+      "GameObject": 259697,
+      "Material": 1371,
+      "Mesh": 1165,
+      "MeshCollider": 30,
+      "MeshFilter": 336,
+      "MeshRenderer": 336,
+      "MonoBehaviour": 5171,
+      "MonoScript": 294,
+      "ParticleSystem": 14,
+      "ParticleSystemRenderer": 14,
+      "Shader": 355,
+      "SkinnedMeshRenderer": 2139,
+      "Sprite": 982,
+      "TextAsset": 2,
+      "Texture2D": 4695,
+      "Transform": 259697
+    },
+    "chara/ao_*": {
+      "AssetBundle": 57,
+      "GameObject": 3654,
+      "Material": 454,
+      "Mesh": 267,
+      "MeshFilter": 334,
+      "MeshRenderer": 334,
+      "MonoBehaviour": 738,
+      "MonoScript": 88,
+      "ParticleSystem": 14,
+      "ParticleSystemRenderer": 14,
+      "Shader": 123,
+      "SkinnedMeshRenderer": 206,
+      "Texture2D": 967,
+      "Transform": 3654
+    },
+    "chara/bo_*": {
+      "AssetBundle": 16,
+      "GameObject": 5740,
+      "Material": 338,
+      "Mesh": 276,
+      "MeshFilter": 2,
+      "MeshRenderer": 2,
+      "MonoBehaviour": 2902,
+      "MonoScript": 75,
+      "Shader": 57,
+      "SkinnedMeshRenderer": 602,
+      "Texture2D": 338,
+      "Transform": 5740
+    },
+    "chara/body": {
+      "AnimationClip": 2,
+      "Animator": 7,
+      "AnimatorController": 1,
+      "AssetBundle": 7,
+      "Avatar": 4,
+      "GameObject": 3108,
+      "Material": 17,
+      "Mesh": 53,
+      "MeshCollider": 30,
+      "MonoBehaviour": 505,
+      "MonoScript": 23,
+      "Shader": 14,
+      "SkinnedMeshRenderer": 76,
+      "Texture2D": 22,
+      "Transform": 3108
+    },
+    "chara/clothes": {
+      "AssetBundle": 1,
+      "Material": 1,
+      "Shader": 1
+    },
+    "chara/co_*": {
+      "Animator": 2,
+      "AssetBundle": 58,
+      "Avatar": 1,
+      "GameObject": 246568,
+      "Material": 541,
+      "Mesh": 543,
+      "MonoBehaviour": 956,
+      "MonoScript": 95,
+      "Shader": 144,
+      "SkinnedMeshRenderer": 1203,
+      "Texture2D": 1695,
+      "Transform": 246568
+    },
+    "chara/etc.unity3d": {
+      "AssetBundle": 1,
+      "GameObject": 1,
+      "Sprite": 1,
+      "Texture2D": 1,
+      "Transform": 1
+    },
+    "chara/hand": {
+      "AssetBundle": 1,
+      "TextAsset": 2
+    },
+    "chara/head": {
+      "Animator": 2,
+      "AssetBundle": 10,
+      "Avatar": 1,
+      "GameObject": 626,
+      "Material": 20,
+      "Mesh": 26,
+      "MonoBehaviour": 70,
+      "MonoScript": 13,
+      "Shader": 16,
+      "SkinnedMeshRenderer": 52,
+      "Texture2D": 16,
+      "Transform": 626
+    },
+    "chara/mt_*": {
+      "AssetBundle": 38,
+      "Texture2D": 542
+    },
+    "chara/thumb": {
+      "AssetBundle": 159,
+      "Sprite": 981,
+      "Texture2D": 1114
+    },
+    "custom": {
+      "AnimationClip": 29,
+      "AnimatorController": 2,
+      "AssetBundle": 19,
+      "Camera": 2,
+      "CanvasGroup": 12,
+      "CanvasRenderer": 3480,
+      "Font": 1,
+      "GameObject": 4990,
+      "Material": 26,
+      "MonoBehaviour": 9359,
+      "MonoScript": 148,
+      "RectTransform": 4988,
+      "Shader": 3,
+      "Sprite": 404,
+      "SpriteAtlas": 4,
+      "TextAsset": 21,
+      "Texture2D": 11,
+      "Transform": 2
+    },
+    "custom/animation": {
+      "AnimationClip": 29,
+      "AnimatorController": 2,
+      "AssetBundle": 2,
+      "TextAsset": 2
+    },
+    "custom/coorde": {
+      "AssetBundle": 2,
+      "TextAsset": 6
+    },
+    "custom/list": {
+      "AssetBundle": 9,
+      "MonoBehaviour": 1,
+      "MonoScript": 1,
+      "TextAsset": 8
+    },
+    "list": {
+      "AssetBundle": 21,
+      "MonoBehaviour": 2,
+      "MonoScript": 2,
+      "TextAsset": 192
+    },
+    "list/characustom": {
+      "AssetBundle": 16,
+      "TextAsset": 174
+    },
+    "list/h": {
+      "AssetBundle": 1,
+      "TextAsset": 13
+    },
+    "list/mouthpattern": {
+      "AssetBundle": 1,
+      "MonoBehaviour": 1,
+      "MonoScript": 1
+    },
+    "list/shakecorrect": {
+      "AssetBundle": 1,
+      "MonoBehaviour": 1,
+      "MonoScript": 1
+    },
+    "list/shapecorrect": {
+      "AssetBundle": 1,
+      "TextAsset": 1
+    }
+  },
+  "samples": {
+    "chara/bo_hair_f_000_00.unity3d": {
+      "objects": {
+        "AssetBundle": 1,
+        "GameObject": 2084,
+        "Material": 85,
+        "Mesh": 73,
+        "MonoBehaviour": 1336,
+        "MonoScript": 5,
+        "Shader": 5,
+        "SkinnedMeshRenderer": 172,
+        "Texture2D": 84,
+        "Transform": 2084
+      },
+      "script_references": [
+        "ChaCustomHairComponent",
+        "ClothData",
+        "MagicaBoneCloth",
+        "MeshData",
+        "SelectionData"
+      ]
+    },
+    "chara/body/body_00.unity3d": {
+      "mesh": {
+        "o_body": {
+          "bind_poses": 103,
+          "blend_shape_channels": 0,
+          "vertices": 10597
+        }
+      },
+      "objects": {
+        "Animator": 4,
+        "AssetBundle": 1,
+        "Avatar": 2,
+        "GameObject": 1136,
+        "Material": 14,
+        "Mesh": 22,
+        "Shader": 11,
+        "SkinnedMeshRenderer": 44,
+        "Texture2D": 17,
+        "Transform": 1136
+      }
+    },
+    "chara/body/bone/000.unity3d": {
+      "objects": {
+        "Animator": 2,
+        "AssetBundle": 1,
+        "Avatar": 1,
+        "GameObject": 1416,
+        "MonoBehaviour": 424,
+        "MonoScript": 16,
+        "Transform": 1416
+      },
+      "script_references": [
+        "BaseData",
+        "ChaPreparationBodyBone",
+        "ClothData",
+        "DynamicBoneCollider",
+        "FrameCorrect",
+        "FullBodyBipedIK",
+        "HumanMagicaSpringSetting",
+        "IKBeforeOfDankonProcess",
+        "IKBeforeProcess",
+        "IKCorrect",
+        "MagicaBoneSpring",
+        "MagicaCapsuleCollider",
+        "MagicaSphereCollider",
+        "MeshData",
+        "NeckLookCalcVer2",
+        "NeckLookControllerVer2"
+      ]
+    },
+    "chara/body/mat/create/000.unity3d": {
+      "objects": {
+        "AssetBundle": 1,
+        "Material": 1,
+        "Shader": 1,
+        "Texture2D": 2
+      }
+    },
+    "chara/clothes/mat/create/000.unity3d": {
+      "objects": {
+        "AssetBundle": 1,
+        "Material": 1,
+        "Shader": 1
+      }
+    },
+    "chara/co_top_000_00.unity3d": {
+      "objects": {
+        "AssetBundle": 1,
+        "GameObject": 54430,
+        "Material": 108,
+        "Mesh": 178,
+        "MonoBehaviour": 246,
+        "MonoScript": 6,
+        "Shader": 4,
+        "SkinnedMeshRenderer": 356,
+        "Texture2D": 366,
+        "Transform": 54430
+      },
+      "script_references": [
+        "ChaClothesComponent",
+        "ClothData",
+        "DynamicBone",
+        "MagicaBoneCloth",
+        "MeshData",
+        "SelectionData"
+      ]
+    },
+    "chara/head/bone/000.unity3d": {
+      "objects": {
+        "AssetBundle": 1,
+        "GameObject": 186,
+        "MonoBehaviour": 6,
+        "MonoScript": 3,
+        "Transform": 186
+      },
+      "script_references": [
+        "ChaPreparationHeadBone",
+        "EyeLookCalc",
+        "EyeLookController"
+      ]
+    },
+    "chara/head/head_00.unity3d": {
+      "mesh": {
+        "cf_O_face": {
+          "bind_poses": 42,
+          "blend_shape_channels": 53,
+          "vertices": 3446
+        }
+      },
+      "objects": {
+        "Animator": 2,
+        "AssetBundle": 1,
+        "Avatar": 1,
+        "GameObject": 220,
+        "Material": 4,
+        "Mesh": 13,
+        "MonoBehaviour": 32,
+        "MonoScript": 5,
+        "Shader": 4,
+        "SkinnedMeshRenderer": 26,
+        "Texture2D": 7,
+        "Transform": 220
+      },
+      "script_references": [
+        "ChaForegroundComponent",
+        "EyeLookMaterialControll",
+        "FaceBlendShape",
+        "SetRenderQueue",
+        "SetRenderQueue_Custom"
+      ]
+    },
+    "chara/head/head_01.unity3d": {
+      "mesh": {
+        "cf_O_face": {
+          "bind_poses": 42,
+          "blend_shape_channels": 53,
+          "vertices": 3264
+        }
+      },
+      "objects": {
+        "AssetBundle": 1,
+        "GameObject": 220,
+        "Material": 4,
+        "Mesh": 13,
+        "MonoBehaviour": 32,
+        "MonoScript": 5,
+        "Shader": 4,
+        "SkinnedMeshRenderer": 26,
+        "Texture2D": 8,
+        "Transform": 220
+      },
+      "script_references": [
+        "ChaForegroundComponent",
+        "EyeLookMaterialControll",
+        "FaceBlendShape",
+        "SetRenderQueue",
+        "SetRenderQueue_Custom"
+      ]
+    },
+    "chara/head/mat/create/000.unity3d": {
+      "objects": {
+        "AssetBundle": 1,
+        "Material": 1,
+        "Shader": 1,
+        "Texture2D": 1
+      }
+    },
+    "custom/animation/f/000_00.unity3d": {
+      "objects": {
+        "AnimationClip": 19,
+        "AnimatorController": 1,
+        "AssetBundle": 1,
+        "TextAsset": 1
+      }
+    },
+    "custom/ui.unity3d": {
+      "objects": {
+        "AssetBundle": 1,
+        "Camera": 2,
+        "CanvasGroup": 12,
+        "CanvasRenderer": 3480,
+        "Font": 1,
+        "GameObject": 4990,
+        "Material": 26,
+        "MonoBehaviour": 9358,
+        "MonoScript": 147,
+        "RectTransform": 4988,
+        "Shader": 3,
+        "Sprite": 404,
+        "SpriteAtlas": 4,
+        "Texture2D": 11,
+        "Transform": 2
+      }
+    },
+    "list/customshape.unity3d": {
+      "objects": {
+        "AssetBundle": 1,
+        "TextAsset": 4
+      },
+      "shape_tables": {
+        "body": {
+          "animation_tracks": 170,
+          "id_range": [
+            0,
+            39
+          ],
+          "mapped_nodes": 150,
+          "mapping_rows": 186,
+          "most_mappings_per_id": [
+            3,
+            14
+          ],
+          "parameter_ids": 40,
+          "samples_per_track_histogram": {
+            "25": 170
+          },
+          "unmapped_in_animation": 0
+        },
+        "head": {
+          "animation_tracks": 92,
+          "id_range": [
+            0,
+            50
+          ],
+          "mapped_nodes": 55,
+          "mapping_rows": 86,
+          "most_mappings_per_id": [
+            30,
+            5
+          ],
+          "parameter_ids": 51,
+          "samples_per_track_histogram": {
+            "25": 92
+          },
+          "unmapped_in_animation": 0
+        }
+      }
+    }
+  },
+  "scope": "Static counts across bundles, including duplicates and shared assets. Not per-avatar cost.",
+  "serialized_files": {
+    "2021.3.33f1 | platform 19": 388
+  }
+}

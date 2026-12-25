@@ -1,0 +1,24 @@
+{
+ "browser": "159.0.8154.113",
+ "offline": true,
+ "viewport": [
+  1440,
+  1024,
+  768,
+  390,
+  320
+ ],
+ "routes": 11,
+ "layouts": 55,
+ "reportLayouts": 5,
+ "files": 22,
+ "fixtures": [
+  8,
+  14,
+  165
+ ],
+ "budgets": 192,
+ "details": 1821,
+ "broken": [],
+ "errors": []
+}

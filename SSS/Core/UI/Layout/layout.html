@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-__SCRIPT_HASH__' 'sha256-__GUIDE_HASH__'; img-src 'self' data: blob:; media-src data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+ <meta name="theme-color" content="#f4f7fa">
+ <title>charaAuto · SSS</title>
+ <link rel="icon" type="image/svg+xml" href="__LOGO_URI__">
+ <!--STYLES-->
+</head>
+<body>
+<!--GUIDE-->
+<div id="app" class="maker" inert>
+ <header id="header">
+  <div class="identity"><span class="logo"><!--LOGO--></span><b>chara<span>Auto</span></b></div>
+  <button data-act="maker-open" id="maker-shortcut" class="tinted" title="返回角色制作" aria-label="返回角色制作"><i data-icon="ArrowLeft" data-size="16"></i><span>返回角色制作</span></button>
+  <div id="project">
+   <button class="flat title-btn" data-act="rename" title="重命名角色"><span id="title">角色 0</span><i data-icon="Pencil" data-size="13"></i></button>
+   <span id="dirty" hidden>未保存</span>
+  </div>
+  <div class="toolbar" id="edit-tools">
+   <button class="plain" title="新建角色 · 从默认人物开始" aria-label="新建角色" data-act="new"><i data-icon="FilePlus2" data-size="18"></i></button>
+   <span class="line"></span>
+   <button class="plain" title="撤销 Ctrl Z" aria-label="撤销" id="undo" data-act="undo" disabled><i data-icon="Undo2" data-size="18"></i></button>
+   <button class="plain" title="重做 Ctrl Shift Z" aria-label="重做" id="redo" data-act="redo" disabled><i data-icon="Redo2" data-size="18"></i></button>
+  </div>
+  <div class="grow"></div>
+  <div class="toolbar" id="file-tools">
+   <button class="flat" data-act="history" aria-label="版本历史" title="版本历史"><i data-icon="History"></i><span class="shrink">历史</span></button>
+   <span class="line"></span>
+   <button data-act="import" aria-label="导入" title="导入"><i data-icon="Upload"></i><span>导入</span><i data-icon="ChevronDown" data-size="13"></i></button>
+   <button data-act="export" aria-label="导出" title="导出"><i data-icon="Download"></i><span>导出</span><i data-icon="ChevronDown" data-size="13"></i></button>
+   <button id="save" class="primary" data-act="save" aria-label="保存角色" title="保存新版本 Ctrl S" disabled><i data-icon="Save"></i><span>保存</span></button>
+   <button id="settings-open" class="flat" data-act="settings" aria-label="设置" title="设置" aria-expanded="false" aria-controls="popover"><i data-icon="Settings"></i><span class="shrink">设置</span></button>
+  </div>
+ </header>
+ <main id="workbench">
+  <div id="shade" data-act="mobile-close" hidden></div>
+  <aside id="left" class="panel">
+   <div class="panel-heading"><h2><i data-icon="Layers" data-size="18"></i>部件装配</h2><span class="badge" id="part-count">0</span><div class="grow"></div>
+    <button class="plain small" title="打开资产库" data-act="library" aria-label="打开资产库"><i data-icon="FolderOpen" data-size="18"></i></button><button class="plain small mobile" data-act="mobile-close" aria-label="关闭"><i data-icon="X"></i></button></div>
+   <div id="slots" class="scroll"></div>
+   <div class="library-footer"><button class="wide" data-act="library"><i data-icon="Database"></i>资产库<span class="grow"></span><span id="asset-count">0 项</span><i data-icon="ChevronRight" data-size="15"></i></button></div>
+  </aside>
+  <section id="viewport" aria-label="三维视口" data-background="google">
+   <div id="stage"></div>
+   <!--MAKER-->
+   <div id="floor"></div>
+   <div id="tools">
+    <div class="floating" id="views">
+     <button class="plain small" data-act="view" id="view" aria-label="切换视角"><i data-icon="Box" data-size="16"></i><span id="view-label">正视图</span><i data-icon="ChevronDown" data-size="13"></i></button>
+     <span class="line"></span>
+     <button class="plain small" data-act="frame" title="居中显示 F" aria-label="居中显示"><i data-icon="Focus" data-size="17"></i></button>
+    </div>
+    <div class="floating" id="tools-right">
+     <button class="plain small" aria-pressed="true" data-act="grid" title="地面网格 G" aria-label="地面网格"><i data-icon="Grid3X3" data-size="17"></i></button>
+     <button class="plain small" aria-pressed="false" data-act="wire" title="线框 W" aria-label="线框"><i data-icon="Cuboid" data-size="18"></i></button>
+     <span class="line"></span>
+     <button class="plain small" data-act="capture" aria-label="导出截图" title="导出截图" disabled><i data-icon="Camera" data-size="17"></i></button>
+     <button class="plain small" data-act="expand" title="专注模式 V" aria-label="专注模式"><i data-icon="Maximize" data-size="17"></i></button>
+    </div>
+   </div>
+   <div id="welcome">
+    <!--DIAGRAM-->
+    <h1>装入第一个模型</h1>
+    <p>将文件拖入视口，或从本机选择模型</p>
+    <div class="row">
+     <button class="primary big" id="import-model" data-act="model"><i data-icon="Upload" data-size="18"></i>导入模型</button>
+     <button class="big" data-act="default-settings"><i data-icon="ScanFace" data-size="18"></i>默认人物</button>
+    </div>
+    <div class="formats">GLB <span>·</span> 自包含 glTF <span>·</span> OBJ</div>
+    <div class="maker-entry">
+     <button data-act="maker-open" class="flat"><i data-icon="ScanFace"></i>角色制作</button>
+    </div>
+   </div>
+   <div id="invisible" hidden><button data-act="show-all"><i data-icon="Eye"></i>显示所有网格</button></div>
+   <div id="bottom">
+    <div id="axis" aria-hidden="true"></div>
+    <div id="hints"><span><i data-icon="Orbit" data-size="15"></i>左键旋转</span><span><i data-icon="Move" data-size="15"></i>右键平移</span><span><i data-icon="Mouse" data-size="15"></i>滚轮缩放</span></div>
+    <button class="plain small" data-act="help" title="操作帮助" aria-label="操作帮助"><i data-icon="CircleHelp" data-size="19"></i></button>
+   </div>
+   <div id="drop" hidden><i data-icon="FileUp" data-size="35"></i><b>松开载入文件</b><small>模型会装入当前选中的槽位</small></div>
+  </section>
+  <aside id="right" class="panel">
+   <div class="panel-heading"><h2><i data-icon="SlidersHorizontal" data-size="17"></i>属性</h2><div class="grow"></div>
+    <span id="selection">基础模型</span><button class="plain small mobile" data-act="mobile-close" aria-label="关闭"><i data-icon="X"></i></button></div>
+   <div id="tabs" aria-label="属性类别"></div>
+   <div class="scroll" id="inspector"></div>
+  </aside>
+  <aside id="maker-dock" aria-label="人物制作工具">
+   <nav id="maker-nav" aria-label="人物分类"></nav>
+   <div id="maker-drawer">
+    <div class="row maker-heading"><span id="maker-badge"><i data-icon="ScanFace" data-size="20"></i></span><h2 id="maker-caption">脸部</h2><span class="grow"></span><button class="plain small" id="maker-panel-hide" title="收起面板" aria-label="收起面板"><i data-icon="PanelLeftClose"></i></button></div>
+    <div id="maker-content" class="scroll"></div>
+    <div class="maker-actions row"><button data-act="maker-reset"><i data-icon="RotateCcw"></i>重置参数</button><button id="maker-debug-back" hidden><i data-icon="ArrowLeft"></i>返回角色制作</button></div>
+   </div>
+  </aside>
+  <aside id="maker-palette" class="scroll" aria-label="外观款式" hidden></aside>
+ </main>
+ <nav id="mobile-nav"><button class="plain" data-act="mobile-left"><i data-icon="Layers"></i>部件</button><button class="plain" data-act="library"><i data-icon="Database"></i>资产库</button><button class="plain" data-act="mobile-right"><i data-icon="SlidersHorizontal"></i>属性</button></nav>
+ <footer>
+  <span class="row library-state"><i class="signal"></i><span id="storage">正在连接</span></span>
+  <span class="line"></span><span id="revision">尚未保存版本</span>
+  <div class="grow"></div>
+  <div id="statistics" hidden></div>
+  <span class="line"></span><span class="version">SSS&nbsp; 3.1</span>
+ </footer>
+</div>
+<dialog id="dialog" aria-labelledby="modal-title">
+ <div class="dialog-top"><h2 id="modal-title"></h2><button class="plain" data-act="close" aria-label="关闭"><i data-icon="X" data-size="19"></i></button></div>
+ <div class="dialog-body scroll" id="modal"></div>
+</dialog>
+<div id="popover" hidden></div>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<div id="busy" role="status" hidden><span class="spinner"></span><span id="wait-text">读取中</span></div>
+<input type="file" id="picker" hidden>
+<!--SCRIPT-->
+</body>
+</html>

@@ -1,0 +1,368 @@
+{
+ "eye": {
+  "domain": "face",
+  "id": 33,
+  "enum": "EyeTilt",
+  "source": 6720,
+  "branch": 6784
+ },
+ "textures": [
+  {
+   "source": 6697,
+   "part": "Face",
+   "hiPoly": 1024,
+   "low": 512,
+   "formatArgument": 0
+  },
+  {
+   "source": 6199,
+   "part": "Body",
+   "hiPoly": 2048,
+   "low": 512,
+   "formatArgument": 0
+  }
+ ],
+ "tableRoutes": {
+  "source": 6248,
+  "ordinary": 6250,
+  "negative": [
+   {
+    "index": -4,
+    "to": 6238,
+    "method": "Character.HumanBody.ChangeSettingAreolaSize(value,absValue)"
+   },
+   {
+    "index": -3,
+    "to": 6263,
+    "method": "Character.HumanBody.ChangeBustGravity(value,absValue)"
+   },
+   {
+    "index": -2,
+    "to": 6262,
+    "method": "Character.HumanBody.ChangeBustSpring2(value,absValue)"
+   },
+   {
+    "index": -1,
+    "to": 6261,
+    "method": "Character.HumanBody.ChangeBustSpring(value,absValue)"
+   }
+  ]
+ },
+ "paths": [
+  {
+   "label": "面部与角度",
+   "methods": [
+    6720,
+    6784,
+    28787
+   ]
+  },
+  {
+   "label": "面部与采样",
+   "methods": [
+    6720,
+    71594,
+    73410
+   ]
+  },
+  {
+   "label": "身体与采样",
+   "methods": [
+    6249,
+    6250,
+    7790,
+    71594,
+    73410
+   ]
+  },
+  {
+   "label": "身体帧更新",
+   "methods": [
+    5933,
+    6194,
+    6252,
+    7790
+   ]
+  },
+  {
+   "label": "面部帧更新",
+   "methods": [
+    5933,
+    6721,
+    71594
+   ]
+  },
+  {
+   "label": "变形更新入口",
+   "methods": [
+    5696,
+    5695
+   ]
+  },
+  {
+   "label": "穿搭覆盖",
+   "methods": [
+    5933,
+    6194,
+    6247,
+    6554,
+    6248,
+    6250
+   ]
+  },
+  {
+   "label": "读取覆盖",
+   "methods": [
+    6251,
+    6555,
+    6556
+   ]
+  },
+  {
+   "label": "搭配重载",
+   "methods": [
+    5929,
+    5925,
+    5923,
+    6709,
+    6713,
+    5757,
+    62375
+   ]
+  },
+  {
+   "label": "搭配重载",
+   "methods": [
+    5923,
+    6214,
+    6212,
+    5757,
+    62375
+   ]
+  },
+  {
+   "label": "服装材质",
+   "methods": [
+    5559,
+    5757,
+    62387
+   ]
+  },
+  {
+   "label": "创建脸部纹理",
+   "methods": [
+    6697,
+    5745,
+    63718
+   ]
+  },
+  {
+   "label": "创建身体纹理",
+   "methods": [
+    6199,
+    5745,
+    63718
+   ]
+  },
+  {
+   "label": "卡片读取",
+   "methods": [
+    7448,
+    7438,
+    7439,
+    7451
+   ]
+  },
+  {
+   "label": "卡片保存",
+   "methods": [
+    7433,
+    7435,
+    7436
+   ]
+  },
+  {
+   "label": "头发目录核对",
+   "methods": [
+    7448,
+    7367,
+    7672
+   ]
+  },
+  {
+   "label": "衣物目录核对",
+   "methods": [
+    7439,
+    7368,
+    7669
+   ]
+  },
+  {
+   "label": "饰品目录核对",
+   "methods": [
+    7439,
+    7369,
+    7672
+   ]
+  },
+  {
+   "label": "清单路径",
+   "methods": [
+    7676,
+    7669,
+    7668
+   ]
+  },
+  {
+   "label": "装备目录",
+   "methods": [
+    5931,
+    7669
+   ]
+  },
+  {
+   "label": "面部控件",
+   "methods": [
+    14940,
+    12270,
+    8328,
+    8329,
+    9146
+   ]
+  },
+  {
+   "label": "身体控件",
+   "methods": [
+    13890,
+    12270,
+    8328,
+    9139,
+    9140
+   ]
+  },
+  {
+   "label": "数值输入",
+   "methods": [
+    9140,
+    9114
+   ]
+  },
+  {
+   "label": "指针按下",
+   "methods": [
+    9140,
+    102023
+   ]
+  },
+  {
+   "label": "指针释放",
+   "methods": [
+    9140,
+    102026
+   ]
+  },
+  {
+   "label": "滚轮",
+   "methods": [
+    9140,
+    102028
+   ]
+  },
+  {
+   "label": "文本回调",
+   "methods": [
+    9485,
+    9137
+   ]
+  },
+  {
+   "label": "滚动回调",
+   "methods": [
+    9484,
+    9137
+   ]
+  },
+  {
+   "label": "撤销按钮",
+   "methods": [
+    9255,
+    9247,
+    9254
+   ]
+  },
+  {
+   "label": "重做按钮",
+   "methods": [
+    9258,
+    9248,
+    9254
+   ]
+  },
+  {
+   "label": "覆盖表独立项 -4",
+   "methods": [
+    6248,
+    6238
+   ]
+  },
+  {
+   "label": "覆盖表独立项 -3",
+   "methods": [
+    6248,
+    6263
+   ]
+  },
+  {
+   "label": "覆盖表独立项 -2",
+   "methods": [
+    6248,
+    6262
+   ]
+  },
+  {
+   "label": "覆盖表独立项 -1",
+   "methods": [
+    6248,
+    6261
+   ]
+  },
+  {
+   "label": "载入装备",
+   "methods": [
+    5931,
+    71727
+   ]
+  },
+  {
+   "label": "载入装备",
+   "methods": [
+    5931,
+    5861
+   ]
+  }
+ ],
+ "input": {
+  "display": {
+   "method": 9146,
+   "numericSignal": 100,
+   "directNames": [
+    "System.Number.FormatInt32(value,format,provider)"
+   ]
+  },
+  "text": {
+   "method": 9485,
+   "numericSignal": 100,
+   "directNames": [
+    "System.Number.TryParseInt32(value,styles,info,result)",
+    "CharacterCreation.HumanCustom.EntryUndo(Do,Undo,Redo)"
+   ]
+  },
+  "scroll": {
+   "method": 9484,
+   "numericSignal": -0.01,
+   "directNames": [
+    "CharacterCreation.HumanCustom.EntryUndo(Do,Undo,Redo)"
+   ]
+  }
+ }
+}

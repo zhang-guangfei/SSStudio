@@ -1,0 +1,141 @@
+{
+  "format": "charaAuto.LibraryLayout",
+  "version": 3,
+  "root": "abdata",
+  "source": "samabake",
+  "runtimeRequiresGame": false,
+  "folders": [
+    {
+      "path": "plans/",
+      "purpose": "不含资产的规划文件，和自动生成的登记记录分离"
+    },
+    {
+      "path": "../UserData/library/sources/<ext>/<sha256[0..2]>/<sha256>.<ext>",
+      "purpose": "按内容与格式寻址的原始字节，原名保留在登记表，不对原件做覆盖写入"
+    },
+    {
+      "path": "../UserData/library/records/<sha256>.<ext>.json",
+      "purpose": "以源文件为单位的结构登记，跨部件、角色或版本共用"
+    },
+    {
+      "path": "../UserData/library/assemblies/<target>/<revision>.json",
+      "purpose": "角色部件、形态权重、材质覆盖、联动、灯光与依赖编号"
+    },
+    {
+      "path": "../UserData/library/assemblies/<target>/<revision>.meta.json",
+      "purpose": "版本名、父版本、时间、装配单和角色卡摘要"
+    },
+    {
+      "path": "../UserData/library/assemblies/<target>/current.json",
+      "purpose": "最后一次成功保存的版本元数据"
+    },
+    {
+      "path": "../UserData/chara/female/<revision>.png",
+      "purpose": "每个版本一张 SSS 卡片，不包含模型原件"
+    }
+  ],
+  "addressing": {
+    "algorithm": "SHA-256",
+    "prefixCharacters": 2,
+    "revision": "32 lowercase hex digits",
+    "libraryRevision": "64 lowercase hex digits",
+    "activeTargets": [
+      "0000"
+    ],
+    "model": [
+      "glb",
+      "gltf",
+      "obj"
+    ],
+    "texture": [
+      "png",
+      "jpg",
+      "jpeg",
+      "webp"
+    ],
+    "card": [
+      "png"
+    ],
+    "profile": [
+      "json"
+    ]
+  },
+  "plannedCategories": [
+    "chara/body",
+    "chara/head",
+    "chara/eye",
+    "chara/hair",
+    "chara/clothes",
+    "chara/accessory",
+    "chara/hands",
+    "chara/thumb",
+    "custom/appearance",
+    "coordinate",
+    "action",
+    "lighting",
+    "camera",
+    "rendering",
+    "reference"
+  ],
+  "classification": "物理文件由 SHA-256 和格式定位，逻辑部件由运行库版本和预制体编号定位。预留空目录不代表已有资产。",
+  "offlineFolders": [
+    "source/manifests",
+    "standard/meshes",
+    "standard/textures",
+    "standard/audio",
+    "standard/skeletons",
+    "standard/materials",
+    "standard/prefabs",
+    "standard/morphs",
+    "standard/expressions",
+    "standard/animations",
+    "standard/physics",
+    "standard/lighting",
+    "standard/presets",
+    "bundles",
+    "registry/releases",
+    "reports/conversion",
+    "reports/validation",
+    "reports/comparison",
+    "reports/quarantine"
+  ],
+  "layers": {
+    "catalog": {
+      "directory": "list",
+      "retention": "由已登记的资源生成，包含面向用户的款式表和按文件查用途的索引"
+    },
+    "source": {
+      "directory": "source/manifests",
+      "retention": "只读外部原件，记录相对路径、GUID、版本和摘要"
+    },
+    "standard": {
+      "directory": "standard",
+      "retention": "模型与图像按内容寻址，配置按版本和逻辑编号引用"
+    },
+    "runtime": {
+      "directory": "bundles",
+      "retention": "自包含运行包，包含标准模型、纹理、配置及依赖清单"
+    },
+    "shaders": {
+      "directory": "material/shaders",
+      "retention": "按内容寻址的材质输入，来源登记在 source/manifests"
+    },
+    "registry": {
+      "directory": "registry/releases",
+      "active": "registry/versions.json",
+      "retention": "版本清单、部件登记和双向依赖"
+    },
+    "characters": {
+      "directory": "../UserData/library/characters/0000",
+      "aliases": [
+        "../UserData/library/assemblies/0000",
+        "../UserData/chara/female"
+      ],
+      "retention": "人物装配历史和角色卡仅在用户目录保存，独立于只读资产库"
+    },
+    "reports": {
+      "directory": "reports",
+      "retention": "转换记录、技术校验、视觉对照状态及失败记录"
+    }
+  }
+}

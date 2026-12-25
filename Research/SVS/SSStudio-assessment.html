@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>SamabakeScramble 女性角色制作功能迁移至 HTML 前端 · 可行性评估</title><style>*{box-sizing:border-box}
+:root{--navy:#142f46;--ink:#213c50;--mid:#506677;--light:#e7eff2;--teal:#006f67;--sea:#0b8b80;--soft:#e9f6f4;--amber:#a04c23;--line:#cfdee3;--paper:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#eef3f5;color:var(--ink);font:16px/1.82 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+aside{position:fixed;width:254px;inset:0 auto 0 0;background:#102b41;color:#c1d2db;padding:32px 22px 20px;display:flex;flex-direction:column;gap:20px;overflow:auto;z-index:1}
+.brand{display:flex;align-items:center;gap:11px;color:white;font:700 22px/1.2 "Segoe UI",sans-serif;letter-spacing:.2px}
+.brand svg{width:35px;height:35px}
+.smallcaps{letter-spacing:.15em;font:600 11px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#aac4ce;margin:11px 0 0 2px}
+nav{display:grid;gap:3px}
+nav a{display:flex;align-items:center;gap:16px;text-decoration:none;color:#c2d3de;font-size:14px;padding:8px 14px;border-radius:5px}
+nav a span{font:500 12px/1.3 Consolas,monospace;color:#8cb2c1}
+nav a[aria-current],nav a:hover{background:#20455a;color:#fff}
+nav a[aria-current] span{color:#76e4cd}
+aside .end{margin-top:auto;padding-top:16px;border-top:1px solid #385368;display:grid;gap:12px}
+.end a,.end button{display:block;text-align:center;text-decoration:none;border:1px solid #577181;background:transparent;font-size:14px;color:#e8f5fa;padding:9px;border-radius:5px}
+.end a:first-child{background:#9ee7d4;color:#103934;border-color:#9ee7d4;font-weight:700}
+main{margin-left:254px;padding:30px 4vw;display:grid;gap:24px;justify-items:center;grid-template-columns:minmax(0,1fr)}
+.page{background:var(--paper);border:1px solid #d6e2e7;border-radius:8px;width:min(100%,1000px);padding:clamp(26px,4.5vw,70px);display:flex;flex-direction:column;min-width:0;box-shadow:0 6px 18px #204b6405}
+.body{min-width:0}
+.kicker,footer{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--mid)}
+.kicker{font:700 12px/1.4 "Segoe UI",sans-serif;letter-spacing:.125em;color:var(--teal);border-top:3px solid var(--teal);padding-top:13px}
+.kicker span+span{color:#6d8392;letter-spacing:.12em}
+footer{font-size:12px;line-height:1.5;border-top:1px solid var(--line);margin-top:30px;padding-top:12px}
+footer strong{font:600 15px/1.25 Consolas,monospace;color:var(--teal)}
+h1,h2,h3,h4{color:var(--navy);line-height:1.35;text-wrap:balance}
+h1{font-size:clamp(38px,4.3vw,58px);letter-spacing:-.03em;line-height:1.24;margin:34px 0 13px}
+h2{font-size:clamp(27px,2.5vw,36px);margin:24px 0 18px;letter-spacing:-.01em}
+h3{font-size:21px;margin:27px 0 10px}
+h4{font-size:1em;margin:0 0 14px}
+p{margin:10px 0}
+strong{color:#142e44}
+.meta,.caption,.labels{color:var(--mid);font-size:13px;line-height:1.65}
+.verdict{background:var(--navy);color:#e3f0f5;padding:25px 30px 26px;border-radius:6px;margin:27px 0 20px}
+.verdict h3{color:white;font-size:24px;margin:10px 0}
+.flag{font-weight:700;color:#96e0d1;letter-spacing:.065em;font-size:13px}
+.verdict p{margin:0}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0;padding:8px 0 20px;border-bottom:1px solid var(--line)}
+.tiles>div{padding:0 18px;border-left:1px solid var(--line)}
+.tiles>div:first-child{padding-left:0;border-left:0}
+.tiles>div:last-child{padding-right:0}
+.tiles strong{font:700 32px/1.3 "Segoe UI",sans-serif;letter-spacing:-.035em;color:var(--teal);display:block;margin-bottom:5px}
+.tiles span{color:var(--mid);font-size:14px;line-height:1.55;display:block}
+.lead{font-size:1.075em;color:#314f60;line-height:1.72;margin-bottom:18px}
+ul,ol{padding-left:1.55em;margin:12px 0}
+li{margin:6px 0;padding-left:3px}li::marker{color:var(--teal);font-weight:bold}
+blockquote{margin:20px 0 0;padding:13px 17px;border-left:3px solid var(--sea);background:var(--soft);font-size:.93em;line-height:1.75;color:#194c50}
+blockquote p{margin:0}
+code{font: .91em/1.45 Consolas,"Microsoft YaHei",monospace;padding:1px 3px;color:#164760;background:#edf4f7;border-radius:3px;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;background:var(--navy);color:white;padding:16px 20px;line-height:1.55;border-radius:4px}
+pre code{background:none;color:inherit;padding:0}
+.tablebox{overflow:auto;margin:18px 0;max-width:100%;border-top:2px solid var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:.92em;line-height:1.63;overflow-wrap:anywhere}
+td,th{padding:10px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#edf3f6;color:var(--navy);font-weight:700}
+td:first-child{font-weight:600;color:var(--navy)}
+tr:nth-child(even) td{background:#f7fafb}
+#p02 table td:first-child{width:18%}#p02 table td:last-child{width:18%}
+#p03 table td:first-child{width:13%}#p03 table td:nth-child(2){width:45%}
+#p04 table td:first-child{width:26%}
+#p07 table td:first-child,#p08 table td:first-child,#p12 table td:first-child{width:17%}
+#p07 table td:nth-child(2),#p08 table td:nth-child(2){width:42%}
+#p10 table td:first-child{width:15%}
+#p11 table td:first-child{width:17%}#p11 table td:nth-child(2){width:20%}#p11 table td:nth-child(3){width:13%}#p11 table td:nth-child(4){width:16%}
+#p13 table td:first-child{width:30%}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.flow>div{border-top:2px solid var(--sea);background:#edf6f6;padding:12px;position:relative;line-height:1.4}
+.flow b{display:block;color:#0b554e;font-size:.95em}
+.flow small{display:block;margin-top:6px;color:var(--mid);font-size:.81em}
+.flow>div:not(:last-child):after{content:"›";position:absolute;right:-12px;top:50%;transform:translateY(-55%);font:22px/1 Arial,sans-serif;color:var(--teal)}
+.visual{border:1px solid var(--line);border-radius:6px;padding:20px;margin:20px 0}
+.stack,.labels{display:flex;justify-content:space-between}
+.stack>div{padding:6px 12px;background:var(--teal);font-size:15px;color:white;font-weight:700}
+.stack>div+div{text-align:right}
+.labels{margin-top:6px}
+.bars{margin:12px 0;display:grid;gap:9px}
+.row{display:grid;grid-template-columns:9em 1fr 7.4em;align-items:center;gap:10px;font-size:.9em;line-height:1.5}
+.track{height:10px;background:var(--light)}
+.track>div{height:100%;background:var(--sea)}
+.row.soft .track>div{background:#6e93a0}
+.row b{text-align:right;color:var(--navy)}
+button,input,select{font:inherit;line-height:1.5;color:var(--navy);border:1px solid #bbd0d5;background:white;border-radius:4px;padding:7px 12px}
+button{cursor:pointer}button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid #e49948;outline-offset:3px}
+.pick,.estimate{margin:20px 0;padding:20px 22px;background:#edf7f5;border:1px solid #c3dfdb;border-radius:6px}
+.tabs,.links{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}
+.pick p,.estimate p{margin-bottom:0}
+.tabs button,.fields,.links{font-size:14px}
+.fields{display:grid;grid-template-columns:1.3fr .8fr 1.25fr;gap:15px}
+.fields>*{min-width:0}.fields input,.fields select{width:100%;margin-top:5px}
+#result,#choice{color:#16544f;font-weight:500}
+.links{gap:14px}
+@media(max-width:1060px){
+aside{position:sticky;top:0;width:100%;height:auto;display:block;padding:12px 15px 8px;overflow:hidden}
+.brand{font-size:17px}.brand svg{width:23px;height:23px}.smallcaps{display:none}
+aside .end{position:absolute;top:9px;right:15px;display:flex;gap:5px;border:0;padding:0}.end a,.end button{font-size:12px;padding:5px 8px}
+nav{display:flex;gap:0;overflow:auto;margin-top:10px;scrollbar-width:thin}nav a{white-space:nowrap;font-size:13px;gap:6px;padding:5px 10px}
+main{margin-left:0;padding:18px 3vw}html{scroll-padding-top:112px}}
+@media(max-width:670px){
+body{font-size:15px}main{padding:0;gap:12px}.page{padding:25px 19px;border:0;border-radius:0}
+.kicker span+span{display:none}.kicker{font-size:11px}
+h1{font-size:34px;margin-top:20px}h2{font-size:26px}h3,.verdict h3{font-size:19px}
+.meta,.caption,.labels{font-size:12px}.verdict,.visual,.pick,.estimate{padding:16px}.verdict{margin:18px 0}
+.tiles{grid-template-columns:1fr;gap:8px}.tiles>div{border:none;display:flex;align-items:center;gap:10px;padding:0}.tiles strong{font-size:21px;min-width:100px}.tiles span{font-size:13px}
+.flow{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.flow>div:not(:last-child):after{content:none}
+table{min-width:580px;font-size:14px}.tablebox{background:linear-gradient(90deg,#fff,#fff);scrollbar-width:thin}.tablebox:before{content:"可左右滑动查看表格";display:block;position:sticky;left:0;font-size:12px;color:var(--mid);padding:3px 0}
+.row{grid-template-columns:8em 1fr 6.7em;gap:5px;font-size:12px}.fields{grid-template-columns:1fr}
+.tabs button{padding:6px 9px}.end button{display:none}footer{font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@page{size:A4;margin:0}
+@media print{
+html,body{padding:0;margin:0;background:white;scroll-behavior:auto;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{font-size:10.6pt;line-height:1.65}
+aside,.screen,.tablebox:before{display:none!important}
+main{display:block;margin:0;padding:0}
+.page{width:210mm;min-height:296.5mm;margin:0;padding:13mm 15mm 11mm;display:flex;border:none;box-shadow:none;border-radius:0;break-before:page;break-inside:avoid}
+.page:first-child{break-before:auto}
+.body{padding-bottom:5mm}
+footer{margin-top:auto;font-size:8pt;padding-top:8px}
+.kicker{font-size:8.5pt;border-top-width:2px;padding-top:9px}
+h1{font-size:32pt;margin:28px 0 10px}
+h2{font-size:21pt;margin:20px 0 14px}
+h3{font-size:14pt;margin:18px 0 8px}
+h4{margin-bottom:10px}
+p{margin:8px 0}.lead{margin-bottom:12px}
+.meta,.caption,.labels{font-size:9pt}
+.verdict{padding:21px 24px;margin:22px 0 14px}.verdict h3{font-size:16pt}
+.tiles{margin:14px 0;padding:6px 0 14px}.tiles strong{font-size:22pt}.tiles span{font-size:9.5pt}
+.tablebox{overflow:visible;margin:13px 0}
+table{min-width:0;font-size:9.8pt;line-height:1.52}
+td,th{padding:8px 9px}
+li{margin:5px 0}
+ul,ol{margin:9px 0}
+blockquote{margin-top:15px;padding:11px 14px}
+.flow{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0;gap:13px}
+.flow>div{padding:10px}.flow>div:not(:last-child):after{content:"›"}
+.visual{padding:14px 17px;margin:14px 0}.row{font-size:9.4pt}.bars{gap:7px;margin:10px 0}
+pre{margin:11px 0;padding:13px 17px}
+a{color:inherit;text-decoration:none}
+#p13 table td:first-child{font-size:9pt}
+}
+#p09 table td:first-child{width:17%}#p09 table td:nth-child(2){width:41%}@media print{#p09 .body{font-size:10.3pt}#p09 td{padding:7px 9px}}</style></head><body>
+<aside><div><div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#93e7d4" stroke-width="2.4"><path d="M2 10 16 3l14 7-14 7Z"/><path d="m2 16 14 7 14-7M2 22l14 7 14-7"/></svg> SSStudio</div><div class="smallcaps">技术可行性评估 &nbsp; / &nbsp; 2026.12</div></div><nav aria-label="章节导航"><a href="#p01"><span>01</span>立项判断</a><a href="#p02"><span>02</span>迁移路线</a><a href="#p03"><span>03</span>功能清单</a><a href="#p04"><span>04</span>角色卡与存储</a><a href="#p05"><span>05</span>资源目录</a><a href="#p06"><span>06</span>变形与骨骼</a><a href="#p07"><span>07</span>独立渲染</a><a href="#p08"><span>08</span>本机桥接</a><a href="#p09"><span>09</span>前端工程</a><a href="#p10"><span>10</span>验证计划</a><a href="#p11"><span>11</span>人力与成本</a><a href="#p12"><span>12</span>风险与交付</a><a href="#p13"><span>13</span>证据与复核</a></nav>
+<div class="end"><a href="tools/card-check.html">只读检查卡片</a><button id="print">打印报告</button></div></aside>
+<main><section class="page" id="p01"><div class="body"><div class="kicker"><span>01 &nbsp; / &nbsp; DECISION BRIEF</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h1>女性角色制作功能<br>迁移到 HTML 前端</h1><div class="meta">SamabakeScramble &nbsp; / &nbsp; Windows x64 &nbsp; / &nbsp; 本机安装版本 &nbsp; / &nbsp; 2026.12.22</div>
+
+<div class="verdict"><div class="flag">立项建议 &nbsp; · &nbsp; 有条件推进</div><h3>先验证 HTML 控制本机 Unity 的完整编辑流程</h3><p>让浏览器接管操作面板、目录和工作流，保留游戏的角色变形、着色、动态效果与写卡能力。建议两名工程师投入 2 至 3 周，先验证调整、换装、撤销、另存和原游戏回读。</p></div>
+
+<div class="tiles"><div><strong>165 / 165</strong><span>原厂角色卡与服装卡通过结构检查</span></div><div><strong>91 + 6</strong><span>常规形变索引与独立负 ID</span></div><div><strong>102 / 245</strong><span>涉及重复资源键的搭配</span></div></div>
+
+<h3>决策取决于是否允许保留游戏进程</h3>
+<p><strong>需要尽量保持原版效果。</strong> 首选本机桥接。目标是把编辑操作和实时画面放在同一个网页内，前提是 Windows、本机安装和可维护的游戏适配器。现阶段只建议批准验证阶段。</p>
+<p><strong>要求关闭游戏后仍能完整捏人。</strong> 应按独立 3D 编辑器估算。卡片可以在浏览器离线读取，视觉重建则需要骨骼驱动、衣物适配、材质合成、表情与物理。当前证据不足以承诺一比一还原。</p>
+<p><strong>只需要整理卡片和编辑参数。</strong> 可先做纯 HTML 离线工具。随附的只读检查页已通过浏览器离线测试，修改后的文件能否被游戏接受仍需单独验收。</p>
+<p><strong>初步投入。</strong> 完成本机桥接与九类工作流约需 42 至 70 人周。若必须独立运行，同类功能重建约需 120 至 210 人周，前提是已有可用且获授权的素材。详见第 11 页。</p>
+<blockquote>
+<p>本次只读分析了本机文件、既有日志和互操作元数据，并做了浏览器与内存测试。未启动游戏、安装插件、修改存档或输出原版美术资源。下文工期及性能门槛均为规划值。</p>
+</blockquote></div><footer><span>SamabakeScramble &nbsp; / &nbsp; 技术可行性评估 &nbsp; · &nbsp; 2026.12.22</span><strong>01</strong></footer></section><section class="page" id="p02"><div class="body"><div class="kicker"><span>02 &nbsp; / &nbsp; SCOPE & OPTIONS</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h2>怎样定义“完整迁移”</h2><div class="lead">完整性分成四项验收，分别是操作覆盖、视觉一致、读写兼容和脱离原游戏运行。先确定是否允许依赖游戏进程，再选择工程路线。</div>
+
+<div tabindex="0" class="tablebox"><table>
+<thead>
+<tr>
+<th>路线</th>
+<th>用户最终能做什么</th>
+<th>原版依赖与保真边界</th>
+<th>判断</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A　离线卡片工具</td>
+<td>浏览目录、查看与批改经验证的字段、另存副本</td>
+<td>可关闭游戏。没有实时原版 3D 反馈，游戏回读需验证</td>
+<td>读取可行，编辑有条件</td>
+</tr>
+<tr>
+<td>B　本机桥接</td>
+<td>HTML 组织完整编辑流程，Unity 完成实时预览、合成与保存</td>
+<td>需要兼容的游戏进程。双窗先行，单页预览还要验证视频链路</td>
+<td><strong>高还原首选</strong></td>
+</tr>
+<tr>
+<td>C　独立 Web 3D</td>
+<td>纯浏览器编辑、渲染、导入导出</td>
+<td>可摆脱游戏进程，需有权使用的资产、规则与独立渲染实现</td>
+<td>可做同类功能，等效性待证</td>
+</tr>
+<tr>
+<td>D　从 Unity 源工程构建 Web</td>
+<td>复用可移植的原项目脚本与场景，HTML 做外层界面</td>
+<td>需源工程、构建和发布权限，重审原生插件、文件访问与线程</td>
+<td>当前未具备前提</td>
+</tr>
+</tbody>
+</table></div>
+<div class="screen pick"><strong>按硬性需求选择路线</strong><div class="tabs" role="group" aria-label="选择需求"><button data-plan="B" aria-pressed="true">原版预览优先</button><button data-plan="C" aria-pressed="false">必须独立运行</button><button data-plan="A" aria-pressed="false">只做卡片</button></div><p id="choice" aria-live="polite"></p></div>
+
+<h3>为什么没有直接转为网页的构建路径</h3>
+<p>目录中有 <code>GameAssembly.dll</code>、<code>UnityPlayer.dll</code>、<code>il2cpp_data</code> 和 Windows 包。未在目标目录发现可直接重建的 Unity 工程或原始 C# 项目。BepInEx 生成的互操作 DLL 适合定位类型、参数和候选方法，无法替代脚本实现、场景源文件与构建配置。Windows 原生代码也不能由普通网页直接调用。</p>
+<h3>保留进程与独立网页的分界</h3>
+<p>在本机浏览器内显示 Unity 输出，或使用桌面容器承载 HTML，仍然需要原运行时。即使将 Unity 部署到服务器并串流画面，也要解决并发实例、图形算力、隐私与部署许可。本次不将远程串流计入独立运行。</p>
+<h3>本次范围与排除项</h3>
+<p>本次评估针对本机版本的女性角色制作器，包含制作、预览、人物属性、服装卡与角色卡、局部读取、拍摄及保存。用功能和结果验收，界面采用新的交互设计。男性制作器、剧情、地图、联机上传与第三方插件的全部附加功能独立立项。原厂样本含多个数据分组，不能据此断言覆盖所有版本和扩展。</p>
+<blockquote>
+<p>若“无需安装、原版全部内容、画面完全一致、可公开发布”必须同时成立，当前应暂缓承诺。先确认源工程或资产授权，再用代表性场景证明独立渲染可达到的上限。</p>
+</blockquote></div><footer><span>判断依据 &nbsp; / &nbsp; 本机安装构成、原厂卡、资源目录、静态接口</span><strong>02</strong></footer></section><section class="page" id="p03"><div class="body"><div class="kicker"><span>03 &nbsp; / &nbsp; FEATURE INVENTORY</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h2>九个编辑类别与共用工作流</h2><p>枚举给出九个一级类别，简中界面表和卡片字段补足操作细节。下表是迁移验收清单。静态存在的选项可能有模式或版本条件，实际可见性需要在女性编辑场景复核。</p>
+<div tabindex="0" class="tablebox"><table>
+<thead>
+<tr>
+<th>功能域</th>
+<th>迁移时需保留的行为</th>
+<th>最容易漏掉的验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>面部</td>
+<td>轮廓、眉、眼形与眼周、左右瞳孔、鼻口、贴花和妆容</td>
+<td>双眼联动与独立编辑，眉和眼的遮挡优先级，妆容按搭配保存</td>
+</tr>
+<tr>
+<td>身体</td>
+<td>全身与局部形变、快速调节、肤色、细节、光泽、晒痕、指甲与彩绘</td>
+<td>穿衣覆盖值与基础值分别回读，局部调节后重置</td>
+</tr>
+<tr>
+<td>发型</td>
+<td>后、前、侧、接发四区，分束调整、渐变与高光、统一颜色</td>
+<td>只改当前搭配和应用到全部搭配，发束点位与动态行为</td>
+</tr>
+<tr>
+<td>服装</td>
+<td>上下装、内搭上下、手套、裤袜、袜、鞋八槽，子件、图案、多通道颜色</td>
+<td>套装互斥、皮肤遮罩、衣物适配、切换后保留染色</td>
+</tr>
+<tr>
+<td>饰物</td>
+<td>20 槽样本，挂点、平移旋转缩放、颜色、镜像、复制与骨骼调整</td>
+<td>更换挂点的局部坐标、左右镜像、空槽、摆动关闭</td>
+</tr>
+<tr>
+<td>快速制作</td>
+<td>快速融合、详细融合、按形象生成、预设与随机项</td>
+<td>连续参数与离散物品采用不同合并规则，验证端点与取消</td>
+</tr>
+<tr>
+<td>复制搭配</td>
+<td>日常服、职业装、泳衣之间，分别复制面妆、身体妆、发型、服装、饰物</td>
+<td>未勾选分组保持不变，整次复制可用一次撤销恢复</td>
+</tr>
+<tr>
+<td>角色设定</td>
+<td>姓名、生日、性格、声音倍率、职务、特性及游戏专属属性</td>
+<td>区分可编辑项与仅透传数据，试听依赖声音资源和权限</td>
+</tr>
+<tr>
+<td>系统</td>
+<td>分组读取、新建、另存、覆盖、删除、重拍、还原、界面重置</td>
+<td>卡图与内嵌图同步，确认覆盖范围，区分角色卡和服装卡</td>
+</tr>
+</tbody>
+</table></div>
+<h3>共用能力要贯穿所有页面</h3>
+<p>相机与焦点、姿势、眉眼口表情、眨眼与注视、灯光背景、衣物显隐、阴影与描边、色板联动、操作轴、撤销与重做都要有统一状态。单次拖拽产生一次可撤销操作。先锁定版本和场景，再把每个入口映射到“可用、条件可用、只读、暂不支持”四种状态。</p>
+<blockquote>
+<p><code>custom/ui.unity3d</code> 统计到 4,990 个 GameObject 和 9,358 个 MonoBehaviour，含通用组件和重复实例。不能把对象记录数当成要重做的控件数。</p>
+</blockquote></div><footer><span>依据 &nbsp; / &nbsp; CategorySelectionTop.CategoryNo、简中 UI 表 5、卡片字段与方法名</span><strong>03</strong></footer></section><section class="page" id="p04"><div class="body"><div class="kicker"><span>04 &nbsp; / &nbsp; CARD FORMAT</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h2>卡片能读，写回还差游戏验收</h2><p>原厂样本为 <code>DefaultData/{0,1,2,3}/{chara,coordinate}/female</code> 下全部 PNG。浏览器和 Python 使用独立解析实现。以下统计只适用于这些样本。</p>
+<div class="flow"><div><b>PNG 封面</b><small>252 × 352 · IEND</small></div><div><b>二进制前缀</b><small>标记与版本</small></div><div><b>角色块目录</b><small>lstInfo · 偏移与长度</small></div><div><b>实际载荷</b><small>8 块 · 内嵌图</small></div></div>
+
+<div tabindex="0" class="tablebox"><table>
+<thead>
+<tr>
+<th>验证</th>
+<th>女性角色卡</th>
+<th>女性服装卡</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome 离线读取与结构检查</td>
+<td>40 / 40，均含三套搭配</td>
+<td>125 / 125，每张一套</td>
+</tr>
+<tr>
+<td>Python 解码后重建尾部</td>
+<td>40 / 40 逐字节相同</td>
+<td>125 / 125 逐字节相同</td>
+</tr>
+<tr>
+<td>IEND 后字节数</td>
+<td>142,241 至 175,811</td>
+<td>21,327 至 22,105</td>
+</tr>
+<tr>
+<td>去重后的尾部</td>
+<td>20 种，只有 14 种 Custom、1 个 headId</td>
+<td>62 种，五段业务数据仅 34 种</td>
+</tr>
+<tr>
+<td>单值改动再解析与复原</td>
+<td>40 / 40，改脸形第 0 项，变化 1 或 4 字节</td>
+<td>未测试改值</td>
+</tr>
+</tbody>
+</table></div>
+<h3>卡片需要按二进制文档处理</h3>
+<p>两类文件的前置数值都出现 100、200，外层版本均为 <code>0.0.0</code>。以 <code>【SVChara】</code> 和 <code>【SVClothes】</code> 区分。角色卡通过 MessagePack 目录定位数据块，服装卡另有名称与长度前缀，直接进入五段搭配数据。普通图片重编码会丢失 IEND 后的数据。</p>
+<ul>
+<li><strong>Custom</strong> 分脸与身体两段。脸版本 0.0.2、身版本 0.0.5。脸形数组 36 张有 52 项、4 张有 51 项，体形均 40 项。未知尾项原样保留，不写入不存在的第 52 项。</li>
+<li><strong>Coordinate</strong> 下的每套都保存服装、饰物、脸妆、发型与身体妆。40 张卡中有 16 张跨套发型不同，8 张脸妆不同，32 张指甲或彩绘不同。</li>
+<li><strong>Parameter、Status、Graphic、About</strong> 分别保存基础资料、显隐与表情状态、风格参数及标识。<strong>GameParameter_SV</strong> 含游戏属性及另一幅 160 × 360 PNG，<strong>GameInfo_SV</strong> 样本中观察到版本字段。</li>
+</ul>
+<blockquote>
+<p>无改动时直接保留原字节。编辑时保留未知字段与顺序、版本、数值宽度和非目标块，重算长度与偏移。重拍另做双图验证。内存中用同一解析器复读，不能替代“游戏读入、另存、重启后再读”。</p>
+</blockquote></div><footer><span>依据 &nbsp; / &nbsp; evidence/cards.json、browser.json 与 tools/card-check.html</span><strong>04</strong></footer></section><section class="page" id="p05"><div class="body"><div class="kicker"><span>05 &nbsp; / &nbsp; CATALOG RESOLUTION</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h2>找到物品 ID 后，还要确定加载版本</h2><div class="tiles"><div><strong>1,188</strong><span>16 个包内 174 张二进制表的总行数</span></div><div><strong>1,158</strong><span>按类别与条目 ID 去重后的组合</span></div><div><strong>30</strong><span>同键且指向不同资源路径的组合</span></div></div>
+
+<h3>原厂搭配对照实验</h3>
+<p>120 套内嵌搭配加 125 套独立服装，共计 245 套。按发型槽序映射 101 至 104，服装槽序映射 105 至 112，饰物直接用 <code>type + id</code> 匹配。以下是静态候选命中，按槽位出现次数计，保留空槽和重复样本。</p>
+<div tabindex="0" class="tablebox"><table>
+<thead>
+<tr>
+<th>分组</th>
+<th style="text-align: right;">目录去重键</th>
+<th style="text-align: right;">对照槽次</th>
+<th style="text-align: right;">仅一条候选</th>
+<th style="text-align: right;">多条候选</th>
+<th style="text-align: right;">无候选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>发型</td>
+<td style="text-align: right;">118</td>
+<td style="text-align: right;">980</td>
+<td style="text-align: right;">903</td>
+<td style="text-align: right;">77</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>服装</td>
+<td style="text-align: right;">249</td>
+<td style="text-align: right;">1,960</td>
+<td style="text-align: right;">1,935</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>饰物，含空项</td>
+<td style="text-align: right;">249</td>
+<td style="text-align: right;">4,900</td>
+<td style="text-align: right;">4,888</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td style="text-align: right;"><strong>616</strong></td>
+<td style="text-align: right;"><strong>7,840</strong></td>
+<td style="text-align: right;"><strong>7,726</strong></td>
+<td style="text-align: right;"><strong>114</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="visual"><h4>245 套搭配中，102 套至少一次命中多条候选</h4><div class="stack"><div style="width:41.63%;background:var(--amber)">102</div><div style="width:58.37%">143</div></div><div class="labels"><span>41.6% &nbsp; 含重复键</span><span>58.4% &nbsp; 静态候选均唯一</span></div></div>
+
+<p>114 个多候选槽次集中在 9 个不同键。饰物中有 4,331 个 <code>(120, 0)</code> 空槽，零缺失不能解释为全部物品已验证。全表 59 个类别还包括样本、布局和非女性专属内容，目录键数不能等同于女性可选款式数。</p>
+<h3>目录实现与验收办法</h3>
+<ol>
+<li><strong>保留来源。</strong> 记录安装版本、清单、表来源、类别、条目和资源路径。例子是上装 <code>(105, 37)</code>，不同来源同时命中。不能用简单字典覆盖或按文件名猜加载顺序。</li>
+<li><strong>运行时裁定。</strong> 对 30 个重复键逐项查询 <code>ChaListControl.GetListInfo / GetFilePath</code>，比对实际预览与缩略图。无法访问的条目注明原因。未验证时提示歧义，保留原 ID。</li>
+<li><strong>文本与资源分离。</strong> 两个路径字段中的 324 条不同包路径均在 abdata 命中。简中表能对上 1,129 个目录键，其余 29 个含辅助项。对无标签项使用分类与 ID 回退，避免按译名关联资源。</li>
+</ol></div><footer><span>依据 &nbsp; / &nbsp; abdata/list/characustom、localization/02/ui/10、evidence/catalog.json</span><strong>05</strong></footer></section><section class="page" id="p06"><div class="body"><div class="kicker"><span>06 &nbsp; / &nbsp; DEFORMATION</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h2>91 个形变索引如何改变模型</h2><div class="lead">脸和身的常规索引与实际形变表可以互相核对。一个索引会影响多个节点，头部还叠加表情通道。把每个滑杆直接映射成一个网格变形权重会漏掉关键行为。</div>
+
+<div class="flow"><div><b>编辑值</b><small>基础值和临时覆盖</small></div><div><b>参数映射</b><small>位置 · 旋转 · 缩放</small></div><div><b>轨道采样</b><small>插值与校正待核</small></div><div><b>最终外观</b><small>蒙皮 · 表情 · 衣物</small></div></div>
+
+<div tabindex="0" class="tablebox"><table>
+<thead>
+<tr>
+<th>形变表</th>
+<th style="text-align: right;">常规索引</th>
+<th style="text-align: right;">映射行</th>
+<th style="text-align: right;">涉及节点名</th>
+<th style="text-align: right;">轨道数</th>
+<th>单个索引最多映射</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>头部</td>
+<td style="text-align: right;">0 至 50</td>
+<td style="text-align: right;">86</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">92</td>
+<td>索引 30，5 行</td>
+</tr>
+<tr>
+<td>身体</td>
+<td style="text-align: right;">0 至 39</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">170</td>
+<td>索引 3，14 行</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>cf_customhead</code> 和 <code>cf_custombody</code> 涉及的节点名均能在对应动画表中找到。262 条命名轨道每条有 25 个采样。这些计数能确定数据规模，不能直接推出插值曲线、父子空间、变换顺序或极端值处理。上图是待验证的计算模型。</p>
+<h3>三套不同的编号不能混用</h3>
+<ul>
+<li><strong>界面与枚举。</strong> 分类 5 的脸形标签有 53 个不同 ID、体形 44 个。除 51 + 40 个常规索引外，还有眉宽高 2 项和身体 4 项负 ID。以独立字段处理，不能当数组下标。</li>
+<li><strong>角色卡。</strong> 脸形数组长度有 51 和 52 两种。相同的脸版本号仍有长度差异。暂不为第 52 个元素指定含义。</li>
+<li><strong>网格。</strong> 抽样 <code>o_body</code> 有 10,597 个顶点、103 个绑定姿态、0 个 BlendShape 通道。两个 <code>cf_O_face</code> 样本分别有 3,446 和 3,264 个顶点，均为 42 个绑定姿态、53 个通道。通道数与标签数相同不能证明彼此对应。</li>
+</ul>
+<h3>两条路线分别如何验收</h3>
+<p>桥接版核对 <code>SetShapeFaceValue</code> 与 <code>SetShapeBodyValue</code> 调用后的持久值、覆盖值和画面。独立版先对比身高、肩宽、眼位和多节点参数在五档输入下的骨骼矩阵与轮廓，再做两参数联动、服装切换和表情复测。可见偏差先定位到骨骼、校正或材质层，再扩大范围。</p>
+<blockquote>
+<p>关键静态线索包括 ShapeInfoBase.ChangeValue、AnimationKeyInfo.Controller.GetInfo、ShapeBodyInfoFemale.UpdateCorrect 和独立校正表。函数名只能指示验证方向。</p>
+</blockquote></div><footer><span>依据 &nbsp; / &nbsp; customshape.unity3d、shape-index.csv、interop.txt、头身网格样本</span><strong>06</strong></footer></section><section class="page" id="p07"><div class="body"><div class="kicker"><span>07 &nbsp; / &nbsp; RENDERING & ASSETS</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h2>独立 Web 版的成本集中在哪里</h2><p>共清点 <code>abdata</code> 1,251 个文件，24.59 GiB。角色、制作器与列表目录共 388 个包，均读到 Unity 2021.3.33f1、平台 19。下图仅统计 <code>chara</code> 的 348 个包，含男女角色、共享资源和重复记录。</p>
+<div class="visual"><h4>角色目录共 7.96 GiB，按文件名前缀分组</h4>
+<div class="bars"><div class="row "><span>co_* 服装</span><div class="track"><div style="width:53.37%"></div></div><b>4.25 GiB</b></div><div class="row "><span>mt_* 材质相关</span><div class="track"><div style="width:22.20%"></div></div><b>1.77 GiB</b></div><div class="row "><span>bo_* 部件</span><div class="track"><div style="width:12.62%"></div></div><b>1.00 GiB</b></div><div class="row "><span>ao_* 饰物</span><div class="track"><div style="width:10.11%"></div></div><b>0.80 GiB</b></div><div class="row soft"><span>其他含缩略图</span><div class="track"><div style="width:1.70%"></div></div><b>0.14 GiB</b></div></div>
+<div class="caption">条长表示占整个 chara 目录的比例。最大包 co_top_000_00 为 911.9 MiB。磁盘总量不能当作单个角色的下载量或显存。</div></div>
+
+<div tabindex="0" class="tablebox"><table>
+<thead>
+<tr>
+<th>难点</th>
+<th>本机证据</th>
+<th>独立版工程任务</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>几何和挂接</td>
+<td>1,165 条 Mesh，2,139 条蒙皮渲染器记录</td>
+<td>按物品拆分 glTF / GLB（可使用 SVS 资源），稳定骨骼命名、坐标转换、挂点与绑定姿态</td>
+</tr>
+<tr>
+<td>表面与风格</td>
+<td>1,371 条材质、355 条 Shader 记录，存在头、身、服装专用合成着色器</td>
+<td>重做分层染色、图案 UV、彩绘、遮罩、色阶、描边、裁剪与透明排序</td>
+</tr>
+<tr>
+<td>动态与遮挡</td>
+<td>头发和服装引用 MagicaBoneCloth，身体引用 IK、弹簧与碰撞组件</td>
+<td>重建约束、摆动、碰撞和穿衣校正。静态网格导出不能保留这些行为</td>
+</tr>
+<tr>
+<td>纹理与加载</td>
+<td>4,695 条纹理，扣除缩略图后 3,581 条，含 884 张 2048² 和 478 张 BC7</td>
+<td>按需加载，验证 KTX2 / Basis 转码和 WebGL 2 能力，设纹理缓存上限与释放策略</td>
+</tr>
+</tbody>
+</table></div>
+<h3>建议的独立版试验</h3>
+<p>采用 TypeScript、Three.js 和 WebGL 2，WebGPU 作为可选优化。先用自制或已授权资产完成一个头模、一套骨架、两款发型、长短两类服装与一个可调挂点。模型带骨骼和表情，配套元数据保存采样、校正、材质和交互语义。固定相机、光照、姿势和色彩空间，与参考图逐层对照。</p>
+<blockquote>
+<p>一张 2048² RGBA8 纹理解压后约 16 MiB，含完整 mip 链约 21.3 MiB。即使包体不大，同时驻留 20 张也约 427 MiB。这是容量示例，浏览器实际峰值仍需采样。</p>
+</blockquote></div><footer><span>依据 &nbsp; / &nbsp; evidence/bundles.json、材质创建包属性抽查及 Unity 脚本引用</span><strong>07</strong></footer></section><section class="page" id="p08"><div class="body"><div class="kicker"><span>08 &nbsp; / &nbsp; LOCAL ARCHITECTURE</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h2>推荐架构与状态同步</h2><div class="lead">网页负责输入和工作流，游戏负责决定最终状态。先证明能正确编辑和保存，再把实时视图放进同一个浏览器窗口。</div>
+
+<div class="flow"><div><b>HTML / TS</b><small>表单 · 目录 · 历史</small></div><div><b>本机适配层</b><small>鉴权 · 命令队列</small></div><div><b>Unity 主线程</b><small>角色实例 · 读写卡</small></div><div><b>状态与画面</b><small>回读 · 事件 · 视频</small></div></div>
+
+<h3>一次拖动如何闭环</h3>
+<ol>
+<li>进入女性编辑场景后，通过 <code>HumanCustom</code> 获取当前人物、编辑副本与搭配标识。握手返回构建指纹、能力表、会话和修订号。切换场景或角色时使旧请求失效。</li>
+<li>网页用 Vue 3 或 React 组织分组表单。命令包含会话、目标搭配、字段、索引、值和基准修订号。拖动过程合并同一字段的中间事件，释放时只提交一次历史记录。</li>
+<li>适配层在 Unity 主线程应用白名单动作。异步换装完成后回读实际值、错误和新的修订号。拒绝过期响应，失败时恢复快照。原生界面也能修改状态时，用事件或差异快照重新同步。</li>
+</ol>
+<div tabindex="0" class="tablebox"><table>
+<thead>
+<tr>
+<th>需要完成的动作</th>
+<th>已发现的候选接口</th>
+<th>要实测的细节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>设脸形与体形</td>
+<td>HumanFace.SetShapeFaceValue，HumanBody.SetShapeBodyValue</td>
+<td>saveShape 与原始值、覆盖值、校正时点</td>
+</tr>
+<tr>
+<td>发型、衣物、饰物</td>
+<td>ChangeHair，ChangeClothesTop，ChangeAccessory，SetAccessoryFK</td>
+<td>子件 ID、挂点、材质重建和异步完成顺序</td>
+</tr>
+<tr>
+<td>搭配与编辑历史</td>
+<td>ChangeCoordinateTypeAndReload，EntryUndo，UpdateUI</td>
+<td>取消、重做、切套、重新载入后状态一致</td>
+</tr>
+<tr>
+<td>拍照、保存、重载</td>
+<td>CaptureAsync，HumanData.SaveCharaFile / LoadFromBytes，HumanDataCoordinate.SaveFile</td>
+<td>双图、版本、标识、局部读取和文件副作用</td>
+</tr>
+</tbody>
+</table></div>
+<h3>预览、权限与失效处理</h3>
+<p>首轮保留原生预览窗口。单页目标使用独立的视频通道传递相机画面，例如本机 WebRTC，控制通道采用同源回环 WebSocket。先测相机能否隔离原 HUD、正确处理缩放与鼠标拾取。避免用逐帧 PNG 充当实时画面。</p>
+<blockquote>
+<p>仅监听回环地址，校验 Origin 与一次性会话凭据。只允许规定字段、物品和受控目录中的副本操作，拒绝任意文件路径与反射调用。版本不匹配、断线或场景退出时停止写入并允许导出草稿。</p>
+</blockquote></div><footer><span>设计建议 &nbsp; / &nbsp; 仅静态定位候选方法，尚未执行游戏端调用</span><strong>08</strong></footer></section><section class="page" id="p09"><div class="body"><div class="kicker"><span>09 &nbsp; / &nbsp; FRONTEND DESIGN</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h2>让同一套表单支持三种运行方式</h2><p>建议用 Vite + TypeScript 开一个独立工程。界面采用 Vue 3 或 React 中团队熟悉的一种。数据模块不引用 UI 框架、Unity 对象或 Three.js 类。运行时通过能力表声明支持的动作，表单据此启用编辑、显示只读或提示缺少预览。</p>
+<div tabindex="0" class="tablebox"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>负责的内容</th>
+<th>对外约定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>editor</td>
+<td>分类导航、参数面板、相机交互、搭配切换、差异预览</td>
+<td>按字段定义生成控件，拖动先预览，释放再入历史</td>
+</tr>
+<tr>
+<td>domain</td>
+<td>版本化角色文档、三套搭配、物品键、颜色、值域和操作历史</td>
+<td>保留浮点值与数组长度。界面百分比只作显示，范围由版本与能力表决定</td>
+</tr>
+<tr>
+<td>card-codec</td>
+<td>Web Worker 中解析 ArrayBuffer、校验边界、保留原始块和修改记录</td>
+<td>向页面返回结构化数据。导出前重读校验，陌生格式只读</td>
+</tr>
+<tr>
+<td>catalog</td>
+<td>目录索引、简中标签、来源、搜索、缩略图缓存</td>
+<td>以构建和来源区分同键物品，未解析项保留候选列表</td>
+</tr>
+<tr>
+<td>runtime</td>
+<td>离线、本机、独立 3D 三种适配器</td>
+<td>统一读取快照、预览、提交、撤销、保存副本。未实现动作显式返回不可用</td>
+</tr>
+<tr>
+<td>storage / tests</td>
+<td>IndexedDB 草稿、可下载副本、测试样例与差异报告</td>
+<td>只在用户选择后持久化，测试优先用合成数据，原厂样本在本机引用</td>
+</tr>
+</tbody>
+</table></div>
+<h3>用一次换发型检验边界</h3>
+<p>用户在职业装搭配下修改前发，命令同时携带角色标识、搭配标识、部位、来源键和基准修订号。校验资源后由适配器确认真实结果。提交时只标记该套的 Hair 段为已改，日常服和泳衣保持原样。切套期间晚到的响应不能覆盖新视图。撤销时恢复旧发型及其关联颜色与分束配置。</p>
+<h3>浏览器访问文件和预览的限制</h3>
+<ul>
+<li><strong>离线工具。</strong> 使用文件选择器和 File API。普通网页不能静默扫描 E 盘或直接加载本机 DLL。以下载新副本为默认导出，文件系统写入只在浏览器支持且获得对应权限时启用。</li>
+<li><strong>本机模式。</strong> 由回环服务提供同源页面和受控接口，启动时协商版本。持久化以原生回读结果为准，浏览器缓存只用于会话恢复。</li>
+<li><strong>独立模式。</strong> 按物品分包，用 Worker 处理解码，按设备能力选择压缩纹理。记录单角色首次可交互时间、切装延迟、显存峰值和资源释放情况，避免把整个角色目录装入内存。</li>
+</ul>
+<blockquote>
+<p>已完成的浏览器验证只覆盖本地选择文件、解析结构、汇总与拒绝异常输入。此页描述的是拟建工程，未实现实时渲染或游戏端适配器。</p>
+</blockquote></div><footer><span>工程建议 &nbsp; / &nbsp; 新前端的模块边界、状态归属与可逆编辑策略</span><strong>09</strong></footer></section><section class="page" id="p10"><div class="body"><div class="kicker"><span>10 &nbsp; / &nbsp; PROOF OF CONCEPT</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h2>用 2 至 3 周决定是否继续</h2><div class="lead">建议先投入 4 至 6 人周。由一名 Unity / C# 工程师和一名前端工程师配合，先解答能否稳定控制、能否正确保存、能否在页面里实时看到结果。</div>
+
+<div tabindex="0" class="tablebox"><table>
+<thead>
+<tr>
+<th>工作日</th>
+<th>试验内容</th>
+<th>必须拿到的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 至 2</td>
+<td>核对使用许可，建立独立测试副本，冻结安装与插件清单。记录参考操作和截图</td>
+<td>可恢复环境，已知版本与女性场景入口，原版范围和扩展范围分开</td>
+</tr>
+<tr>
+<td>3 至 5</td>
+<td>验证编辑副本及主线程调度。改脸宽、身高，切发型、上衣和一个饰物</td>
+<td>页面值、运行时回读、画面一致。撤销、重做及重新进入场景均正确</td>
+</tr>
+<tr>
+<td>6 至 8</td>
+<td>切三套搭配，选择性复制，查询重复键，另存角色与服装副本</td>
+<td>原游戏重启后分别读入，核对实际资源、未改字段、两张图和当前搭配</td>
+</tr>
+<tr>
+<td>9 至 10</td>
+<td>试传相机画面，验证焦点与相机输入，记录时延和内存</td>
+<td>标明窗口、分辨率、帧率、GPU、传输路径及原始日志，输出继续或调整建议</td>
+</tr>
+<tr>
+<td>11 至 15</td>
+<td>用于复现异步换装、冲突插件、断线、场景销毁与异常文件</td>
+<td>问题能复现并有降级路径。第 15 个工作日仍不稳定则停止扩大范围</td>
+</tr>
+</tbody>
+</table></div>
+<h3>建议的首轮通过标准</h3>
+<ul>
+<li><strong>正确性。</strong> 至少 6 张不同 Custom 的角色卡，覆盖 51 和 52 项两种长度，另加 6 张不同五段数据的服装卡。每张都做另存、原生回读与二次保存。非目标字段差异逐一解释，原文件零改写。第二头模需另外构造或获得授权样本。</li>
+<li><strong>一致性。</strong> 30 个重复键逐个标记实际来源或不可用原因。连续切换搭配 30 次，做 100 次编辑与撤销，经历一次断线重连。不得改错搭配或人物，不得静默丢值。</li>
+<li><strong>交互。</strong> 同机 1080p 单角色预热后，连续拖动 60 秒。目标为预览至少 30 fps，输入到可见画面的第 95 百分位延迟不超过 100 ms。另测首次加载与换装耗时，不把它们混入拖动时延。</li>
+<li><strong>稳定性。</strong> 连续运行 30 分钟，收集主线程耗时、CPU、GPU 与显存变化。重复加载后占用应能趋稳。任何崩溃或数据损失均阻断发布。</li>
+</ul>
+<blockquote>
+<p>写回不可靠时先交付只读或草稿工作流。单页画面不达标时保留独立预览窗口。若禁止运行原游戏，结束桥接验证，改做独立渲染样片。</p>
+</blockquote></div><footer><span>建议验收值 &nbsp; / &nbsp; 尚未开展游戏内验证或帧率测试</span><strong>10</strong></footer></section><section class="page" id="p11"><div class="body"><div class="kicker"><span>11 &nbsp; / &nbsp; EFFORT MODEL</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h2>工作量、团队与预算敏感性</h2><p>估算以一个 Windows 版本、单用户、桌面 Chromium、全新中文界面和可用测试环境为前提。包括工程、自测和回归，不含购买授权、重新制作全套美术、跨版本长期维护或第三方插件全面兼容。区间来自任务拆分，尚无团队历史速度校准。</p>
+<div tabindex="0" class="tablebox"><table>
+<thead>
+<tr>
+<th>路线</th>
+<th style="text-align: right;">投入区间</th>
+<th style="text-align: right;">人手假设</th>
+<th style="text-align: right;">日历时间约</th>
+<th>包含的交付</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A　离线卡片</td>
+<td style="text-align: right;">12 至 20 人周</td>
+<td style="text-align: right;">2 人</td>
+<td style="text-align: right;">8 至 13 周</td>
+<td>部分字段编辑、校验、另存与回读测试</td>
+</tr>
+<tr>
+<td>B　本机桥接</td>
+<td style="text-align: right;"><strong>42 至 70 人周</strong></td>
+<td style="text-align: right;">3 人</td>
+<td style="text-align: right;"><strong>18 至 30 周</strong></td>
+<td>九类工作流、原生读写、单页预览，含首轮验证</td>
+</tr>
+<tr>
+<td>C　独立重建</td>
+<td style="text-align: right;">120 至 210 人周</td>
+<td style="text-align: right;">5 人</td>
+<td style="text-align: right;">30 至 53 周</td>
+<td>授权素材可用时的同类编辑器，视觉和读写需分项验收</td>
+</tr>
+</tbody>
+</table></div>
+<h3>推荐路线 B 的工作量分解</h3>
+<div class="bars"><div class="row "><span>验证与基线</span><div class="track"><div style="width:37.50%"></div></div><b>4 至 6 人周</b></div><div class="row "><span>适配层与同步</span><div class="track"><div style="width:50.00%"></div></div><b>5 至 8 人周</b></div><div class="row "><span>基础编辑与目录</span><div class="track"><div style="width:100.00%"></div></div><b>10 至 16 人周</b></div><div class="row "><span>融合、复制与属性</span><div class="track"><div style="width:75.00%"></div></div><b>7 至 12 人周</b></div><div class="row "><span>单页预览与输入</span><div class="track"><div style="width:56.25%"></div></div><b>5 至 9 人周</b></div><div class="row "><span>存取、重拍与迁移</span><div class="track"><div style="width:43.75%"></div></div><b>4 至 7 人周</b></div><div class="row "><span>回归、异常与交付</span><div class="track"><div style="width:75.00%"></div></div><b>7 至 12 人周</b></div></div>
+
+<div class="caption">条长取各项上限。三人建议覆盖 Unity / C#、前端与集成测试。首轮 4 至 6 人周已包含在总量中。三个方案独立估算，不应直接相加。</div>
+
+<h3>独立版的额外不确定性</h3>
+<p>C 的估算按六组工作拆分。目录和资产管线 16 至 28 人周，骨骼与形变 24 至 40，材质渲染 22 至 40，服装与动态 18 至 32，前端工作流 20 至 35，读写及回归 20 至 35。缺资产、缺参考行为或要求逐像素一致时，当前区间不适用。</p>
+<div class="screen estimate"><h4>试算团队排期和人工费</h4><div class="fields"><label>路线<select id="route"><option value="A">A · 离线卡片</option><option value="B" selected>B · 本机桥接</option><option value="C">C · 独立重建</option></select></label><label>全职人数<input id="people" type="number" value="3" min="1" max="12" step="1"></label><label>每人周成本（元）<input id="rate" type="number" min="0" max="1000000" step="any" placeholder="可选"></label></div><p id="result" aria-live="polite"></p></div>
+
+<blockquote>
+<p>日历周按人周 ÷（人数 × 0.8）向上取整。人工预算按投入人周乘每人周综合成本。该模型仅作预算比较，增加人员无法等比例缩短依赖验证的关键路径。</p>
+</blockquote></div><footer><span>规划假设 &nbsp; / &nbsp; 人周为工程投入，按固定团队 80% 有效投入测算日历周</span><strong>11</strong></footer></section><section class="page" id="p12"><div class="body"><div class="kicker"><span>12 &nbsp; / &nbsp; RISKS & RELEASE</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h2>什么情况下应该缩减范围</h2><h3>先确认使用与发布边界</h3>
+<p>本机 <code>DefaultData/license.txt</code> 列举了 MessagePack、MemoryPack 等第三方组件许可。它不能证明获得了角色模型、贴图、着色器、语音、商标或原界面再发布权。目录内能看到服务条款入口，本次未核实适用条款全文，也未取得额外授权。</p>
+<p>自用验证前应核对软件许可和插件使用条件。若计划公开发布，应明确改作、资源格式转换、缓存和分发范围。优先分发自研代码，使用原创或明确授权资产。即使用户自备游戏，也需单独确认适用条款。这里仅标记项目风险，不作法律结论。</p>
+<div tabindex="0" class="tablebox"><table>
+<thead>
+<tr>
+<th>风险</th>
+<th>触发信号</th>
+<th>控制措施与退出条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>许可不明确</td>
+<td>无权转换或发布模型、语音、界面</td>
+<td>暂停相关资产管线，改用原创样本。发行前完成权利清单</td>
+</tr>
+<tr>
+<td>互操作层失效</td>
+<td>游戏升级后方法、参数或编辑副本变化</td>
+<td>固定构建指纹与能力协商。降级为只读，重新跑验证集后恢复写入</td>
+</tr>
+<tr>
+<td>读写破坏卡片</td>
+<td>未知块丢失、重载错装、图片过期</td>
+<td>先写副本并回读，失败回滚。未解释差异阻止覆盖和批量写入</td>
+</tr>
+<tr>
+<td>插件改变范围</td>
+<td>极限值、材质或额外槽位与基础版不同</td>
+<td>用隔离副本分别验证基础版和当前插件配置，未知扩展只透传</td>
+</tr>
+<tr>
+<td>独立渲染偏差</td>
+<td>轮廓漂移、贴花错层、穿模、动态异常</td>
+<td>骨骼和材质分层比对，先验证少量样本。关键样例无法复现时收回等效承诺</td>
+</tr>
+<tr>
+<td>隐私与输入安全</td>
+<td>卡片含标识、肖像或畸形长度</td>
+<td>默认离线与最少日志，限制总量、深度和偏移。异常文件拒绝写入</td>
+</tr>
+</tbody>
+</table></div>
+<h3>从验证转向正式版</h3>
+<p><strong>第一批</strong>交付可撤销的脸身调整、目录、换装、三套切换和安全另存。<strong>第二批</strong>补齐融合、形象制作、跨套复制、角色属性、相机与双图重拍。<strong>发布前</strong>冻结功能矩阵，用已授权多头模、极限值、缺失素材、旧版本和插件样本做回归。</p>
+<blockquote>
+<p>最终“完整”应有逐项证据。每个入口保留前置条件、期望动作、实际结果与差异记录。原生一致性、单窗体验和独立运行是不同验收项，分别签收。</p>
+</blockquote></div><footer><span>决策原则 &nbsp; / &nbsp; 使用许可、运行依赖、样本覆盖与数据安全需分别确认</span><strong>12</strong></footer></section><section class="page" id="p13"><div class="body"><div class="kicker"><span>13 &nbsp; / &nbsp; EVIDENCE REGISTER</span><span>SSSTUDIO &nbsp;&nbsp; RESEARCH</span></div><h2>本机证据与复核方法</h2><p><strong>观察范围</strong> &nbsp; <code>E:\ILLGAMES\SamabakeScramble</code>。UnityPlayer 和包版本为 2021.3.33f1，安装含 GameAssembly 与 IL2CPP 数据。已有日志显示 BepInEx 6.0.0-dev、.NET 6.0.7、SVS_SliderUnlock 3.0.3 及 Il2CppInterop 的 Class::Init 回退告警。日志不能证明当前每个方法都能工作。</p>
+<div tabindex="0" class="tablebox"><table>
+<thead>
+<tr>
+<th>附件</th>
+<th>来源与核实范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="evidence/build.json">build.json</a></td>
+<td>核心 DLL、互操作程序集和形变包的文件大小与 SHA-256，用于识别本次样本</td>
+</tr>
+<tr>
+<td><a href="evidence/interop.txt">interop.txt</a>　<a href="evidence/shape-index.csv">shape-index.csv</a></td>
+<td>既有 interop 目录的 PE 元数据。方法名、参数名和 91 个候选字段，不含游戏实现</td>
+</tr>
+<tr>
+<td><a href="evidence/bundles.json">bundles.json</a></td>
+<td>abdata 目录清点、388 个包的对象表、样本网格、形变表及部分脚本引用</td>
+</tr>
+<tr>
+<td><a href="evidence/catalog.json">catalog.json</a></td>
+<td>16 份目录包、简中表与 245 套搭配交叉核对。字段 31、67 按包路径处理，槽序匹配属于候选映射</td>
+</tr>
+<tr>
+<td><a href="evidence/cards.json">cards.json</a></td>
+<td>默认女性卡的 PNG 校验、段布局、去重、尾部重建和单字段内存试改</td>
+</tr>
+<tr>
+<td><a href="evidence/browser.json">browser.json</a>　<a href="tools/card-check.html">只读检查页</a></td>
+<td>Chrome 159.0.8154.113，离线 file 模式检查 165 张，异常短文件被拒绝。未测试浏览器写卡</td>
+</tr>
+</tbody>
+</table></div>
+<h3>在工作区复核</h3>
+<p>直接打开 <code>tools/card-check.html</code>，选择游戏下的 <code>DefaultData</code> 文件夹。浏览器只在本地读取匹配路径的文件，不上传，不显示姓名、文件名和卡图。文件结构检查通过不代表模型、资源或校验规则完整。</p>
+<pre><code>python tools/audit_bundles.py
+uv run --script tools/audit_cards.py --probe
+uv run --script tools/audit_catalog.py
+./tools/Get-ShapeIndex.ps1
+./tools/Get-InteropEvidence.ps1
+</code></pre>
+<p>使用 Python 3.10 以上及 PowerShell 7。命令默认指向上述安装目录，也可在末尾传入其他根目录。uv 首次解析依赖可能联网获取 msgpack 1.2.4 或 UnityPy 1.25.4。仅对可信本机安装执行，所有脚本向终端输出汇总或元数据。</p>
+<div class="screen links"><a href="tools/card-check.html">打开离线结构检查页</a><a href="evidence/shape-index.csv" download>获取 91 项索引表</a><a href="output/pdf/SSStudio-feasibility.pdf">打开 PDF 报告</a></div>
+
+<blockquote>
+<p>报告中的接口和统计来自本地静态证据。桥接路径、开发排期、性能目标及发布范围是待验证的工程建议。报告及工具未内嵌游戏模型、贴图、卡片、语音或程序文件。</p>
+</blockquote></div><footer><span>SSStudio &nbsp; / &nbsp; 评估结束 &nbsp; · &nbsp; 只读结果受本机版本与样本范围限制</span><strong>13</strong></footer></section></main>
+<script>
+const $=id=>document.getElementById(id);
+const plans={A:[12,20,2,"A · 离线工具可以率先交付。先限定可编辑字段，完成游戏回读前保留原件。"],B:[42,70,3,"B · 优先验证本机桥接。暂时保留原生预览，控制与写卡通过后再接入单页画面。"],C:[120,210,5,"C · 独立运行需要新的渲染实现。先验证资产权限和一个完整装扮样例，暂缓承诺全量还原。"]};
+function estimate(){
+ const key=$('route').value,[low,high]=plans[key],n=$('people').valueAsNumber,c=$('rate').valueAsNumber;
+ if(!Number.isInteger(n)||n<1||n>12||($('rate').value!==''&&(c<0||c>1000000))||$('rate').validity.badInput){$('result').textContent="请选择 1 到 12 人。每人周成本可留空，填写时限 0 到 100 万元。";return;}
+ const cost=x=>'¥'+Math.round(x*c).toLocaleString('zh-CN');
+ $('result').textContent=low+' 至 '+high+' 人周，约 '+Math.ceil(low/(n*.8))+' 至 '+Math.ceil(high/(n*.8))+' 周。'+(Number.isFinite(c)?'人工预算约 '+cost(low)+' 至 '+cost(high)+'。':'填写成本后可查看预算。')
+}
+function choose(plan){
+ document.querySelectorAll('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.plan===plan)));
+ $('choice').textContent=plans[plan][3];
+ $('route').value=plan;
+ $('people').value=plans[plan][2]; estimate();
+}
+document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.plan)));
+$('route').addEventListener('change',()=>choose($('route').value));
+for(const id of ['rate','people'])$(id).addEventListener('input',estimate);
+choose("B");
+$('print').addEventListener('click',()=>window.print());
+const sections=[...document.querySelectorAll('.page')], links=[...document.querySelectorAll('nav a')];
+let prev=-1;
+function highlight(){let id=0;sections.forEach((el,i)=>{if(el.getBoundingClientRect().top<innerHeight*.32)id=i;});
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-5)id=sections.length-1;
+ if(id===prev)return;prev=id;links.forEach(a=>a.removeAttribute('aria-current'));const a=links[id];a.setAttribute('aria-current','location');
+ if(innerWidth<=1060){const n=a.parentElement;n.scrollLeft=a.offsetLeft-n.offsetLeft-20;}
+}
+addEventListener('scroll',highlight,{passive:true});addEventListener('resize',highlight);highlight();
+</script></body></html>

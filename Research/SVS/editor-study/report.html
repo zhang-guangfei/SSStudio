@@ -1,0 +1,740 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SSStudio · 女性人物制作器技术报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#17344b;font:16px/1.85 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#112d42;color:#fff}a{color:#1558ad;text-decoration:none}a:hover{text-decoration:underline}header a{color:#a3f3dc}header div,main{max-width:1350px;padding:19px 3%;margin:auto;display:flex;gap:2%;justify-content:space-between}nav{width:20%;font-size:14px;line-height:1.5;position:sticky;top:10px;height:max-content;max-height:96vh;overflow:auto;padding:0 14px 14px 0}nav a{display:block;color:#405970;padding:5px 4px}.major{color:#07645d;font-weight:700;margin:12px 0 3px;border-top:1px solid #d6e1ed;padding-top:10px}section{width:78%;min-width:0}article{background:white;border:1px solid #dce6f2;padding:3.5% 4.5%;border-radius:12px;margin-bottom:25px;overflow-wrap:anywhere}.row{display:flex;justify-content:space-between;color:#006561;font-weight:600;font-size:14px}h1,h2,h3{line-height:1.45}h1{font-size:30px;margin:14px 0 20px}h2{font-size:24px;margin-top:42px;padding-top:22px;border-top:1px solid #dbe5ed}h3{font-size:19px;color:#09605c;margin:30px 0 12px}b,strong{color:#102e47}code{font:14px/1.65 Consolas,"Microsoft YaHei",monospace;background:#eff4fa;padding:1px 4px;border-radius:4px;color:#184982}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eff4fa;padding:13px 16px;border-radius:8px}img{width:100%;height:auto}ol,ul{padding-left:22px}li{margin:10px 0}table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.7;text-align:left}td,th{padding:10px 8px;border-bottom:1px solid #dce6f2;vertical-align:top}th{background:#edf4fa;color:#284967}td:first-child{min-width:95px;color:#173a5c}table code{font-size:13px}.scroll{overflow-x:auto}h2:target{border-top:3px solid #108877}article:target{border-color:#83bbbe}
+@media(max-width:850px){nav{display:flex;gap:12px;flex-wrap:wrap;position:static;width:100%}nav a{display:none}.major{display:block;margin-top:0;font-size:13px}main{display:block;padding-top:10px}section{width:100%}h1{font-size:23px}h2{font-size:20px}body{font-size:15px}table{min-width:500px}}
+@media print{body{background:#fff;font-size:11pt}header,nav,.row,article>a{display:none}main,section{padding:0;width:100%;display:block}article{border:0;padding:0;break-before:page}article:first-child{break-before:auto}.scroll{overflow:visible}img,tr,li{break-inside:avoid}h1,h2,h3{break-after:avoid}a{color:inherit}table{min-width:0}}
+</style></head>
+<body id="top"><header><div><b style="color:#fff">SSStudio　/　技术报告</b><a href="index.html">打开离线研究台 →</a></div></header><main><nav><a class="major" href="#report">研究结论</a><a href="#report-0">1　沿着一次编辑追查</a><a href="#report-1">2　变形实现的关键边界</a><a href="#report-2">3　菜单、人物卡与资源的关联</a><a href="#report-3">4　对 SSStudio 的决策建议</a><a href="#report-4">5　资料和复查方法</a><a class="major" href="#scene">场景与面板</a><a href="#scene-0">1　场景层</a><a href="#scene-1">2　从主控到面板</a><a href="#scene-2">3　复查两个变形入口</a><a href="#scene-3">4　复查方法</a><a class="major" href="#api">接口与数据流</a><a href="#api-0">1. 从入口找到数据</a><a href="#api-1">2. 面板、分组与输入</a><a href="#api-2">3. 形状参数怎样到达骨骼</a><a href="#api-3">4. 换装与材质的交叉影响</a><a href="#api-4">5. 默认读写的差异</a><a href="#api-5">6. 复核与范围</a><a class="major" href="#cards">卡片读写</a><a href="#cards-0">一套造型到底包含什么</a><a href="#cards-1">基础形状、颜色与状态</a><a href="#cards-2">编辑与复原测试</a><a href="#cards-3">复核方式</a></nav><section><article id="report"><div class="row"><span>研究结论</span><a href="README.md">查看 Markdown 原文 ↗</a></div><h1>SamabakeScramble 女性人物制作器研究</h1>
+<p><strong>建议先实现人物卡编辑和撤销，再决定 3D 预览的技术路线。</strong> 原厂样本已经支持验证字段读写、变长数据重编码和逐字节还原。决定独立 Web 预览工作量的关键在身体形变。文件中能分别找到 150 个变形源名称和 141 个目标名称，尚不能逐一解释它们如何转换。把目标骨骼按编号直接接到变形源，会产生错误的动作或比例。</p>
+<p><a href="index.html">打开离线研究台</a>　·　<a href="character-chain.svg">结构图 SVG</a>　·　<a href="character-chain.png">结构图 PNG</a>　·　<a href="data/parameters.csv">97 项参数字典</a>　·　<a href="data/cards.csv">424 条卡片路径</a></p>
+<p>本次调查针对 <code>E:\ILLGAMES\SamabakeScramble</code> 的 Windows x64 发行版，Unity 2021.3.33f1、IL2CPP，2026 年 12 月 22 日采集。安装带有 BepInEx 和现成互操作缓存。只读检查本地场景、资源结构、代理类型及 DefaultData 的原厂女性卡。未启动游戏、执行插件、读取个人存档内容或写入游戏目录。没有导出模型、图片、纹理、动画采样值或卡片。接口名和类型来自本机代理缓存，无法保证其与正在分发的其他版本一致。</p>
+<h2 id="report-0">1　沿着一次编辑追查</h2>
+<p><img alt="从菜单、控制器与卡片到变形和渲染" src="character-chain.png" /></p>
+<p>图中实线表示序列化指针或类型声明，可跨过中间属性。虚线表示需要跨表匹配或动态确认的环节。三种证据应分开使用。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>证据</th>
+<th>可确认的内容</th>
+<th>仍需验证的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件直接记录</td>
+<td>场景对象和脚本引用、预制件指针、枚举常量、接口类型、卡片块和字段</td>
+<td>点击后使用哪个委托、执行先后、插件影响</td>
+</tr>
+<tr>
+<td>跨文件对照</td>
+<td>同域编号、同名轨道、骨架节点和蒙皮层级、目录候选包</td>
+<td>同名项是否真的被使用、覆盖规则、实际形变</td>
+</tr>
+<tr>
+<td>内存试验</td>
+<td>当前解析器修改一个值后可以重读，恢复后尾部字节一致</td>
+<td>游戏接受、另存和跨版本回读、视觉一致性</td>
+</tr>
+</tbody>
+</table></div>
+<h3>示例 A　眼睛上下</h3>
+<ol>
+<li><a href="index.html#ui/scene108">场景根对象</a> <code>CustomScene #108</code> 挂有 <code>HumanCustom #1099</code>。在组件数据偏移 1332 读到一对字符串，第二项为 <code>CategoryTop</code>，匹配 UI 包中的同名根对象。这个偏移仅针对本机构建。</li>
+<li><a href="index.html#ui/07_FaceShapeAll">面部变形入口</a> 的绑定目标是 <code>07_FaceShapeAll</code>。根组件 <code>UI.Face_07</code> 的 <code>_shapeAllEdit</code> 声明类型为 <code>View.Face.ShapeAllEdit</code>，后者持有 <code>_humanFace</code> 和 <code>_faceData</code>。菜单文本 ID 8、面板分类 17 与下面的形状 ID 30 分属不同编号体系。</li>
+<li><a href="index.html#shape/face30">面部 30</a> 的简中标签为“眼睛上下”，同号枚举为 <code>EyeY</code>。40 张卡都含 <code>Custom[0].shapeValueFace[30]</code>，观察到 6 种值。这个路径是解析后的结构。运行对象候选入口为 <code>HumanFace.SetShapeFaceValue(index,value) → Boolean</code>。尚未观察到具体控件如何向该方法传参。</li>
+<li><code>cf_customhead</code> 第 50 至 54 行都指向 30，启用位置组第二个分量。两个 <code>cf_J_Eye_tx_*</code> 是脸部网格蒙皮骨的祖先，两个 <code>cf_J_CheekUp_s_*</code> 是直接引用，另一个 <code>cf_J_megane_rx_ear</code> 在层级里存在。五个名称在 <code>cf_anmShapeHead_00</code> 中均有轨道。这能确定需要观察的节点，无法给出实际位移量。</li>
+<li><strong>对前端的影响</strong>　一次操作应按参数提交，并使关联节点一同更新。若只对眼部网格做单一缩放，就无法解释这五行记录。先用一张测试卡验证修改、撤销和重做，再决定是否支持直接驱动节点。</li>
+</ol>
+<h3>示例 B　身高和腰围</h3>
+<p><a href="index.html#shape/body0">身体 0</a> 的卡片位置为 <code>Custom[1].shapeValueBody[0]</code>，候选 setter 为 <code>SetShapeBodyValue(index,value,saveShape=true)</code>。其两行源名是 <code>cf_a_height</code>、<code>cf_a_height_aid</code>，三个位于末组的标记都为真。目标枚举首项为 <code>cf_n_height</code>。名称相近，但源有两项、目标首项只有一个，不能据此确定转换公式。</p>
+<p><a href="index.html#shape/body22">身体 22</a> 和 <a href="index.html#shape/body23">23</a> 分别有 9 行和 11 行。第 98、107 行共用 <code>cf_a_hit_waist1_kosi1_s</code> 的 Py、Sx。<a href="index.html#shape/body24">24</a> 和 <a href="index.html#shape/body25">25</a> 的第 120、133 行共用 <code>cf_a_hit_waist2_kosi2_s</code> 的 Sx、Sy。其中 Sy 在这条轨道的 25 个样本中极差不超过 10⁻⁶。共享标志并不保证出现肉眼可见的冲突。最有鉴别力的试验是同一基线和相同终值，分别按 22→23、23→22 编辑，比较读取值、节点与重载后的结果。</p>
+<h3>示例 C　换装之后的体形</h3>
+<p><a href="index.html#fields/Coordinate%5B*%5D%5B0%5D.coverInfos%5B*%5D.infoTable">衣物覆盖表</a> 的整数键同时包含正数和负数。人物卡第三套造型中发现 4 份非空表，内容相同，不能算作 4 种独立行为。13 个非负键中，5、7、8、9 与相同人物的基础体形不同。另有 2 张单独服装卡只含 26、27。程序声明了 <code>HumanCloth.CoverState.GetShape</code>，身体读取接口带 <code>original</code> 和 <code>useCover</code> 两个开关。建议把“基础值、当前搭配覆盖值、最终预览值”分开保存，实际优先级由试验决定。</p>
+<h2 id="report-1">2　变形实现的关键边界</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对照项目</th>
+<th style="text-align: right;">面部</th>
+<th style="text-align: right;">身体</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>常规枚举 / 独立负编号</td>
+<td style="text-align: right;">51 / 2</td>
+<td style="text-align: right;">40 / 4</td>
+</tr>
+<tr>
+<td>映射行 / 去重源名</td>
+<td style="text-align: right;">86 / 55</td>
+<td style="text-align: right;">186 / 150</td>
+</tr>
+<tr>
+<td>轨道总数 / 被表引用的名称数</td>
+<td style="text-align: right;">92 / 55</td>
+<td style="text-align: right;">170 / 150</td>
+</tr>
+<tr>
+<td>每条轨道采样数</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr>
+<td>出现多次的节点名 / 共享的节点分量</td>
+<td style="text-align: right;">17 / 0</td>
+<td style="text-align: right;">34 / 4</td>
+</tr>
+<tr>
+<td>启用位总数 / 对应数值极差 ≤ 10⁻⁶ 的位数</td>
+<td style="text-align: right;">117 / 1</td>
+<td style="text-align: right;">451 / 51</td>
+</tr>
+<tr>
+<td>与本部位骨架同名的源</td>
+<td style="text-align: right;">55 / 55</td>
+<td style="text-align: right;">0 / 150</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="data/mappings.csv">映射 CSV</a> 中的行号按脸、身分别从 1 开始。形状 ID、数组下标和源枚举值从 0 开始。根据 <code>ShapeInfoData</code> 的 No、Name、Pos、Rot、Scl 属性与轨道数据结构，将三组三位标志暂记为 P、R、S 各自的 x、y、z。单位、旋转顺序、插值和超范围行为尚不确定。身体表第 34 与 47 行的九个标志均为零，仍保留在索引中。不得把 25 个采样点解读为 25 挡滑杆。</p>
+<p><strong>头部可按层级继续验证。</strong> <code>head_00</code> 和 <code>head_01</code> 的普通与 low 根均命中 55 个源名。以各根下的 <code>cf_O_face</code> 为准，37 个名称由蒙皮组件直接引用，11 个是祖先，7 个仅为同名层级节点。两套脸部网格分别为 3,446 与 3,264 个顶点，各有 42 个绑定姿态、53 个 BlendShape 通道。通道名可分为 13 个 <code>face.eye</code> 和 40 个 <code>face.kuti</code>。总数恰与 51+2 相同，命名却指向眼口表现，缺少与 53 个塑形参数逐个对应的证据。两个头部目录项都指向同一 <code>cf_anmShapeHead_00</code> 轨道表。</p>
+<p><strong>身体需要区分源和目标。</strong> <code>ShapeBodyInfoFemale.SrcName</code> 的 152 个名称覆盖全部 150 个表中源名。额外两项为 <code>cf_a_bnip02</code> 和 <code>cf_a_hit_spinety_shape</code>，后者在这份轨道表也未命中。141 个 <a href="data/destinations.csv">DstName 目标</a> 中，140 个在身体骨架包命中，余下的 <code>cf_s_Faceneck</code> 在头部骨架包命中。女性身体模型根下命中 115 个目标名，其中 85 个直接关联 <code>o_body</code> 蒙皮，30 个为祖先。该网格有 10,597 个顶点、103 个绑定姿态、0 个 BlendShape 通道。仅保留网格和直接引用会遗漏层级与校正对象。</p>
+<p><strong>校正数据存在数量差异。</strong> <code>CorrectKeyName</code> 有 37 项，其中 36 项与 DstName 同名，一项 <code>cf_a_hipleg_aid_thigh</code> 与源名相同。另一个 <code>shapecorrect</code> 文本资产长 1,156 字节，开头的 32 位小端整数是 32，余量恰好为 32 × 36 字节。不能由此推出 37 个校正键与这 32 组数据的位置关系。<code>shakecorrect</code> 另有弹簧与重力设置。物理、几何校正和服装覆盖应分别测试。</p>
+<h2 id="report-2">3　菜单、人物卡与资源的关联</h2>
+<ul>
+<li><strong>界面复用。</strong> 62 个绑定组件指向 33 个独立面板，另外有 10 个主控名称匹配项和 3 个编辑窗，共 46 个 UI 预制件。18 个脸部及身体面板合计没有静态滑杆。参数窗的原型指针、<code>CreateSlider</code>、控件池和 <code>Initialize</code> 委托支持动态创建的判断。建议用“参数定义 + 当前搭配与槽位 + 可复用控件”组织 HTML。详见<a href="#scene">场景笔记</a>。</li>
+<li><strong>基础数据与独立字段。</strong> 简中名称、枚举值和常规变形表按区域与 ID 连接。负值来自 <code>DummyDefine.ID</code>。眉毛宽高等 6 个独立字段按名称与语义关联，未确认实际 setter。36 张人物卡有第 52 个脸部元素，样本均为 0，另 4 张没有。版本相同，不能按版本补零或截断。人卡只有 14 种不同 Custom 数据和一个 headId。详见<a href="#cards">卡片研究</a>。</li>
+<li><strong>搭配边界。</strong> 40 张人物卡分别有三套搭配。衣物、饰品、面妆、头发、身体妆容在三套间有差异的卡数依次为 40、40、8、16、32。<code>ReloadFlags.Coorde=12</code> 只含衣物和饰品，不能据此推断完整搭配只刷新这两段。4,900 个饰物槽的 FK 开关都关闭，但 47 槽保有骨骼数据，应按原值往返。</li>
+<li><strong>保存边界。</strong> <code>HumanData.LoadFromBytes</code> 默认参数 495 与编辑标志 511 相差 Status 位 16。保存标志默认值为 511。实际保存方法选择和未读字段如何保留仍待验证。人物与搭配两个局部加载枚举的 All 都是 63，各位含义不同。需为各自的操作定义独立类型。详见<a href="#api">接口笔记</a>。</li>
+</ul>
+<h3>物品目录、饰物挂点与材质合成</h3>
+<p>根据 <code>ChaListDefine.KeyType</code>，确认第 31、32、33、57、61、67、138 号键对应 MainAB、MainData、MainManifest、Parent、ShapeAnime、ThumbAB、ShapeAnimeAB。检查 174 张二进制表、59 个实见类别、1,188 条记录，所有列中以 .unity3d 结尾的值共指向 337 条去重路径，均能在 abdata 找到。对 99 至 130 范围内带包路径与对象名的条目，核验了 133 个包中的 632 对去重“路径 + 根名”，全部存在同名根。此检查没有比较模型内容。</p>
+<p><strong>目录冲突确实影响样本。</strong> 以“分类、条目 ID”为键只有 1,158 个唯一键，共 <a href="data/conflicts.csv">30 组冲突</a>。按发型类别 101–104、衣物 105–112 和饰物自身类型关联 245 套搭配的 7,840 个主槽位，无缺项，114 个槽位命中 9 组重复键，涉及 102 套。样本包括重复搭配和空槽，不宜外推为玩家遇到冲突的概率。CSV 的每组两个来源行重复显示同一组命中数，统计时只计一次。</p>
+<p>例如发型 <code>101 / 31</code> 在 20 套搭配出现。表 000_00 和 013_00 记录相同根名 <code>p_cf_hair_b_28_00</code>，路径和清单却不同，两边都能找到同名根。应保留候选来源，通过后续对照 <code>ChaListControl.GetListInfo / GetFilePath</code> 的实际结果决定版本。不要凭目录顺序取第一项或最大组号。</p>
+<p><strong>饰物挂点可以独立变化。</strong> 56 个挂点枚举中，除 none 和 RootBone 外，54 个名称都能在头身骨架包找到。按非 120 类统计，569 个饰物槽用到 28 种挂点，476 个与候选条目 Parent 原文相同。类别 123 的 ID 2、3、20 含尾随空格，去除首尾空白后相同的增加到 480 个。剩余 89 个是保留卡片自选挂点的理由，无法仅凭差异认定文件错误。</p>
+<p><strong>纹理需复核合成顺序。</strong> 在头部、身体和服装的 <code>mat/create/000</code> 各检查一个 Material，分别读到 12、9、14 个纹理属性，含 Unity 预留项。头部出现眼影和肤色遮罩，身体出现晒痕，衣物有四个图案遮罩，三者均有三层 Paint 纹理属性。结合 <code>CustomTextureCreate.RebuildTextureAndSetMaterial</code>，建议先验证改动单层颜色或图案时哪些材质需要重建。现有结果不能确定混合模式、通道约定、色彩空间和光照效果。完整统计见 <a href="data/shape.json">shape.json</a> 与 <a href="data/outfit.json">outfit.json</a>。</p>
+<h2 id="report-3">4　对 SSStudio 的决策建议</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>拟建模块</th>
+<th>当前可以落地的职责</th>
+<th>扩大范围前的验证条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>卡片读写</td>
+<td>保留原始文件、外层 PNG、未知字段、整数键、单精度和数组长度，导出副本</td>
+<td>测试副本能被游戏重新打开，八个块内未编辑的字段、头像与预览按预期保留</td>
+</tr>
+<tr>
+<td>参数与命令</td>
+<td>用区域和有符号 ID 标识形状。以搭配、段和槽定位换装。拖动时预览，提交时合并一条撤销记录</td>
+<td>对照负编号、复位、撤销和失败返回，确认实际保存值与输入文本转换</td>
+</tr>
+<tr>
+<td>物品目录</td>
+<td>保留分类、ID、来源表、包、清单及原始挂点。对未决项显示候选</td>
+<td>核对 9 组样本冲突的实际解析结果，测试改挂点后切换与回读</td>
+</tr>
+<tr>
+<td>预览适配</td>
+<td>将基础数据和预览结果分开，异步返回附人物、搭配和修订号，丢弃过期帧</td>
+<td>测量切换、撤销及异步载入的画面一致性、响应延迟和资源回收</td>
+</tr>
+<tr>
+<td>独立 Web 3D</td>
+<td>可选用 SVS 的任意骨架验证多节点驱动</td>
+<td>验证头身连接、共享分量、覆盖、遮罩和校正，再决定能否替代本地预览</td>
+</tr>
+</tbody>
+</table></div>
+<p>若要求接近原画面，优先评估 HTML 前端与本地运行环境协作。若要求完全浏览器运行，先把无法解释的转换规则视为独立研究项。两种方案都能共用读卡、字段定义、目录与命令层。现有证据足以规划原型，尚不足以承诺画面完全一致或重估完整迁移工期。</p>
+<h3>建议的首轮验收</h3>
+<ol>
+<li><strong>文件自检已通过。</strong> 165 个原厂文件无改动重编码后，IEND 后的尾部均逐字节一致。40 × 91 次单形状修改与 245 × 5 次变长修改全部在内存复读并恢复原字节。变长试验用临时 ID 触发长度变化，未检验资源合法性。</li>
+<li><strong>界面与数据待测。</strong> 每次只改一个值，先做脸 0、脸 30、身体 0 和脸 −1，再做腰部交叉操作。记录显示值、返回值、两份 HumanData 是否别名、撤销次数、更新当帧及后续稳定结果。记录本机 SVS_SliderUnlock 等插件状态，避免把扩展范围归入原版。</li>
+<li><strong>切换与保存待测。</strong> 对同一副本切入第三套并返回，对比 original 与 useCover 的四种组合。再比较读取标志 495 和 511。以独立副本另存、关闭、重载，检查基础数组、覆盖表、头像、状态位及未编辑字段。先确认游戏端可回读，再开放常规写出。</li>
+<li><strong>判断预览路线。</strong> 在同一镜头、姿势和服装条件下，记录变更前后的层级、可见边界和材质差异。若无法解释身体源到目标的转换，继续用独立数据编辑与可选本地预览分层推进。</li>
+</ol>
+<h2 id="report-4">5　资料和复查方法</h2>
+<p><a href="data/scene.json">场景 JSON</a> 保存节点、脚本与对象 ID。<a href="data/api.json">代理类型 JSON</a> 保存属性、签名、默认值和本机代理 Token。<a href="data/enums.csv">枚举 CSV</a> 保留形状与骨骼的原始常量。<a href="data/cards.json">卡片 JSON</a> 提供逐项分布和探针结果。所有 UI 链接可在完整解压后的 <a href="index.html">index.html</a> 中离线使用，单独拷贝 HTML 也可查询内嵌快照。</p>
+<p>在专题目录的副本中运行。需要 PowerShell 7、Python 3.10 以上与 uv，首次获取脚本声明的 UnityPy、msgpack、Markdown 依赖可能需要网络。以下命令会重建副本的索引和页面。原有总架构与可行性报告各自保留。</p>
+<pre><code class="language-powershell">$game = 'E:\ILLGAMES\SamabakeScramble'
+$env:PYTHONDONTWRITEBYTECODE = '1'
+./tools/Api.ps1 -Root $game -OutFile ./data/api.json
+./tools/Enums.ps1 -Root $game | Export-Csv -NoTypeInformation -Encoding utf8BOM -LiteralPath ./data/enums.csv
+uv run --script tools/scene.py $game
+uv run --script tools/cards.py $game
+uv run --script tools/shape.py $game
+uv run --script tools/outfit.py $game
+python tools/build.py
+uv run --script tools/report.py
+</code></pre>
+<p>本机构建的两轮采集结果按 11 份数据文件逐一比对，固定输出排序后全部逐字节一致。脚本以当前版本为检查基线。切换版本时先查看失败的结构检查或统计差异，复核映射后再更新正文、SVG、PNG 和页面中的人工解释。<code>build.py</code> 只校验并嵌入数据与 SVG，不会自动改写这些结论。最后一条命令将四篇 Markdown 合并排版为 <a href="report.html">技术报告</a>。</p><a href="#top">↑ 回到顶部</a></article><article id="scene"><div class="row"><span>场景与面板</span><a href="scene.md">查看 Markdown 原文 ↗</a></div><h1>CustomScene 与角色制作面板</h1>
+<p><strong>寻找某个滑杆时，先查分类菜单和参数窗口。</strong> 本机构建的 18 个脸部、身体面板预制件合计没有一个静态的 <code>UnityEngine.UI.Slider</code>。面部与身体“各种变形”面板只给出入口和批量操作。另一个预制件 <code>ParameterWindow</code> 有可复用的滑杆模板。当前证据支持把参数定义、菜单与控件实例分开建模，尚不能确认运行时如何把某个形状 ID 绑定到某个实例。</p>
+<p><a href="data/scene.json">机器可读证据</a> · <a href="tools/scene.py">只读采集脚本</a></p>
+<h2 id="scene-0">1　场景层</h2>
+<p>在 <code>SamabakeScramble_Data/level3</code> 中，通过 Transform、RectTransform 的父级关系重建 364 个 GameObject。根对象是 <code>CustomScene</code>（PathID 108）。539 个 MonoBehaviour 的脚本引用均对应 <code>globalgamemanagers.assets</code> 中的 MonoScript。核心组件 <code>CharacterCreation.HumanCustom</code> 的场景组件 ID 是 1099，脚本 ID 是 4852。两种 ID 属于不同文件。</p>
+<p>以下路径省略前缀 <code>CustomScene/UI/Root/</code>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>所在位置</th>
+<th>组件或字样</th>
+<th>可继续追查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cvs_CategoryView</td>
+<td>CategoryView</td>
+<td>分类内容显示</td>
+</tr>
+<tr>
+<td>Cvs_CategoryEdit</td>
+<td>CategoryEdit</td>
+<td>编辑窗承载与切换</td>
+</tr>
+<tr>
+<td>Cvs_CategoryEdit/Window/Category/Kind</td>
+<td>CategoryKindToggle</td>
+<td>子分类切换</td>
+</tr>
+<tr>
+<td>Cvs_Coorde</td>
+<td>CoordinateTypeChange</td>
+<td>当前搭配类型</td>
+</tr>
+<tr>
+<td>Cvs_StateMiniWindow</td>
+<td>StateMiniSelection</td>
+<td>预览状态、光照、表情与姿势</td>
+</tr>
+<tr>
+<td>Cvs_ControlPanelHint/ControlPanelHint</td>
+<td>UndoBG、RedoBG</td>
+<td>简中分类 0 的文本 28 和 29 是撤销、重做提示，未证实实际撤销粒度</td>
+</tr>
+<tr>
+<td>SaveFrame</td>
+<td>SaveFrame</td>
+<td>与独立的 CaptureFrame 预制件分开核查</td>
+</tr>
+</tbody>
+</table></div>
+<p>场景中 8 个 UIBinder 按 UI 包中同类字段的长度、引用类型和目标进行交叉核验，得到 55 条本地化关联。其中 36 条有非空简中标签。负 ID 和空文本保留原值。上述父子路径可在 <code>sceneNodes</code> 和 <code>sceneLabels</code> 复核。</p>
+<h2 id="scene-1">2　从主控到面板</h2>
+<p><code>abdata/custom/ui.unity3d</code> 中的 46 个预制件覆盖 4,990 个 GameObject、9,355 个挂载脚本组件。原包另有 3 条无 GameObject 的 MonoBehaviour 记录，未纳入组件数。以下分组能完整解释这 46 个预制件的查找入口。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>入口证据</th>
+<th style="text-align: right;">数量</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HumanCustom 中成对的字符串</td>
+<td style="text-align: right;">10</td>
+<td>颜色选择、确认、拍摄、角色文件、搭配文件、两类融合、按形象制作、角色图像和分类菜单</td>
+</tr>
+<tr>
+<td>CategoryTop 下的绑定组件</td>
+<td style="text-align: right;">33</td>
+<td>62 个绑定组件按 file 字段匹配 33 个根对象名</td>
+</tr>
+<tr>
+<td>editwindow 目录</td>
+<td style="text-align: right;">3</td>
+<td>ParameterWindow、ThumbnailWindow、MoveCorrectWindow。该归类只按路径</td>
+</tr>
+</tbody>
+</table></div>
+<p>主控序列化数据中，从偏移 1332 起有两个相邻的长度前缀字符串 <code>categorytop.unity3d</code>、<code>CategoryTop</code>。第二项匹配包内 <code>categorytop.prefab</code> 的根名称。第一项可能是逻辑键，不能据此拼接磁盘路径。偏移 1384 的 12 字节可解释为指向同场景 CategoryView 组件 1169 的 PPtr。未得到主控完整字段布局，故 <code>human.candidateRefs</code> 属于候选匹配。<code>human.pairs</code> 的偏移均相对组件原始数据起点，指向第一项的长度字段。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>菜单</th>
+<th style="text-align: right;">绑定组件</th>
+<th style="text-align: right;">独立目标</th>
+<th>关键预制件根名</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>面部</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td>00_FaceAll、02_FaceEyesShape、07_FaceShapeAll</td>
+</tr>
+<tr>
+<td>身体</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+<td>01_BodySimple、02_BodyUpper、04_BodyLower、09_BodyShapeAll</td>
+</tr>
+<tr>
+<td>发型</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td>4 项共用 00_Hair，另有 01_HairGloss</td>
+</tr>
+<tr>
+<td>服装</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">1</td>
+<td>00_Clothes</td>
+</tr>
+<tr>
+<td>饰物</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">2</td>
+<td>20 项共用 00_AcsSlot，另有 01_AcsCopy</td>
+</tr>
+<tr>
+<td>复制搭配</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td>面、身、发、衣、饰物各一个</td>
+</tr>
+<tr>
+<td>角色设定</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td>角色、职务、特性、附加特性、其他设定</td>
+</tr>
+</tbody>
+</table></div>
+<p>30 个普通绑定各指向一个目标，32 个 CategoryViewBinderUnion 复用 3 个目标。20 个饰物入口的标签 ID 都为 −100，不能拿它当槽位编号。移植时应把槽位索引作为独立上下文传给面板，切换搭配时检查当前槽位与编辑对象是否还对应。</p>
+<h2 id="scene-2">3　复查两个变形入口</h2>
+<ul>
+<li><code>CategoryTop/00_Face/Index/Kind_Base(Toggle) (8)</code> 下的文本 ID 为 8，菜单绑定字段为 <code>07_FaceShapeAll</code>，目标根组件为 <code>CharacterCreation.UI.Face_07</code>，目标本地化分类为 17。</li>
+<li><code>CategoryTop/01_Body/Index/Kind_Base(Toggle) (10)</code> 下的文本 ID 为 19，菜单绑定字段为 <code>09_BodyShapeAll</code>，目标根组件为 <code>CharacterCreation.UI.Body_09</code>，目标本地化分类为 29。</li>
+</ul>
+<p>两者各有 19 个 GameObject。脚本字段 <code>_shapeAllEdit</code> 可解析出 <code>_kind</code>、<code>_contentRoot._root</code>、<code>_btnMin</code>、<code>_btnDefault</code>、<code>_btnMax</code> 的实际引用。具体对象 ID 与路径见 <code>shapePanels</code>。两个面板均未在这些字段中直接指定逐项形状 ID。</p>
+<p>参数窗组件的 <code>_inputSliderButtonPool._original</code> 指向 <code>InputSliderButton</code>，其四个字段分别指向标题、Slider、TMP_InputField、默认按钮。这个 Slider 模板范围为 0 到 1，允许非整数，持久事件数为 0。代码可在运行中重设范围和监听器。整个 UI 包只有 40 个静态 Slider，其中详细融合占 21 个。将静态滑杆总数作为参数数量会误判需求。</p>
+<p>简中资源 <code>abdata/localization/02/ui/5/100_00.unity3d</code> 中，分类 200 和 201 分别提供 53 个脸部名称与 44 个身体名称，包含 6 个负 ID。<code>100_01.unity3d</code> 另有身体 3、26 的异文。见 <code>shapes</code> 的 label 和 alternative。两个文件的生效顺序尚未验证。关联时使用区域加 ID，区分菜单文本 ID、面板分类、形状 ID 和卡片数组下标。</p>
+<p><strong>后续验证</strong>可选面部 0 与身体 0 做对照。分别记录打开面板时创建的控件、显示值与卡片原值，单次修改后检查节点变化、撤销、重做、切换搭配及另存回读。再抽查一个负 ID 和一个额外数组元素，确认有无专用字段。插件启用状态必须同时记录。</p>
+<h2 id="scene-3">4　复查方法</h2>
+<p>在本专题目录运行以下命令。脚本只读取安装目录中的 5 个文件。来源指纹见 <code>files</code>。使用 Python 3.10 以上与 uv，首次获取 UnityPy 依赖可能需要联网。</p>
+<pre><code class="language-powershell">uv run --script tools/scene.py 'E:\ILLGAMES\SamabakeScramble' --out data/scene-recheck.json
+</code></pre>
+<p><code>prefabs.file</code> 相对于包内 <code>assets/illgames/assetbundle/custom/ui/</code>，<code>objects</code> 为该根及其子级的 GameObject 数，<code>rootFields</code> 按根编辑脚本列出字段。<code>group</code> 和部分 <code>title</code> 是分析用中文归类，原绑定文本见 <code>binders[].labels</code>。64 位对象 ID 按字符串保存，避免浏览器整数舍入。所有查找均为只读静态分析，未运行游戏、插件或加载用户存档。</p><a href="#top">↑ 回到顶部</a></article><article id="api"><div class="row"><span>接口与数据流</span><a href="api.md">查看 Markdown 原文 ↗</a></div><h1>人物制作器的接口与数据流</h1>
+<p>这份索引解决三个实现问题。哪一个面板持有数据和运行对象，哪个操作可能影响预览，以及存回卡片时哪些值最容易丢失。最值得先验证的是 <strong>同一个数值在原始卡、当前编辑数据、穿衣后显示结果中的差异</strong>。三者应独立记录，直到实测能说明它们何时相同。</p>
+<p><a href="data/api.json">查询数据</a> · <a href="tools/Api.ps1">生成脚本</a></p>
+<h2 id="api-0">1. 从入口找到数据</h2>
+<p>类型引用与继承关系还可在 <a href="api.md">接口原文中的 Mermaid 图</a> 复查。UI 类型以 CharacterCreation 为根，执行与卡片类型以 Character 为根。</p>
+<ul>
+<li><code>HumanCustom.SetReceiver</code> 有三组入口。首参分别是 <code>Boolean isMan</code>、<code>Byte sex</code>、<code>HumanData data</code>，第二个参数都是 <code>Boolean deleteAll</code>。<code>Received</code> 对应的 <code>Receiver</code> 有 <code>ModeNew</code>、<code>ModeSex</code>、<code>HumanData</code> 和 <code>DeleteAll</code>。<code>LoadChara(token)</code> 返回 <code>UniTask&lt;Human&gt;</code>。前端需要显式表示加载状态，等待角色就绪再接收编辑。</li>
+<li><code>HumanCustom.HumanData</code>、<code>EditHumanData</code>、<code>DefaultData</code> 的声明类型相同，另有 <code>RestoreHumanData(isNew)</code> 与 <code>RestoreHumanDataOrigin()</code>。这些名称不足以证明对象独立、深拷贝或哪个对象最终写卡。<code>SaveData</code> 的类型为 <code>CharacterCreation.CustomSaveData</code>，不能用它代替 <code>HumanData</code>。</li>
+<li><code>Human</code> 同时提供 <code>data</code>、<code>fileCustom</code>、<code>fileFace</code>、<code>fileBody</code> 与 <code>face</code>、<code>body</code>、<code>cloth</code>、<code>hair</code>、<code>acs</code>、<code>coorde</code>、<code>graphic</code>。例如 <code>fileFace</code> 的类型是 <code>HumanDataFace</code>，<code>face</code> 是 <code>HumanFace</code>。浏览器中应把可保存字段、运行对象及其短期预览值分开建模。</li>
+</ul>
+<h2 id="api-1">2. 面板、分组与输入</h2>
+<p><code>HumanCustom.SelectionTop</code> 为 <code>CategorySelectionTop</code>。其 <code>CategoryNo</code> 枚举从 0 到 8，依次为 Face、Body、Hair、Clothes、Accessory、EasySetting、CoordeCopy、Parameter、System。<code>SetCategoryIndex(category,index)</code> 返回布尔值。<code>CategoryViewBinderBase</code> 声明 <code>file</code> 和 <code>_result</code>，<code>HumanCustom</code> 有 <code>LoadUIBinder(Component)</code> 与 <code>LoadUIBinder(GameObject)</code>。预制体的具体装载顺序需另测。</p>
+<p>下表从 <code>CharacterCreation.UI</code> 面板的属性类型查到 <code>CharacterCreation.UI.View</code> 下的编辑器。第三列为缓存或列表的成员名，保留程序集拼写。可以据此组织调查，无法单凭名称确定数组索引、顺序、可见性或显示文字。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>面板</th>
+<th>主要编辑器</th>
+<th>索引证据或额外职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Face_00</td>
+<td>Face.FaceEdit</td>
+<td>FaceIndexs、EarIndexs、CheekIndexs、ChinIndexs，另有 DetailEdit、MoleEdit、MoleLayoutEdit</td>
+</tr>
+<tr>
+<td>Face_01 / 02</td>
+<td>Face.EyebrowEdit / EyesEdit</td>
+<td>EyebrowIndexs、EyesIndexs</td>
+</tr>
+<tr>
+<td>Face_03 / 04</td>
+<td>Face.EyelidEdit / PupilTypeEdit 等</td>
+<td>EyelidIndexs，04 另有瞳孔预设、左右标签</td>
+</tr>
+<tr>
+<td>Face_05 / 06</td>
+<td>Face.NoseEdit、MouthEdit / MakeupEdit 等</td>
+<td>NoseIndexs、MouthIndexs，06 另有眼影、唇色和贴花</td>
+</tr>
+<tr>
+<td>Face_07</td>
+<td>Face.ShapeAllEdit</td>
+<td>_titleIndexs、_btnMin、_btnDefault、_btnMax</td>
+</tr>
+<tr>
+<td>Body_00 / 01</td>
+<td>Body.BodyEdit / SimpleEdit</td>
+<td>BodyIndexs 属于 BodyEdit</td>
+</tr>
+<tr>
+<td>Body_02 / 03</td>
+<td>Body.UpperEdit / NipEdit</td>
+<td>UpperIndexs、ArmIndexs、BreastIndexs、NipIndexs</td>
+</tr>
+<tr>
+<td>Body_04 / 05</td>
+<td>Body.LowerEdit / UnderhairEdit</td>
+<td>LowerIndexs、LegIndexs 属于 LowerEdit</td>
+</tr>
+<tr>
+<td>Body_06 / 07 / 08</td>
+<td>Body.DetailEdit、SunburnEdit、PaintEdit 等</td>
+<td>皮肤细节、日晒、手脚甲、贴花</td>
+</tr>
+<tr>
+<td>Body_09</td>
+<td>Body.ShapeAllEdit</td>
+<td>_titleIndexs、_btnMin、_btnDefault、_btnMax</td>
+</tr>
+<tr>
+<td>Hair_00 / 01</td>
+<td>Hair.HairEdit 等 / GlossEdit</td>
+<td>共同参数、分部件、选项、位置、光泽</td>
+</tr>
+<tr>
+<td>Clothes_00</td>
+<td>Clothes.ClothesEdit 等</td>
+<td>选项、初始色、图案、贴花、体形覆盖</td>
+</tr>
+<tr>
+<td>Accessory_00 / 01</td>
+<td>Accessory.AcsEdit 等 / 复制控件</td>
+<td>槽、父节点、移动、FK、分组、图案，01 有源、目标与反转选项</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>HumanCustom.TitleIndex</code> 有 <code>String Title</code> 和 <code>Int32 Index</code>。两个 <code>ShapeAllEdit</code> 都有 <code>Initialize(Human,BaseUI)</code>、<code>Refresh</code>、<code>Setting</code> 和 <code>Define.Add(List&lt;TitleIndex&gt;)</code>。<code>TLFaceShape</code> 与 <code>TLBodyShape</code> 是整数到翻译记录的字典。以上证据适合做动态生成控件的测试，不能从场景里静态滑杆个数推导总参数数。</p>
+<p><strong>滑杆模板有可查的对象池。</strong> <code>CategoryEdit._parameterWindow</code> 的类型为 <code>UI.ParameterWindow</code>。两者均有 <code>CreateSlider() → InputSliderButton</code>、<code>GetSliders()</code> 与 <code>ClearPool()</code>。后者的 <code>_inputSliderButtonPool</code> 声明为 <code>InputSliderButtonPool</code>，其基类是 <code>HumanCustom.Pool&lt;InputSliderButton&gt;</code>，有 <code>original</code> 属性和 <code>OnBeforeRent(instance)</code> 方法。这和<a href="#scene">场景与预制件检查</a>发现的共享模板吻合。下一步在切换面板前后记录控件实例及其绑定的数据键。</p>
+<p><code>InputSliderButton.Initialize</code> 接受读取数值、设置并返回布尔值、从 <code>HumanData</code> 取复位值三个委托，以及 <code>isAutoSet=true</code>。<code>HumanCustom.EntryUndo</code> 有四个重载，其中一个接受 <code>Do/Undo/Redo</code>，另外三个面向 <code>IInputSliderButton</code>、<code>IInputSlider</code> 和 <code>ISlider</code>。<code>CommandController</code> 声明了 <code>_undoList</code>、<code>_redoList</code>、<code>_size</code>、<code>CanUndo</code>、<code>CanRedo</code>、<code>Undo</code>、<code>Redo</code> 和按钮绑定方法。历史深度、一次拖动会生成几条命令、失败的布尔返回如何处理仍未知。</p>
+<p>建议 HTML 初版把一次拖动合并为一条命令，预览过程中保留起始值。提交前回读数据，失败则恢复并显示原因。另测 <code>ConvertTextFromRate</code>、<code>ConvertRateFromText</code> 和 <code>GetScrollValue</code>，避免把输入框文字直接当作卡片浮点值。</p>
+<h2 id="api-2">3. 形状参数怎样到达骨骼</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>已核实的接口</th>
+<th>实验要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>卡片字段</td>
+<td><code>HumanData.Custom.Face.shapeValueFace</code>、<code>Custom.Body.shapeValueBody</code> 的末端类型都是 <code>Il2CppStructArray&lt;Single&gt;</code></td>
+<td>保留原始长度、未知尾值及单精度。类型本身不限定数组长度</td>
+</tr>
+<tr>
+<td>面部</td>
+<td><code>SetShapeFaceValue(Int32 index, Single value) → Boolean</code>，<code>GetShapeFaceValue(index, original=true) → Single</code></td>
+<td>同时记录返回值、原值、当前值与下一帧结果</td>
+</tr>
+<tr>
+<td>身体</td>
+<td><code>SetShapeBodyValue(index, value, saveShape=true) → Boolean</code>，<code>GetShapeBodyValue(index, original=true, useCover=true) → Single</code></td>
+<td>比较四种读取参数，分别测试保存开关。<code>HumanDataBody.GetOriginalShapeValue</code> 另有整数与枚举两个重载</td>
+</tr>
+<tr>
+<td>刷新</td>
+<td>Face 和 Body 均有 <code>SetUpdateShape…Value</code>、<code>UpdateShape…Value</code>、<code>UpdateShape…</code>，Body 另有 <code>OnShapeChangedObservable</code></td>
+<td>观察刷新时机，避免假定设置方法同步完成重算</td>
+</tr>
+<tr>
+<td>资源映射</td>
+<td><code>ShapeInfoBase.dictCategory</code> 值为 <code>List&lt;CategoryInfo&gt;</code>。<code>CategoryInfo.param</code> 是 <code>ShapeInfoData</code>，有 <code>No / Name / Pos / Rot / Scl / Item</code></td>
+<td>Pos、Rot、Scl、Item 是布尔数组。各轴和通道处理需与资源表对照</td>
+</tr>
+<tr>
+<td>采样</td>
+<td><code>ChangeValue(category,value)</code> 与 <code>ChangeValue(category,key01,key02,blend)</code> 均返回布尔值。<code>AnimationKeyInfo.Controller.GetInfo</code> 第二参可为 <code>Single rate</code> 或 <code>Int32 key</code></td>
+<td>余下参数含按引用传递的 pos、rot、scale 和布尔数组 flags。静态签名不确定插值、外推和旋转顺序</td>
+</tr>
+<tr>
+<td>骨骼</td>
+<td><code>dictSrc</code> 存 <code>BoneInfo</code>，含 <code>vctPos / vctRot / vctScl</code>，<code>dictDst</code> 存 <code>UnityEngine.Transform</code>。<code>ShapeHeadInfoFemale</code> 和 <code>ShapeBodyInfoFemale</code> 均继承 <code>ShapeInfoBase</code></td>
+<td>头部 BoneName 55 项。身体 SrcName 152 项、DstName 141 项、CorrectKeyName 37 项，<code>UpdateCorrect</code> 单列。枚举项数不等于有效节点数</td>
+</tr>
+</tbody>
+</table></div>
+<h3>负编号有独立语义</h3>
+<p>负值必须与区域组成复合键。下表前两列为元数据，后两列按名称与职责配对，实际绑定有待一次只改动一个参数的实验。不能把 <code>-1</code> 当作数组末项。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>区域及编号</th>
+<th>DummyDefine.ID 成员</th>
+<th>同区域数据属性</th>
+<th>候选方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Face −1</td>
+<td>EyebrowWidth</td>
+<td>eyebrowWidth</td>
+<td>HumanFace.ChangeSettingEyebrowWidth</td>
+</tr>
+<tr>
+<td>Face −2</td>
+<td>EyebrowHeight</td>
+<td>eyebrowHeight</td>
+<td>HumanFace.ChangeSettingEyebrowHeight</td>
+</tr>
+<tr>
+<td>Body −1</td>
+<td>BustSoftness1</td>
+<td>bustSoftness</td>
+<td>HumanBody.ChangeBustSpring</td>
+</tr>
+<tr>
+<td>Body −2</td>
+<td>BustSoftness2</td>
+<td>bustSoftness2</td>
+<td>HumanBody.ChangeBustSpring2</td>
+</tr>
+<tr>
+<td>Body −3</td>
+<td>BustWeight</td>
+<td>bustWeight</td>
+<td>HumanBody.ChangeBustGravity</td>
+</tr>
+<tr>
+<td>Body −4</td>
+<td>AreolaSize</td>
+<td>areolaSize</td>
+<td>HumanBody.ChangeSettingAreolaSize</td>
+</tr>
+</tbody>
+</table></div>
+<p>六个候选方法均接受可空的 <code>value</code> 与 <code>absValue</code>。二者的相对或绝对语义、同时传入时的优先级、负编号能否传入通用 setter 都没有运行证据。尤其要单独验证弹簧和重力三项。</p>
+<h2 id="api-3">4. 换装与材质的交叉影响</h2>
+<p><strong>服装覆盖是显示体形的候选影响因素。</strong> <code>UI.View.Clothes.CoverEdit</code> 同时声明 <code>_humanCloth</code>、<code>_coverState</code>、<code>_clothesData</code>、<code>_clothesDataSet</code>，<code>HumanCloth._coverState</code> 也是 <code>HumanCloth.CoverState</code>。数据侧可沿 <code>HumanDataClothes.coverInfos[] → CoverInfo.use / infoTable</code> 查到整数到单精度浮点的字典。运行侧有 <code>CoverState.GetShape(index,ref value)</code> 和接收整张表的重载。将这些接口与 <code>GetShapeBodyValue(...,useCover)</code> 做成成对测试。显示变化不宜自动写回 <code>shapeValueBody</code>。</p>
+<p><a href="#cards">原厂样本</a>中有 4 处人物卡第三套搭配的覆盖表与基础形状在索引 5、7、8、9 存在差异。优先用其中一处测试 <code>useCover</code>，然后切到第一套并切回。对照面板读数、原始数组、覆盖表和预览结果，避免选用基础值与覆盖值恰好相同的索引。</p>
+<p><strong>搭配拥有独立的发型、衣物、饰品、面妆和身体妆数据。</strong> <code>HumanCoordinate.nowCoordinate</code> 是 <code>HumanDataCoordinate</code>。<code>ChangeCoordinateTypeAndReload(CoordinateType type, changeBackCoordinateType=true)</code> 返回布尔值。<code>Human.ReloadFlags.Coorde=12</code> 仅合并 <code>Clothes=4</code> 和 <code>Accessory=8</code>，<code>Hair=16</code> 独立，<code>Makeup=3</code> 等于 Face 与 Body 的位或。不能用单一的 Coorde 掩码代表所有搭配字段。这个位关系也不能证明切换方法实际漏刷发型。</p>
+<ul>
+<li><code>HumanHair.ChangeHair(kind,id,forceChange=false)</code> 与 <code>HairEdit</code> 的多个引用提示要测跨部件联动。<code>HairEdit</code> 还持有 <code>_humanFace</code>、<code>_humanBody</code>、<code>_humanAcs</code>，有 <code>ChangeAccessoryColor()</code>。</li>
+<li><code>HumanCloth.ChangeClothesTop</code> 同时接受主 ID 和三个子 ID。<code>UpdateAlphaMask</code>、<code>UpdateDentTexture</code> 与 <code>Clothes.CreateCustomTextures()</code> 分开声明。<code>Clothes</code> 同时有 MagicaBoneCloth 和 DynamicBone 数组，是否启用及两者选择逻辑待测。</li>
+<li><code>HumanAccessory.ChangeAccessory(slotNo,type,id,parentKey,forceChange=false)</code> 的 <code>parentKey</code> 是 <code>ChaAccessoryDefine.AccessoryParentKey</code>，共 56 项，含 none 和 RootBone。卡侧 <code>PartsInfo.parentKeyType</code> 是整数，<code>fkInfo</code> 有 <code>use</code> 和向量数组 <code>bones</code>。<code>SetAccessoryFK(slotNo,correctNo,value,add,flag=7)</code> 返回布尔值。切换槽、父节点或搭配后需检查局部坐标与 FK 能否保留。</li>
+<li><code>ChaListControl.GetListInfo(CategoryNo,id)</code> 返回 <code>ListInfoBase</code>，<code>GetFilePath</code> 有六个重载，可返回或输出 bundle、asset 和可选 manifest。<code>ChaListDefine.CategoryNo</code> 的 78 项是资源类别，和界面的 9 项菜单编号分属不同枚举。仅凭方法签名无法判定重复资源的优先级。</li>
+<li><code>HumanFace.customTexCtrlFace</code>、<code>HumanBody.customTexCtrlBody</code> 都是 <code>CustomTextureControl</code>，继承 <code>CustomTextureCreate</code>。衣物侧 <code>Clothes.ctCreateClothes</code> 是 <code>CustomTextureCreate</code> 数组。基类有 <code>SetTexture</code>、<code>RebuildTextureAndSetMaterial() → Texture</code> 及 <code>_createTex: RenderTexture</code>。面部和身体分别有 Tex、Color、Parameter、Layout 四类更新标记，FaceTexKind 有 8 项，BodyTexKind 有 10 项。Web 端应先记录哪种改动使哪层失效，再定合成顺序与缓存策略。枚举顺序不能充当混合顺序。</li>
+</ul>
+<h2 id="api-4">5. 默认读写的差异</h2>
+<p><strong>先做无改动往返，再测单项写入。</strong> <code>HumanData.LoadFromBytes(bytes, flags=495)</code> 的默认值来自参数元数据。读取枚举 <code>Default=495</code> 比 <code>Edit=511</code> 少 <code>Status=16</code>。保存枚举也有 <code>Default=511</code>，但 <code>ToBytes(flags)</code> 要求显式参数，<code>SaveCharaFile(path)</code> 内部采用什么掩码未知。该差异构成状态丢失风险，尚未证明发生了丢失。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>枚举</th>
+<th>关键值</th>
+<th>核验方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HumanData.LoadFileInfo.Flags</td>
+<td>Default 495、Edit 511、Fusion 6、FileView 72、ALL −1</td>
+<td>比较 Default 与 Edit 的 Status、预览图和各块字节，避免直接以 ALL 替代 Edit</td>
+</tr>
+<tr>
+<td>HumanData.SaveFileInfo.Flags</td>
+<td>Default 与 All 均为 511，EditCheck 为 38</td>
+<td>保留来源卡副本，单独比较 PNG 区域与二进制区块</td>
+</tr>
+<tr>
+<td>HumanData.LoadLimited.Flags</td>
+<td>Face 1、Body 2、Hair 4、Parameter 8、Coorde 16、Graphic 32</td>
+<td>All 为 63，适用于人物局部加载</td>
+</tr>
+<tr>
+<td>HumanDataCoordinate.LoadLimited.Flags</td>
+<td>Clothes 1、Accessory 2、Hair 4、FaceMakeup 8、BodyMakeup 16、About 32</td>
+<td>All 也为 63，含义与上一行不同</td>
+</tr>
+<tr>
+<td>HumanDataCheck.Flags</td>
+<td>Full 255</td>
+<td><code>IsRange(data, checkFlags=255, checkInfo=null)</code> 是独立的范围检查入口，不能证明保存时必然执行</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>GetCustomBytes</code>、<code>GetCoordinateBytes</code> 有实例与带数据参数的重载。<code>SetCustomBytes</code> 和 <code>SetCoordinateBytes</code> 都接收字节数组与版本。<code>UI.CustomCharaFile</code> 和 <code>UI.CustomCoordinateFile</code> 均持有 <code>_customScene</code> 和 <code>_human</code>。前者有 <code>OverwriteCharaFileWithCapture</code>，<code>HumanCustom.CaptureAsync</code> 接收姿势、回调和取消令牌。后续验证应把卡片数据一致性和预览图一致性分成两项。</p>
+<h2 id="api-5">6. 复核与范围</h2>
+<p>在本目录运行以下命令。第二条命令以写入临时目录的方式复查，避免覆盖快照。脚本使用 PowerShell 7 和 .NET 内置的 PEReader，只编译自身的签名解码器，不加载游戏程序集、不读取方法体、不启动游戏或插件。</p>
+<pre><code class="language-powershell">$game = 'E:\ILLGAMES\SamabakeScramble'
+pwsh -NoProfile -File ./tools/Api.ps1 -Root $game -OutFile &quot;$env:TEMP\SSStudio-api-check.json&quot;
+$api = Get-Content ./data/api.json -Raw -Encoding utf8 | ConvertFrom-Json
+($api.types | Where-Object name -EQ 'Character.HumanBody').methods |
+    Where-Object name -Match '^(Get|Set)ShapeBodyValue$' | ConvertTo-Json -Depth 6
+($api.types | Where-Object name -EQ 'Character.HumanData.LoadFileInfo.Flags').fields |
+    Select-Object name,value
+</code></pre>
+<ul>
+<li><code>sources</code> 含两份互操作程序集的文件名和 SHA-256。<code>types</code> 含 752 个选定类型，来自 Assembly-CSharp.dll 的 744 个和 IL.dll 的 8 个。共 4,230 个属性、3,383 个方法签名、1,771 个字段。覆盖角色制作、角色数据、部件定义与形变相关命名空间及嵌套类型，筛掉构造器、部分自动生成包装和访问器。数字仅代表本索引的筛选范围。</li>
+<li>每个类型含 <code>name / file / base / properties / methods / fields</code>。属性 <code>access</code> 的 r、w 表示代理元数据存在对应读写访问器，不能据此断言写入安全。方法 <code>token</code> 是本代理程序集内的十六进制元数据标识，需与 <code>file</code> 和版本指纹一起使用。<code>&amp;</code> 表示按引用，<code>out</code> 表示出参标志。只有存在 <code>HasDefault</code> 标志及常量记录才输出 <code>default</code>。省略该键与显式 null 含义不同。</li>
+<li>互操作缓存可能与游戏版本不同步。这里没有比较当前进程、确认插件干预、实测帧时序或写入任何人物卡。类型引用能证明接口边界，不能证明实际分支、调用顺序、数据别名或最终画面。</li>
+</ul><a href="#top">↑ 回到顶部</a></article><article id="cards"><div class="row"><span>卡片读写</span><a href="cards.md">查看 Markdown 原文 ↗</a></div><h1>女性人物卡与服装卡 · 读写边界</h1>
+<p><strong>建议将人物基础、三套造型、显示状态分别建模。</strong> 本机样本中，衣物段带有一份独立的数值表，部分键与基础体形索引重叠，值却不同。浏览器编辑器若把两份数据合并，用户换回其他造型时就可能丢失原设置。</p>
+<p><a href="data/cards.csv">字段字典 CSV</a> · <a href="data/cards.json">完整统计与逐索引范围 JSON</a> · <a href="tools/cards.py">统计和探针脚本</a> · <a href="tools/audit_cards.py">底层解析器</a></p>
+<h2 id="cards-0">一套造型到底包含什么</h2>
+<p>仅扫描安装目录下 <code>DefaultData/{0,1,2,3}/{chara,coordinate}/female/*.png</code>。40 张人物卡各含三套造型，125 张服装卡各含一套，共 245 套。按重新编码后的五段数据逐字节去重，只有 54 套。人物卡尾部去重为 20 种，服装卡尾部 62 种，人物基础 Custom 仅 14 种。不同文件可能重复使用同一造型，以下按文件或槽位计数。</p>
+<p>表中的 <code>c</code> 是造型序号，<code>i</code> 是槽位序号，均从 0 开始。单独的服装卡借用 <code>c=0</code> 作为查询路径，文件内没有人物卡的三套外层数组。末列按 40 张人物卡分别比较其三套造型中的同一段，任一套有字节差异计一张。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>解码后位置</th>
+<th>版本</th>
+<th>关键字段与结构</th>
+<th style="text-align: right;">三套间有差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Coordinate[c][0]</code> 服装</td>
+<td>0.0.0</td>
+<td>8 个 parts，每件 4 个 colorInfo、3 个 paintInfos。另有 8 个 coverInfos</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td><code>Coordinate[c][1]</code> 饰品</td>
+<td>0.0.1</td>
+<td>20 个 parts，各有 type、id、parentKeyType、addMove、fkInfo、颜色和遮挡设置</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td><code>Coordinate[c][2]</code> 面妆</td>
+<td>0.0.0</td>
+<td>eyeshadowId、cheekPos、lipId、3 个 paintInfos</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td><code>Coordinate[c][3]</code> 头发</td>
+<td>0.0.1</td>
+<td>4 个 parts，分别存放 id、pos、rot、scl、分层颜色、dictBundle</td>
+<td style="text-align: right;">16</td>
+</tr>
+<tr>
+<td><code>Coordinate[c][4]</code> 指甲与身体彩绘</td>
+<td>0.0.1</td>
+<td>nailInfo、nailLegInfo、paintInfos</td>
+<td style="text-align: right;">32</td>
+</tr>
+</tbody>
+</table></div>
+<p>只导入衣物和配饰会跳过另外三段差异。建议对“整套导入”和“仅替换衣物”分别定义要写入的段，撤销记录带上造型、段、槽位和旧值。</p>
+<h3>衣物附带数值表</h3>
+<p>在 1,960 个 <code>coverInfos</code> 中，6 个包含非空 <code>infoTable</code>，对应 <code>use</code> 均为 true。非空表按编码字节仅两种。详见 JSON 的 <code>coverTables</code>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>来源及位置</th>
+<th style="text-align: right;">非空表数</th>
+<th>整数键</th>
+<th>与基础身体数组的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>人物卡 <code>Coordinate[2][0].coverInfos[2]</code></td>
+<td style="text-align: right;">4</td>
+<td>−3、−2、−1、3 至 13、26、27</td>
+<td>每份表中，13 个非负键有 9 个与基础同下标值相等。5、7、8、9 不同</td>
+</tr>
+<tr>
+<td>服装卡 <code>Coordinate[0][0].coverInfos[1]</code></td>
+<td style="text-align: right;">2</td>
+<td>26、27</td>
+<td>单独服装卡没有基础身体数组可比</td>
+</tr>
+</tbody>
+</table></div>
+<p>四张人物卡的表内容相同。每张卡的三个负键值与同卡 <code>Custom[1]</code> 下的 <code>bustSoftness</code>、<code>bustSoftness2</code>、<code>bustWeight</code> 分别交叉比较，36 次浮点等值比较没有命中。这项观察无法确认或排除字段语义对应，独立配置可以与基础值不同。禁止将负键按数组倒数下标解释。保存时保留原有整数键类型和各自数值。</p>
+<p><strong>待证假设</strong> 这张表可能用于衣物专属体形调整。后续有运行环境时，优先观察同一人物切入第三套、切回第一套及撤销时，基础数组、衣物表与模型节点各自如何变化。用索引 5、7、8、9 做差异组，选索引 3 做对照，再测试多个槽位同时启用时的优先级。静态文件无法确定是否覆盖、何时生效及如何还原。</p>
+<h3>低频数据容易在精简时丢失</h3>
+<ul>
+<li>全部 4,900 个饰品槽的 <code>fkInfo.use</code> 均为 false，但其中 47 个仍保存了非空 <code>bones</code>，合计 520 个三分量向量。这些数据只在 32 张独立服装卡中出现。关闭开关时应保留骨骼数据。</li>
+<li>每个 <code>addMove</code> 都是三个元素，分别为整数 2、整数 3 和包含六个三分量向量的数组。前两项乘积与末项长度相符。具体排列及坐标空间待测。<code>Status.shapeHandPtn</code> 和 <code>disableBustShapeMask</code> 也有这种维数结构。</li>
+<li>980 个头发槽中的 <code>dictBundle</code> 包含 0 至 7 个整数键，内有 moveRate、rotRate、noShake。<code>dictOption</code> 在样本中均为空，仍应保存该对象。</li>
+</ul>
+<h2 id="cards-1">基础形状、颜色与状态</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>解码后位置</th>
+<th>文件证据</th>
+<th>设计建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Custom[0].shapeValueFace</code></td>
+<td>脸段版本均为 0.0.2。36 张有 52 项，4 张有 51 项</td>
+<td>标准下标 0 至 50。额外下标 51 仅见 0.0，含义待证，原样保留</td>
+</tr>
+<tr>
+<td><code>Custom[1].shapeValueBody</code></td>
+<td>身体段版本均为 0.0.5，40 张各 40 项</td>
+<td>标准下标 0 至 39，独立标量和颜色另存</td>
+</tr>
+<tr>
+<td><code>Custom[0].pupil</code></td>
+<td>2 个元素，每个含 3 个 highlightInfos</td>
+<td>双侧应有独立副本，保留颜色、位置、尺寸和旋转</td>
+</tr>
+<tr>
+<td><code>Status</code></td>
+<td>clothesState 是 8 字节二进制，showAccessory 是 20 个布尔值</td>
+<td>显示状态与装备槽分开，避免取消显示时清空装备</td>
+</tr>
+<tr>
+<td><code>Graphic</code></td>
+<td>RampID、ShadowDepth、LineWidth</td>
+<td>预览单独读取渲染参数</td>
+</tr>
+<tr>
+<td><code>Parameter</code>、<code>About</code>、<code>GameParameter_SV</code>、<code>GameInfo_SV</code></td>
+<td>含属性、标识、游戏参数及版本。imageData 是独立 PNG</td>
+<td>外观编辑按需修改，其余字段保留。预览图更新需分别处理内外两张 PNG</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 <code>DefaultData/0</code> 同为外层 code 100 的十张人物卡中，4 张含 51 项、6 张含 52 项。其他三个目录均为 code 200、52 项。不能只根据版本、目录或 code 推定数组长度。样本中脸部标准索引 6、7、10、12、25、36、38、46、47、48、49、50 和身体索引 10、12、13 的数值没有变化，不能据此锁定滑杆或认定参数无效。</p>
+<h2 id="cards-2">编辑与复原测试</h2>
+<p>解析器校验外层 PNG 块 CRC，在 IEND 后读取自定义前缀。人物卡随后有 MessagePack 块目录和总长，Custom 含两个带长度的段，Coordinate 是三项二进制数组，每项含五个带长度的段。独立服装卡直接读取五段载荷。保存时须更新受影响的长度、块大小和后续偏移。原始前缀与未编辑数据应保留。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>内存测试</th>
+<th style="text-align: right;">通过数</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>逐卡无改动重编码</td>
+<td style="text-align: right;">165 / 165</td>
+<td>整个 IEND 后尾部逐字节相等</td>
+</tr>
+<tr>
+<td>40 张分别独立修改 51 个脸部和 40 个身体下标</td>
+<td style="text-align: right;">3,640 / 3,640</td>
+<td>每次只改单个浮点值，长度不变，重读类型与值正确，恢复后尾部逐字节一致</td>
+</tr>
+<tr>
+<td>245 套分别独立修改五个段各一个 ID</td>
+<td style="text-align: right;">1,225 / 1,225</td>
+<td>每次尾部增长 4 字节，重读类型与值正确，恢复后尾部逐字节一致</td>
+</tr>
+</tbody>
+</table></div>
+<p>变长测试选用服装、饰品和头发首槽的 id、面妆 eyeshadowId 和 nailInfo.ID。临时整数仅用于触发编码宽度变化，没有对应资源可用性的含义。全部编辑在内存中完成，未写出卡片、图像或人物资料。测试由同一套解析器写入和复读，未验证游戏端读取、视觉结果、插件扩展、未知版本或官方存档兼容性。</p>
+<h2 id="cards-3">复核方式</h2>
+<p>在本目录运行。依赖为 Python 3.10 以上、uv 和 msgpack 1.2.4。首次安装依赖可能联网。默认输出文件位于本目录下的 data，可用 <code>--out</code> 单独指定新目录。</p>
+<pre><code class="language-powershell">uv run --script tools/cards.py &quot;E:\ILLGAMES\SamabakeScramble&quot; --out .\recheck
+</code></pre>
+<p>CSV 含 424 条规范路径，包括容器本身与数组元素。<code>[*]</code> 汇总数组元素，<code>{*}</code> 汇总整数键对应的值。固定结构和多维数组头单独标注下标。chara 和 coordinate 为命中文件数，count 为出现次数。range 为观察到的数值范围，distinct 为数值或布尔值的去重数，均不代表游戏合法范围。lengths 对数组和映射计元素或键数，对文本计字符数，对二进制计字节。JSON 另有 lengthCounts 的频数及 shapes 中逐下标的精确最小值、最大值和去重数。字段名区分大小写。</p><a href="#top">↑ 回到顶部</a></article></section></main></body></html>

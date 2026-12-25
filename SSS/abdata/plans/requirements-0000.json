@@ -1,0 +1,100 @@
+{
+  "format": "charaAuto.Requirements",
+  "version": 1,
+  "source": "samabake",
+  "target": "0000",
+  "state": "awaiting-source",
+  "description": "SSS 预留编号。未建立与原游戏默认角色、任何文件夹或卡片的对应关系。",
+  "sourceFiles": [],
+  "assembly": null,
+  "groups": [
+    {
+      "key": "identity",
+      "label": "默认配置",
+      "description": "角色卡或可核实的初始参数、搭配、色板与部件对应表",
+      "expected": "PNG 或 JSON",
+      "state": "unverified",
+      "assets": []
+    },
+    {
+      "key": "mesh",
+      "label": "几何与分件",
+      "description": "基础、头部、眼部、前发、后发、侧发、服装、鞋和饰品的可见网格、UV、法线、切线与索引",
+      "expected": "GLB 或自包含 glTF",
+      "state": "unverified",
+      "assets": []
+    },
+    {
+      "key": "rig",
+      "label": "骨架与挂点",
+      "description": "关节层级、局部姿态、命名、坐标单位、静态挂点与活动范围",
+      "expected": "GLB 或自包含 glTF",
+      "state": "unverified",
+      "assets": []
+    },
+    {
+      "key": "skin",
+      "label": "蒙皮",
+      "description": "关节索引、顶点权重、逆绑定矩阵和共用骨架对应关系",
+      "expected": "glTF skin，实时预览每顶点最多四个权重",
+      "state": "unverified",
+      "assets": []
+    },
+    {
+      "key": "shapes",
+      "label": "形态与联动",
+      "description": "形态键、默认权重、参数范围、三点映射与骨骼偏移",
+      "expected": "glTF targets 与 charaAuto.Profile",
+      "state": "unverified",
+      "assets": []
+    },
+    {
+      "key": "materials",
+      "label": "材质",
+      "description": "基础颜色、粗糙度、金属度、透明方式、面方向、材质和网格槽位关系",
+      "expected": "glTF PBR 或无光照材质",
+      "state": "unverified",
+      "assets": []
+    },
+    {
+      "key": "textures",
+      "label": "贴图",
+      "description": "基础色、法线、粗糙度、金属度、环境遮蔽、自发光、透明度与 UV 通道",
+      "expected": "内嵌贴图，独立 PNG、JPEG 或 WebP",
+      "state": "unverified",
+      "assets": []
+    },
+    {
+      "key": "camera",
+      "label": "镜头",
+      "description": "焦距或视角、画面比例、构图参考",
+      "expected": "glTF 相机或尺寸标注",
+      "state": "unverified",
+      "assets": []
+    },
+    {
+      "key": "lights",
+      "label": "光照",
+      "description": "场景光源、色值、强度、曝光、光源方向",
+      "expected": "KHR_lights_punctual 或 charaAuto.Profile",
+      "state": "unverified",
+      "assets": []
+    },
+    {
+      "key": "surface",
+      "label": "渲染参照",
+      "description": "同一姿势与相机下的正面、侧面、背面和面部特写，供后续比对",
+      "expected": "独立参考图与设置说明",
+      "state": "unverified",
+      "assets": []
+    },
+    {
+      "key": "animation",
+      "label": "动作与表情",
+      "description": "命名、时长、轨道和目标节点",
+      "expected": "glTF animations，可后续补充",
+      "state": "unverified",
+      "assets": []
+    }
+  ]
+}

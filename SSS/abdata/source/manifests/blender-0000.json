@@ -1,0 +1,36 @@
+{
+  "format": "BlenderWorkspace",
+  "version": 1,
+  "target": "0000",
+  "phase": "reference-only",
+  "authoredModelCount": 0,
+  "originalModelCount": 0,
+  "exportFolder": "models/0000/edited/",
+  "registeredInApp": false,
+  "files": [
+    {
+      "path": "reference/0000/01-presets.png",
+      "kind": "user-upload",
+      "bytes": 776491,
+      "sha256": "72ffbee59a95f203c8d71ad675e82bd604dcbc989389f8c4e1de13c16fcf9861"
+    },
+    {
+      "path": "reference/0000/02-shapes.png",
+      "kind": "user-upload",
+      "bytes": 963111,
+      "sha256": "a82b2295cbe572d9dbf1b0af312ed5bff47d4794c20e7acf70465fac2a103ae6"
+    },
+    {
+      "path": "materials/0000/card-colors.json",
+      "kind": "reference-srgb-samples",
+      "bytes": 2969,
+      "sha256": "42ef7b9ac7dcae4fe8688c6be71739e451b761872793fcab63b4e87e959608a1"
+    },
+    {
+      "path": "models/0000/work/0000-reference.blend",
+      "kind": "blender-image-reference",
+      "bytes": 1817075,
+      "sha256": "4a4d4e34ab445746bb2cb020f9f1d3bfaa1a2b5e81d8fa56db255823753855f0"
+    }
+  ]
+}

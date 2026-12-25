@@ -1,0 +1,93 @@
+{
+  "chara": {
+    "counts": {
+      "files": 40,
+      "failed": 0,
+      "outer_png_crc_ok": 40,
+      "outer_png_only_ihdr_idat_iend": 40,
+      "eight_blocks": 40,
+      "three_coordinates": 40,
+      "inner_png_crc_ok": 40,
+      "inner_png_only_ihdr_idat_iend": 40,
+      "identical_tail_roundtrips": 40,
+      "probe_passed": 40
+    },
+    "outer_png_sizes": {
+      "252x352": 40
+    },
+    "tail_byte_range": [
+      142241,
+      175811
+    ],
+    "codes": {
+      "100": 10,
+      "200": 30
+    },
+    "outer_versions": {
+      "0.0.0": 40
+    },
+    "distinct_tails": 20,
+    "distinct_coordinate_sets": 10,
+    "clothes_accessories_hair_slots": {
+      "8/20/4": 120
+    },
+    "coordinate_versions": {
+      "0.0.0/0.0.1/0.0.0/0.0.1/0.0.1": 120
+    },
+    "inner_png_sizes": {
+      "160x360": 40
+    },
+    "face_body_value_counts": {
+      "52/40": 36,
+      "51/40": 4
+    },
+    "face_body_versions": {
+      "0.0.2/0.0.5": 40
+    },
+    "cards_with_differences_across_outfits": {
+      "clothes": 40,
+      "accessories": 40,
+      "makeup": 8,
+      "hair": 16,
+      "nails_paint": 32
+    },
+    "distinct_custom": 14,
+    "distinct_body": 10,
+    "distinct_head_ids": 1,
+    "probe_changed_byte_histogram": {
+      "1": 36,
+      "4": 4
+    }
+  },
+  "coordinate": {
+    "counts": {
+      "files": 125,
+      "failed": 0,
+      "outer_png_crc_ok": 125,
+      "outer_png_only_ihdr_idat_iend": 125,
+      "identical_tail_roundtrips": 125
+    },
+    "outer_png_sizes": {
+      "252x352": 125
+    },
+    "tail_byte_range": [
+      21327,
+      22105
+    ],
+    "codes": {
+      "200": 93,
+      "100": 32
+    },
+    "outer_versions": {
+      "0.0.0": 125
+    },
+    "distinct_tails": 62,
+    "distinct_coordinate_sets": 34,
+    "clothes_accessories_hair_slots": {
+      "8/20/4": 125
+    },
+    "coordinate_versions": {
+      "0.0.0/0.0.1/0.0.0/0.0.1/0.0.1": 125
+    }
+  }
+}

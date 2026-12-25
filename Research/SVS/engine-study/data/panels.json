@@ -1,0 +1,205 @@
+{
+ "CharacterCreation.UI.View.Face.FaceEdit": {
+  "panel": "CharacterCreation.UI.Face_00",
+  "caption": "轮廓",
+  "field": "_faceEdit",
+  "prefab": "00_FaceAll",
+  "editor": "CharacterCreation.UI.View.Face.FaceEdit"
+ },
+ "CharacterCreation.UI.View.Face.DetailEdit": {
+  "panel": "CharacterCreation.UI.Face_00",
+  "caption": "轮廓",
+  "field": "_detailEdit",
+  "prefab": "00_FaceAll",
+  "editor": "CharacterCreation.UI.View.Face.DetailEdit"
+ },
+ "CharacterCreation.UI.View.Face.MoleEdit": {
+  "panel": "CharacterCreation.UI.Face_00",
+  "caption": "轮廓",
+  "field": "_moleEdit",
+  "prefab": "00_FaceAll",
+  "editor": "CharacterCreation.UI.View.Face.MoleEdit"
+ },
+ "CharacterCreation.UI.View.Face.MoleLayoutEdit": {
+  "panel": "CharacterCreation.UI.Face_00",
+  "caption": "轮廓",
+  "field": "_moleLayoutEdit",
+  "prefab": "00_FaceAll",
+  "editor": "CharacterCreation.UI.View.Face.MoleLayoutEdit"
+ },
+ "CharacterCreation.UI.View.Face.EyebrowEdit": {
+  "panel": "CharacterCreation.UI.Face_01",
+  "caption": "眉",
+  "field": "_eyebrowEdit",
+  "prefab": "01_FaceEyebrow",
+  "editor": "CharacterCreation.UI.View.Face.EyebrowEdit"
+ },
+ "CharacterCreation.UI.View.Face.EyesEdit": {
+  "panel": "CharacterCreation.UI.Face_02",
+  "caption": "眼部变形",
+  "field": "_eyesEdit",
+  "prefab": "02_FaceEyesShape",
+  "editor": "CharacterCreation.UI.View.Face.EyesEdit"
+ },
+ "CharacterCreation.UI.View.Face.EyesForegroundEdit": {
+  "panel": "CharacterCreation.UI.Face_03",
+  "caption": "眼周围",
+  "field": "_eyesForegroundEdit",
+  "prefab": "03_FaceEyes",
+  "editor": "CharacterCreation.UI.View.Face.EyesForegroundEdit"
+ },
+ "CharacterCreation.UI.View.Face.EeyelineEdit": {
+  "panel": "CharacterCreation.UI.Face_03",
+  "caption": "眼周围",
+  "field": "_eyelineEdit",
+  "prefab": "03_FaceEyes",
+  "editor": "CharacterCreation.UI.View.Face.EeyelineEdit"
+ },
+ "CharacterCreation.UI.View.Face.EyelidEdit": {
+  "panel": "CharacterCreation.UI.Face_03",
+  "caption": "眼周围",
+  "field": "_eyelidEdit",
+  "prefab": "03_FaceEyes",
+  "editor": "CharacterCreation.UI.View.Face.EyelidEdit"
+ },
+ "CharacterCreation.UI.View.Face.EyesWhiteEdit": {
+  "panel": "CharacterCreation.UI.Face_03",
+  "caption": "眼周围",
+  "field": "_eyesWhiteEdit",
+  "prefab": "03_FaceEyes",
+  "editor": "CharacterCreation.UI.View.Face.EyesWhiteEdit"
+ },
+ "CharacterCreation.UI.View.Face.PupilTypeEdit": {
+  "panel": "CharacterCreation.UI.Face_04",
+  "caption": "眼睛",
+  "field": "_typeEdit",
+  "prefab": "04_FacePupil",
+  "editor": "CharacterCreation.UI.View.Face.PupilTypeEdit"
+ },
+ "CharacterCreation.UI.View.Face.EyesPupilPresetEdit": {
+  "panel": "CharacterCreation.UI.Face_04",
+  "caption": "眼睛",
+  "field": "_presetEdit",
+  "prefab": "04_FacePupil",
+  "editor": "CharacterCreation.UI.View.Face.EyesPupilPresetEdit"
+ },
+ "CharacterCreation.UI.View.Face.NoseEdit": {
+  "panel": "CharacterCreation.UI.Face_05",
+  "caption": "鼻子/口",
+  "field": "_noseEdit",
+  "prefab": "05_FaceNoseAndLip",
+  "editor": "CharacterCreation.UI.View.Face.NoseEdit"
+ },
+ "CharacterCreation.UI.View.Face.MouthEdit": {
+  "panel": "CharacterCreation.UI.Face_05",
+  "caption": "鼻子/口",
+  "field": "_mouthEdit",
+  "prefab": "05_FaceNoseAndLip",
+  "editor": "CharacterCreation.UI.View.Face.MouthEdit"
+ },
+ "CharacterCreation.UI.View.Face.MakeupEdit": {
+  "panel": "CharacterCreation.UI.Face_06",
+  "caption": "化妆",
+  "field": "_makeupEdit",
+  "prefab": "06_FaceMakeup",
+  "editor": "CharacterCreation.UI.View.Face.MakeupEdit"
+ },
+ "CharacterCreation.UI.View.Face.EyeShadowEdit": {
+  "panel": "CharacterCreation.UI.Face_06",
+  "caption": "化妆",
+  "field": "_eyeShadowEdit",
+  "prefab": "06_FaceMakeup",
+  "editor": "CharacterCreation.UI.View.Face.EyeShadowEdit"
+ },
+ "CharacterCreation.UI.View.Face.LipEdit": {
+  "panel": "CharacterCreation.UI.Face_06",
+  "caption": "化妆",
+  "field": "_lipEdit",
+  "prefab": "06_FaceMakeup",
+  "editor": "CharacterCreation.UI.View.Face.LipEdit"
+ },
+ "CharacterCreation.UI.View.Face.PaintEdit": {
+  "panel": "CharacterCreation.UI.Face_06",
+  "caption": "化妆",
+  "field": "_paintEdit",
+  "prefab": "06_FaceMakeup",
+  "editor": "CharacterCreation.UI.View.Face.PaintEdit"
+ },
+ "CharacterCreation.UI.View.Face.ShapeAllEdit": {
+  "panel": "CharacterCreation.UI.Face_07",
+  "caption": "各种变形(面部)",
+  "field": "_shapeAllEdit",
+  "prefab": "07_FaceShapeAll",
+  "editor": "CharacterCreation.UI.View.Face.ShapeAllEdit"
+ },
+ "CharacterCreation.UI.View.Body.BodyEdit": {
+  "panel": "CharacterCreation.UI.Body_00",
+  "caption": "全身",
+  "field": "_bodyEdit",
+  "prefab": "00_BodyAll",
+  "editor": "CharacterCreation.UI.View.Body.BodyEdit"
+ },
+ "CharacterCreation.UI.View.Body.SimpleEdit": {
+  "panel": "CharacterCreation.UI.Body_01",
+  "caption": "快速操作",
+  "field": "_simpleEdit",
+  "prefab": "01_BodySimple",
+  "editor": "CharacterCreation.UI.View.Body.SimpleEdit"
+ },
+ "CharacterCreation.UI.View.Body.UpperEdit": {
+  "panel": "CharacterCreation.UI.Body_02",
+  "caption": "上半身",
+  "field": "_upperEdit",
+  "prefab": "02_BodyUpper",
+  "editor": "CharacterCreation.UI.View.Body.UpperEdit"
+ },
+ "CharacterCreation.UI.View.Body.NipEdit": {
+  "panel": "CharacterCreation.UI.Body_03",
+  "caption": "乳头",
+  "field": "_nipEdit",
+  "prefab": "03_BodyNip",
+  "editor": "CharacterCreation.UI.View.Body.NipEdit"
+ },
+ "CharacterCreation.UI.View.Body.LowerEdit": {
+  "panel": "CharacterCreation.UI.Body_04",
+  "caption": "下半身",
+  "field": "_lowerEdit",
+  "prefab": "04_BodyLower",
+  "editor": "CharacterCreation.UI.View.Body.LowerEdit"
+ },
+ "CharacterCreation.UI.View.Body.UnderhairEdit": {
+  "panel": "CharacterCreation.UI.Body_05",
+  "caption": "阴毛",
+  "field": "_underhairEdit",
+  "prefab": "05_BodyUnderhair",
+  "editor": "CharacterCreation.UI.View.Body.UnderhairEdit"
+ },
+ "CharacterCreation.UI.View.Body.DetailEdit": {
+  "panel": "CharacterCreation.UI.Body_06",
+  "caption": "肉感",
+  "field": "_detailEdit",
+  "prefab": "06_BodyDetail",
+  "editor": "CharacterCreation.UI.View.Body.DetailEdit"
+ },
+ "CharacterCreation.UI.View.Body.SunburnEdit": {
+  "panel": "CharacterCreation.UI.Body_07",
+  "caption": "晒痕",
+  "field": "_sunburnEdit",
+  "prefab": "07_BodySunburn",
+  "editor": "CharacterCreation.UI.View.Body.SunburnEdit"
+ },
+ "CharacterCreation.UI.View.Body.PaintEdit": {
+  "panel": "CharacterCreation.UI.Body_08",
+  "caption": "化妆",
+  "field": "_paintEdit",
+  "prefab": "08_BodyMakeup",
+  "editor": "CharacterCreation.UI.View.Body.PaintEdit"
+ },
+ "CharacterCreation.UI.View.Body.ShapeAllEdit": {
+  "panel": "CharacterCreation.UI.Body_09",
+  "caption": "各种变形(身体)",
+  "field": "_shapeAllEdit",
+  "prefab": "09_BodyShapeAll",
+  "editor": "CharacterCreation.UI.View.Body.ShapeAllEdit"
+ }
+}

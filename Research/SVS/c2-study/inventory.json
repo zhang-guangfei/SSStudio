@@ -1,0 +1,366 @@
+{
+  "checked_utc": "2026-12-23T02:20:43+00:00",
+  "root": "E:\\ILLGAMES\\SamabakeScramble\\abdata",
+  "runtime_tested": false,
+  "live_file_checks": {
+    "snapshot": "2026-12-22T13:09:49+08:00",
+    "files": 1251,
+    "bytes": 26398704137,
+    "expected_files": 1251,
+    "expected_bytes": 26398704137,
+    "sha256_match": 1251,
+    "unityfs_format": {
+      "8": 1251
+    },
+    "unity_revision": {
+      "2021.3.33f1": 1161,
+      "0.0.0": 90
+    },
+    "zero_revision_by_location": {
+      "craft": 75,
+      "root_manifests": 15
+    },
+    "issues": {},
+    "groups_overlap": {
+      "root_manifests": {
+        "count": 46,
+        "bytes": 230886,
+        "sha256_match": 46
+      },
+      "content_all": {
+        "count": 1205,
+        "bytes": 26398473251,
+        "sha256_match": 1205
+      },
+      "character_all": {
+        "count": 348,
+        "bytes": 8548661795,
+        "sha256_match": 348
+      },
+      "character_thumbnails": {
+        "count": 159,
+        "bytes": 21830304,
+        "sha256_match": 159
+      },
+      "custom_all": {
+        "count": 19,
+        "bytes": 145835328,
+        "sha256_match": 19
+      },
+      "customization_tables": {
+        "count": 16,
+        "bytes": 480160,
+        "sha256_match": 16
+      },
+      "shape_and_correction_lists": {
+        "count": 4,
+        "bytes": 310448,
+        "sha256_match": 4
+      },
+      "localized_female_presets": {
+        "count": 8,
+        "bytes": 2134160,
+        "sha256_match": 8
+      }
+    }
+  },
+  "snapshot_matches_live": true,
+  "prior_graph_recomputed_with_live_lengths": {
+    "registration_rows": 1102,
+    "registered_paths": 1098,
+    "unregistered_by_directory": {
+      "sound": 107
+    },
+    "registration_missing_files": 0,
+    "duplicate_registrations": 4,
+    "duplicate_registrations_control": 3,
+    "additional_bytes_if_control_counted_by_registration": 140923728,
+    "manifest_edges_differ_between_indexes": 0,
+    "edges_by_kind": {
+      "根清单": 304,
+      "序列化外部表": 208,
+      "包内声明": 81,
+      "预加载表": 81
+    },
+    "character_edges_by_kind": {
+      "根清单": 108,
+      "序列化外部表": 72,
+      "包内声明": 72,
+      "预加载表": 72
+    },
+    "character_external_equals_internal_equals_preload": true,
+    "character_manifest_only_direct": 36,
+    "of_these_indirectly_reachable": 6,
+    "indexed_edge_endpoints_missing": 0,
+    "table_text_asset_count": 174,
+    "previous_independent_check": {
+      "packages": 10,
+      "unresolved_preload_positions": 4,
+      "female_body_affected": true
+    },
+    "closures_include_roots": {
+      "control_and_lists": {
+        "roots": {
+          "paths": 39,
+          "absent": 0,
+          "bytes_present": 146625936
+        },
+        "manifest": {
+          "paths": 39,
+          "absent": 0,
+          "bytes_present": 146625936
+        },
+        "external": {
+          "paths": 39,
+          "absent": 0,
+          "bytes_present": 146625936
+        },
+        "only_manifest": {
+          "paths": 0,
+          "absent": 0,
+          "bytes_present": 0
+        },
+        "only_external": {
+          "paths": 0,
+          "absent": 0,
+          "bytes_present": 0
+        }
+      },
+      "head_both_variants": {
+        "roots": {
+          "paths": 2,
+          "absent": 0,
+          "bytes_present": 47522576
+        },
+        "manifest": {
+          "paths": 20,
+          "absent": 0,
+          "bytes_present": 737428592
+        },
+        "external": {
+          "paths": 19,
+          "absent": 0,
+          "bytes_present": 736549584
+        },
+        "only_manifest": {
+          "paths": 1,
+          "absent": 0,
+          "bytes_present": 879008
+        },
+        "only_external": {
+          "paths": 0,
+          "absent": 0,
+          "bytes_present": 0
+        }
+      },
+      "body_shared_bundle": {
+        "roots": {
+          "paths": 1,
+          "absent": 0,
+          "bytes_present": 34188095
+        },
+        "manifest": {
+          "paths": 6,
+          "absent": 0,
+          "bytes_present": 514667011
+        },
+        "external": {
+          "paths": 3,
+          "absent": 0,
+          "bytes_present": 186597155
+        },
+        "only_manifest": {
+          "paths": 3,
+          "absent": 0,
+          "bytes_present": 328069856
+        },
+        "only_external": {
+          "paths": 0,
+          "absent": 0,
+          "bytes_present": 0
+        }
+      },
+      "head_and_body_roots": {
+        "roots": {
+          "paths": 3,
+          "absent": 0,
+          "bytes_present": 81710671
+        },
+        "manifest": {
+          "paths": 22,
+          "absent": 0,
+          "bytes_present": 911437027
+        },
+        "external": {
+          "paths": 21,
+          "absent": 0,
+          "bytes_present": 910558019
+        },
+        "only_manifest": {
+          "paths": 1,
+          "absent": 0,
+          "bytes_present": 879008
+        },
+        "only_external": {
+          "paths": 0,
+          "absent": 0,
+          "bytes_present": 0
+        }
+      },
+      "head_and_body_directories": {
+        "roots": {
+          "paths": 17,
+          "absent": 0,
+          "bytes_present": 122910719
+        },
+        "manifest": {
+          "paths": 31,
+          "absent": 0,
+          "bytes_present": 956763315
+        },
+        "external": {
+          "paths": 31,
+          "absent": 0,
+          "bytes_present": 956763315
+        },
+        "only_manifest": {
+          "paths": 0,
+          "absent": 0,
+          "bytes_present": 0
+        },
+        "only_external": {
+          "paths": 0,
+          "absent": 0,
+          "bytes_present": 0
+        }
+      }
+    }
+  },
+  "prior_catalog_recounted": {
+    "enum_values": 78,
+    "listed_categories": 59,
+    "enum_values_without_rows": 19,
+    "rows": 1188,
+    "keys": 1158,
+    "groups": {
+      "female_preset": {
+        "categories": 1,
+        "rows": 2,
+        "keys": 1,
+        "duplicate_keys": 1
+      },
+      "male_reference": {
+        "categories": 1,
+        "rows": 1,
+        "keys": 1,
+        "duplicate_keys": 0
+      },
+      "eye_and_layout": {
+        "categories": 5,
+        "rows": 70,
+        "keys": 70,
+        "duplicate_keys": 0
+      },
+      "body_and_head": {
+        "categories": 2,
+        "rows": 4,
+        "keys": 4,
+        "duplicate_keys": 0
+      },
+      "hair": {
+        "categories": 4,
+        "rows": 137,
+        "keys": 118,
+        "duplicate_keys": 19,
+        "sample_check": {
+          "indexed_rows": 137,
+          "real_keys": 115,
+          "used_real_keys": 50,
+          "unused_real_keys": 65,
+          "real_keys_with_id_zero": 1,
+          "ambiguous_root_keys": 0,
+          "missing_main_packages": 0,
+          "changed_vertex_buffer_keys": 3,
+          "used_changed_keys": 1,
+          "same_total_bytes_but_changed_vertex_buffer_keys": 0,
+          "rows_with_extra_textures": 0
+        }
+      },
+      "clothes": {
+        "categories": 8,
+        "rows": 253,
+        "keys": 249,
+        "duplicate_keys": 4,
+        "sample_check": {
+          "indexed_rows": 253,
+          "real_keys": 241,
+          "used_real_keys": 143,
+          "unused_real_keys": 98,
+          "real_keys_with_id_zero": 0,
+          "ambiguous_root_keys": 0,
+          "missing_main_packages": 0,
+          "changed_vertex_buffer_keys": 3,
+          "used_changed_keys": 2,
+          "same_total_bytes_but_changed_vertex_buffer_keys": 1,
+          "rows_with_extra_textures": 158
+        }
+      },
+      "accessories": {
+        "categories": 11,
+        "rows": 251,
+        "keys": 249,
+        "duplicate_keys": 2,
+        "sample_check": {
+          "indexed_rows": 251,
+          "real_keys": 248,
+          "used_real_keys": 92,
+          "unused_real_keys": 156,
+          "real_keys_with_id_zero": 10,
+          "ambiguous_root_keys": 1,
+          "missing_main_packages": 0,
+          "changed_vertex_buffer_keys": 1,
+          "used_changed_keys": 1,
+          "same_total_bytes_but_changed_vertex_buffer_keys": 0,
+          "rows_with_extra_textures": 0
+        }
+      },
+      "face_materials": {
+        "categories": 17,
+        "rows": 267,
+        "keys": 265,
+        "duplicate_keys": 2
+      },
+      "body_materials_nails": {
+        "categories": 7,
+        "rows": 114,
+        "keys": 112,
+        "duplicate_keys": 2
+      },
+      "patterns_shading_gloss": {
+        "categories": 3,
+        "rows": 89,
+        "keys": 89,
+        "duplicate_keys": 0
+      }
+    },
+    "sample_outfits": 245,
+    "shape_prior_evidence": {
+      "face": {
+        "entries": 86,
+        "nodes": 55,
+        "tracks": 92,
+        "samplesPerTrack": 25,
+        "sharedNodes": 17,
+        "flat": 1
+      },
+      "body": {
+        "entries": 186,
+        "nodes": 150,
+        "tracks": 170,
+        "samplesPerTrack": 25,
+        "sharedNodes": 34,
+        "flat": 51
+      }
+    }
+  }
+}

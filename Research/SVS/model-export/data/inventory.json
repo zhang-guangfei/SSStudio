@@ -1,0 +1,1084 @@
+{
+  "scope": "abdata/chara/**/*.unity3d，按包统计。仅列出含 Mesh 的包中父 Transform 为空的根。包括男女、共享、碰撞体和低配版本，不判断性别。",
+  "columns": {
+    "path_id": "根 GameObject 的有符号 64 位十进制 ID，按文本读取，与 bundle 合用。transform_id 是其 Transform ID。",
+    "container": "AssetBundle 内对应 GameObject 的路径或别名。缺失时保留根对象。",
+    "nodes": "含根。smr 是 SkinnedMeshRenderer 数，mesh_filters 是 MeshFilter 数，不按可见性筛选。",
+    "mesh_refs": "可解析的 SMR 和 MeshFilter 引用数，不含空引用和外部引用。碰撞体引用不计入。",
+    "external_mesh_refs": "通过文件表定位到外部资源，未读取对应几何。引用路径与 ID 见 external_refs。",
+    "vertices": "vertices、triangles、blend_shape_channels 按可解析引用相加，unique_ 前缀按根内不同 Mesh 去重。不表示单个角色的实际渲染量。",
+    "duplicate_paths": "同一根中出现多次的完整 Transform 名称路径种数。repeated_root_name 仅指根名在清单中重复。",
+    "repeated_name_in_bundle": "同一资产包内存在同名根。repeated_path_id 和 repeated_container 分别检查根 ID、资源路径是否在全表重复。汇总值以受影响的行数计。",
+    "is_low": "仅判断根 GameObject 名是否以 _low 结尾，未推断网格精度。"
+  },
+  "totals": {
+    "bundles": 348,
+    "with_mesh": 135,
+    "without_mesh": 213,
+    "failed": 0,
+    "roots": 1301,
+    "meshes": 1165,
+    "roots_without_container": 0,
+    "roots_without_local_mesh_ref": 6,
+    "roots_with_duplicate_paths": 0,
+    "nodes": 258094,
+    "smr": 2139,
+    "mesh_filters": 336,
+    "mesh_refs": 2473,
+    "null_mesh_refs": 0,
+    "external_mesh_refs": 2,
+    "unresolved_mesh_refs": 0,
+    "is_low": 649,
+    "repeated_root_name": 128,
+    "repeated_name_in_bundle": 4,
+    "repeated_path_id": 120,
+    "repeated_container": 0
+  },
+  "errors": [],
+  "duplicate_path_examples": [],
+  "external_refs": [
+    {
+      "bundle": "chara/ao_head_000_00.unity3d",
+      "game_object": "p_acs_kihon_capsule_00",
+      "path_id": "7981174500850308034",
+      "file_id": 3,
+      "target": "Library/unity default resources",
+      "mesh_path_id": "10208"
+    },
+    {
+      "bundle": "chara/ao_head_000_00.unity3d",
+      "game_object": "p_acs_kihon_capsule_00_low",
+      "path_id": "-1428571519057830419",
+      "file_id": 3,
+      "target": "Library/unity default resources",
+      "mesh_path_id": "10208"
+    }
+  ],
+  "mesh_bundles": [
+    {
+      "bundle": "chara/ao_arm_000_00.unity3d",
+      "roots": 20,
+      "meshes": 11,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_arm_000_02.unity3d",
+      "roots": 4,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_arm_005_00.unity3d",
+      "roots": 4,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_arm_030_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_body_000_00.unity3d",
+      "roots": 10,
+      "meshes": 6,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_body_000_02.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_body_003_00.unity3d",
+      "roots": 4,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_body_005_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_body_008_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_body_011_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_body_021_00.unity3d",
+      "roots": 6,
+      "meshes": 4,
+      "unreferenced_by_smr_or_filter": 1
+    },
+    {
+      "bundle": "chara/ao_body_027_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_face_000_00.unity3d",
+      "roots": 36,
+      "meshes": 27,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_face_000_02.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_face_011_00.unity3d",
+      "roots": 4,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_face_030_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hair_000_00.unity3d",
+      "roots": 78,
+      "meshes": 42,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hair_000_02.unity3d",
+      "roots": 6,
+      "meshes": 3,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hair_008_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hair_027_00.unity3d",
+      "roots": 8,
+      "meshes": 4,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hand_000_00.unity3d",
+      "roots": 12,
+      "meshes": 6,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hand_000_02.unity3d",
+      "roots": 12,
+      "meshes": 6,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hand_003_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hand_005_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hand_008_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hand_011_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hand_013_00.unity3d",
+      "roots": 12,
+      "meshes": 9,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hand_021_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_hand_030_00.unity3d",
+      "roots": 4,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_head_000_00.unity3d",
+      "roots": 54,
+      "meshes": 27,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_head_000_02.unity3d",
+      "roots": 56,
+      "meshes": 28,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_head_003_00.unity3d",
+      "roots": 4,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_head_005_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_head_008_00.unity3d",
+      "roots": 4,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_head_011_00.unity3d",
+      "roots": 6,
+      "meshes": 4,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_head_013_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_head_021_00.unity3d",
+      "roots": 4,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_head_030_00.unity3d",
+      "roots": 4,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_head_033_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_kokan_000_01.unity3d",
+      "roots": 4,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_leg_000_00.unity3d",
+      "roots": 14,
+      "meshes": 7,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_leg_027_00.unity3d",
+      "roots": 4,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_neck_000_00.unity3d",
+      "roots": 42,
+      "meshes": 21,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_neck_000_02.unity3d",
+      "roots": 12,
+      "meshes": 6,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_neck_005_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_neck_008_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_neck_010_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_neck_011_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_neck_021_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_neck_033_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_waist_000_00.unity3d",
+      "roots": 12,
+      "meshes": 6,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_waist_000_02.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_waist_003_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_waist_005_00.unity3d",
+      "roots": 4,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_waist_008_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_waist_011_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/ao_waist_033_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_b_000_00.unity3d",
+      "roots": 62,
+      "meshes": 68,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_b_000_02.unity3d",
+      "roots": 20,
+      "meshes": 24,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_b_010_00.unity3d",
+      "roots": 4,
+      "meshes": 6,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_b_011_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_b_013_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_b_021_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_b_027_00.unity3d",
+      "roots": 2,
+      "meshes": 3,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_f_000_00.unity3d",
+      "roots": 80,
+      "meshes": 73,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_f_000_02.unity3d",
+      "roots": 6,
+      "meshes": 6,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_f_011_00.unity3d",
+      "roots": 4,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_f_021_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_f_023_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_o_000_00.unity3d",
+      "roots": 30,
+      "meshes": 30,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_o_036_00.unity3d",
+      "roots": 30,
+      "meshes": 30,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/bo_hair_s_000_00.unity3d",
+      "roots": 22,
+      "meshes": 25,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/body/body_00.unity3d",
+      "roots": 4,
+      "meshes": 22,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/body/hit/000.unity3d",
+      "roots": 2,
+      "meshes": 30,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/body/obj/000.unity3d",
+      "roots": 1,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_bot_000_00.unity3d",
+      "roots": 78,
+      "meshes": 77,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_bot_000_02.unity3d",
+      "roots": 10,
+      "meshes": 13,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_bot_005_00.unity3d",
+      "roots": 6,
+      "meshes": 5,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_bot_008_00.unity3d",
+      "roots": 2,
+      "meshes": 3,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_bot_013_00.unity3d",
+      "roots": 2,
+      "meshes": 6,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_bra_000_00.unity3d",
+      "roots": 36,
+      "meshes": 23,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_bra_000_01.unity3d",
+      "roots": 8,
+      "meshes": 3,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_bra_000_02.unity3d",
+      "roots": 16,
+      "meshes": 29,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_bra_011_00.unity3d",
+      "roots": 2,
+      "meshes": 3,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_bra_030_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_gloves_000_00.unity3d",
+      "roots": 12,
+      "meshes": 7,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_gloves_000_02.unity3d",
+      "roots": 8,
+      "meshes": 4,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_gloves_003_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_gloves_008_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_gloves_011_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_gloves_021_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_gloves_027_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_nail_000_00.unity3d",
+      "roots": 8,
+      "meshes": 4,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_panst_000_00.unity3d",
+      "roots": 22,
+      "meshes": 4,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_panst_000_02.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_panst_005_00.unity3d",
+      "roots": 4,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_panst_008_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_panst_033_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shoes_000_00.unity3d",
+      "roots": 36,
+      "meshes": 19,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shoes_000_02.unity3d",
+      "roots": 12,
+      "meshes": 7,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shoes_003_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shoes_005_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shoes_008_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shoes_013_00.unity3d",
+      "roots": 4,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shoes_021_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shoes_027_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shorts_000_00.unity3d",
+      "roots": 34,
+      "meshes": 9,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shorts_000_01.unity3d",
+      "roots": 8,
+      "meshes": 5,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shorts_000_02.unity3d",
+      "roots": 6,
+      "meshes": 8,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shorts_008_02.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shorts_011_00.unity3d",
+      "roots": 2,
+      "meshes": 3,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shorts_030_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_shorts_033_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_socks_000_00.unity3d",
+      "roots": 16,
+      "meshes": 8,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_socks_000_02.unity3d",
+      "roots": 8,
+      "meshes": 4,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_socks_003_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_socks_005_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_socks_008_00.unity3d",
+      "roots": 2,
+      "meshes": 1,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_socks_011_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_socks_021_00.unity3d",
+      "roots": 2,
+      "meshes": 2,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_socks_033_00.unity3d",
+      "roots": 2,
+      "meshes": 3,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_top_000_00.unity3d",
+      "roots": 100,
+      "meshes": 178,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_top_000_01.unity3d",
+      "roots": 2,
+      "meshes": 4,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_top_000_02.unity3d",
+      "roots": 12,
+      "meshes": 22,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_top_003_00.unity3d",
+      "roots": 2,
+      "meshes": 8,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_top_005_00.unity3d",
+      "roots": 4,
+      "meshes": 8,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_top_005_02.unity3d",
+      "roots": 2,
+      "meshes": 4,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_top_008_00.unity3d",
+      "roots": 2,
+      "meshes": 5,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_top_011_00.unity3d",
+      "roots": 2,
+      "meshes": 4,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_top_013_00.unity3d",
+      "roots": 2,
+      "meshes": 8,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_top_021_00.unity3d",
+      "roots": 2,
+      "meshes": 8,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_top_027_00.unity3d",
+      "roots": 2,
+      "meshes": 7,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/co_top_033_00.unity3d",
+      "roots": 2,
+      "meshes": 4,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/head/head_00.unity3d",
+      "roots": 2,
+      "meshes": 13,
+      "unreferenced_by_smr_or_filter": 0
+    },
+    {
+      "bundle": "chara/head/head_01.unity3d",
+      "roots": 2,
+      "meshes": 13,
+      "unreferenced_by_smr_or_filter": 0
+    }
+  ],
+  "skipped_no_mesh": [
+    "chara/bo_head_000_00.unity3d",
+    "chara/body/bo_body_000_00.unity3d",
+    "chara/body/bone/000.unity3d",
+    "chara/body/mat/create/000.unity3d",
+    "chara/body/nml/000.unity3d",
+    "chara/clothes/mat/create/000.unity3d",
+    "chara/etc.unity3d",
+    "chara/hand/000.unity3d",
+    "chara/head/bone/000.unity3d",
+    "chara/head/mat/create/000.unity3d",
+    "chara/head/mat/eyebrow/000.unity3d",
+    "chara/head/mat/eyelash_up/000.unity3d",
+    "chara/head/mat/eyelid/000.unity3d",
+    "chara/head/mat/eyes/000.unity3d",
+    "chara/head/mat/gageye/000.unity3d",
+    "chara/head/mat/tooth/000.unity3d",
+    "chara/mt_body_bump_000_00.unity3d",
+    "chara/mt_body_bump_000_02.unity3d",
+    "chara/mt_body_bump_005_00.unity3d",
+    "chara/mt_body_bump_008_00.unity3d",
+    "chara/mt_body_detail_000_00.unity3d",
+    "chara/mt_body_paint_000_00.unity3d",
+    "chara/mt_body_paint_000_02.unity3d",
+    "chara/mt_body_paint_010_00.unity3d",
+    "chara/mt_body_paint_011_00.unity3d",
+    "chara/mt_cheek_000_00.unity3d",
+    "chara/mt_eye_000_00.unity3d",
+    "chara/mt_eye_gradation_000_00.unity3d",
+    "chara/mt_eye_hi_000_00.unity3d",
+    "chara/mt_eye_white_000_00.unity3d",
+    "chara/mt_eyebrow_000_00.unity3d",
+    "chara/mt_eyelid_000_00.unity3d",
+    "chara/mt_eyeline_down_000_00.unity3d",
+    "chara/mt_eyeline_up_000_00.unity3d",
+    "chara/mt_eyepipil_000_00.unity3d",
+    "chara/mt_eyeshadow_000_00.unity3d",
+    "chara/mt_face_detail_000_00.unity3d",
+    "chara/mt_face_paint_000_00.unity3d",
+    "chara/mt_face_paint_000_02.unity3d",
+    "chara/mt_face_paint_010_00.unity3d",
+    "chara/mt_face_paint_011_00.unity3d",
+    "chara/mt_hairgloss_000_00.unity3d",
+    "chara/mt_lip_000_00.unity3d",
+    "chara/mt_lipline_000_00.unity3d",
+    "chara/mt_mole_000_00.unity3d",
+    "chara/mt_nip_000_01.unity3d",
+    "chara/mt_nose_000_00.unity3d",
+    "chara/mt_pattern_000_00.unity3d",
+    "chara/mt_pattern_003_00.unity3d",
+    "chara/mt_pattern_021_00.unity3d",
+    "chara/mt_pattern_033_00.unity3d",
+    "chara/mt_ramp_000_00.unity3d",
+    "chara/mt_sunburn_000_00.unity3d",
+    "chara/mt_underhair_000_01.unity3d",
+    "chara/thumb/ao_arm_000_00.unity3d",
+    "chara/thumb/ao_arm_000_02.unity3d",
+    "chara/thumb/ao_arm_005_00.unity3d",
+    "chara/thumb/ao_arm_030_00.unity3d",
+    "chara/thumb/ao_body_000_00.unity3d",
+    "chara/thumb/ao_body_000_02.unity3d",
+    "chara/thumb/ao_body_003_00.unity3d",
+    "chara/thumb/ao_body_005_00.unity3d",
+    "chara/thumb/ao_body_008_00.unity3d",
+    "chara/thumb/ao_body_011_00.unity3d",
+    "chara/thumb/ao_body_021_00.unity3d",
+    "chara/thumb/ao_body_027_00.unity3d",
+    "chara/thumb/ao_face_000_00.unity3d",
+    "chara/thumb/ao_face_000_02.unity3d",
+    "chara/thumb/ao_face_011_00.unity3d",
+    "chara/thumb/ao_face_030_00.unity3d",
+    "chara/thumb/ao_hair_000_00.unity3d",
+    "chara/thumb/ao_hair_000_02.unity3d",
+    "chara/thumb/ao_hair_008_00.unity3d",
+    "chara/thumb/ao_hair_027_00.unity3d",
+    "chara/thumb/ao_hand_000_00.unity3d",
+    "chara/thumb/ao_hand_000_02.unity3d",
+    "chara/thumb/ao_hand_003_00.unity3d",
+    "chara/thumb/ao_hand_005_00.unity3d",
+    "chara/thumb/ao_hand_008_00.unity3d",
+    "chara/thumb/ao_hand_011_00.unity3d",
+    "chara/thumb/ao_hand_013_00.unity3d",
+    "chara/thumb/ao_hand_021_00.unity3d",
+    "chara/thumb/ao_hand_030_00.unity3d",
+    "chara/thumb/ao_head_000_00.unity3d",
+    "chara/thumb/ao_head_000_02.unity3d",
+    "chara/thumb/ao_head_003_00.unity3d",
+    "chara/thumb/ao_head_005_00.unity3d",
+    "chara/thumb/ao_head_008_00.unity3d",
+    "chara/thumb/ao_head_011_00.unity3d",
+    "chara/thumb/ao_head_013_00.unity3d",
+    "chara/thumb/ao_head_021_00.unity3d",
+    "chara/thumb/ao_head_030_00.unity3d",
+    "chara/thumb/ao_head_033_00.unity3d",
+    "chara/thumb/ao_kokan_000_01.unity3d",
+    "chara/thumb/ao_leg_000_00.unity3d",
+    "chara/thumb/ao_leg_027_00.unity3d",
+    "chara/thumb/ao_neck_000_00.unity3d",
+    "chara/thumb/ao_neck_000_02.unity3d",
+    "chara/thumb/ao_neck_005_00.unity3d",
+    "chara/thumb/ao_neck_008_00.unity3d",
+    "chara/thumb/ao_neck_011_00.unity3d",
+    "chara/thumb/ao_neck_021_00.unity3d",
+    "chara/thumb/ao_neck_033_00.unity3d",
+    "chara/thumb/ao_waist_000_00.unity3d",
+    "chara/thumb/ao_waist_000_02.unity3d",
+    "chara/thumb/ao_waist_003_00.unity3d",
+    "chara/thumb/ao_waist_005_00.unity3d",
+    "chara/thumb/ao_waist_008_00.unity3d",
+    "chara/thumb/ao_waist_011_00.unity3d",
+    "chara/thumb/ao_waist_033_00.unity3d",
+    "chara/thumb/bo_hair_b_000_00.unity3d",
+    "chara/thumb/bo_hair_b_000_02.unity3d",
+    "chara/thumb/bo_hair_b_011_00.unity3d",
+    "chara/thumb/bo_hair_b_021_00.unity3d",
+    "chara/thumb/bo_hair_b_027_00.unity3d",
+    "chara/thumb/bo_hair_f_000_00.unity3d",
+    "chara/thumb/bo_hair_f_000_02.unity3d",
+    "chara/thumb/bo_hair_f_011_00.unity3d",
+    "chara/thumb/bo_hair_f_021_00.unity3d",
+    "chara/thumb/bo_hair_o_000_00.unity3d",
+    "chara/thumb/bo_hair_s_000_00.unity3d",
+    "chara/thumb/bo_head_000_00.unity3d",
+    "chara/thumb/bodypaint_layout_000_00.unity3d",
+    "chara/thumb/co_bot_000_00.unity3d",
+    "chara/thumb/co_bot_000_02.unity3d",
+    "chara/thumb/co_bot_005_00.unity3d",
+    "chara/thumb/co_bot_008_00.unity3d",
+    "chara/thumb/co_bot_013_00.unity3d",
+    "chara/thumb/co_bra_000_00.unity3d",
+    "chara/thumb/co_bra_000_01.unity3d",
+    "chara/thumb/co_bra_000_02.unity3d",
+    "chara/thumb/co_bra_011_00.unity3d",
+    "chara/thumb/co_bra_030_00.unity3d",
+    "chara/thumb/co_gloves_000_00.unity3d",
+    "chara/thumb/co_gloves_000_02.unity3d",
+    "chara/thumb/co_gloves_003_00.unity3d",
+    "chara/thumb/co_gloves_008_00.unity3d",
+    "chara/thumb/co_gloves_011_00.unity3d",
+    "chara/thumb/co_gloves_021_00.unity3d",
+    "chara/thumb/co_gloves_027_00.unity3d",
+    "chara/thumb/co_nail_000_00.unity3d",
+    "chara/thumb/co_panst_000_00.unity3d",
+    "chara/thumb/co_panst_000_02.unity3d",
+    "chara/thumb/co_panst_033_00.unity3d",
+    "chara/thumb/co_shoes_000_00.unity3d",
+    "chara/thumb/co_shoes_000_02.unity3d",
+    "chara/thumb/co_shoes_003_00.unity3d",
+    "chara/thumb/co_shoes_005_00.unity3d",
+    "chara/thumb/co_shoes_008_00.unity3d",
+    "chara/thumb/co_shoes_013_00.unity3d",
+    "chara/thumb/co_shoes_021_00.unity3d",
+    "chara/thumb/co_shoes_027_00.unity3d",
+    "chara/thumb/co_shorts_000_00.unity3d",
+    "chara/thumb/co_shorts_000_01.unity3d",
+    "chara/thumb/co_shorts_000_02.unity3d",
+    "chara/thumb/co_shorts_011_00.unity3d",
+    "chara/thumb/co_shorts_030_00.unity3d",
+    "chara/thumb/co_shorts_033_00.unity3d",
+    "chara/thumb/co_socks_000_00.unity3d",
+    "chara/thumb/co_socks_000_02.unity3d",
+    "chara/thumb/co_socks_003_00.unity3d",
+    "chara/thumb/co_socks_005_00.unity3d",
+    "chara/thumb/co_socks_008_00.unity3d",
+    "chara/thumb/co_socks_011_00.unity3d",
+    "chara/thumb/co_socks_021_00.unity3d",
+    "chara/thumb/co_socks_033_00.unity3d",
+    "chara/thumb/co_top_000_00.unity3d",
+    "chara/thumb/co_top_000_01.unity3d",
+    "chara/thumb/co_top_000_02.unity3d",
+    "chara/thumb/co_top_003_00.unity3d",
+    "chara/thumb/co_top_005_00.unity3d",
+    "chara/thumb/co_top_008_00.unity3d",
+    "chara/thumb/co_top_013_00.unity3d",
+    "chara/thumb/co_top_021_00.unity3d",
+    "chara/thumb/co_top_027_00.unity3d",
+    "chara/thumb/co_top_033_00.unity3d",
+    "chara/thumb/facepaint_layout_000_00.unity3d",
+    "chara/thumb/mole_layout_000_00.unity3d",
+    "chara/thumb/mt_body_detail_000_00.unity3d",
+    "chara/thumb/mt_body_paint_000_00.unity3d",
+    "chara/thumb/mt_body_paint_000_02.unity3d",
+    "chara/thumb/mt_body_paint_010_00.unity3d",
+    "chara/thumb/mt_body_paint_011_00.unity3d",
+    "chara/thumb/mt_cheek_000_00.unity3d",
+    "chara/thumb/mt_eye_000_00.unity3d",
+    "chara/thumb/mt_eye_gradation_000_00.unity3d",
+    "chara/thumb/mt_eye_hi_up_000_00.unity3d",
+    "chara/thumb/mt_eye_white_000_00.unity3d",
+    "chara/thumb/mt_eyebrow_000_00.unity3d",
+    "chara/thumb/mt_eyelid_000_00.unity3d",
+    "chara/thumb/mt_eyeline_down_000_00.unity3d",
+    "chara/thumb/mt_eyeline_up_000_00.unity3d",
+    "chara/thumb/mt_eyepipil_000_00.unity3d",
+    "chara/thumb/mt_eyepreset_000_00.unity3d",
+    "chara/thumb/mt_eyeshadow_000_00.unity3d",
+    "chara/thumb/mt_face_detail_000_00.unity3d",
+    "chara/thumb/mt_face_paint_000_00.unity3d",
+    "chara/thumb/mt_face_paint_000_02.unity3d",
+    "chara/thumb/mt_face_paint_010_00.unity3d",
+    "chara/thumb/mt_face_paint_011_00.unity3d",
+    "chara/thumb/mt_hairgloss_000_00.unity3d",
+    "chara/thumb/mt_lamp_000_00.unity3d",
+    "chara/thumb/mt_lip_000_00.unity3d",
+    "chara/thumb/mt_lipline_000_00.unity3d",
+    "chara/thumb/mt_mole_000_00.unity3d",
+    "chara/thumb/mt_nip_000_01.unity3d",
+    "chara/thumb/mt_nose_000_00.unity3d",
+    "chara/thumb/mt_pattern_000_00.unity3d",
+    "chara/thumb/mt_pattern_003_00.unity3d",
+    "chara/thumb/mt_pattern_021_00.unity3d",
+    "chara/thumb/mt_pattern_033_00.unity3d",
+    "chara/thumb/mt_sunburn_000_00.unity3d",
+    "chara/thumb/mt_underhair_000_01.unity3d"
+  ]
+}

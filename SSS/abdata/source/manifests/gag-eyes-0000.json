@@ -1,0 +1,114 @@
+{
+  "version": 1,
+  "file": "standard/presets/gag-eyes-0000.json",
+  "sha256": "1c7aa3fc2064c2c58f015ec1382e31aec76cb235808547d027cf729609279415",
+  "bytes": 52703,
+  "binding": "cf_O_face",
+  "uv": "glTF",
+  "heads": [
+    {
+      "id": 0,
+      "head": "e0832d90dc3db12c801848396787ba65c673c66b772f688d242e466dfd9b3f0c.glb",
+      "glb": "7f9b884c082ccce01a4b4a9e235138d98ad0bd0dac90502e891d161f2d7d2d46.glb",
+      "joints": [
+        "cf_J_Eye_rz_R",
+        "cf_J_Eye_rz_L"
+      ],
+      "bundle": "chara/head/head_00.unity3d",
+      "sourceSHA256": "bff20d20aa8763187b613af0d803d3719d2a8c3df29c453560a8dc950f633ee8",
+      "renderer": "cf_O_gag_eye_00",
+      "mesh": "cf_O_gag_eye_00",
+      "pathID": "4135001145548063655",
+      "prefabEnabled": true,
+      "vertices": 248,
+      "uvSets": 1,
+      "triangles": 416,
+      "bindSlots": 2,
+      "usedSlots": 2,
+      "weightSumError": 0.0,
+      "singleIndex": true,
+      "influenceHistogram": [
+        0,
+        248,
+        0,
+        0,
+        0
+      ],
+      "maxBindMatrixError": 9.699250125283498e-08,
+      "morphs": 0,
+      "materials": [
+        "cf_m_gageye_00"
+      ]
+    },
+    {
+      "id": 1,
+      "head": "733362bf4f7fcc850ecb3f53bef373e67b1cb63036c7333a25f0f44f1b04f96d.glb",
+      "glb": "750a37db2621a5646dd509ecd2121967295544522862a1348becef283c8bd449.glb",
+      "joints": [
+        "cf_J_Eye_rz_R",
+        "cf_J_Eye_rz_L"
+      ],
+      "bundle": "chara/head/head_01.unity3d",
+      "sourceSHA256": "e79b4c49253830e5e77f4793dfc16efa9978d4d82d5a24ba4817a082d19488a4",
+      "renderer": "cf_O_gag_eye_00",
+      "mesh": "cf_O_gag_eye_00",
+      "pathID": "925521036583737741",
+      "prefabEnabled": true,
+      "vertices": 248,
+      "uvSets": 1,
+      "triangles": 416,
+      "bindSlots": 2,
+      "usedSlots": 2,
+      "weightSumError": 0.0,
+      "singleIndex": true,
+      "influenceHistogram": [
+        0,
+        248,
+        0,
+        0,
+        0
+      ],
+      "maxBindMatrixError": 9.699250125283498e-08,
+      "morphs": 0,
+      "materials": [
+        "cf_m_gageye_00"
+      ]
+    }
+  ],
+  "texture": "dffa7dd0e3260496c7f2dd4b4ff803576746fdff027eca6465f05fc744e8c1a8.png",
+  "eyeSet": {
+    "id": 12,
+    "name": "> <",
+    "category": 2,
+    "distribution": 0,
+    "table": "cha_eyeset",
+    "source": "05_Text/TextAsset/abdata/list/characustom/000_00.unity3d/cha_eyeset[000_00]__-7596927088868948215.bytes",
+    "sha256": "805498a4665020f4a3381bce92c650813b65eb206f8bb9277ecfc2376046cfff",
+    "fields": {
+      "26": "12",
+      "27": "0",
+      "42": "> <",
+      "22": "12",
+      "10": "0",
+      "13": "0",
+      "20": "1",
+      "37": "chara/mt_eye_000_00.unity3d",
+      "34": "cf_t_gageye_00",
+      "116": "chara/mt_eye_000_00.unity3d",
+      "117": "cf_t_gageye_00",
+      "118": "1/1/0",
+      "120": "0",
+      "122": "0",
+      "124": "0",
+      "119": "1/1/0",
+      "121": "0",
+      "123": "0",
+      "125": "0",
+      "115": "0",
+      "9": "0",
+      "8": "0"
+    },
+    "texturePathID": "1369026536231029692",
+    "textureSource": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_t_gageye_00__1369026536231029692.png"
+  }
+}

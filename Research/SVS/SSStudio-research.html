@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SSStudio | SamabakeScramble 研究资料</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#153341;--muted:#49646e;--mint:#006c62;--line:#d3e1df}body{margin:0;background:#f3f6f5;color:var(--ink);font:15px/1.75 "Segoe UI","Microsoft YaHei",sans-serif}
+a{color:var(--mint);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:3px solid #ef8e46;outline-offset:3px}
+.wrap{width:94%;max-width:1300px;margin:auto}header{background:#123545;color:white;padding:17px 0}.bar,.actions,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.bar b{font-size:20px}.bar span{color:#b8e1db;font-size:13px}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.43}h1{font-size:clamp(26px,3.1vw,43px);margin:3px 0 14px}h2{font-size:22px}h3{font-size:17px}p{color:var(--muted)}.intro{margin:28px 0 19px}.intro p{max-width:920px}.meta{color:var(--mint);font:600 13px/1.4 Consolas,"Microsoft YaHei",monospace;letter-spacing:.8px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.sheet,.tool{border:1px solid var(--line);border-radius:16px;background:white;padding:22px 24px;min-width:0}.sheet p,.tool p{margin:8px 0 12px}.sheet .actions{justify-content:flex-start;gap:16px}.sheet .actions a{font-size:14px;font-weight:550}.primary{display:inline-block;background:#007469;color:white;border-radius:8px;padding:8px 17px}
+img{width:100%;height:auto;display:block;margin-top:18px;border-radius:9px}.extra{display:flex;flex-direction:column;gap:12px}.tool{flex:1;display:flex;justify-content:center;flex-direction:column;gap:4px}.tool h3{font-size:19px}.tool p{font-size:14px}.tool a{font-size:14px;font-weight:600;margin-right:14px}.heading{display:flex;align-items:baseline;gap:15px;margin:26px 0 14px}.heading span{color:#55717c;font-size:13px}.more{grid-template-columns:repeat(3,minmax(0,1fr))}.more .tool{justify-content:flex-start}.more .tool div:last-child{margin-top:auto}.more .meta,.extra .meta{margin-bottom:4px}footer{font-size:13px;padding:21px 0 30px;color:#58707a}footer span{max-width:940px}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.sheet,.tool{padding:17px}.heading{display:block}.intro{margin-top:19px}.more .tool{gap:3px}.bar span{font-size:12px}.sheet .actions{gap:10px}.sheet .actions a{font-size:13px}.primary{padding:7px 12px}}@media(max-width:520px){body{font-size:14px}.bar{gap:5px}header{padding:12px 0}.bar b{font-size:17px}h2,.tool h3{font-size:18px}.intro p{font-size:13px}.meta{font-size:12px}}
+</style></head><body>
+<header><div class="wrap bar"><b>SSStudio　/　研究资料</b><span>Windows x64　·　Unity 2021.3.33f1　·　2026.12.22</span></div></header>
+<main class="wrap">
+<section class="intro"><div class="meta">SAMABAKESCRAMBLE　 /　 女性人物制作</div>
+<h1>从安装架构到 Web 编辑器</h1>
+<p>可先独立实现参数精度保护、命令历史和搭配切换，用原创或授权内容验证三维预览。游戏回读、目录选表和视觉一致性仍待实测。先查底层关系与换装开销，再按问题回到对应的结构证据。</p></section>
+<div class="grid"><section class="sheet">
+<h2>底层研究与静态关系</h2><p>查看 97 个形状参数、734 条候选分量路径、140 个写入目标和 6,511 条静态方法关系。</p>
+<div class="actions"><a class="primary" href="engine-study/index.html">打开研究台　→</a><a href="engine-study/report.html">完整报告 ↗</a><a href="engine-study/index.html#matrix/22-23">交集矩阵 ↗</a></div>
+<a href="engine-study/engine-flow.svg"><img src="engine-study/engine-flow.svg" alt="人物编辑器的参数与运行时依赖图，点击查看大图" width="1600" height="1030"></a>
+</section><div class="extra">
+<section class="tool"><div class="meta">实验　01　/　WEB 3D</div><h3>原创三维关节实验</h3><p>旋转巡检机器人，改变基础值和护甲覆盖，比较采样密度与角度策略，测试撤销和恢复。</p><div><a href="engine-study/lab/index.html">进入实验 →</a><a href="engine-study/report.html#lab">适用范围</a></div></section>
+<section class="tool"><div class="meta">实验　02　/　READ ONLY</div><h3>检查人物卡和服装卡</h3><p>批量检查原厂样本的布局，或比较两份副本的字段、覆盖表和区块差异。所有检查均在本地完成。</p><div><a href="engine-study/compare/index.html">双卡对比 →</a><a href="tools/card-check.html">批量检查</a></div></section>
+<section class="tool"><div class="meta">验收　03　/　TESTS</div><h3>后续验证与工程计划</h3><p>22 项验收清单区分工具自检和游戏实测。用 8 份原厂样本覆盖 14 项基础条件。</p><div><a href="loading-study/index.html#tests">样本路径 →</a><a href="engine-study/data/acceptance.csv">验收清单 CSV ↗</a><a href="engine-study/report.html#plan">实施建议</a></div></section>
+</div></div>
+<div class="heading"><h2>资源依赖与换装预算</h2><span>按包、物品和搭配三个层次核对。浏览器预算是理论估算。</span></div>
+<div class="grid more">
+<section class="tool"><div class="meta">01　/　依赖来源</div><h3>1,205 个内容包</h3><p>根清单登记 304 条关系，外部表核对到 208 条，预加载表有 81 条。查看上下装的互相引用出现在哪一层。</p><div><a href="loading-study/index.html">资源研究 →</a><a href="loading-study/index.html#package">查资源包</a><a href="loading-study/data/edges.csv">依赖 CSV</a></div></section>
+<section class="tool"><div class="meta">02　/　物品与换装</div><h3>245 套搭配与 240 次切换</h3><p>查看编号为零的模型、同名候选与目录额外纹理。比较同一人物切换前后哪些对象共用、增加或退出。</p><div><a href="loading-study/index.html#swap/C001-1~C001-3">切换对照 →</a><a href="loading-study/index.html#item">查物品</a><a href="loading-study/data/switches.csv">差额 CSV</a></div></section>
+<section class="tool"><div class="meta">03　/　WEB 预算</div><h3>比较图像格式和长边上限</h3><p>对照单套搭配与切换期间的双套驻留。估算范围含衣物、头发与饰物，基础头身和渲染目标另计。</p><div><a href="loading-study/index.html#budget">调整预算 →</a><a href="loading-study/index.html#data">复核数据</a><a href="loading-study/report.html">资源报告</a></div></section>
+</div>
+<div class="heading"><h2>前期研究</h2><span>保留原始结论与数据口径，后续补充和修订见底层报告。</span></div>
+<div class="grid more">
+<section class="tool"><div class="meta">安装与架构</div><h3>2,121 个文件与 20 个模块</h3><p>查找启动程序、场景、资源包、扩展组件及依赖。按安装相对路径定位文件。</p><div><a href="architecture/index.html">架构检索</a><a href="architecture/game-architecture.svg">架构图</a><a href="architecture/outputs/ssstudio/files.xlsx">Excel 清单</a></div></section>
+<section class="tool"><div class="meta">制作器专题</div><h3>从场景、预制件到卡片字段</h3><p>查看面板、接口、候选目录、形变索引和字段路径。需要了解原始证据时从这里开始。</p><div><a href="editor-study/index.html">专题检索</a><a href="editor-study/report.html">专题报告</a><a href="editor-study/data/cards.csv">字段清单</a></div></section>
+<section class="tool"><div class="meta">首轮可行性评估</div><h3>Web 迁移路线与成本假设</h3><p>按目标选择部署方式，调整团队与成本输入。早期估算须结合新发现和实际验收范围解读。</p><div><a href="SSStudio-assessment.html">交互评估</a><a href="output/pdf/SSStudio-feasibility.pdf">13 页 PDF</a></div></section>
+</div>
+<footer><span>资料基于指定本机版本。没有启动游戏或修改安装。离线阅读请先完整解压并保留相对目录。</span><a href="engine-study/README.md">底层报告 Markdown ↗</a></footer>
+</main></body></html>

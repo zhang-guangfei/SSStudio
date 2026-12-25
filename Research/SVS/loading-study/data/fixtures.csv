@@ -1,0 +1,166 @@
+﻿样本,原厂相对路径,基础集,扩展集,特征与搭配序号
+C001,DefaultData/0/chara/female/SV_F_000.png,1,1,"diff-105/37@2 | dup-104/4@1,2,3 | face52@base | low-101/3@1,2,3 | object-change@1>3,2>3"
+C002,DefaultData/0/chara/female/SV_F_001.png,1,1,"dup-104/3@1,2,3 | face51@base | object-change@1>3 | zero-122/0@1"
+C003,DefaultData/0/chara/female/SV_F_002.png,0,0,"face52@base | object-change@1>3,2>3"
+C004,DefaultData/0/chara/female/SV_F_003.png,0,0,diff-105/37@2 | face51@base | object-change@2>3
+C005,DefaultData/0/chara/female/SV_F_004.png,0,0,"dup-104/3@1,2,3 | face52@base | object-change@1>3"
+C006,DefaultData/0/chara/female/SV_F_005.png,0,1,face52@base | low-101/3@1 | zero-128/0@3
+C007,DefaultData/0/chara/female/SV_F_006.png,0,0,"diff-105/37@2 | face51@base | zero-101/0@1,2,3"
+C008,DefaultData/0/chara/female/SV_F_007.png,0,0,face52@base | zero-128/0@1
+C009,DefaultData/0/chara/female/SV_F_008.png,1,0,"diff-101/31@1,2,3 | face52@base | object-change@1>2,1>3 | zero-128/0@1,3"
+C010,DefaultData/0/chara/female/SV_F_009.png,1,1,cover-C@3 | face51@base | zero-101/0@3
+C011,DefaultData/1/chara/female/SV_F_000.png,0,0,"diff-105/37@2 | dup-104/4@1,2,3 | face52@base | low-101/3@1,2,3 | object-change@1>3,2>3"
+C012,DefaultData/1/chara/female/SV_F_001.png,0,0,"dup-104/3@1,2,3 | face52@base | object-change@1>3 | zero-122/0@1"
+C013,DefaultData/1/chara/female/SV_F_002.png,0,0,"face52@base | object-change@1>3,2>3"
+C014,DefaultData/1/chara/female/SV_F_003.png,0,0,diff-105/37@2 | face52@base | object-change@2>3
+C015,DefaultData/1/chara/female/SV_F_004.png,0,0,"dup-104/3@1,2,3 | face52@base | object-change@1>3"
+C016,DefaultData/1/chara/female/SV_F_005.png,0,0,face52@base | low-101/3@1 | zero-128/0@3
+C017,DefaultData/1/chara/female/SV_F_006.png,0,0,"diff-105/37@2 | face52@base | zero-101/0@1,2,3"
+C018,DefaultData/1/chara/female/SV_F_007.png,0,0,face52@base | zero-128/0@1
+C019,DefaultData/1/chara/female/SV_F_008.png,0,0,"diff-101/31@1,2,3 | face52@base | object-change@1>2,1>3 | zero-128/0@1,3"
+C020,DefaultData/1/chara/female/SV_F_009.png,0,0,cover-C@3 | face52@base | zero-101/0@3
+C021,DefaultData/2/chara/female/SV_F_000.png,0,0,"diff-105/37@2 | dup-104/4@1,2,3 | face52@base | low-101/3@1,2,3 | object-change@1>3,2>3"
+C022,DefaultData/2/chara/female/SV_F_001.png,0,0,"dup-104/3@1,2,3 | face52@base | object-change@1>3 | zero-122/0@1"
+C023,DefaultData/2/chara/female/SV_F_002.png,0,0,"face52@base | object-change@1>3,2>3"
+C024,DefaultData/2/chara/female/SV_F_003.png,0,0,diff-105/37@2 | face52@base | object-change@2>3
+C025,DefaultData/2/chara/female/SV_F_004.png,0,0,"dup-104/3@1,2,3 | face52@base | object-change@1>3"
+C026,DefaultData/2/chara/female/SV_F_005.png,0,0,face52@base | low-101/3@1 | zero-128/0@3
+C027,DefaultData/2/chara/female/SV_F_006.png,0,0,"diff-105/37@2 | face52@base | zero-101/0@1,2,3"
+C028,DefaultData/2/chara/female/SV_F_007.png,0,0,face52@base | zero-128/0@1
+C029,DefaultData/2/chara/female/SV_F_008.png,0,0,"diff-101/31@1,2,3 | face52@base | object-change@1>2,1>3 | zero-128/0@1,3"
+C030,DefaultData/2/chara/female/SV_F_009.png,0,0,cover-C@3 | face52@base | zero-101/0@3
+C031,DefaultData/3/chara/female/SV_F_000.png,0,0,"diff-105/37@2 | dup-104/4@1,2,3 | face52@base | low-101/3@1,2,3 | object-change@1>3,2>3"
+C032,DefaultData/3/chara/female/SV_F_001.png,0,0,"dup-104/3@1,2,3 | face52@base | object-change@1>3 | zero-122/0@1"
+C033,DefaultData/3/chara/female/SV_F_002.png,0,0,"face52@base | object-change@1>3,2>3"
+C034,DefaultData/3/chara/female/SV_F_003.png,0,0,diff-105/37@2 | face52@base | object-change@2>3
+C035,DefaultData/3/chara/female/SV_F_004.png,0,0,"dup-104/3@1,2,3 | face52@base | object-change@1>3"
+C036,DefaultData/3/chara/female/SV_F_005.png,0,0,face52@base | low-101/3@1 | zero-128/0@3
+C037,DefaultData/3/chara/female/SV_F_006.png,0,0,"diff-105/37@2 | face52@base | zero-101/0@1,2,3"
+C038,DefaultData/3/chara/female/SV_F_007.png,0,0,face52@base | zero-128/0@1
+C039,DefaultData/3/chara/female/SV_F_008.png,0,0,"diff-101/31@1,2,3 | face52@base | object-change@1>2,1>3 | zero-128/0@1,3"
+C040,DefaultData/3/chara/female/SV_F_009.png,0,0,cover-C@3 | face52@base | zero-101/0@3
+O001,DefaultData/0/coordinate/female/cowhide.png,0,1,fk-off@1 | low-111/19@1
+O002,DefaultData/0/coordinate/female/cyberset.png,1,1,cover-O@1 | dup-104/9@1 | fk-off@1
+O003,DefaultData/0/coordinate/female/fujin.png,0,1,fk-off@1 | low-125/12@1 | low-125/14@1
+O004,DefaultData/0/coordinate/female/gardening.png,0,0,
+O005,DefaultData/0/coordinate/female/happyholidays.png,0,0,dup-104/4@1 | fk-off@1
+O006,DefaultData/0/coordinate/female/koakumaset.png,1,1,diff-108/14@1 | fk-off@1
+O007,DefaultData/0/coordinate/female/mammywolf.png,0,1,fk-off@1 | low-101/41@1
+O008,DefaultData/0/coordinate/female/SV_CDF_001.png,0,0,dup-104/4@1 | low-101/3@1
+O009,DefaultData/0/coordinate/female/SV_CDF_002.png,0,0,dup-104/3@1 | zero-122/0@1
+O010,DefaultData/0/coordinate/female/SV_CDF_003.png,0,0,
+O011,DefaultData/0/coordinate/female/SV_CDF_004.png,0,0,
+O012,DefaultData/0/coordinate/female/SV_CDF_005.png,0,0,dup-104/3@1
+O013,DefaultData/0/coordinate/female/SV_CDF_006.png,0,0,low-101/3@1
+O014,DefaultData/0/coordinate/female/SV_CDF_007.png,0,0,zero-101/0@1
+O015,DefaultData/0/coordinate/female/SV_CDF_008.png,0,0,zero-128/0@1
+O016,DefaultData/0/coordinate/female/SV_CDF_009.png,0,0,diff-101/31@1 | zero-128/0@1
+O017,DefaultData/0/coordinate/female/SV_CDF_010.png,0,0,
+O018,DefaultData/0/coordinate/female/SV_CDF_101.png,0,0,diff-105/37@1
+O019,DefaultData/0/coordinate/female/SV_CDF_102.png,0,0,
+O020,DefaultData/0/coordinate/female/SV_CDF_103.png,0,0,
+O021,DefaultData/0/coordinate/female/SV_CDF_104.png,0,0,low-101/3@1
+O022,DefaultData/0/coordinate/female/SV_CDF_105.png,0,0,
+O023,DefaultData/0/coordinate/female/SV_CDF_106.png,0,0,
+O024,DefaultData/0/coordinate/female/SV_CDF_107.png,1,1,zero-124/0@1
+O025,DefaultData/0/coordinate/female/SV_CDF_108.png,0,0,fk-off@1 | zero-128/0@1
+O026,DefaultData/0/coordinate/female/SV_CDF_109.png,0,0,
+O027,DefaultData/0/coordinate/female/SV_CDF_110.png,1,1,diff-124/26@1 | fk-off@1
+O028,DefaultData/0/coordinate/female/SV_CDF_111.png,0,1,dup-125/9@1
+O029,DefaultData/0/coordinate/female/SV_CDF_112.png,0,0,
+O030,DefaultData/0/coordinate/female/SV_CDF_113.png,0,1,diff-101/31@1 | dup-110/2@1
+O031,DefaultData/0/coordinate/female/valentine.png,0,0,
+O032,DefaultData/0/coordinate/female/僒僀僶乕僷儞僋僙僢僩.png,0,0,cover-O@1 | dup-104/9@1 | fk-off@1
+O033,DefaultData/0/coordinate/female/儅儈乕僂儖僼僙僢僩.png,0,0,fk-off@1 | low-101/41@1
+O034,DefaultData/0/coordinate/female/彫埆杺僙僢僩.png,0,0,diff-108/14@1 | fk-off@1
+O035,DefaultData/0/coordinate/female/雷神セット.png,0,1,low-125/6@1 | low-125/7@1
+O036,DefaultData/1/coordinate/female/SV_CDF_001.png,0,0,dup-104/4@1 | low-101/3@1
+O037,DefaultData/1/coordinate/female/SV_CDF_002.png,0,0,dup-104/3@1 | zero-122/0@1
+O038,DefaultData/1/coordinate/female/SV_CDF_003.png,0,0,
+O039,DefaultData/1/coordinate/female/SV_CDF_004.png,0,0,
+O040,DefaultData/1/coordinate/female/SV_CDF_005.png,0,0,dup-104/3@1
+O041,DefaultData/1/coordinate/female/SV_CDF_006.png,0,0,low-101/3@1
+O042,DefaultData/1/coordinate/female/SV_CDF_007.png,0,0,zero-101/0@1
+O043,DefaultData/1/coordinate/female/SV_CDF_008.png,0,0,zero-128/0@1
+O044,DefaultData/1/coordinate/female/SV_CDF_009.png,0,0,diff-101/31@1 | zero-128/0@1
+O045,DefaultData/1/coordinate/female/SV_CDF_010.png,0,0,
+O046,DefaultData/1/coordinate/female/SV_CDF_101.png,0,0,diff-105/37@1
+O047,DefaultData/1/coordinate/female/SV_CDF_102.png,0,0,
+O048,DefaultData/1/coordinate/female/SV_CDF_103.png,0,0,
+O049,DefaultData/1/coordinate/female/SV_CDF_104.png,0,0,low-101/3@1
+O050,DefaultData/1/coordinate/female/SV_CDF_105.png,0,0,
+O051,DefaultData/1/coordinate/female/SV_CDF_106.png,0,0,
+O052,DefaultData/1/coordinate/female/SV_CDF_107.png,0,0,zero-124/0@1
+O053,DefaultData/1/coordinate/female/SV_CDF_108.png,0,0,fk-off@1 | zero-128/0@1
+O054,DefaultData/1/coordinate/female/SV_CDF_109.png,0,0,
+O055,DefaultData/1/coordinate/female/SV_CDF_110.png,0,0,diff-124/26@1 | fk-off@1
+O056,DefaultData/1/coordinate/female/SV_CDF_111.png,0,0,dup-125/9@1
+O057,DefaultData/1/coordinate/female/SV_CDF_112.png,0,0,
+O058,DefaultData/1/coordinate/female/SV_CDF_113.png,0,0,diff-101/31@1 | dup-110/2@1
+O059,DefaultData/1/coordinate/female/SV_CDF_114.png,0,0,dup-104/9@1 | fk-off@1
+O060,DefaultData/1/coordinate/female/SV_CDF_115.png,0,0,diff-108/14@1 | fk-off@1
+O061,DefaultData/1/coordinate/female/SV_CDF_116.png,0,0,fk-off@1 | low-101/41@1
+O062,DefaultData/1/coordinate/female/SV_CDF_117.png,0,0,
+O063,DefaultData/1/coordinate/female/SV_CDF_118.png,0,0,dup-104/4@1 | fk-off@1
+O064,DefaultData/1/coordinate/female/SV_CDF_119.png,0,0,
+O065,DefaultData/1/coordinate/female/SV_CDF_120.png,0,0,fk-off@1 | low-111/19@1
+O066,DefaultData/2/coordinate/female/SV_CDF_001.png,0,0,dup-104/4@1 | low-101/3@1
+O067,DefaultData/2/coordinate/female/SV_CDF_002.png,0,0,dup-104/3@1 | zero-122/0@1
+O068,DefaultData/2/coordinate/female/SV_CDF_003.png,0,0,
+O069,DefaultData/2/coordinate/female/SV_CDF_004.png,0,0,
+O070,DefaultData/2/coordinate/female/SV_CDF_005.png,0,0,dup-104/3@1
+O071,DefaultData/2/coordinate/female/SV_CDF_006.png,0,0,low-101/3@1
+O072,DefaultData/2/coordinate/female/SV_CDF_007.png,0,0,zero-101/0@1
+O073,DefaultData/2/coordinate/female/SV_CDF_008.png,0,0,zero-128/0@1
+O074,DefaultData/2/coordinate/female/SV_CDF_009.png,0,0,diff-101/31@1 | zero-128/0@1
+O075,DefaultData/2/coordinate/female/SV_CDF_010.png,0,0,
+O076,DefaultData/2/coordinate/female/SV_CDF_101.png,0,0,diff-105/37@1
+O077,DefaultData/2/coordinate/female/SV_CDF_102.png,0,0,
+O078,DefaultData/2/coordinate/female/SV_CDF_103.png,0,0,
+O079,DefaultData/2/coordinate/female/SV_CDF_104.png,0,0,low-101/3@1
+O080,DefaultData/2/coordinate/female/SV_CDF_105.png,0,0,
+O081,DefaultData/2/coordinate/female/SV_CDF_106.png,0,0,
+O082,DefaultData/2/coordinate/female/SV_CDF_107.png,0,0,zero-124/0@1
+O083,DefaultData/2/coordinate/female/SV_CDF_108.png,0,0,fk-off@1 | zero-128/0@1
+O084,DefaultData/2/coordinate/female/SV_CDF_109.png,0,0,
+O085,DefaultData/2/coordinate/female/SV_CDF_110.png,0,0,diff-124/26@1 | fk-off@1
+O086,DefaultData/2/coordinate/female/SV_CDF_111.png,0,0,dup-125/9@1
+O087,DefaultData/2/coordinate/female/SV_CDF_112.png,0,0,
+O088,DefaultData/2/coordinate/female/SV_CDF_113.png,0,0,diff-101/31@1 | dup-110/2@1
+O089,DefaultData/2/coordinate/female/SV_CDF_114.png,0,0,dup-104/9@1 | fk-off@1
+O090,DefaultData/2/coordinate/female/SV_CDF_115.png,0,0,diff-108/14@1 | fk-off@1
+O091,DefaultData/2/coordinate/female/SV_CDF_116.png,0,0,fk-off@1 | low-101/41@1
+O092,DefaultData/2/coordinate/female/SV_CDF_117.png,0,0,
+O093,DefaultData/2/coordinate/female/SV_CDF_118.png,0,0,dup-104/4@1 | fk-off@1
+O094,DefaultData/2/coordinate/female/SV_CDF_119.png,0,0,
+O095,DefaultData/2/coordinate/female/SV_CDF_120.png,0,0,fk-off@1 | low-111/19@1
+O096,DefaultData/3/coordinate/female/SV_CDF_001.png,0,0,dup-104/4@1 | low-101/3@1
+O097,DefaultData/3/coordinate/female/SV_CDF_002.png,0,0,dup-104/3@1 | zero-122/0@1
+O098,DefaultData/3/coordinate/female/SV_CDF_003.png,0,0,
+O099,DefaultData/3/coordinate/female/SV_CDF_004.png,0,0,
+O100,DefaultData/3/coordinate/female/SV_CDF_005.png,0,0,dup-104/3@1
+O101,DefaultData/3/coordinate/female/SV_CDF_006.png,0,0,low-101/3@1
+O102,DefaultData/3/coordinate/female/SV_CDF_007.png,0,0,zero-101/0@1
+O103,DefaultData/3/coordinate/female/SV_CDF_008.png,0,0,zero-128/0@1
+O104,DefaultData/3/coordinate/female/SV_CDF_009.png,0,0,diff-101/31@1 | zero-128/0@1
+O105,DefaultData/3/coordinate/female/SV_CDF_010.png,0,0,
+O106,DefaultData/3/coordinate/female/SV_CDF_101.png,0,0,diff-105/37@1
+O107,DefaultData/3/coordinate/female/SV_CDF_102.png,0,0,
+O108,DefaultData/3/coordinate/female/SV_CDF_103.png,0,0,
+O109,DefaultData/3/coordinate/female/SV_CDF_104.png,0,0,low-101/3@1
+O110,DefaultData/3/coordinate/female/SV_CDF_105.png,0,0,
+O111,DefaultData/3/coordinate/female/SV_CDF_106.png,0,0,
+O112,DefaultData/3/coordinate/female/SV_CDF_107.png,0,0,zero-124/0@1
+O113,DefaultData/3/coordinate/female/SV_CDF_108.png,0,0,fk-off@1 | zero-128/0@1
+O114,DefaultData/3/coordinate/female/SV_CDF_109.png,0,0,
+O115,DefaultData/3/coordinate/female/SV_CDF_110.png,0,0,diff-124/26@1 | fk-off@1
+O116,DefaultData/3/coordinate/female/SV_CDF_111.png,0,0,dup-125/9@1
+O117,DefaultData/3/coordinate/female/SV_CDF_112.png,0,0,
+O118,DefaultData/3/coordinate/female/SV_CDF_113.png,0,0,diff-101/31@1 | dup-110/2@1
+O119,DefaultData/3/coordinate/female/SV_CDF_114.png,0,0,dup-104/9@1 | fk-off@1
+O120,DefaultData/3/coordinate/female/SV_CDF_115.png,0,0,diff-108/14@1 | fk-off@1
+O121,DefaultData/3/coordinate/female/SV_CDF_116.png,0,0,fk-off@1 | low-101/41@1
+O122,DefaultData/3/coordinate/female/SV_CDF_117.png,0,0,
+O123,DefaultData/3/coordinate/female/SV_CDF_118.png,0,0,dup-104/4@1 | fk-off@1
+O124,DefaultData/3/coordinate/female/SV_CDF_119.png,0,0,
+O125,DefaultData/3/coordinate/female/SV_CDF_120.png,0,0,fk-off@1 | low-111/19@1

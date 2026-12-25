@@ -1,0 +1,112 @@
+[
+ {
+  "entries": 36,
+  "femaleBodyGap": 0,
+  "gapWindows": 0,
+  "gaps": 0,
+  "objects": 757,
+  "path": "chara/ao_face_000_00.unity3d",
+  "preloads": 1044,
+  "sameNameCandidates": 2,
+  "textures": 55
+ },
+ {
+  "entries": 54,
+  "femaleBodyGap": 0,
+  "gapWindows": 0,
+  "gaps": 0,
+  "objects": 854,
+  "path": "chara/ao_head_000_00.unity3d",
+  "preloads": 1185,
+  "sameNameCandidates": 0,
+  "textures": 64
+ },
+ {
+  "entries": 13,
+  "femaleBodyGap": 0,
+  "gapWindows": 0,
+  "gaps": 0,
+  "objects": 208,
+  "path": "chara/bo_hair_b_013_00.unity3d",
+  "preloads": 232,
+  "sameNameCandidates": 0,
+  "textures": 6
+ },
+ {
+  "entries": 14,
+  "femaleBodyGap": 1,
+  "gapWindows": 4,
+  "gaps": 4,
+  "objects": 2387,
+  "path": "chara/body/body_00.unity3d",
+  "preloads": 2540,
+  "sameNameCandidates": 0,
+  "textures": 17
+ },
+ {
+  "entries": 34,
+  "femaleBodyGap": 0,
+  "gapWindows": 0,
+  "gaps": 0,
+  "objects": 16290,
+  "path": "chara/co_top_000_02.unity3d",
+  "preloads": 16378,
+  "sameNameCandidates": 0,
+  "textures": 47
+ },
+ {
+  "entries": 5,
+  "femaleBodyGap": 0,
+  "gapWindows": 0,
+  "gaps": 0,
+  "objects": 605,
+  "path": "chara/co_top_013_00.unity3d",
+  "preloads": 623,
+  "sameNameCandidates": 0,
+  "textures": 13
+ },
+ {
+  "entries": 4,
+  "femaleBodyGap": 0,
+  "gapWindows": 0,
+  "gaps": 0,
+  "objects": 535,
+  "path": "chara/head/head_00.unity3d",
+  "preloads": 608,
+  "sameNameCandidates": 0,
+  "textures": 7
+ },
+ {
+  "entries": 4,
+  "femaleBodyGap": 0,
+  "gapWindows": 0,
+  "gaps": 0,
+  "objects": 533,
+  "path": "chara/head/head_01.unity3d",
+  "preloads": 608,
+  "sameNameCandidates": 0,
+  "textures": 8
+ },
+ {
+  "entries": 28,
+  "femaleBodyGap": 0,
+  "gapWindows": 0,
+  "gaps": 0,
+  "objects": 29,
+  "path": "chara/mt_hairgloss_000_00.unity3d",
+  "preloads": 28,
+  "sameNameCandidates": 0,
+  "textures": 28
+ },
+ {
+  "entries": 4,
+  "femaleBodyGap": 0,
+  "gapWindows": 0,
+  "gaps": 0,
+  "objects": 5,
+  "path": "chara/mt_ramp_000_00.unity3d",
+  "preloads": 4,
+  "sameNameCandidates": 0,
+  "textures": 4
+ }
+]

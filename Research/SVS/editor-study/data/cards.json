@@ -1,0 +1,8255 @@
+{
+  "summary": {
+    "chara": 40,
+    "roundtrips": 165,
+    "outfits": 245,
+    "accessorySlots": 4900,
+    "fkDisabledWithBones": 47,
+    "fkDisabled": 4900,
+    "fkVectors": 520,
+    "nonemptyCoverTables": 6,
+    "coordinate": 125,
+    "fields": 424,
+    "customDistinct": 14,
+    "outfitsDistinct": 54,
+    "distinctNonemptyCoverTables": 2,
+    "charaTails": 20,
+    "coordinateTails": 62
+  },
+  "fields": [
+    {
+      "path": "Custom[0]",
+      "group": "脸部",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "40",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "40": 40
+      },
+      "types": {
+        "map": 40
+      }
+    },
+    {
+      "path": "Custom[0].version",
+      "group": "脸部",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 40
+      },
+      "types": {
+        "str": 40
+      }
+    },
+    {
+      "path": "Custom[0].shapeValueFace",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "51, 52",
+      "distinct": null,
+      "note": "检查实际长度，保留索引 51（若存在）",
+      "lengthCounts": {
+        "51": 4,
+        "52": 36
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].shapeValueFace[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 2076,
+      "range": "0 … 0.88750398",
+      "lengths": "",
+      "distinct": 120,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2076
+      }
+    },
+    {
+      "path": "Custom[0].headId",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "单一 ID 样本不足以验证跨头型兼容",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].skinId",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].detailId",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].detailColor",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].detailColor[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.68146116 … 1",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[0].detailPower",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyebrowId",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "3 … 20",
+      "lengths": "",
+      "distinct": 8,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyebrowWidth",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.39199981 … 0.63619173",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyebrowHeight",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.24200012 … 0.8119998",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyebrowColor",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyebrowColor[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.13633734 … 1",
+      "lengths": "",
+      "distinct": 19,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[0].eyebrowColor2",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyebrowColor2[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.23772217 … 1",
+      "lengths": "",
+      "distinct": 7,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[0].noseId",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1 … 5",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].pupil",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "双侧数据应分别保留",
+      "lengthCounts": {
+        "2": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*]",
+      "group": "脸部",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "",
+      "lengths": "18",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "18": 80
+      },
+      "types": {
+        "map": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].id",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "2 … 13",
+      "lengths": "",
+      "distinct": 7,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].overId",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "1 … 15",
+      "lengths": "",
+      "distinct": 5,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].baseColor",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 80
+      },
+      "types": {
+        "array": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].baseColor[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 320,
+      "range": "0.56547618 … 1",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 320
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].subColor",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 80
+      },
+      "types": {
+        "array": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].subColor[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 320,
+      "range": "0.39285713 … 1",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 320
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].gradMaskId",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "1 … 4",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].gradBlend",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "0.34193471",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].gradOffsetY",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "0.41129032",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].gradScale",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "0.50188708",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].eyeGradColor",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 80
+      },
+      "types": {
+        "array": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].eyeGradColor[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 320,
+      "range": "0.38528714 … 1",
+      "lengths": "",
+      "distinct": 14,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 320
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].eyeGradPosition",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "0.46010891 … 0.89501894",
+      "lengths": "",
+      "distinct": 6,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].eyeGradSize",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "0.2687864 … 1",
+      "lengths": "",
+      "distinct": 6,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].eye01Color",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 80
+      },
+      "types": {
+        "array": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].eye01Color[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 320,
+      "range": "0.22869487 … 1",
+      "lengths": "",
+      "distinct": 29,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 320
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].eye02Color",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 80
+      },
+      "types": {
+        "array": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].eye02Color[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 320,
+      "range": "0 … 0.98762053",
+      "lengths": "",
+      "distinct": 10,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 320
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].eye03Color",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 80
+      },
+      "types": {
+        "array": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].eye03Color[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 320,
+      "range": "0.19767779 … 1",
+      "lengths": "",
+      "distinct": 23,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 320
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].pupil01Color",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 80
+      },
+      "types": {
+        "array": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].pupil01Color[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 320,
+      "range": "0.018536279 … 1",
+      "lengths": "",
+      "distinct": 11,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 320
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].pupil02Color",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 80
+      },
+      "types": {
+        "array": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].pupil02Color[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 320,
+      "range": "0.23290765 … 0.7391786",
+      "lengths": "",
+      "distinct": 8,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 320
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].pupil03Color",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 80
+      },
+      "types": {
+        "array": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].pupil03Color[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 320,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 6,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 320
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].highlightInfos",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 80
+      },
+      "types": {
+        "array": 80
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].highlightInfos[*]",
+      "group": "脸部",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 240,
+      "range": "",
+      "lengths": "7",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "7": 240
+      },
+      "types": {
+        "map": 240
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].highlightInfos[*].id",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 240,
+      "range": "1 … 18",
+      "lengths": "",
+      "distinct": 12,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 240
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].highlightInfos[*].x",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 240,
+      "range": "0.22313416 … 0.85836262",
+      "lengths": "",
+      "distinct": 5,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 240
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].highlightInfos[*].y",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 240,
+      "range": "0.28822538 … 0.81510115",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 240
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].highlightInfos[*].width",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 240,
+      "range": "0.15957138 … 0.82240492",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 240
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].highlightInfos[*].height",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 240,
+      "range": "0.20420691 … 0.69681555",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 240
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].highlightInfos[*].color",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 240,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 240
+      },
+      "types": {
+        "array": 240
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].highlightInfos[*].color[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 960,
+      "range": "0.4559249 … 1",
+      "lengths": "",
+      "distinct": 29,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 960
+      }
+    },
+    {
+      "path": "Custom[0].pupil[*].highlightInfos[*].rotation",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 240,
+      "range": "0.44749999 … 0.58476436",
+      "lengths": "",
+      "distinct": 5,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 240
+      }
+    },
+    {
+      "path": "Custom[0].eyelidId",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1 … 5",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyelidColor",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyelidColor[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.0020237877 … 1",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[0].eyelidPos",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyelidPos[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "0.31079739 … 0.35167423",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 80
+      }
+    },
+    {
+      "path": "Custom[0].eyelidRotation",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.58253175",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyelidSize",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.23104355",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[0].whiteId",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "2 … 4",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].whiteBaseColor",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].whiteBaseColor[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[0].whiteSubColor",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].whiteSubColor[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.70004094 … 1",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[0].eyeX",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.76761919 … 0.82761914",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyeY",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.5948438 … 0.61734378",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyeWidth",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.89846694 … 0.93389422",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyeHeight",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.92559063 … 0.93703139",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[0].pupilWidth",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.46220833",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[0].pupilHeight",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.38866353",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyelineUpId",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "2 … 24",
+      "lengths": "",
+      "distinct": 9,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyelineUpWeight",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyelineDownId",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1 … 20",
+      "lengths": "",
+      "distinct": 7,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyelineColor",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyelineColor[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.20165166 … 1",
+      "lengths": "",
+      "distinct": 7,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[0].eyelineColor2",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyelineColor2[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.2336562 … 1",
+      "lengths": "",
+      "distinct": 8,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[0].eyelineColor3",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].eyelineColor3[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.24644426 … 1",
+      "lengths": "",
+      "distinct": 15,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[0].moleInfo",
+      "group": "脸部",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "map": 40
+      }
+    },
+    {
+      "path": "Custom[0].moleInfo.layoutID",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 7",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].moleInfo.ID",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 2",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].moleInfo.color",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].moleInfo.color[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[0].moleInfo.layout",
+      "group": "脸部",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[0].moleInfo.layout[*]",
+      "group": "脸部",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.49999997 … 0.5",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[0].lipLineId",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 4",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].doubleTooth",
+      "group": "脸部",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Custom[0].foregroundEyes",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].foregroundEyebrow",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[0].pupilEditType",
+      "group": "脸部",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[1]",
+      "group": "身体",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "24",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "24": 40
+      },
+      "types": {
+        "map": 40
+      }
+    },
+    {
+      "path": "Custom[1].version",
+      "group": "身体",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 40
+      },
+      "types": {
+        "str": 40
+      }
+    },
+    {
+      "path": "Custom[1].shapeValueBody",
+      "group": "身体",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "40",
+      "distinct": null,
+      "note": "独立于面部数组",
+      "lengthCounts": {
+        "40": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[1].shapeValueBody[*]",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 1600,
+      "range": "0 … 0.80672669",
+      "lengths": "",
+      "distinct": 118,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 1600
+      }
+    },
+    {
+      "path": "Custom[1].bustSoftness",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.50775015",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[1].bustSoftness2",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.50941056",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[1].bustWeight",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.5",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[1].skinId",
+      "group": "身体",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[1].detailId",
+      "group": "身体",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 4",
+      "lengths": "",
+      "distinct": 5,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[1].detailPower",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.3619507 … 1",
+      "lengths": "",
+      "distinct": 6,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[1].skinMainColor",
+      "group": "身体",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[1].skinMainColor[*]",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.52272886 … 1",
+      "lengths": "",
+      "distinct": 13,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[1].skinDetailColors",
+      "group": "身体",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[1].skinDetailColors[*]",
+      "group": "身体",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 120,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 120
+      },
+      "types": {
+        "array": 120
+      }
+    },
+    {
+      "path": "Custom[1].skinDetailColors[*][*]",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 480,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 480
+      }
+    },
+    {
+      "path": "Custom[1].skinHighlightColor",
+      "group": "身体",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[1].skinHighlightColor[*]",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.402697 … 0.98110908",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[1].skinShadowColor",
+      "group": "身体",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[1].skinShadowColor[*]",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0 … 0.92239308",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[1].sunburnId",
+      "group": "身体",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[1].sunburnColor",
+      "group": "身体",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[1].sunburnColor[*]",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.2271508 … 1",
+      "lengths": "",
+      "distinct": 5,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[1].nipId",
+      "group": "身体",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "2 … 6",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[1].nipColor",
+      "group": "身体",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[1].nipColor[*]",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.45160776 … 1",
+      "lengths": "",
+      "distinct": 11,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[1].nipColor2",
+      "group": "身体",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[1].nipColor2[*]",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[1].nipGlossPower",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.5",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[1].areolaSize",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.51691896 … 0.79943025",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Custom[1].underhairId",
+      "group": "身体",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 12",
+      "lengths": "",
+      "distinct": 5,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Custom[1].underhairColor",
+      "group": "身体",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Custom[1].underhairColor[*]",
+      "group": "身体",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.13633734 … 1",
+      "lengths": "",
+      "distinct": 9,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Custom[1].drawAddLine",
+      "group": "身体",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Custom[1].drawBustShadow",
+      "group": "身体",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false … true",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Custom[1].isSteamLimited",
+      "group": "身体",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Parameter",
+      "group": "人物属性",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "10",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "10": 40
+      },
+      "types": {
+        "map": 40
+      }
+    },
+    {
+      "path": "Parameter.version",
+      "group": "人物属性",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 40
+      },
+      "types": {
+        "str": 40
+      }
+    },
+    {
+      "path": "Parameter.sex",
+      "group": "人物属性",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Parameter.lastname",
+      "group": "人物属性",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "2, 4, 5, 6, 7, 8",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 10,
+        "4": 3,
+        "5": 3,
+        "6": 9,
+        "7": 3,
+        "8": 12
+      },
+      "types": {
+        "str": 40
+      }
+    },
+    {
+      "path": "Parameter.firstname",
+      "group": "人物属性",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "2, 3, 4, 5, 6",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 8,
+        "3": 2,
+        "4": 15,
+        "5": 3,
+        "6": 12
+      },
+      "types": {
+        "str": 40
+      }
+    },
+    {
+      "path": "Parameter.personality",
+      "group": "人物属性",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 9",
+      "lengths": "",
+      "distinct": 10,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Parameter.bloodType",
+      "group": "人物属性",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 3",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Parameter.birthMonth",
+      "group": "人物属性",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "3 … 10",
+      "lengths": "",
+      "distinct": 7,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Parameter.birthDay",
+      "group": "人物属性",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "2 … 28",
+      "lengths": "",
+      "distinct": 9,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Parameter.voiceRate",
+      "group": "人物属性",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.5 … 0.98310411",
+      "lengths": "",
+      "distinct": 5,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Parameter.isFutanari",
+      "group": "人物属性",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status",
+      "group": "显示状态",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "48",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "48": 40
+      },
+      "types": {
+        "map": 40
+      }
+    },
+    {
+      "path": "Status.version",
+      "group": "显示状态",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 40
+      },
+      "types": {
+        "str": 40
+      }
+    },
+    {
+      "path": "Status.coordinateType",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.backCoordinateType",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 2",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.clothesState",
+      "group": "显示状态",
+      "type": "bin",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "8",
+      "distinct": null,
+      "note": "二进制，保留原类型",
+      "lengthCounts": {
+        "8": 40
+      },
+      "types": {
+        "bin": 40
+      }
+    },
+    {
+      "path": "Status.showAccessory",
+      "group": "显示状态",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "20",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "20": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Status.showAccessory[*]",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 800,
+      "range": "true",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 800
+      }
+    },
+    {
+      "path": "Status.eyebrowPtn",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 8",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.eyebrowOpenMax",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.eyesPtn",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 2",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.eyesOpenMax",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.eyesBlink",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false … true",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status.eyesYure",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status.mouthPtn",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 14",
+      "lengths": "",
+      "distinct": 5,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.mouthOpenMax",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.mouthOpenMin",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.mouthFixed",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "true",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status.mouthAdjustWidth",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "true",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status.tongueState",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.eyesLookPtn",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.eyesTargetType",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.eyesTargetAngle",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.eyesTargetRange",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.eyesTargetRate",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.5",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.neckLookPtn",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "3",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.neckTargetType",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "999",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.neckTargetAngle",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.neckTargetRange",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.neckTargetRate",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.5",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.disableMouthShapeMask",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status.disableBustShapeMask",
+      "group": "显示状态",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "维数与数据分开存储",
+      "lengthCounts": {
+        "3": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Status.disableBustShapeMask[0]",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "2",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.disableBustShapeMask[1]",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "10",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.disableBustShapeMask[2]",
+      "group": "显示状态",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "20",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "20": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Status.disableBustShapeMask[2][*]",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 800,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 800
+      }
+    },
+    {
+      "path": "Status.nipStandRate",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.skinTuyaRate",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.hohoAkaRate",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.tearsLv",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.hideEyesHighlight",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status.siruLv",
+      "group": "显示状态",
+      "type": "bin",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "5": 40
+      },
+      "types": {
+        "bin": 40
+      }
+    },
+    {
+      "path": "Status.visibleSon",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status.visibleSonAlways",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status.visibleHeadAlways",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "true",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status.visibleBodyAlways",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "true",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status.visibleSimple",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status.visibleGomu",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "Status.simpleColor",
+      "group": "显示状态",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Status.simpleColor[*]",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0.18799999 … 0.80000001",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 160
+      }
+    },
+    {
+      "path": "Status.enableShapeHand",
+      "group": "显示状态",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Status.enableShapeHand[*]",
+      "group": "显示状态",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 80
+      }
+    },
+    {
+      "path": "Status.shapeHandPtn",
+      "group": "显示状态",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "维数与数据分开存储",
+      "lengthCounts": {
+        "3": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Status.shapeHandPtn[0]",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "2",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.shapeHandPtn[1]",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "2",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Status.shapeHandPtn[2]",
+      "group": "显示状态",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Status.shapeHandPtn[2][*]",
+      "group": "显示状态",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 160,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 160
+      }
+    },
+    {
+      "path": "Status.shapeHandBlendValue",
+      "group": "显示状态",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "Status.shapeHandBlendValue[*]",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 80
+      }
+    },
+    {
+      "path": "Status.siriAkaRate",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.wetRate",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Status.sweatRate",
+      "group": "显示状态",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Graphic",
+      "group": "渲染",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "map": 40
+      }
+    },
+    {
+      "path": "Graphic.version",
+      "group": "渲染",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 40
+      },
+      "types": {
+        "str": 40
+      }
+    },
+    {
+      "path": "Graphic.RampID",
+      "group": "渲染",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "2",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "Graphic.ShadowDepth",
+      "group": "渲染",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.53897905 … 0.75253838",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "Graphic.LineWidth",
+      "group": "渲染",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0.34310693 … 0.52271646",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 40
+      }
+    },
+    {
+      "path": "About",
+      "group": "元数据",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 40
+      },
+      "types": {
+        "map": 40
+      }
+    },
+    {
+      "path": "About.version",
+      "group": "元数据",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 40
+      },
+      "types": {
+        "str": 40
+      }
+    },
+    {
+      "path": "About.language",
+      "group": "元数据",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "About.userID",
+      "group": "元数据",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "36",
+      "distinct": null,
+      "note": "避免在诊断日志中输出",
+      "lengthCounts": {
+        "36": 40
+      },
+      "types": {
+        "str": 40
+      }
+    },
+    {
+      "path": "About.dataID",
+      "group": "元数据",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "36",
+      "distinct": null,
+      "note": "避免在诊断日志中输出",
+      "lengthCounts": {
+        "36": 40
+      },
+      "types": {
+        "str": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV",
+      "group": "游戏参数",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "18",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "18": 40
+      },
+      "types": {
+        "map": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.version",
+      "group": "游戏参数",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 40
+      },
+      "types": {
+        "str": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.imageData",
+      "group": "游戏参数",
+      "type": "bin",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "72932, 73772, 79497, 85855, 88500, 89762, 89965, 90905, 96309, 106201",
+      "distinct": null,
+      "note": "内层 PNG，与外层封面分开处理",
+      "lengthCounts": {
+        "72932": 4,
+        "73772": 4,
+        "79497": 4,
+        "85855": 4,
+        "88500": 4,
+        "89762": 4,
+        "89965": 4,
+        "90905": 4,
+        "96309": 4,
+        "106201": 4
+      },
+      "types": {
+        "bin": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.job",
+      "group": "游戏参数",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 3",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.sexualTarget",
+      "group": "游戏参数",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1 … 3",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.lvChastity",
+      "group": "游戏参数",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1 … 4",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.lvSociability",
+      "group": "游戏参数",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1 … 4",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.lvTalk",
+      "group": "游戏参数",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 4",
+      "lengths": "",
+      "distinct": 5,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.lvStudy",
+      "group": "游戏参数",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1 … 3",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.lvLiving",
+      "group": "游戏参数",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "1 … 3",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.lvPhysical",
+      "group": "游戏参数",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 4",
+      "lengths": "",
+      "distinct": 5,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.lvDefeat",
+      "group": "游戏参数",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "0 … 2",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.belongings",
+      "group": "游戏参数",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.belongings[*]",
+      "group": "游戏参数",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "0 … 29",
+      "lengths": "",
+      "distinct": 20,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 80
+      }
+    },
+    {
+      "path": "GameParameter_SV.isVirgin",
+      "group": "游戏参数",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "true",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.isAnalVirgin",
+      "group": "游戏参数",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.isMaleVirgin",
+      "group": "游戏参数",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.isMaleAnalVirgin",
+      "group": "游戏参数",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.individuality",
+      "group": "游戏参数",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "1",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "1": 40
+      },
+      "types": {
+        "map": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.individuality.answer",
+      "group": "游戏参数",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.individuality.answer[*]",
+      "group": "游戏参数",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "0 … 35",
+      "lengths": "",
+      "distinct": 18,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 80
+      }
+    },
+    {
+      "path": "GameParameter_SV.preferenceH",
+      "group": "游戏参数",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "1",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "1": 40
+      },
+      "types": {
+        "map": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.preferenceH.answer",
+      "group": "游戏参数",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 40
+      },
+      "types": {
+        "array": 40
+      }
+    },
+    {
+      "path": "GameParameter_SV.preferenceH.answer[*]",
+      "group": "游戏参数",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 80,
+      "range": "0 … 9",
+      "lengths": "",
+      "distinct": 10,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 80
+      }
+    },
+    {
+      "path": "GameInfo_SV",
+      "group": "游戏信息",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "1",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "1": 40
+      },
+      "types": {
+        "map": 40
+      }
+    },
+    {
+      "path": "GameInfo_SV.version",
+      "group": "游戏信息",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 0,
+      "count": 40,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 40
+      },
+      "types": {
+        "str": 40
+      }
+    },
+    {
+      "path": "Coordinate[*][0]",
+      "group": "服装",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "9",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "9": 245
+      },
+      "types": {
+        "map": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][0].version",
+      "group": "服装",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 245
+      },
+      "types": {
+        "str": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "8",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "8": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*]",
+      "group": "服装",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1960,
+      "range": "",
+      "lengths": "7",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "7": 1960
+      },
+      "types": {
+        "map": 1960
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].id",
+      "group": "服装",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1960,
+      "range": "0 … 66",
+      "lengths": "",
+      "distinct": 62,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 1960
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1960,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 1960
+      },
+      "types": {
+        "array": 1960
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo[*]",
+      "group": "服装",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 7840,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 7840
+      },
+      "types": {
+        "map": 7840
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo[*].baseColor",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 7840,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 7840
+      },
+      "types": {
+        "array": 7840
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo[*].baseColor[*]",
+      "group": "服装",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 31360,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 642,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 31360
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo[*].patternInfo",
+      "group": "服装",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 7840,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "5": 7840
+      },
+      "types": {
+        "map": 7840
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo[*].patternInfo.pattern",
+      "group": "服装",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 7840,
+      "range": "0 … 59",
+      "lengths": "",
+      "distinct": 21,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 7840
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo[*].patternInfo.tiling",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 7840,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 7840
+      },
+      "types": {
+        "array": 7840
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo[*].patternInfo.tiling[*]",
+      "group": "服装",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 15680,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 47,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 15680
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo[*].patternInfo.patternColor",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 7840,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 7840
+      },
+      "types": {
+        "array": 7840
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo[*].patternInfo.patternColor[*]",
+      "group": "服装",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 31360,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 122,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 31360
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo[*].patternInfo.offset",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 7840,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 7840
+      },
+      "types": {
+        "array": 7840
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo[*].patternInfo.offset[*]",
+      "group": "服装",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 15680,
+      "range": "0.10275909 … 0.70179385",
+      "lengths": "",
+      "distinct": 29,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 15680
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].colorInfo[*].patternInfo.rotate",
+      "group": "服装",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 7840,
+      "range": "0.44999999 … 0.76918393",
+      "lengths": "",
+      "distinct": 14,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 7840
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].emblemeId",
+      "group": "服装",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1960,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 1960
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].emblemeId2",
+      "group": "服装",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1960,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 1960
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].hideOpt",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1960,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 1960
+      },
+      "types": {
+        "array": 1960
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].hideOpt[*]",
+      "group": "服装",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 3920,
+      "range": "false … true",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 3920
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].sleevesType",
+      "group": "服装",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1960,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 1960
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].paintInfos",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1960,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 1960
+      },
+      "types": {
+        "array": 1960
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].paintInfos[*]",
+      "group": "服装",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 5880,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 5880
+      },
+      "types": {
+        "map": 5880
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].paintInfos[*].ID",
+      "group": "服装",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 5880,
+      "range": "0 … 61",
+      "lengths": "",
+      "distinct": 8,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 5880
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].paintInfos[*].color",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 5880,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 5880
+      },
+      "types": {
+        "array": 5880
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].paintInfos[*].color[*]",
+      "group": "服装",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 23520,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 29,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 23520
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].paintInfos[*].layout",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 5880,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 5880
+      },
+      "types": {
+        "array": 5880
+      }
+    },
+    {
+      "path": "Coordinate[*][0].parts[*].paintInfos[*].layout[*]",
+      "group": "服装",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 23520,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 58,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 23520
+      }
+    },
+    {
+      "path": "Coordinate[*][0].subPartsId",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][0].subPartsId[*]",
+      "group": "服装",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][0].hideBraOpt",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][0].hideBraOpt[*]",
+      "group": "服装",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 490,
+      "range": "false … true",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 490
+      }
+    },
+    {
+      "path": "Coordinate[*][0].hideShortsOpt",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][0].hideShortsOpt[*]",
+      "group": "服装",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 490,
+      "range": "false … true",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 490
+      }
+    },
+    {
+      "path": "Coordinate[*][0].dentPower",
+      "group": "服装",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "0 … 0.93826646",
+      "lengths": "",
+      "distinct": 6,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][0].shirtType",
+      "group": "服装",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][0].isSteamLimited",
+      "group": "服装",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][0].coverInfos",
+      "group": "服装",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "8",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "8": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][0].coverInfos[*]",
+      "group": "服装",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1960,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 1960
+      },
+      "types": {
+        "map": 1960
+      }
+    },
+    {
+      "path": "Coordinate[*][0].coverInfos[*].use",
+      "group": "服装",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1960,
+      "range": "false … true",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 1960
+      }
+    },
+    {
+      "path": "Coordinate[*][0].coverInfos[*].infoTable",
+      "group": "服装",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1960,
+      "range": "",
+      "lengths": "0, 2, 16",
+      "distinct": null,
+      "note": "整型键，不能假设总为空",
+      "lengthCounts": {
+        "0": 1954,
+        "2": 2,
+        "16": 4
+      },
+      "types": {
+        "map": 1960
+      }
+    },
+    {
+      "path": "Coordinate[*][1]",
+      "group": "饰品",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 245
+      },
+      "types": {
+        "map": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][1].version",
+      "group": "饰品",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 245
+      },
+      "types": {
+        "str": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts",
+      "group": "饰品",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "20",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "20": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*]",
+      "group": "饰品",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "",
+      "lengths": "9",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "9": 4900
+      },
+      "types": {
+        "map": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].type",
+      "group": "饰品",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "120 … 129",
+      "lengths": "",
+      "distinct": 10,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].id",
+      "group": "饰品",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "0 … 70",
+      "lengths": "",
+      "distinct": 57,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].parentKeyType",
+      "group": "饰品",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "0 … 49",
+      "lengths": "",
+      "distinct": 29,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].addMove",
+      "group": "饰品",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "维数与向量数据分开存储",
+      "lengthCounts": {
+        "3": 4900
+      },
+      "types": {
+        "array": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].addMove[0]",
+      "group": "饰品",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "2",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].addMove[1]",
+      "group": "饰品",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "3",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].addMove[2]",
+      "group": "饰品",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "",
+      "lengths": "6",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "6": 4900
+      },
+      "types": {
+        "array": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].addMove[2][*]",
+      "group": "饰品",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 29400,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 29400
+      },
+      "types": {
+        "array": 29400
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].addMove[2][*][*]",
+      "group": "饰品",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 88200,
+      "range": "-70 … 358",
+      "lengths": "",
+      "distinct": 115,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 88200
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].color",
+      "group": "饰品",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 4900
+      },
+      "types": {
+        "array": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].color[*]",
+      "group": "饰品",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 19600,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 19600
+      },
+      "types": {
+        "array": 19600
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].color[*][*]",
+      "group": "饰品",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 78400,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 356,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 78400
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].colorInfo",
+      "group": "饰品",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 4900
+      },
+      "types": {
+        "array": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].colorInfo[*]",
+      "group": "饰品",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 14700,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "5": 14700
+      },
+      "types": {
+        "map": 14700
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].colorInfo[*].pattern",
+      "group": "饰品",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 14700,
+      "range": "0 … 59",
+      "lengths": "",
+      "distinct": 13,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 14700
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].colorInfo[*].tiling",
+      "group": "饰品",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 14700,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 14700
+      },
+      "types": {
+        "array": 14700
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].colorInfo[*].tiling[*]",
+      "group": "饰品",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 29400,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 25,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 29400
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].colorInfo[*].patternColor",
+      "group": "饰品",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 14700,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 14700
+      },
+      "types": {
+        "array": 14700
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].colorInfo[*].patternColor[*]",
+      "group": "饰品",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 58800,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 50,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 58800
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].colorInfo[*].offset",
+      "group": "饰品",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 14700,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 14700
+      },
+      "types": {
+        "array": 14700
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].colorInfo[*].offset[*]",
+      "group": "饰品",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 29400,
+      "range": "0.1 … 0.75",
+      "lengths": "",
+      "distinct": 12,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 29400
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].colorInfo[*].rotate",
+      "group": "饰品",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 14700,
+      "range": "0.5 … 0.88188601",
+      "lengths": "",
+      "distinct": 9,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 14700
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].hideCategory",
+      "group": "饰品",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].noShake",
+      "group": "饰品",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "false … true",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].fkInfo",
+      "group": "饰品",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 4900
+      },
+      "types": {
+        "map": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].fkInfo.use",
+      "group": "饰品",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].fkInfo.bones",
+      "group": "饰品",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4900,
+      "range": "",
+      "lengths": "0, 4, 8, 9, 10, 12, 13, 14, 20",
+      "distinct": null,
+      "note": "即使 use 为 false 也可能保留数据",
+      "lengthCounts": {
+        "0": 4853,
+        "4": 5,
+        "8": 5,
+        "9": 5,
+        "10": 8,
+        "12": 13,
+        "13": 5,
+        "14": 1,
+        "20": 5
+      },
+      "types": {
+        "array": 4900
+      }
+    },
+    {
+      "path": "Coordinate[*][2]",
+      "group": "面妆",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "13",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "13": 245
+      },
+      "types": {
+        "map": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].version",
+      "group": "面妆",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 245
+      },
+      "types": {
+        "str": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].eyeshadowId",
+      "group": "面妆",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "0 … 8",
+      "lengths": "",
+      "distinct": 9,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].eyeshadowColor",
+      "group": "面妆",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].eyeshadowColor[*]",
+      "group": "面妆",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 42,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][2].cheekId",
+      "group": "面妆",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "1 … 3",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].cheekColor",
+      "group": "面妆",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].cheekColor[*]",
+      "group": "面妆",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 17,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][2].cheekHighlightColor",
+      "group": "面妆",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].cheekHighlightColor[*]",
+      "group": "面妆",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][2].cheekPos",
+      "group": "面妆",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "2",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "2": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].cheekPos[*]",
+      "group": "面妆",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 490,
+      "range": "0.721313 … 1",
+      "lengths": "",
+      "distinct": 6,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 490
+      }
+    },
+    {
+      "path": "Coordinate[*][2].cheekRotation",
+      "group": "面妆",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "0.5",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].cheekSize",
+      "group": "面妆",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "0.57772487 … 1",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].lipId",
+      "group": "面妆",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "0 … 6",
+      "lengths": "",
+      "distinct": 7,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].lipColor",
+      "group": "面妆",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].lipColor[*]",
+      "group": "面妆",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 22,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][2].lipHighlightColor",
+      "group": "面妆",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].lipHighlightColor[*]",
+      "group": "面妆",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "0.79488939 … 1",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][2].paintInfos",
+      "group": "面妆",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][2].paintInfos[*]",
+      "group": "面妆",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "map": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][2].paintInfos[*].layoutID",
+      "group": "面妆",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "0 … 2",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][2].paintInfos[*].ID",
+      "group": "面妆",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "0 … 67",
+      "lengths": "",
+      "distinct": 3,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][2].paintInfos[*].color",
+      "group": "面妆",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "array": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][2].paintInfos[*].color[*]",
+      "group": "面妆",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 16,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][2].paintInfos[*].layout",
+      "group": "面妆",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "array": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][2].paintInfos[*].layout[*]",
+      "group": "面妆",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "0.13333313 … 0.82443148",
+      "lengths": "",
+      "distinct": 14,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][3]",
+      "group": "头发",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "5": 245
+      },
+      "types": {
+        "map": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][3].version",
+      "group": "头发",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 245
+      },
+      "types": {
+        "str": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*]",
+      "group": "头发",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "18",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "18": 980
+      },
+      "types": {
+        "map": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].id",
+      "group": "头发",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "0 … 45",
+      "lengths": "",
+      "distinct": 33,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].baseColor",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 980
+      },
+      "types": {
+        "array": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].baseColor[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 3920,
+      "range": "0.13633734 … 1",
+      "lengths": "",
+      "distinct": 79,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 3920
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].startColor",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 980
+      },
+      "types": {
+        "array": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].startColor[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 3920,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 71,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 3920
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].endColor",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 980
+      },
+      "types": {
+        "array": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].endColor[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 3920,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 68,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 3920
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].pos",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 980
+      },
+      "types": {
+        "array": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].pos[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].rot",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 980
+      },
+      "types": {
+        "array": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].rot[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].scl",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 980
+      },
+      "types": {
+        "array": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].scl[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "1",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].acsColor",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 980
+      },
+      "types": {
+        "array": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].acsColor[*]",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 3920,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 3920
+      },
+      "types": {
+        "array": 3920
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].acsColor[*][*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 15680,
+      "range": "0.15631606 … 1",
+      "lengths": "",
+      "distinct": 12,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 15680
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].outlineColor",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 980
+      },
+      "types": {
+        "array": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].outlineColor[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 3920,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 47,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 3920
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].glossColor",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 980
+      },
+      "types": {
+        "array": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].glossColor[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 3920,
+      "range": "0.24254853 … 1",
+      "lengths": "",
+      "distinct": 54,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 3920
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].bundleId",
+      "group": "头发",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "0 … 45",
+      "lengths": "",
+      "distinct": 33,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].dictBundle",
+      "group": "头发",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "0, 1, 2, 3, 4, 5, 6, 7",
+      "distinct": null,
+      "note": "整型键，保留稀疏映射",
+      "lengthCounts": {
+        "0": 398,
+        "1": 175,
+        "2": 128,
+        "3": 74,
+        "4": 66,
+        "5": 110,
+        "6": 13,
+        "7": 16
+      },
+      "types": {
+        "map": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].dictBundle{*}",
+      "group": "头发",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1657,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 1657
+      },
+      "types": {
+        "map": 1657
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].dictBundle{*}.moveRate",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1657,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 1657
+      },
+      "types": {
+        "array": 1657
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].dictBundle{*}.moveRate[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4971,
+      "range": "-0 … 1",
+      "lengths": "",
+      "distinct": 45,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 4971
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].dictBundle{*}.rotRate",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1657,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 1657
+      },
+      "types": {
+        "array": 1657
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].dictBundle{*}.rotRate[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 4971,
+      "range": "0 … 0.79999995",
+      "lengths": "",
+      "distinct": 21,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 4971
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].dictBundle{*}.noShake",
+      "group": "头发",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 1657,
+      "range": "false",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 1657
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].useMesh",
+      "group": "头发",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "false … true",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].meshColor",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 980
+      },
+      "types": {
+        "array": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].meshColor[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 3920,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 73,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 3920
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].useInner",
+      "group": "头发",
+      "type": "bool",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "false … true",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "bool": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].innerColor",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 980
+      },
+      "types": {
+        "array": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].innerColor[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 3920,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 72,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 3920
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].shadowColor",
+      "group": "头发",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 980
+      },
+      "types": {
+        "array": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].shadowColor[*]",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 3920,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 54,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 3920
+      }
+    },
+    {
+      "path": "Coordinate[*][3].parts[*].dictOption",
+      "group": "头发",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 980,
+      "range": "",
+      "lengths": "0",
+      "distinct": null,
+      "note": "未观察到非空样本",
+      "lengthCounts": {
+        "0": 980
+      },
+      "types": {
+        "map": 980
+      }
+    },
+    {
+      "path": "Coordinate[*][3].kind",
+      "group": "头发",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "0 … 5",
+      "lengths": "",
+      "distinct": 6,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][3].glossId",
+      "group": "头发",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "1 … 25",
+      "lengths": "",
+      "distinct": 8,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][3].glossSize",
+      "group": "头发",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "0.43676803 … 0.91389465",
+      "lengths": "",
+      "distinct": 6,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4]",
+      "group": "指甲与身体彩绘",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 245
+      },
+      "types": {
+        "map": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].version",
+      "group": "指甲与身体彩绘",
+      "type": "str",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "5",
+      "distinct": null,
+      "note": "保留分段版本",
+      "lengthCounts": {
+        "5": 245
+      },
+      "types": {
+        "str": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo",
+      "group": "指甲与身体彩绘",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 245
+      },
+      "types": {
+        "map": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.ID",
+      "group": "指甲与身体彩绘",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "0 … 3",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.colors",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.colors[*]",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "array": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.colors[*][*]",
+      "group": "指甲与身体彩绘",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 28,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.glossPower",
+      "group": "指甲与身体彩绘",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "0.48333937 … 0.5",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.paintInfos",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.paintInfos[*]",
+      "group": "指甲与身体彩绘",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "map": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.paintInfos[*].layoutID",
+      "group": "指甲与身体彩绘",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.paintInfos[*].ID",
+      "group": "指甲与身体彩绘",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "-1 … 0",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.paintInfos[*].color",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "array": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.paintInfos[*].color[*]",
+      "group": "指甲与身体彩绘",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.paintInfos[*].layout",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "array": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailInfo.paintInfos[*].layout[*]",
+      "group": "指甲与身体彩绘",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "0.5 … 0.69999999",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo",
+      "group": "指甲与身体彩绘",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 245
+      },
+      "types": {
+        "map": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.ID",
+      "group": "指甲与身体彩绘",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.colors",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.colors[*]",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "array": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.colors[*][*]",
+      "group": "指甲与身体彩绘",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "0.080763489 … 1",
+      "lengths": "",
+      "distinct": 21,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.glossPower",
+      "group": "指甲与身体彩绘",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "0.48333937 … 0.5",
+      "lengths": "",
+      "distinct": 2,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.paintInfos",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.paintInfos[*]",
+      "group": "指甲与身体彩绘",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "map": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.paintInfos[*].layoutID",
+      "group": "指甲与身体彩绘",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.paintInfos[*].ID",
+      "group": "指甲与身体彩绘",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.paintInfos[*].color",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "array": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.paintInfos[*].color[*]",
+      "group": "指甲与身体彩绘",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "0",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.paintInfos[*].layout",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "array": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].nailLegInfo.paintInfos[*].layout[*]",
+      "group": "指甲与身体彩绘",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "0.5",
+      "lengths": "",
+      "distinct": 1,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][4].paintInfos",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 245,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 245
+      },
+      "types": {
+        "array": 245
+      }
+    },
+    {
+      "path": "Coordinate[*][4].paintInfos[*]",
+      "group": "指甲与身体彩绘",
+      "type": "map",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "map": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].paintInfos[*].layoutID",
+      "group": "指甲与身体彩绘",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "0 … 6",
+      "lengths": "",
+      "distinct": 4,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].paintInfos[*].ID",
+      "group": "指甲与身体彩绘",
+      "type": "int",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "0 … 74",
+      "lengths": "",
+      "distinct": 7,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "int": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].paintInfos[*].color",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "array": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].paintInfos[*].color[*]",
+      "group": "指甲与身体彩绘",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 16,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][4].paintInfos[*].layout",
+      "group": "指甲与身体彩绘",
+      "type": "array",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 735,
+      "range": "",
+      "lengths": "4",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "4": 735
+      },
+      "types": {
+        "array": 735
+      }
+    },
+    {
+      "path": "Coordinate[*][4].paintInfos[*].layout[*]",
+      "group": "指甲与身体彩绘",
+      "type": "float",
+      "chara": 40,
+      "coordinate": 125,
+      "count": 2940,
+      "range": "0 … 1",
+      "lengths": "",
+      "distinct": 26,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 2940
+      }
+    },
+    {
+      "path": "Coordinate[*][0].coverInfos[*].infoTable{*}",
+      "group": "服装",
+      "type": "float",
+      "chara": 4,
+      "coordinate": 2,
+      "count": 68,
+      "range": "0 … 0.80672669",
+      "lengths": "",
+      "distinct": 17,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 68
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].fkInfo.bones[*]",
+      "group": "饰品",
+      "type": "array",
+      "chara": 0,
+      "coordinate": 32,
+      "count": 520,
+      "range": "",
+      "lengths": "3",
+      "distinct": null,
+      "note": "",
+      "lengthCounts": {
+        "3": 520
+      },
+      "types": {
+        "array": 520
+      }
+    },
+    {
+      "path": "Coordinate[*][1].parts[*].fkInfo.bones[*][*]",
+      "group": "饰品",
+      "type": "float",
+      "chara": 0,
+      "coordinate": 32,
+      "count": 1560,
+      "range": "-8.5377366e-07 … 355.21036",
+      "lengths": "",
+      "distinct": 80,
+      "note": "",
+      "lengthCounts": {},
+      "types": {
+        "float": 1560
+      }
+    }
+  ],
+  "coverTables": [
+    {
+      "kind": "chara",
+      "outfit": 2,
+      "slot": 2,
+      "use": true,
+      "keys": [
+        -3,
+        -2,
+        -1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        26,
+        27
+      ],
+      "differingBodyIndices": [
+        5,
+        7,
+        8,
+        9
+      ],
+      "negativeMatchesToThreeScalars": [],
+      "count": 4
+    },
+    {
+      "kind": "coordinate",
+      "outfit": 0,
+      "slot": 1,
+      "use": true,
+      "keys": [
+        26,
+        27
+      ],
+      "differingBodyIndices": null,
+      "negativeMatchesToThreeScalars": null,
+      "count": 2
+    }
+  ],
+  "shapes": [
+    {
+      "domain": "face",
+      "index": 0,
+      "path": "Custom[0].shapeValueFace[0]",
+      "count": 40,
+      "min": 0.33309540152549744,
+      "max": 0.5,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 1,
+      "path": "Custom[0].shapeValueFace[1]",
+      "count": 40,
+      "min": 0.06597450375556946,
+      "max": 0.5017877817153931,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 2,
+      "path": "Custom[0].shapeValueFace[2]",
+      "count": 40,
+      "min": 0.35391566157341003,
+      "max": 0.5062277317047119,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 3,
+      "path": "Custom[0].shapeValueFace[3]",
+      "count": 40,
+      "min": 0.26484745740890503,
+      "max": 0.6585169434547424,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 4,
+      "path": "Custom[0].shapeValueFace[4]",
+      "count": 40,
+      "min": 0.27222201228141785,
+      "max": 0.505832850933075,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 5,
+      "path": "Custom[0].shapeValueFace[5]",
+      "count": 40,
+      "min": 0.29126495122909546,
+      "max": 0.5360000729560852,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 6,
+      "path": "Custom[0].shapeValueFace[6]",
+      "count": 40,
+      "min": 0.0,
+      "max": 0.0,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 7,
+      "path": "Custom[0].shapeValueFace[7]",
+      "count": 40,
+      "min": 0.5036329030990601,
+      "max": 0.5036329030990601,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 8,
+      "path": "Custom[0].shapeValueFace[8]",
+      "count": 40,
+      "min": 0.2520764172077179,
+      "max": 0.5727545022964478,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 9,
+      "path": "Custom[0].shapeValueFace[9]",
+      "count": 40,
+      "min": 0.3520364463329315,
+      "max": 0.5098603963851929,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 10,
+      "path": "Custom[0].shapeValueFace[10]",
+      "count": 40,
+      "min": 0.5,
+      "max": 0.5,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 11,
+      "path": "Custom[0].shapeValueFace[11]",
+      "count": 40,
+      "min": 0.3979998826980591,
+      "max": 0.5411352515220642,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 12,
+      "path": "Custom[0].shapeValueFace[12]",
+      "count": 40,
+      "min": 0.5,
+      "max": 0.5,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 13,
+      "path": "Custom[0].shapeValueFace[13]",
+      "count": 40,
+      "min": 0.3910464346408844,
+      "max": 0.5,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 14,
+      "path": "Custom[0].shapeValueFace[14]",
+      "count": 40,
+      "min": 0.4491559565067291,
+      "max": 0.5036329030990601,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 15,
+      "path": "Custom[0].shapeValueFace[15]",
+      "count": 40,
+      "min": 0.45353859663009644,
+      "max": 0.5080152153968811,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 16,
+      "path": "Custom[0].shapeValueFace[16]",
+      "count": 40,
+      "min": 0.3652368187904358,
+      "max": 0.6000000238418579,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 17,
+      "path": "Custom[0].shapeValueFace[17]",
+      "count": 40,
+      "min": 0.302522212266922,
+      "max": 0.5000002384185791,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 18,
+      "path": "Custom[0].shapeValueFace[18]",
+      "count": 40,
+      "min": 0.5,
+      "max": 0.6566205024719238,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 19,
+      "path": "Custom[0].shapeValueFace[19]",
+      "count": 40,
+      "min": 0.23191231489181519,
+      "max": 0.7526693940162659,
+      "distinct": 6,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 20,
+      "path": "Custom[0].shapeValueFace[20]",
+      "count": 40,
+      "min": 0.5049794316291809,
+      "max": 0.6009795069694519,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 21,
+      "path": "Custom[0].shapeValueFace[21]",
+      "count": 40,
+      "min": 0.482847660779953,
+      "max": 0.655576229095459,
+      "distinct": 5,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 22,
+      "path": "Custom[0].shapeValueFace[22]",
+      "count": 40,
+      "min": 0.44527000188827515,
+      "max": 0.5024910569190979,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 23,
+      "path": "Custom[0].shapeValueFace[23]",
+      "count": 40,
+      "min": 0.4059521555900574,
+      "max": 0.5,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 24,
+      "path": "Custom[0].shapeValueFace[24]",
+      "count": 40,
+      "min": 0.0,
+      "max": 0.35515716671943665,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 25,
+      "path": "Custom[0].shapeValueFace[25]",
+      "count": 40,
+      "min": 0.0,
+      "max": 0.0,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 26,
+      "path": "Custom[0].shapeValueFace[26]",
+      "count": 40,
+      "min": 0.20611225068569183,
+      "max": 0.607528567314148,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 27,
+      "path": "Custom[0].shapeValueFace[27]",
+      "count": 40,
+      "min": 0.0,
+      "max": 0.0058569335378706455,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 28,
+      "path": "Custom[0].shapeValueFace[28]",
+      "count": 40,
+      "min": 0.0,
+      "max": 0.21793732047080994,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 29,
+      "path": "Custom[0].shapeValueFace[29]",
+      "count": 40,
+      "min": 0.0,
+      "max": 0.5004482865333557,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 30,
+      "path": "Custom[0].shapeValueFace[30]",
+      "count": 40,
+      "min": 0.5057152509689331,
+      "max": 0.6404144167900085,
+      "distinct": 6,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 31,
+      "path": "Custom[0].shapeValueFace[31]",
+      "count": 40,
+      "min": 0.4294402003288269,
+      "max": 0.5158809423446655,
+      "distinct": 7,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 32,
+      "path": "Custom[0].shapeValueFace[32]",
+      "count": 40,
+      "min": 0.48943987488746643,
+      "max": 0.5044398903846741,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 33,
+      "path": "Custom[0].shapeValueFace[33]",
+      "count": 40,
+      "min": 0.16270488500595093,
+      "max": 0.504705011844635,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 34,
+      "path": "Custom[0].shapeValueFace[34]",
+      "count": 40,
+      "min": 0.3338116407394409,
+      "max": 0.6556687951087952,
+      "distinct": 8,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 35,
+      "path": "Custom[0].shapeValueFace[35]",
+      "count": 40,
+      "min": 0.39400237798690796,
+      "max": 0.5073614716529846,
+      "distinct": 6,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 36,
+      "path": "Custom[0].shapeValueFace[36]",
+      "count": 40,
+      "min": 0.5,
+      "max": 0.5,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 37,
+      "path": "Custom[0].shapeValueFace[37]",
+      "count": 40,
+      "min": 0.34399962425231934,
+      "max": 0.5,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 38,
+      "path": "Custom[0].shapeValueFace[38]",
+      "count": 40,
+      "min": 0.5,
+      "max": 0.5,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 39,
+      "path": "Custom[0].shapeValueFace[39]",
+      "count": 40,
+      "min": 0.5,
+      "max": 0.744000256061554,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 40,
+      "path": "Custom[0].shapeValueFace[40]",
+      "count": 40,
+      "min": 0.5,
+      "max": 0.887503981590271,
+      "distinct": 5,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 41,
+      "path": "Custom[0].shapeValueFace[41]",
+      "count": 40,
+      "min": 0.41828492283821106,
+      "max": 0.7090359330177307,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 42,
+      "path": "Custom[0].shapeValueFace[42]",
+      "count": 40,
+      "min": 0.5,
+      "max": 0.6021438837051392,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 43,
+      "path": "Custom[0].shapeValueFace[43]",
+      "count": 40,
+      "min": 0.4036894738674164,
+      "max": 0.5865503549575806,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 44,
+      "path": "Custom[0].shapeValueFace[44]",
+      "count": 40,
+      "min": 0.5,
+      "max": 0.7507027983665466,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 45,
+      "path": "Custom[0].shapeValueFace[45]",
+      "count": 40,
+      "min": 0.504440188407898,
+      "max": 0.7088655233383179,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 46,
+      "path": "Custom[0].shapeValueFace[46]",
+      "count": 40,
+      "min": 0.0,
+      "max": 0.0,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 47,
+      "path": "Custom[0].shapeValueFace[47]",
+      "count": 40,
+      "min": 0.5,
+      "max": 0.5,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 48,
+      "path": "Custom[0].shapeValueFace[48]",
+      "count": 40,
+      "min": 0.5,
+      "max": 0.5,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 49,
+      "path": "Custom[0].shapeValueFace[49]",
+      "count": 40,
+      "min": 0.0,
+      "max": 0.0,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 50,
+      "path": "Custom[0].shapeValueFace[50]",
+      "count": 40,
+      "min": 0.0,
+      "max": 0.0,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "face",
+      "index": 51,
+      "path": "Custom[0].shapeValueFace[51]",
+      "count": 36,
+      "min": 0.0,
+      "max": 0.0,
+      "distinct": 1,
+      "standard": false
+    },
+    {
+      "domain": "body",
+      "index": 0,
+      "path": "Custom[1].shapeValueBody[0]",
+      "count": 40,
+      "min": 0.2944747805595398,
+      "max": 0.6049328446388245,
+      "distinct": 6,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 1,
+      "path": "Custom[1].shapeValueBody[1]",
+      "count": 40,
+      "min": 0.259687602519989,
+      "max": 0.45666664838790894,
+      "distinct": 5,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 2,
+      "path": "Custom[1].shapeValueBody[2]",
+      "count": 40,
+      "min": 0.27000001072883606,
+      "max": 0.558910071849823,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 3,
+      "path": "Custom[1].shapeValueBody[3]",
+      "count": 40,
+      "min": 0.21832671761512756,
+      "max": 0.7089047431945801,
+      "distinct": 9,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 4,
+      "path": "Custom[1].shapeValueBody[4]",
+      "count": 40,
+      "min": 0.4307705760002136,
+      "max": 0.6391317844390869,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 5,
+      "path": "Custom[1].shapeValueBody[5]",
+      "count": 40,
+      "min": 0.35752224922180176,
+      "max": 0.621606707572937,
+      "distinct": 6,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 6,
+      "path": "Custom[1].shapeValueBody[6]",
+      "count": 40,
+      "min": 0.1876855492591858,
+      "max": 0.5024838447570801,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 7,
+      "path": "Custom[1].shapeValueBody[7]",
+      "count": 40,
+      "min": 0.5087112784385681,
+      "max": 0.7589355707168579,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 8,
+      "path": "Custom[1].shapeValueBody[8]",
+      "count": 40,
+      "min": 0.5073413252830505,
+      "max": 0.5095562934875488,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 9,
+      "path": "Custom[1].shapeValueBody[9]",
+      "count": 40,
+      "min": 0.45693638920783997,
+      "max": 0.5,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 10,
+      "path": "Custom[1].shapeValueBody[10]",
+      "count": 40,
+      "min": 0.5,
+      "max": 0.5,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 11,
+      "path": "Custom[1].shapeValueBody[11]",
+      "count": 40,
+      "min": 0.0,
+      "max": 0.22600890696048737,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 12,
+      "path": "Custom[1].shapeValueBody[12]",
+      "count": 40,
+      "min": 0.5018182396888733,
+      "max": 0.5018182396888733,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 13,
+      "path": "Custom[1].shapeValueBody[13]",
+      "count": 40,
+      "min": 0.0,
+      "max": 0.0,
+      "distinct": 1,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 14,
+      "path": "Custom[1].shapeValueBody[14]",
+      "count": 40,
+      "min": 0.4501969516277313,
+      "max": 0.5606754422187805,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 15,
+      "path": "Custom[1].shapeValueBody[15]",
+      "count": 40,
+      "min": 0.39200010895729065,
+      "max": 0.5565024018287659,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 16,
+      "path": "Custom[1].shapeValueBody[16]",
+      "count": 40,
+      "min": 0.4501909911632538,
+      "max": 0.560669481754303,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 17,
+      "path": "Custom[1].shapeValueBody[17]",
+      "count": 40,
+      "min": 0.39200010895729065,
+      "max": 0.5565024018287659,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 18,
+      "path": "Custom[1].shapeValueBody[18]",
+      "count": 40,
+      "min": 0.4460000693798065,
+      "max": 0.5660000443458557,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 19,
+      "path": "Custom[1].shapeValueBody[19]",
+      "count": 40,
+      "min": 0.39200010895729065,
+      "max": 0.5565024018287659,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 20,
+      "path": "Custom[1].shapeValueBody[20]",
+      "count": 40,
+      "min": 0.39800018072128296,
+      "max": 0.5,
+      "distinct": 2,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 21,
+      "path": "Custom[1].shapeValueBody[21]",
+      "count": 40,
+      "min": 0.39200010895729065,
+      "max": 0.5659997463226318,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 22,
+      "path": "Custom[1].shapeValueBody[22]",
+      "count": 40,
+      "min": 0.28410664200782776,
+      "max": 0.5645305514335632,
+      "distinct": 4,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 23,
+      "path": "Custom[1].shapeValueBody[23]",
+      "count": 40,
+      "min": 0.29750001430511475,
+      "max": 0.5,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 24,
+      "path": "Custom[1].shapeValueBody[24]",
+      "count": 40,
+      "min": 0.24150241911411285,
+      "max": 0.5565024018287659,
+      "distinct": 5,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 25,
+      "path": "Custom[1].shapeValueBody[25]",
+      "count": 40,
+      "min": 0.33500000834465027,
+      "max": 0.5,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 26,
+      "path": "Custom[1].shapeValueBody[26]",
+      "count": 40,
+      "min": 0.26422637701034546,
+      "max": 0.8067263960838318,
+      "distinct": 5,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 27,
+      "path": "Custom[1].shapeValueBody[27]",
+      "count": 40,
+      "min": 0.1592266708612442,
+      "max": 0.8067266941070557,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 28,
+      "path": "Custom[1].shapeValueBody[28]",
+      "count": 40,
+      "min": 0.29010921716690063,
+      "max": 0.6291639804840088,
+      "distinct": 8,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 29,
+      "path": "Custom[1].shapeValueBody[29]",
+      "count": 40,
+      "min": 0.41400212049484253,
+      "max": 0.556502103805542,
+      "distinct": 8,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 30,
+      "path": "Custom[1].shapeValueBody[30]",
+      "count": 40,
+      "min": 0.29279112815856934,
+      "max": 0.6452911496162415,
+      "distinct": 6,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 31,
+      "path": "Custom[1].shapeValueBody[31]",
+      "count": 40,
+      "min": 0.38000062108039856,
+      "max": 0.5000000596046448,
+      "distinct": 6,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 32,
+      "path": "Custom[1].shapeValueBody[32]",
+      "count": 40,
+      "min": 0.299602210521698,
+      "max": 0.4073116183280945,
+      "distinct": 6,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 33,
+      "path": "Custom[1].shapeValueBody[33]",
+      "count": 40,
+      "min": 0.320365309715271,
+      "max": 0.5191239714622498,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 34,
+      "path": "Custom[1].shapeValueBody[34]",
+      "count": 40,
+      "min": 0.4226268231868744,
+      "max": 0.6538611054420471,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 35,
+      "path": "Custom[1].shapeValueBody[35]",
+      "count": 40,
+      "min": 0.4166773557662964,
+      "max": 0.48708462715148926,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 36,
+      "path": "Custom[1].shapeValueBody[36]",
+      "count": 40,
+      "min": 0.49994757771492004,
+      "max": 0.5618420243263245,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 37,
+      "path": "Custom[1].shapeValueBody[37]",
+      "count": 40,
+      "min": 0.4939999282360077,
+      "max": 0.5565024018287659,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 38,
+      "path": "Custom[1].shapeValueBody[38]",
+      "count": 40,
+      "min": 0.4939999282360077,
+      "max": 0.5565024018287659,
+      "distinct": 3,
+      "standard": true
+    },
+    {
+      "domain": "body",
+      "index": 39,
+      "path": "Custom[1].shapeValueBody[39]",
+      "count": 40,
+      "min": 0.4939999282360077,
+      "max": 0.5565024018287659,
+      "distinct": 3,
+      "standard": true
+    }
+  ],
+  "lengths": {
+    "52/40": 36,
+    "51/40": 4
+  },
+  "variants": [
+    {
+      "folder": "0",
+      "code": 100,
+      "version": "0.0.2",
+      "face": 51,
+      "body": 40,
+      "count": 4
+    },
+    {
+      "folder": "0",
+      "code": 100,
+      "version": "0.0.2",
+      "face": 52,
+      "body": 40,
+      "count": 6
+    },
+    {
+      "folder": "1",
+      "code": 200,
+      "version": "0.0.2",
+      "face": 52,
+      "body": 40,
+      "count": 10
+    },
+    {
+      "folder": "2",
+      "code": 200,
+      "version": "0.0.2",
+      "face": 52,
+      "body": 40,
+      "count": 10
+    },
+    {
+      "folder": "3",
+      "code": 200,
+      "version": "0.0.2",
+      "face": 52,
+      "body": 40,
+      "count": 10
+    }
+  ],
+  "versions": {
+    "Custom[0]": {
+      "0.0.2": 40
+    },
+    "Custom[1]": {
+      "0.0.5": 40
+    },
+    "Parameter": {
+      "0.0.0": 40
+    },
+    "Status": {
+      "0.0.0": 40
+    },
+    "Graphic": {
+      "0.0.0": 40
+    },
+    "About": {
+      "0.0.0": 40
+    },
+    "GameParameter_SV": {
+      "0.0.0": 40
+    },
+    "GameInfo_SV": {
+      "0.0.0": 40
+    },
+    "Coordinate[*][0]": {
+      "0.0.0": 245
+    },
+    "Coordinate[*][1]": {
+      "0.0.1": 245
+    },
+    "Coordinate[*][2]": {
+      "0.0.0": 245
+    },
+    "Coordinate[*][3]": {
+      "0.0.1": 245
+    },
+    "Coordinate[*][4]": {
+      "0.0.1": 245
+    }
+  },
+  "distributions": {
+    "addMove": {
+      "2×3 / 6": 4900
+    }
+  },
+  "changedAcrossOutfits": {
+    "服装": 40,
+    "饰品": 40,
+    "面妆": 8,
+    "头发": 16,
+    "指甲与身体彩绘": 32
+  },
+  "probes": {
+    "face": 2040,
+    "body": 1600,
+    "服装": 245,
+    "饰品": 245,
+    "面妆": 245,
+    "头发": 245,
+    "指甲与身体彩绘": 245
+  },
+  "coordinateByteDeltas": {
+    "4": 1225
+  }
+}

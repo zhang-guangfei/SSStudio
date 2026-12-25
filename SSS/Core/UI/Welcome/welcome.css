@@ -1,0 +1,126 @@
+/* The same artwork fills the startup window and the empty maker viewport. */
+body>#guide{position:fixed;inset:0;z-index:40}
+body>#guide~#busy,.maker #invisible,#maker-missing:not([hidden])~#guide-replay{display:none!important}
+#maker-missing,#maker-missing #guide,.guide-scene{position:absolute;inset:0}
+.guide-scene{
+ container-type:size;isolation:isolate;overflow:hidden;color:#382e63;
+ background:
+  radial-gradient(ellipse at 20% 46%,#fffbf6 0%,#fff9f4cc 28%,transparent 61%),
+  radial-gradient(ellipse at 44% 103%,#fcf1ff 0%,transparent 50%),
+  linear-gradient(148deg,#d2d9fa,#f4edf8 48%,#cfcef1 88%);
+}
+#guide-art{
+ position:absolute;left:71%;top:0;width:clamp(92cqh,61cqw,131cqh);height:auto;
+ transform:translateX(-50%);pointer-events:none;
+ --fade:linear-gradient(90deg,transparent,#000 18%,#000 94%,transparent);
+ -webkit-mask-image:var(--fade);mask-image:var(--fade)
+}
+#guide-art[src=""]{display:none}
+.guide-sky{position:absolute;inset:0;pointer-events:none}
+.guide-sky:before,.guide-sky:after{
+ content:"";position:absolute;left:-25%;top:-53%;width:79%;height:78%;
+ border:1px solid #fff9;border-radius:50%;transform:rotate(-11deg);
+ box-shadow:0 0 0 9px #ffffff28,0 0 0 10px #8988cd26
+}
+.guide-sky:after{left:-31%;top:84%;width:83%;height:49%;transform:rotate(9deg)}
+.guide-sky i,.guide-copy h1 i,.guide-copy h1:after{
+ display:block;position:absolute;width:1em;aspect-ratio:.79;
+ background:linear-gradient(160deg,#816ee3,#e0a6f2 46%,#9c9cf3 57%,#68c6f6);
+ clip-path:polygon(50% 0,62% 34%,70% 41%,100% 50%,70% 59%,62% 66%,50% 100%,38% 66%,30% 59%,0 50%,30% 41%,38% 34%);
+}
+.guide-sky i{left:7%;top:19%;font-size:1.6cqmin;background:white}
+.guide-sky i:nth-child(2){left:38%;top:11%;font-size:2.4cqmin}
+.guide-sky i:nth-child(3){left:33%;top:87%;font-size:3cqmin;background:#fffc}
+.guide-copy{
+ position:absolute;left:clamp(26px,11cqw,calc(41cqw - 275px));top:50%;transform:translateY(-50%);
+ width:max-content;max-width:46%;font-size:clamp(14px,2.2cqmin,22px)
+}
+.guide-brand{display:flex;align-items:center;gap:.32em;font:700 1.16em/1 "Segoe UI",sans-serif;letter-spacing:-.035em}
+.guide-brand svg{width:1.46em;height:auto}
+.guide-brand path:nth-child(1){fill:#a68aff}
+.guide-brand path:nth-child(2){fill:#57439e}
+.guide-brand path:nth-child(3){fill:#7779de}
+.guide-brand span{color:#7461c2}
+.guide-copy h1{
+ position:relative;width:fit-content;color:#36295e;font-size:clamp(36px,min(6.1cqw,9.6cqh),104px);
+ font-weight:750;line-height:1.22;letter-spacing:.04em;margin:.42em 0 .16em -.04em;
+ text-shadow:0 3px 0 #fff9,0 6px 30px #a779ca20
+}
+.guide-copy h1 i{left:102%;top:.02em;width:.51em}
+.guide-copy h1:after{content:"";left:113%;top:.78em;width:.31em;background:#efaf69}
+.guide-line{font-size:1.12em;letter-spacing:.07em;color:#625581;font-weight:500;white-space:nowrap}
+.guide-actions{display:flex;gap:.68em;margin-top:1.8em;align-items:center;flex-wrap:wrap}
+#guide button,#guide-replay{
+ height:clamp(40px,5.6cqmin,52px);padding:0 1.36em;border:1px solid #b6a4e09e;
+ border-radius:100px;font-size:clamp(14px,1.7cqmin,17px);font-weight:600;gap:.66em;
+ background:#fffd;color:#564096;box-shadow:0 3px 12px #7151b216
+}
+#guide button:hover:enabled,#guide-replay:hover:enabled{color:#45269c;border-color:#9b89e4;box-shadow:0 5px 16px #7151b229}
+#guide button:focus-visible,#guide-replay:focus-visible{outline:3px solid #7666c9;outline-offset:3px}
+#guide button[aria-pressed=true],#guide button[data-act],#guide-retry:not([hidden]){
+ color:#fff;background:linear-gradient(110deg,#6656ba,#8850bd);border-color:transparent
+}
+#guide button[aria-pressed=true]:hover:enabled,#guide button[data-act]:hover:enabled{color:white;filter:brightness(1.08)}
+#guide [aria-pressed=true] path{transform-origin:center;animation:guide-wave .65s alternate infinite ease-in-out}
+#guide [aria-pressed=true] path:nth-child(even){animation-delay:-.45s}
+.guide-loading{margin-top:clamp(30px,7.5cqh,90px);color:#685e8b;font-size:clamp(13px,1.62cqmin,17px);letter-spacing:.05em}
+.guide-track{height:4px;margin-bottom:1em;position:relative;border-radius:4px;background:#c4b8df66;overflow:hidden}
+.guide-track:after{
+ content:"";position:absolute;height:100%;width:58%;border-radius:inherit;
+ background:linear-gradient(90deg,#8c8af6,#bf88e5,#ffa994);
+ animation:guide-load 1.75s ease-in-out infinite alternate
+}
+.guide-failed .guide-track,#maker-missing .guide-loading,
+body>#guide [data-act],#maker-empty-message,
+#maker-missing.has-parts .guide-import,#maker-missing:not(.has-parts) .guide-show{display:none}
+#maker-missing.has-parts #maker-empty-message{display:block;font-size:14px;margin-top:1em;color:#625581}
+#guide-replay{position:absolute;left:16px;bottom:16px;height:36px;padding:0 14px;font-size:13px}
+@container (max-width:590px){
+ #guide-replay{bottom:calc(118px + env(safe-area-inset-bottom))}
+}
+#guide-replay:before{content:"";width:14px;height:14px;background:currentColor;clip-path:polygon(0 35%,25% 35%,60% 0,60% 100%,25% 65%,0 65%,0 35%,80% 35%,80% 20%,100% 20%,100% 80%,80% 80%,80% 35%)}
+#guide-settings{margin-top:16px}
+#guide-settings h4{margin-bottom:8px}
+#guide-settings label{gap:6px}
+@keyframes guide-load{to{transform:translateX(73%)}}
+@keyframes guide-wave{to{transform:scaleY(.38)}}
+@media(prefers-reduced-motion:reduce){
+ .guide-track:after,#guide [aria-pressed=true] path{animation:none}
+ .guide-track:after{width:100%}
+}
+@container (max-width:950px){
+ .guide-copy{left:6cqw}
+ #guide button{font-size:13px;padding:0 1em}
+ .guide-actions{gap:8px}
+ #guide-art{left:74%;width:clamp(72cqh,62cqw,115cqh)}
+}
+@container (max-aspect-ratio: 1/1), (max-width:550px) and (min-height:465px){
+ #guide-art{
+  left:50%;width:max(101cqw,62cqh);
+  --fade:linear-gradient(#000 0 47cqh,transparent 77cqh)
+ }
+ .guide-sky:before,.guide-sky:after,.guide-sky i:nth-child(2){display:none}
+ .guide-copy{left:0;top:auto;bottom:0;width:100%;max-width:none;transform:none;
+  padding:8cqh 15px max(5cqh,env(safe-area-inset-bottom));text-align:center;
+  background:linear-gradient(transparent,#fff9f6e8 30%,#eee9ff 95%);font-size:clamp(14px,2.2cqh,20px)}
+ .guide-brand,.guide-actions{justify-content:center}
+ .guide-brand{font-size:.98em}
+ .guide-copy h1{font-size:clamp(32px,5.8cqh,66px);margin:.25em auto .08em}
+ .guide-line{font-size:1em}
+ .guide-actions{margin-top:1.1em}
+ .guide-loading{margin:3.4cqh auto 0;width:min(76%,340px)}
+ .guide-track{margin-bottom:.7em}
+ #maker-missing .guide-copy{padding-bottom:3cqh}
+}
+@container (max-height:550px){
+ .guide-copy{font-size:13px}
+ .guide-copy h1{font-size:clamp(26px,min(6.5cqw,11cqh),50px);margin-top:.26em}
+ .guide-actions{margin-top:1em}
+ .guide-loading{margin-top:6cqh;font-size:12px}
+ .guide-track{margin-bottom:8px}
+ #guide button{height:36px}
+}
+@container (max-height:380px){
+ .guide-brand{display:none}
+ .guide-loading{margin-top:14px}
+}

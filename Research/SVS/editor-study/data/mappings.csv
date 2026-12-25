@@ -1,0 +1,273 @@
+﻿域,域内行号,参数ID,源节点,源枚举ID,分量推断,轨道样本,极差不高于1e-6的分量,同分量其他ID,参考模型同名关系
+脸部,1,0,cf_J_FaceBase,0,Sx,25,,,parent
+脸部,2,1,cf_J_FaceUp_tz,1,Pz,25,,,direct
+脸部,3,1,cf_J_NoseBridge_ty,2,Pz,25,,,parent
+脸部,4,2,cf_J_FaceUp_ty,3,Py,25,,,direct
+脸部,5,3,cf_J_FaceUp_ty,3,Sx Sy Sz,25,,,direct
+脸部,6,4,cf_J_FaceLow_tz,4,Pz,25,,,parent
+脸部,7,5,cf_J_FaceLow_sx,5,Sx,25,,,parent
+脸部,8,5,cf_J_CheekUp2_L,6,Px,25,,,direct
+脸部,9,5,cf_J_CheekUp2_R,7,Px,25,,,direct
+脸部,10,6,cf_J_ChinLow,12,Py,25,,,direct
+脸部,11,7,cf_J_CheekLow_s_L,8,Px Py,25,,,direct
+脸部,12,7,cf_J_CheekLow_s_R,9,Px Py,25,,,direct
+脸部,13,8,cf_J_Chin_s,11,Py,25,,,direct
+脸部,14,9,cf_J_Chin_s,11,Sx,25,,,direct
+脸部,15,10,cf_J_Chin_s,11,Pz,25,,,direct
+脸部,16,11,cf_J_ChinTip_Base,10,Py,25,,,direct
+脸部,17,12,cf_J_ChinTip_Base,10,Pz,25,,,direct
+脸部,18,13,cf_J_ChinTip_Base,10,Sx,25,,,direct
+脸部,19,14,cf_J_CheekUp2_L,6,Sx,25,,,direct
+脸部,20,14,cf_J_CheekUp2_R,7,Sx,25,,,direct
+脸部,21,15,cf_J_CheekUp2_L,6,Pz,25,,,direct
+脸部,22,15,cf_J_CheekUp2_R,7,Pz,25,,,direct
+脸部,23,16,cf_J_CheekUp_s_L,13,Px,25,,,direct
+脸部,24,16,cf_J_CheekUp_s_R,14,Px,25,,,direct
+脸部,25,17,cf_J_CheekUp_s_L,13,Pz,25,,,direct
+脸部,26,17,cf_J_CheekUp_s_R,14,Pz,25,,,direct
+脸部,27,18,cf_J_CheekUpBase,15,Py,25,,,parent
+脸部,28,19,cf_J_Mayu_L,16,Py,25,,,transform
+脸部,29,19,cf_J_Mayu_R,17,Py,25,,,transform
+脸部,30,20,cf_J_Mayu_L,16,Px Pz Ry,25,,,transform
+脸部,31,20,cf_J_Mayu_R,17,Px Pz Ry,25,,,transform
+脸部,32,21,cf_J_Mayu_L,16,Rz,25,,,transform
+脸部,33,21,cf_J_Mayu_R,17,Rz,25,,,transform
+脸部,34,22,cf_J_MayuMid_s_L,18,Rz,25,,,transform
+脸部,35,22,cf_J_MayuMid_s_R,19,Rz,25,,,transform
+脸部,36,23,cf_J_MayuTip_s_L,20,Rz,25,,,transform
+脸部,37,23,cf_J_MayuTip_s_R,21,Rz,25,,,transform
+脸部,38,24,cf_J_Eye01_s_L,22,Py Rz,25,,,direct
+脸部,39,24,cf_J_Eye01_s_R,23,Py Rz,25,,,direct
+脸部,40,25,cf_J_Eye02_s_L,24,Py,25,,,direct
+脸部,41,25,cf_J_Eye02_s_R,25,Py,25,,,direct
+脸部,42,26,cf_J_Eye03_s_L,26,Py Pz Rx Rz,25,,,direct
+脸部,43,26,cf_J_Eye03_s_R,27,Py Pz Rx Rz,25,,,direct
+脸部,44,27,cf_J_Eye06_s_L,28,Px,25,,,direct
+脸部,45,27,cf_J_Eye06_s_R,29,Px,25,,,direct
+脸部,46,28,cf_J_Eye05_s_L,30,Py,25,,,direct
+脸部,47,28,cf_J_Eye05_s_R,31,Py,25,,,direct
+脸部,48,29,cf_J_Eye04_s_L,32,Px,25,,,direct
+脸部,49,29,cf_J_Eye04_s_R,33,Px,25,,,direct
+脸部,50,30,cf_J_Eye_tx_L,34,Py,25,,,parent
+脸部,51,30,cf_J_Eye_tx_R,35,Py,25,,,parent
+脸部,52,30,cf_J_CheekUp_s_L,13,Py,25,,,direct
+脸部,53,30,cf_J_CheekUp_s_R,14,Py,25,,,direct
+脸部,54,30,cf_J_megane_rx_ear,36,Py,25,,,transform
+脸部,55,31,cf_J_Eye_rz_L,37,Px,25,,,direct
+脸部,56,31,cf_J_Eye_rz_R,38,Px,25,,,direct
+脸部,57,32,cf_J_Eye_tz,39,Pz,25,,,parent
+脸部,58,33,cf_J_Eye_tx_L,34,Rz,25,,,parent
+脸部,59,33,cf_J_Eye_tx_R,35,Rz,25,,,parent
+脸部,60,34,cf_J_Eye_tx_L,34,Sy,25,,,parent
+脸部,61,34,cf_J_Eye_tx_R,35,Sy,25,,,parent
+脸部,62,35,cf_J_Eye_rz_L,37,Sx,25,,,direct
+脸部,63,35,cf_J_Eye_rz_R,38,Sx,25,,,direct
+脸部,64,36,cf_J_Nose_tip,40,Pz,25,,,direct
+脸部,65,37,cf_J_NoseBase_rx,41,Py,25,,,parent
+脸部,66,38,cf_J_NoseBridge_rx,42,Pz,25,,,direct
+脸部,67,39,cf_J_MouthBase_ty,43,Py Pz,25,Pz,,parent
+脸部,68,40,cf_J_Mouth_L,44,Px Pz,25,,,direct
+脸部,69,40,cf_J_Mouth_R,45,Px Pz,25,,,direct
+脸部,70,41,cf_J_MouthBase_rx,46,Pz,25,,,parent
+脸部,71,42,cf_J_Mouthup,47,Pz,25,,,direct
+脸部,72,43,cf_J_MouthLow,48,Pz,25,,,direct
+脸部,73,44,cf_J_Mouth_L,44,Rz,25,,,direct
+脸部,74,44,cf_J_Mouth_R,45,Rz,25,,,direct
+脸部,75,45,cf_J_Mouth_L,44,Py,25,,,direct
+脸部,76,45,cf_J_Mouth_R,45,Py,25,,,direct
+脸部,77,46,cf_J_EarBase_ry_L,49,Sx Sy Sz,25,,,direct
+脸部,78,46,cf_J_EarBase_ry_R,50,Sx Sy Sz,25,,,direct
+脸部,79,47,cf_J_EarBase_ry_L,49,Ry,25,,,direct
+脸部,80,47,cf_J_EarBase_ry_R,50,Ry,25,,,direct
+脸部,81,48,cf_J_EarBase_ry_L,49,Rz,25,,,direct
+脸部,82,48,cf_J_EarBase_ry_R,50,Rz,25,,,direct
+脸部,83,49,cf_J_EarUp_L,51,Px Py Sx Sy Sz,25,,,direct
+脸部,84,49,cf_J_EarUp_R,52,Px Py Sx Sy Sz,25,,,direct
+脸部,85,50,cf_J_EarLow_L,53,Py,25,,,direct
+脸部,86,50,cf_J_EarLow_R,54,Py,25,,,direct
+身体,1,0,cf_a_height,0,Sx Sy Sz,25,,,source
+身体,2,0,cf_a_height_aid,1,Sx Sy Sz,25,,,source
+身体,3,1,cf_a_head,2,Sx Sy Sz,25,,,source
+身体,4,1,cf_a_headlink01,3,Pz Sx Sy Sz,25,,,source
+身体,5,2,cf_a_neck,5,Sx Sz,25,,,source
+身体,6,2,cf_a_headlink02,4,Pz Sx Sy Sz,25,,,source
+身体,7,2,cf_a_hit_neck,6,Sx Sz,25,,,source
+身体,8,3,cf_a_bust01_size,46,Py Pz Rx Ry Sx Sy Sz,25,,,source
+身体,9,3,cf_a_bust02_size,48,Py Pz Rx Sx Sy Sz,25,,,source
+身体,10,3,cf_a_bust03_size,51,Py Pz Rx Sx Sy Sz,25,Sz,,source
+身体,11,3,cf_a_bust00_C_size,58,Pz Sx Sy Sz,25,,,source
+身体,12,3,cf_a_bnip01_bustsize_R,68,Pz Sx Sy Sz,25,,,source
+身体,13,3,cf_a_bnip01_bustsize_L,69,Pz Sx Sy Sz,25,,,source
+身体,14,3,cf_a_bnip02_root_bustsize_R,70,Pz Sx Sy Sz,25,Sz,,source
+身体,15,3,cf_a_bnip02_root_bustsize_L,71,Pz Sx Sy Sz,25,Sz,,source
+身体,16,3,cf_a_bnip02_tip_bustsize_R,72,Pz Sz,25,Sz,,source
+身体,17,3,cf_a_bnip02_tip_bustsize_L,73,Pz Sz,25,Sz,,source
+身体,18,3,cf_a_bust_tz_size,50,Sx Sy Sz,25,,,source
+身体,19,3,cf_a_hit_bust_size1,140,Px Py Pz Sx Sy Sz,25,,,source
+身体,20,3,cf_a_hit_bust_size2,141,Sx Sy Sz,25,,,source
+身体,21,3,cf_a_spine_sk_00_bustsize,149,Rx,25,,,source
+身体,22,4,cf_a_bust_ty,41,Py Pz,25,,,source
+身体,23,4,cf_a_bust00_C_ty,59,Py Pz,25,,,source
+身体,24,4,cf_a_spine_sk_00_bustty,150,Rx,25,,,source
+身体,25,5,cf_a_bust_L_ry,44,Pz Ry,25,,,source
+身体,26,5,cf_a_bust_R_ry,80,Pz Ry,25,,,source
+身体,27,5,cf_a_bust00_C_ry,61,Pz,25,,,source
+身体,28,6,cf_a_bust_L_tx,47,Px,25,,,source
+身体,29,6,cf_a_bust_R_tx,81,Px,25,,,source
+身体,30,7,cf_a_bust_rx,45,Py Pz Rx,25,,,source
+身体,31,7,cf_a_bust00_C_rx,60,Py Pz Rx,25,,,source
+身体,32,7,cf_a_spine_sk_00_bustrx,151,Rx,25,,,source
+身体,33,8,cf_a_bust_tz,49,Pz Sx Sy Sz,25,,,source
+身体,34,8,cf_a_bust_tz_size,50,,25,,,source
+身体,35,8,cf_a_hit_bust_shape_tz,146,Pz Sx Sy Sz,25,,,source
+身体,36,9,cf_a_bust01_shape1,52,Px Py Pz Rx Ry Sx Sy Sz,25,Px Py Sz,,source
+身体,37,9,cf_a_bust02_shape1,53,Px Py Pz Rx Ry Sx Sy Sz,25,Px Py Rx,,source
+身体,38,9,cf_a_bust03_shape1,54,Py Pz Rx Sx Sy Sz,25,Py,,source
+身体,39,9,cf_a_bust00_C_shape1,62,Pz Sx Sy,25,,,source
+身体,40,9,cf_a_hit_bust_shape1,55,Pz Sx Sy Sz,25,,,source
+身体,41,10,cf_a_bust01_shape2,142,Py Pz Rx,25,,,source
+身体,42,10,cf_a_bust01_shape3,143,Rx,25,,,source
+身体,43,10,cf_a_bust01_shape4,144,Rx,25,,,source
+身体,44,10,cf_a_bust01_shape5,145,Rx,25,,,source
+身体,45,10,cf_a_hit_bust_shape2,56,Py,25,,,source
+身体,46,11,cf_a_bnip01,64,Sx Sy Sz,25,,,source
+身体,47,11,cf_a_bnip01_root,63,,25,,,source
+身体,48,11,cf_a_bnip02_root_nipblow_R,74,Pz Sx Sy,25,,,source
+身体,49,11,cf_a_bnip02_root_nipblow_L,75,Pz Sx Sy,25,,,source
+身体,50,11,cf_a_bnip02_tip_nipblow_R,76,Pz Sx Sy,25,,,source
+身体,51,11,cf_a_bnip02_tip_nipblow_L,77,Pz Sx Sy,25,,,source
+身体,52,12,cf_a_bnip02_01_size,66,Sx Sy,25,,,source
+身体,53,12,cf_a_bnip02_tip_nipsize_R,78,Sx Sy,25,,,source
+身体,54,12,cf_a_bnip02_tip_nipsize_L,79,Sx Sy,25,,,source
+身体,55,13,cf_a_bnip02_size,65,Pz Sx Sy,25,,,source
+身体,56,14,cf_a_spine03,7,Sx,25,,,source
+身体,57,14,cf_a_arm_L_aid03,11,Px,25,,,source
+身体,58,14,cf_a_arm_R_aid03,12,Px,25,,,source
+身体,59,14,cf_a_shoulder_L_aid03,9,Px,25,,,source
+身体,60,14,cf_a_shoulder_R_aid03,10,Px,25,,,source
+身体,61,14,cf_a_bust00_aid03,43,Sx,25,Sx,,source
+身体,62,14,cf_a_hit_shoulder_spine3sx,103,Px Py Pz Sx Sy Sz,25,Sx Sy Sz,,source
+身体,63,15,cf_a_spine03,7,Sz,25,,,source
+身体,64,15,cf_a_bust00_aid03,43,Pz,25,,,source
+身体,65,15,cf_a_arm_L_aid03,11,Sz,25,,,source
+身体,66,15,cf_a_arm_R_aid03,12,Sz,25,,,source
+身体,67,15,cf_a_shoulder_L_aid03,9,Sz,25,,,source
+身体,68,15,cf_a_shoulder_R_aid03,10,Sz,25,,,source
+身体,69,15,cf_a_bust00_aid03,43,Sz,25,Sz,,source
+身体,70,15,cf_a_bust00_C_aid03,57,Pz,25,,,source
+身体,71,15,cf_a_hit_shoulder_spine3sz,104,Sz,25,,,source
+身体,72,16,cf_a_spine02,20,Sx,25,,,source
+身体,73,16,cf_a_hit_spine02_spine2_s,109,Py Sx Sy,25,Sy,,source
+身体,74,16,cf_a_hit_spine01_spine2_s,110,Sx Sy,25,Sy,,source
+身体,75,17,cf_a_spine02,20,Pz Sz,25,,,source
+身体,76,17,cf_a_bust00_aid02,42,Pz,25,,,source
+身体,77,17,cf_a_hit_spine02_spine2_s,109,Pz Sz,25,,,source
+身体,78,17,cf_a_hit_spine01_spine2_s,110,Sz,25,,,source
+身体,79,18,cf_a_spine01,22,Sx,25,,,source
+身体,80,18,cf_a_hit_spine01_spine1_s,111,Sx Sy,25,Sy,,source
+身体,81,18,cf_a_hit_berry_spine1_s,113,Py Sx Sy,25,Py Sy,,source
+身体,82,18,cf_a_hit_waist1_spine_s,115,Py Sx Sy,25,Sy,,source
+身体,83,19,cf_a_spine01,22,Pz Sz,25,,,source
+身体,84,19,cf_a_hit_spine01_spine1_s,111,Pz Sz,25,Pz,,source
+身体,85,19,cf_a_hit_berry_spine1_s,113,Pz Sz,25,,,source
+身体,86,19,cf_a_hit_waist1_spine_s,115,Sz,25,Sz,,source
+身体,87,20,cf_a_spine01,22,Py,25,,,source
+身体,88,20,cf_a_hit_spine01_ty,112,Py,25,,,source
+身体,89,21,cf_a_spine02_aid_berry,21,Pz Sz,25,,,source
+身体,90,21,cf_a_berry,23,Py Pz Rx Sx Sz,25,,,source
+身体,91,21,cf_a_hit_spine02_berry,134,Py Pz Sx Sy Sz,25,Py,,source
+身体,92,21,cf_a_hit_spine01_berry,133,Pz Sx Sy Sz,25,Sy Sz,,source
+身体,93,21,cf_a_hit_berry_shape,83,Py Pz Sx Sy Sz,25,,,source
+身体,94,21,cf_a_hit_waist1_berry,135,Py Pz Sx Sy Sz,25,,,source
+身体,95,21,cf_a_sk_berry,86,Px Pz,25,,,source
+身体,96,22,cf_a_waist01,24,Sx,25,,,source
+身体,97,22,cf_a_hit_siri_kosi1sz,120,Px Py Sx,25,,,source
+身体,98,22,cf_a_hit_waist1_kosi1_s,116,Py Sx,25,,"{""Py"": [23], ""Sx"": [23]}",source
+身体,99,22,cf_a_sk_01_00,87,Px,25,,,source
+身体,100,22,cf_a_sk_02_00,90,Px,25,,,source
+身体,101,22,cf_a_sk_03_00,93,Px,25,,,source
+身体,102,22,cf_a_sk_05_00,97,Px,25,,,source
+身体,103,22,cf_a_sk_06_00,99,Px,25,,,source
+身体,104,22,cf_a_sk_07_00,101,Px,25,,,source
+身体,105,23,cf_a_waist01,24,Pz Sz,25,,,source
+身体,106,23,cf_a_hit_berry_kosi1_s,114,Pz Sz,25,,,source
+身体,107,23,cf_a_hit_waist1_kosi1_s,116,Py Pz Sx Sz,25,,"{""Py"": [22], ""Sx"": [22]}",source
+身体,108,23,cf_a_hit_waist2_kosi1_s,118,Pz Sz,25,,,source
+身体,109,23,cf_a_hit_siri_kosi1sz,120,Pz Sz,25,,,source
+身体,110,23,cf_a_sk_00_00,84,Pz,25,,,source
+身体,111,23,cf_a_sk_01_00,87,Pz,25,,,source
+身体,112,23,cf_a_sk_03_00,93,Pz,25,,,source
+身体,113,23,cf_a_sk_04_00,95,Pz,25,,,source
+身体,114,23,cf_a_sk_05_00,97,Pz,25,,,source
+身体,115,23,cf_a_sk_07_00,101,Pz,25,,,source
+身体,116,24,cf_a_waist02,25,Sx,25,,,source
+身体,117,24,cf_a_thigh01_L_aid,28,Px Sx,25,,,source
+身体,118,24,cf_a_thigh01_R_aid,30,Px Sx,25,,,source
+身体,119,24,cf_a_hit_waist1_kosi2_s,117,Sx Sy,25,Sx Sy,,source
+身体,120,24,cf_a_hit_waist2_kosi2_s,119,Sx Sy,25,Sy,"{""Sx"": [25], ""Sy"": [25]}",source
+身体,121,24,cf_a_hit_siri_kosi2sx,121,Px,25,,,source
+身体,122,24,cf_a_sk_01_01,88,Px Rx,25,,,source
+身体,123,24,cf_a_sk_02_01,91,Px Rx,25,,,source
+身体,124,24,cf_a_sk_03_01,94,Px Rx,25,,,source
+身体,125,24,cf_a_sk_05_01,98,Px Rx,25,,,source
+身体,126,24,cf_a_sk_06_01,100,Px Rx,25,,,source
+身体,127,24,cf_a_sk_07_01,102,Px Rx,25,,,source
+身体,128,25,cf_a_waist02,25,Pz Sz,25,,,source
+身体,129,25,cf_a_thigh01_L_aid,28,Sz,25,,,source
+身体,130,25,cf_a_thigh01_R_aid,30,Sz,25,,,source
+身体,131,25,cf_a_dan,40,Pz,25,,,source
+身体,132,25,cf_a_hit_waist1_kosi2_s,117,Sz,25,Sz,,source
+身体,133,25,cf_a_hit_waist2_kosi2_s,119,Pz Sx Sy Sz,25,Sy,"{""Sx"": [24], ""Sy"": [24]}",source
+身体,134,25,cf_a_hit_siri_kosi2sz,122,Px Pz Sx Sy Sz,25,,,source
+身体,135,25,cf_a_sk_00_01,85,Pz,25,,,source
+身体,136,25,cf_a_sk_01_01,88,Pz Rz,25,,,source
+身体,137,25,cf_a_sk_03_01,94,Pz Rz,25,,,source
+身体,138,25,cf_a_sk_04_01,96,Pz,25,,,source
+身体,139,25,cf_a_sk_05_01,98,Pz Rz,25,,,source
+身体,140,25,cf_a_sk_07_01,102,Pz Rz,25,,,source
+身体,141,26,cf_a_siri,26,Pz Sx Sy Sz,25,,,source
+身体,142,26,cf_a_hit_siri_siri,123,Px Pz Sx Sy Sz,25,,,source
+身体,143,26,cf_a_sk_siri,92,Px Pz,25,,,source
+身体,144,27,cf_a_siri,26,Py Rx,25,,,source
+身体,145,27,cf_a_hit_siri_siri,123,Py,25,,,source
+身体,146,27,cf_a_sk_siri,92,Rx,25,,,source
+身体,147,28,cf_a_thigh01_L,27,Px Pz Rx Rz Sx Sz,25,Rx Rz,,source
+身体,148,28,cf_a_thigh01_R,29,Px Pz Rx Rz Sx Sz,25,Rx Rz,,source
+身体,149,28,cf_a_thigh02_L_blend01,31,Px Pz Sx Sz,25,Pz,,source
+身体,150,28,cf_a_thigh02_R_blend01,33,Px Pz Sx Sz,25,Pz,,source
+身体,151,28,cf_a_siri_aid_thigh,125,Pz,25,,,source
+身体,152,28,cf_a_hipleg_aid_thigh,126,Px,25,Px,,source
+身体,153,28,cf_a_hit_siri_legup1,124,Px,25,,,source
+身体,154,28,cf_a_sk_thigh01_sx,89,Rx,25,,,source
+身体,155,29,cf_a_thigh02_L_blend03,32,Px Pz Sx Sz,25,Pz,,source
+身体,156,29,cf_a_thigh02_R_blend03,34,Px Pz Sx Sz,25,Pz,,source
+身体,157,29,cf_a_thigh03_L,35,Px Pz Rx Rz Sx Sz,25,Rx Rz,,source
+身体,158,29,cf_a_thigh03_R,36,Px Pz Rx Rz Sx Sz,25,Rx Rz,,source
+身体,159,30,cf_a_leg01_L,37,Px Py Pz Sx Sy Sz,25,Px,,source
+身体,160,30,cf_a_leg01_R,38,Px Py Pz Sx Sy Sz,25,Px,,source
+身体,161,30,cf_a_leg02_leg1_L,127,Sx Sz,25,,,source
+身体,162,30,cf_a_leg02_leg1_R,129,Sx Sz,25,,,source
+身体,163,31,cf_a_leg_knee_L,131,Sx Sz,25,,,source
+身体,164,31,cf_a_leg_knee_R,132,Sx Sz,25,,,source
+身体,165,32,cf_a_leg02_leg3_L,128,Sx Sz,25,,,source
+身体,166,32,cf_a_leg02_leg3_R,130,Sx Sz,25,,,source
+身体,167,32,cf_a_leg03,39,Sx Sz,25,,,source
+身体,168,33,cf_a_shoulder,8,Px Py,25,Py,,source
+身体,169,33,cf_a_hit_shoulder_shoulderw,106,Px Py,25,Py,,source
+身体,170,34,cf_a_arm1,136,Sy Sz,25,,,source
+身体,171,34,cf_a_shoulder,8,Sx Sy Sz,25,,,source
+身体,172,34,cf_a_hit_shoulder_shoulders,105,Py Pz Sx Sy Sz,25,Pz,,source
+身体,173,34,cf_a_hit_arm_shoulder,107,Sy Sz,25,,,source
+身体,174,35,cf_a_arm02,13,Py Pz Sy Sz,25,,,source
+身体,175,35,cf_a_arm03_blend01,14,Sy Sz,25,,,source
+身体,176,35,cf_a_hit_arm_arm,108,Sy Sz,25,,,source
+身体,177,36,cf_a_elbo,139,Sy Sz,25,,,source
+身体,178,37,cf_a_arm03_blend02,15,Sy Sz,25,,,source
+身体,179,37,cf_a_farm01,16,Sy Sz,25,,,source
+身体,180,37,cf_a_farm02_blend01,17,Sy Sz,25,,,source
+身体,181,37,cf_a_hit_farm_farm,137,Sy Sz,25,,,source
+身体,182,38,cf_a_farm02_blend03,18,Sy Sz,25,,,source
+身体,183,38,cf_a_farm03,19,Sy Sz,25,,,source
+身体,184,38,cf_a_hit_farm_wrist,138,Sy Sz,25,,,source
+身体,185,39,cf_a_hand_finger,148,Sx Sy Sz,25,,,source
+身体,186,39,cf_a_hand,147,Sx Sy Sz,25,,,source

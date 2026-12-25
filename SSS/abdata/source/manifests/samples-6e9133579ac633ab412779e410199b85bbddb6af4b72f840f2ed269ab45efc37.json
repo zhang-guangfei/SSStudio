@@ -1,0 +1,778 @@
+{
+  "catalog": "001399ebb1d36db59ca87f5619c8f31a7e026f06187ff43309c2d49aea43154a",
+  "source": "source/models/0000/edited/samples.zip",
+  "sha256": "9b7e3498d2f91bcf5d114a1508b69ab8c74f91ca6495d307fd74fc8514a4ae5e",
+  "target": "bundles/fc0685296d02317edc58e9c1d19fedbb34d6cb2306c26917e5208eac807f670a.sss.zip",
+  "packageDigest": "fc0685296d02317edc58e9c1d19fedbb34d6cb2306c26917e5208eac807f670a",
+  "revision": "6e9133579ac633ab412779e410199b85bbddb6af4b72f840f2ed269ab45efc37",
+  "upload": [
+    {
+      "name": "body.glb",
+      "sha256": "8f82928dc070fba47c4863469d7f2bbb2651e8a8fe5ab463d522ded66edd0cf4",
+      "bytes": 1092320
+    },
+    {
+      "name": "body.json",
+      "sha256": "14f3f570eae22af71bf4cc2265dac830be34625d90885ad52a862cec27e4a383",
+      "bytes": 2864
+    },
+    {
+      "name": "hair.glb",
+      "sha256": "9b8678e7af3ef274ee1a82a69b66787b6885fbc20a3e6a6cc96db656600b4850",
+      "bytes": 167092
+    },
+    {
+      "name": "hair.json",
+      "sha256": "c7047dc4a372be8548bfd51511f5fdf1c4e32c810af4e882c6e49cd17267ee37",
+      "bytes": 2353
+    },
+    {
+      "name": "head.glb",
+      "sha256": "e0832d90dc3db12c801848396787ba65c673c66b772f688d242e466dfd9b3f0c",
+      "bytes": 3176180
+    },
+    {
+      "name": "head.json",
+      "sha256": "1f8236c3d3c351a0279500b88381f8bec07f885328079839b2328ef6392d47e6",
+      "bytes": 10577
+    },
+    {
+      "name": "top.glb",
+      "sha256": "ff6b6a796596d0527cf1d47872e0634b0fcb9374a0c125f54cd495b36d99c1a3",
+      "bytes": 848648
+    },
+    {
+      "name": "top.json",
+      "sha256": "f6190ae6e617f0e38ff85fd889b433abdbae88b88b1a70dc182a5c92ad658659",
+      "bytes": 4571
+    }
+  ],
+  "checks": [
+    {
+      "name": "p_cf_bra_base00_02.glb",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "p_cf_hair_f_03_00.glb",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "p_cm_socks_01.glb",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "p_cf_bot_pants01.glb",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "p_cm_shoes_03.glb",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "p_cf_hair_b_12_00.glb",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "head.glb",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "p_cf_shorts_base00_02.glb",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "body-preview.glb",
+      "errors": 0,
+      "warnings": 0
+    },
+    {
+      "name": "p_cf_top_nosleeven_00.glb",
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "bindings": 516,
+  "parameters": [
+    "face0",
+    "face1",
+    "face2",
+    "face3",
+    "face4",
+    "face5",
+    "face6",
+    "face7",
+    "face8",
+    "face9",
+    "face10",
+    "face11",
+    "face12",
+    "face13",
+    "face14",
+    "face15",
+    "face16",
+    "face17",
+    "face18",
+    "face19",
+    "face20",
+    "face21",
+    "face22",
+    "face23",
+    "face24",
+    "face25",
+    "face26",
+    "face27",
+    "face28",
+    "face29",
+    "face30",
+    "face31",
+    "face32",
+    "face33",
+    "face34",
+    "face35",
+    "face36",
+    "face37",
+    "face38",
+    "face39",
+    "face40",
+    "face41",
+    "face42",
+    "face43",
+    "face44",
+    "face45",
+    "face46",
+    "face47",
+    "face48",
+    "face49",
+    "face50",
+    "face-1",
+    "face-2",
+    "body0",
+    "body1",
+    "body2",
+    "body3",
+    "body4",
+    "body5",
+    "body7",
+    "body14",
+    "body15",
+    "body16",
+    "body17",
+    "body18",
+    "body19",
+    "body20",
+    "body21",
+    "body22",
+    "body23",
+    "body24",
+    "body25",
+    "body26",
+    "body27",
+    "body6",
+    "body8",
+    "body9",
+    "body10",
+    "body11",
+    "body12",
+    "body13",
+    "body-1",
+    "body-2",
+    "body-3",
+    "body-4",
+    "body28",
+    "body29",
+    "body30",
+    "body31",
+    "body32",
+    "body33",
+    "body34",
+    "body35",
+    "body36",
+    "body37",
+    "body38",
+    "body39"
+  ],
+  "pose": {
+    "body.pose": "手臂下垂"
+  },
+  "expressions": 5,
+  "rigCheck": {
+    "editor": {
+      "level": 3,
+      "cameras": [
+        {
+          "name": "MainCamera",
+          "fov": 23,
+          "active": false,
+          "near": 0.01,
+          "far": 1000
+        },
+        {
+          "name": "FaceCameraEffect",
+          "fov": 23,
+          "active": true,
+          "near": 0.01,
+          "far": 1000
+        },
+        {
+          "name": "FaceCamera",
+          "fov": 23,
+          "active": true,
+          "near": 0.01,
+          "far": 1000
+        }
+      ],
+      "fov": 23,
+      "directionalLights": 1
+    },
+    "parts": {
+      "body": {
+        "transforms": 250,
+        "renderers": 1,
+        "maxRestError": 6.182226597317708e-8,
+        "paletteSlots": 103
+      },
+      "head": {
+        "transforms": 69,
+        "renderers": 9,
+        "maxRestError": 4.389582430874839e-8,
+        "paletteSlots": 137
+      },
+      "hair": {
+        "transforms": 15,
+        "renderers": 1,
+        "maxRestError": 0,
+        "paletteSlots": 9
+      },
+      "top": {
+        "transforms": 94,
+        "renderers": 3,
+        "maxRestError": 4.274420006833424e-8,
+        "paletteSlots": 55
+      }
+    }
+  },
+  "masks": {
+    "base": {
+      "table": "bo_head",
+      "selection": 0,
+      "bundle": "chara/bo_head_000_00.unity3d",
+      "name": "cf_face_00_t",
+      "cab": "CAB-678a65a36855d4416c5ec421889a92a4",
+      "pathID": "4156981771398184683",
+      "id": "a96a3995e701b4858c1e050bbbb6c9e37fc8a6b767fe6ab7a6a0bfda1b9d32be.png",
+      "source": "02_Images/Texture2D/abdata/chara/bo_head_000_00.unity3d/cf_face_00_t__4156981771398184683.png"
+    },
+    "mask": {
+      "table": "bo_head",
+      "selection": 0,
+      "bundle": "chara/bo_head_000_00.unity3d",
+      "name": "cf_face_00_mc",
+      "cab": "CAB-678a65a36855d4416c5ec421889a92a4",
+      "pathID": "5632470389437020241",
+      "id": "3742f3404b6ca3f2404cbd645760a4c372296868dbdf13977729a5333e0ca1fc.png",
+      "source": "02_Images/Texture2D/abdata/chara/bo_head_000_00.unity3d/cf_face_00_mc__5632470389437020241.png"
+    },
+    "eye": {
+      "table": "mt_eye",
+      "selection": 9,
+      "bundle": "chara/mt_eye_000_00.unity3d",
+      "name": "cf_eye_09",
+      "cab": "CAB-fe140173c51ce9782213c4e91cbfd1ef",
+      "pathID": "-4020800911861297991",
+      "id": "48087b10eab295a98c0a70faf462a106cb2d7f84ed4e4aff08dceb99b0e79646.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_eye_09__-4020800911861297991.png"
+    },
+    "pupil": {
+      "table": "mt_eyepipil",
+      "selection": 3,
+      "bundle": "chara/mt_eyepipil_000_00.unity3d",
+      "name": "cf_eyepipil_02",
+      "cab": "CAB-ca63faff0b8f896f80b5dededd0cec76",
+      "pathID": "3380828109548636973",
+      "id": "7eef840c30d0168272a1667a081642a717d10b910a1c57c37ef90fb66fe9b53f.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eyepipil_000_00.unity3d/cf_eyepipil_02__3380828109548636973.png"
+    },
+    "white": {
+      "table": "mt_eye_white",
+      "selection": 4,
+      "bundle": "chara/mt_eye_white_000_00.unity3d",
+      "name": "cf_eye_white_00_03",
+      "cab": "CAB-07dd22ec0a390c440462d221d1370d57",
+      "pathID": "-4079689812601583888",
+      "id": "f526d4fd22acbb67ef09e8fae263b51a142dc0910d93d70593c469b5780eec40.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_white_000_00.unity3d/cf_eye_white_00_03__-4079689812601583888.png"
+    },
+    "brow": {
+      "table": "mt_eyebrow",
+      "selection": 0,
+      "bundle": "chara/mt_eyebrow_000_00.unity3d",
+      "name": "cf_eyebrow_00",
+      "cab": "CAB-57781b5f635884309dbf8c902885200b",
+      "pathID": "-370882616811344827",
+      "id": "c7fc556ebb6af12dee70b3cb60308d7dcc540b761bc58db0fe341d901552405a.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eyebrow_000_00.unity3d/cf_eyebrow_00__-370882616811344827.png"
+    },
+    "lash": {
+      "table": "mt_eyeline_up",
+      "selection": 8,
+      "bundle": "chara/mt_eyeline_up_000_00.unity3d",
+      "name": "cf_eyelash_up_08",
+      "cab": "CAB-097eccb0fc49bbe64c2fcc6c621629ec",
+      "pathID": "9180900686828912983",
+      "id": "e5d93bd06d26673fde140658cf77549c78328ae013a70defd33b046ec92a5403.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eyeline_up_000_00.unity3d/cf_eyelash_up_08__9180900686828912983.png"
+    },
+    "lower": {
+      "table": "mt_eyeline_down",
+      "selection": 6,
+      "bundle": "chara/mt_eyeline_down_000_00.unity3d",
+      "name": "cf_eyelash_dw_05",
+      "cab": "CAB-e42c0008e2c803753a0dace29e17885f",
+      "pathID": "-1772948672474957366",
+      "id": "1d2208bb03a639cb87421f6f12132c9214eada4de634b886856f1ed79f3adf35.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eyeline_down_000_00.unity3d/cf_eyelash_dw_05__-1772948672474957366.png"
+    },
+    "lid": {
+      "table": "mt_eyelid",
+      "selection": 5,
+      "bundle": "chara/mt_eyelid_000_00.unity3d",
+      "name": "cf_eyelid_04_00",
+      "cab": "CAB-a60d07b794ae2291db08874efe2621ce",
+      "pathID": "1215087978139422138",
+      "id": "51eafcbdc878ad752531fb5cbf367d9d08be9161f7aef6929b5cf5f67431b231.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eyelid_000_00.unity3d/cf_eyelid_04_00__1215087978139422138.png"
+    },
+    "lip": {
+      "table": "mt_lip",
+      "selection": 6,
+      "bundle": "chara/mt_lip_000_00.unity3d",
+      "name": "cf_lip_05",
+      "cab": "CAB-381b5fbdad863618c24e2a05937a6005",
+      "pathID": "8371793833459916289",
+      "id": "c3dc2bc7a562a0210386305fd73cf24e47bdeb758291c9282978ef903a42e022.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_lip_000_00.unity3d/cf_lip_05__8371793833459916289.png"
+    },
+    "line": {
+      "table": "mt_lipline",
+      "selection": 1,
+      "bundle": "chara/mt_lipline_000_00.unity3d",
+      "name": "cf_lipline_00_00",
+      "cab": "CAB-448fe417d6773bb2e52dcdcfddc0cc73",
+      "pathID": "-3553616503180371241",
+      "id": "fca6a25e2f8f44e7c54224157cf67a50a09f283e5d67c0102f1c6fd9c3ffffe7.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_lipline_000_00.unity3d/cf_lipline_00_00__-3553616503180371241.png"
+    },
+    "cheek": {
+      "table": "mt_cheek",
+      "selection": 3,
+      "bundle": "chara/mt_cheek_000_00.unity3d",
+      "name": "cf_cheek_02",
+      "cab": "CAB-8735a77303dc4406d90ae17eaade78de",
+      "pathID": "-127506156276669459",
+      "id": "19124b3074c96cb256e468b0b33f839265bcef1f144d151f07ed2a9d6d9e94a3.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_cheek_000_00.unity3d/cf_cheek_02__-127506156276669459.png"
+    },
+    "nose": {
+      "table": "mt_nose",
+      "selection": 1,
+      "bundle": "chara/mt_nose_000_00.unity3d",
+      "name": "cf_nose_00",
+      "cab": "CAB-48713398959cd8701b4a46ac5efb136f",
+      "pathID": "-2692278751589688579",
+      "id": "bc4af40871a32573917a990e1d30d38e0d8a203ff43bfb2a5d016487e4d4c3e4.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_nose_000_00.unity3d/cf_nose_00__-2692278751589688579.png"
+    },
+    "shadow": {
+      "table": "mt_eyeshadow",
+      "selection": 5,
+      "bundle": "chara/mt_eyeshadow_000_00.unity3d",
+      "name": "cf_eyeshadow_04",
+      "cab": "CAB-c0f1a34f05d8cbd59fe1a7db04b31d4e",
+      "pathID": "7635646148533515317",
+      "id": "a7ecbb30750883a0833422f0f36c2f624445fc997600edc13b0eb01f60b805b4.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eyeshadow_000_00.unity3d/cf_eyeshadow_04__7635646148533515317.png"
+    },
+    "hiA": {
+      "table": "mt_eye_hi_up",
+      "selection": 12,
+      "bundle": "chara/mt_eye_hi_000_00.unity3d",
+      "name": "cf_eye_highlight_11",
+      "cab": "CAB-8f17c585268bb88730a699895ea81432",
+      "pathID": "-4160602283519735150",
+      "id": "c597a90ef129e370fe4c829f9da5be68f8763ddf5e240534aea5ff191d49a2ea.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_hi_000_00.unity3d/cf_eye_highlight_11__-4160602283519735150.png"
+    },
+    "hiB": {
+      "table": "mt_eye_hi_up",
+      "selection": 5,
+      "bundle": "chara/mt_eye_hi_000_00.unity3d",
+      "name": "cf_eye_highlight_04",
+      "cab": "CAB-8f17c585268bb88730a699895ea81432",
+      "pathID": "-5115060467394560808",
+      "id": "5c6eacb9be8e8a6bc9608de6d8acb5a4f1051723d6575da40e8a96e6a8a6f7b2.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_hi_000_00.unity3d/cf_eye_highlight_04__-5115060467394560808.png"
+    },
+    "hiC": {
+      "table": "mt_eye_hi_up",
+      "selection": 8,
+      "bundle": "chara/mt_eye_hi_000_00.unity3d",
+      "name": "cf_eye_highlight_07",
+      "cab": "CAB-8f17c585268bb88730a699895ea81432",
+      "pathID": "-6393308858925087450",
+      "id": "2142dbfc78fecbd7c9347a41358c285cd75ed91d3cab6d3c8d4aa2c232ccfb43.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_hi_000_00.unity3d/cf_eye_highlight_07__-6393308858925087450.png"
+    },
+    "flush": {
+      "table": null,
+      "selection": null,
+      "bundle": "chara/head/head_00.unity3d",
+      "name": "cf_t_hohoaka_00_00",
+      "cab": "CAB-2a89acc838a14339332999d846642f55",
+      "pathID": "-7737592920579728920",
+      "id": "dd1cd40a06db7123e58f976f0d826c8a5b334aeaed784db8b3a4c222117b6548.png",
+      "source": "02_Images/Texture2D/abdata/chara/head/head_00.unity3d/cf_t_hohoaka_00_00__-7737592920579728920.png"
+    }
+  },
+  "bodyCurves": {
+    "parameters": 44,
+    "bindings": 394,
+    "retargeted": 40,
+    "sources": 84,
+    "targets": 128,
+    "samplesPerCurve": 25,
+    "staticProxies": [
+      "body-1",
+      "body-2",
+      "body-3",
+      "body-4"
+    ]
+  },
+  "faceCurves": {
+    "sources": {
+      "cf_customhead__-6882123192136812850.bytes": "8cf1c2cfb8765b77084256b01fa3b713c66f8a9dd2cf3250692434d6dc01fbfd",
+      "cf_anmShapeHead_00__-7915336384024873254.bytes": "79719047d2cbc7e28425becbfb39fe93bd653edbc9a0703af4f81be383e1224f",
+      "head.glb": "e0832d90dc3db12c801848396787ba65c673c66b772f688d242e466dfd9b3f0c"
+    },
+    "stats": {
+      "parameters": 51,
+      "bindings": 116,
+      "samplesPerCurve": 25,
+      "targets": 54,
+      "byKind": {
+        "scale": 25,
+        "position": 69,
+        "rotation": 22
+      },
+      "joints": 43,
+      "pivots": 11,
+      "constant": 1,
+      "rotationChecks": 2800,
+      "maxQuaternionError": 2.7755575615628914e-16,
+      "maxTransformError": 0
+    }
+  },
+  "hair": {
+    "front": {
+      "bundle": "chara/bo_hair_f_000_00.unity3d",
+      "root": "p_cf_hair_f_03_00",
+      "rootGameObjectID": "6512754609701251030",
+      "selection": 3,
+      "originals": [
+        {
+          "file": "source/models/0000/original/hair/bo_hair_f_000_00.unity3d/CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73",
+          "sha256": "f76fd28653a36eae8fa4ae2a2edfc3da2f02cd0e188fe9286095da56c874ea9a",
+          "bytes": 26027372
+        },
+        {
+          "file": "source/models/0000/original/hair/bo_hair_f_000_00.unity3d/CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73.resS",
+          "sha256": "4f7df24a0fa852d8c24eb0570f2a1b8db168c16c5b4f740decb5f5e25d6b5d2d",
+          "bytes": 314225312
+        }
+      ],
+      "glb": "62d752cb73925baac89e12ac2e1980afeed7a5be6f7ed693487f955c1e279631.glb",
+      "position": [
+        0,
+        0.028099998831748962,
+        0.005499999970197678
+      ],
+      "meshes": [
+        {
+          "renderer": "hair_f_o_03_00",
+          "mesh": "hair_f_o_03_00",
+          "pathID": "-3167446954649871074",
+          "prefabEnabled": true,
+          "vertices": 3338,
+          "uvSets": 3,
+          "triangles": 4700,
+          "bindSlots": 7,
+          "usedSlots": 7,
+          "weightSumError": 1.1920928955078125e-7,
+          "singleIndex": false,
+          "influenceHistogram": [
+            0,
+            2114,
+            880,
+            344,
+            0
+          ],
+          "maxBindMatrixError": 1.0456041660565313e-7,
+          "morphs": 0,
+          "materials": [
+            "cf_hair_f_m_o_03_00"
+          ],
+          "rendererID": "-1581042160183620782"
+        },
+        {
+          "renderer": "hair_f_o_03_00_line",
+          "mesh": "hair_f_o_03_00_line",
+          "pathID": "-5316657657743032485",
+          "prefabEnabled": true,
+          "vertices": 3635,
+          "uvSets": 3,
+          "triangles": 4700,
+          "bindSlots": 7,
+          "usedSlots": 7,
+          "weightSumError": 1.1920928955078125e-7,
+          "singleIndex": false,
+          "influenceHistogram": [
+            0,
+            2320,
+            971,
+            344,
+            0
+          ],
+          "maxBindMatrixError": 6.007344235560222e-7,
+          "morphs": 0,
+          "materials": [
+            "cf_hair_f_m_line_03_00"
+          ],
+          "rendererID": "7314097079846217998"
+        }
+      ],
+      "textures": {
+        "_Hair_color_mask": {
+          "cab": "CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73",
+          "pathID": "-6474829943705251297",
+          "name": "cf_hair_f_03_00_mc",
+          "width": 2048,
+          "height": 2048,
+          "format": 25,
+          "id": "5851d6d37ef096056135d43be2b51bd3fea94c05f02414ebf949ea05de12ee25.png"
+        },
+        "_Highlight_texture": {
+          "cab": "CAB-e1ce44a0239ff6d3c125ac4b7d557630",
+          "pathID": "1520713211703044326",
+          "name": "hair_highlight_00_00",
+          "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_00_00__1520713211703044326.png",
+          "id": "8b550372adc76de69741f50aef4ce54c789b5d81a3a72ced6f3c257b9eacae34.png"
+        },
+        "_Lamp": {
+          "cab": "CAB-ac25fc0c49b217138e6ef8e63dfdd930",
+          "pathID": "2682880433486309872",
+          "name": "jm_lamp_04",
+          "source": "02_Images/Texture2D/abdata/chara/mt_ramp_000_00.unity3d/jm_lamp_04__2682880433486309872.png",
+          "id": "577323e06c366281533c0fb6aaa4b9ba166982b734904e3ba9682eba9a45725b.png"
+        },
+        "_Mat_cap": {
+          "cab": "CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73",
+          "pathID": "6685884508651554503",
+          "name": "jinko_hari_highlight_cap_00",
+          "width": 512,
+          "height": 512,
+          "format": 10,
+          "id": "7dea4a6d7e7aa22d802217fcbc65444fb48065c5f0fe8aaf570b349f0a9bc573.png"
+        },
+        "_md_01": {
+          "cab": "CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73",
+          "pathID": "4847112912963353866",
+          "name": "cf_hair_f_03_00_md1",
+          "width": 2048,
+          "height": 2048,
+          "format": 10,
+          "id": "d05538a8fbfe2b0673cbd9afb6bf9a92ec135918fc769a133d3c233aaa0d0da9.png"
+        },
+        "_md_02": {
+          "cab": "CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73",
+          "pathID": "7145055404873880987",
+          "name": "cf_hair_f_03_00_md2",
+          "width": 2048,
+          "height": 2048,
+          "format": 25,
+          "id": "7825e3c6456240717d09c2ad370afb7203cd788301ba71749fed29902857814f.png"
+        },
+        "_shadematcap": {
+          "cab": "CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73",
+          "pathID": "203952998813272749",
+          "name": "t_body_matcap",
+          "width": 512,
+          "height": 512,
+          "format": 10,
+          "id": "fbe91eb50ae3d5355b641b497a17c0026859f66adf576b858d22097d5a578b23.png"
+        }
+      },
+      "joints": 7
+    },
+    "back": {
+      "bundle": "chara/bo_hair_b_000_00.unity3d",
+      "root": "p_cf_hair_b_12_00",
+      "rootGameObjectID": "8325125429430261775",
+      "selection": 11,
+      "originals": [
+        {
+          "file": "source/models/0000/original/hair/bo_hair_b_000_00.unity3d/CAB-43d52aac9162f9586300ad2fc3b0c1ae",
+          "sha256": "b1642625cbd0906c7ae8e0946010354ab8b6ebb09d036a965b93ae770321db9e",
+          "bytes": 40872432
+        },
+        {
+          "file": "source/models/0000/original/hair/bo_hair_b_000_00.unity3d/CAB-43d52aac9162f9586300ad2fc3b0c1ae.resS",
+          "sha256": "a4c32a80fb1757c1ea28f819b31214c3d9be7d87727538d78dd923ba8aaea9f1",
+          "bytes": 196784128
+        }
+      ],
+      "glb": "2ebc032b8ce2e51727cb4729c12e2e26ab4d45ba2e2cbde47c7dbc168c558983.glb",
+      "position": [
+        0,
+        0.02810000069439411,
+        0.005499999970197678
+      ],
+      "meshes": [
+        {
+          "renderer": "hair_b_o_12_00",
+          "mesh": "hair_b_o_12_00",
+          "pathID": "-7146664485630944938",
+          "prefabEnabled": true,
+          "vertices": 11173,
+          "uvSets": 3,
+          "triangles": 11612,
+          "bindSlots": 16,
+          "usedSlots": 16,
+          "weightSumError": 1.7881393432617188e-7,
+          "singleIndex": false,
+          "influenceHistogram": [
+            0,
+            3916,
+            216,
+            109,
+            6932
+          ],
+          "maxBindMatrixError": 3.40693462774766e-7,
+          "morphs": 0,
+          "materials": [
+            "cf_hair_b_m_o_12_00"
+          ],
+          "rendererID": "-6100309162404551881"
+        },
+        {
+          "renderer": "hair_b_o_12_00_line",
+          "mesh": "hair_b_o_12_00_line",
+          "pathID": "-4275236003119020870",
+          "prefabEnabled": true,
+          "vertices": 11082,
+          "uvSets": 3,
+          "triangles": 11612,
+          "bindSlots": 16,
+          "usedSlots": 16,
+          "weightSumError": 1.7881393432617188e-7,
+          "singleIndex": false,
+          "influenceHistogram": [
+            0,
+            3821,
+            217,
+            108,
+            6936
+          ],
+          "maxBindMatrixError": 3.40693462774766e-7,
+          "morphs": 0,
+          "materials": [
+            "cf_hair_b_m_line_12_00"
+          ],
+          "rendererID": "7057792343297436297"
+        }
+      ],
+      "textures": {
+        "_Hair_color_mask": {
+          "cab": "CAB-43d52aac9162f9586300ad2fc3b0c1ae",
+          "pathID": "6415221299792068562",
+          "name": "cf_hair_b_12_00_mc",
+          "width": 2048,
+          "height": 2048,
+          "format": 25,
+          "id": "ed5f64966d3d4abbce23bec3cb6f1e8d38c27b0e576d6ae96536fb90250cbc20.png"
+        },
+        "_Highlight_texture": {
+          "cab": "CAB-e1ce44a0239ff6d3c125ac4b7d557630",
+          "pathID": "1520713211703044326",
+          "name": "hair_highlight_00_00",
+          "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_00_00__1520713211703044326.png",
+          "id": "8b550372adc76de69741f50aef4ce54c789b5d81a3a72ced6f3c257b9eacae34.png"
+        },
+        "_Lamp": {
+          "cab": "CAB-ac25fc0c49b217138e6ef8e63dfdd930",
+          "pathID": "2682880433486309872",
+          "name": "jm_lamp_04",
+          "source": "02_Images/Texture2D/abdata/chara/mt_ramp_000_00.unity3d/jm_lamp_04__2682880433486309872.png",
+          "id": "577323e06c366281533c0fb6aaa4b9ba166982b734904e3ba9682eba9a45725b.png"
+        },
+        "_Mat_cap": {
+          "cab": "CAB-43d52aac9162f9586300ad2fc3b0c1ae",
+          "pathID": "6685884508651554503",
+          "name": "jinko_hari_highlight_cap_00",
+          "width": 512,
+          "height": 512,
+          "format": 10,
+          "id": "7dea4a6d7e7aa22d802217fcbc65444fb48065c5f0fe8aaf570b349f0a9bc573.png"
+        },
+        "_md_01": {
+          "cab": "CAB-43d52aac9162f9586300ad2fc3b0c1ae",
+          "pathID": "-2575170536982844331",
+          "name": "cf_hair_b_12_00_md1",
+          "width": 1024,
+          "height": 1024,
+          "format": 10,
+          "id": "6d063e7ab491dc29967177668e68afdc2f5f2b3a38c6aa2ada93deef9a8d9cd2.png"
+        },
+        "_shadematcap": {
+          "cab": "CAB-43d52aac9162f9586300ad2fc3b0c1ae",
+          "pathID": "203952998813272749",
+          "name": "t_body_matcap",
+          "width": 512,
+          "height": 512,
+          "format": 10,
+          "id": "fbe91eb50ae3d5355b641b497a17c0026859f66adf576b858d22097d5a578b23.png"
+        }
+      },
+      "joints": 16
+    }
+  },
+  "preset": {
+    "file": "source/configurations/0000/ill_Default_Female__33947696230833374.bytes",
+    "sha256": "8d55ef09777b52adb0c32c228a00bca51f46c429cba29afdaae23bea7ed5822f",
+    "coordinate": 1,
+    "values": 97,
+    "hair": [
+      11,
+      3,
+      0,
+      0
+    ],
+    "baseColor": [
+      0.385342538356781,
+      0.2830091714859009,
+      0.24678222835063934,
+      1
+    ]
+  },
+  "notes": [
+    "头部保留上传的 GLB，衣物按 00 搭配读取，身体使用原 UV0、肉感法线和细节遮罩，移除旧打底。",
+    "前发 3、后发 11 从上传的 CAB 与资源流转换。原预设侧发、其他发件为空。",
+    "97 个初始参数取自 00 预设。脸部和眉眼按 18 张源纹理及卡片颜色合成。光照、眼部布局、皮肤明暗和姿势仍含近似配置。"
+  ]
+}

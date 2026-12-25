@@ -1,0 +1,574 @@
+{
+ "catalog": {
+  "catalogRows": 641,
+  "distinctGaps": 1,
+  "dummyRows": 12,
+  "extraTextures": 302,
+  "lowLarger": 8,
+  "lowSameTextures": 6,
+  "lowSmaller": 620,
+  "missingLowRows": 221,
+  "missingTextureBytes": 1135789223,
+  "missingTextureRows": 158,
+  "multiName": 1,
+  "pairedRows": 628,
+  "preloadGaps": 4,
+  "resolvedForeign": 749,
+  "texFields": 588,
+  "textureRows": 245,
+  "textureUsages": 585,
+  "zeroActualKeys": 11
+ },
+ "fixtures": {
+  "basic": [
+   "C001",
+   "C002",
+   "C009",
+   "C010",
+   "O002",
+   "O006",
+   "O024",
+   "O027"
+  ],
+  "basicGoals": [
+   "cover-C",
+   "cover-O",
+   "diff-101/31",
+   "diff-105/37",
+   "diff-108/14",
+   "diff-124/26",
+   "face51",
+   "face52",
+   "fk-off",
+   "object-change",
+   "zero-101/0",
+   "zero-122/0",
+   "zero-124/0",
+   "zero-128/0"
+  ],
+  "full": [
+   "C001",
+   "C002",
+   "C006",
+   "C010",
+   "O001",
+   "O002",
+   "O003",
+   "O006",
+   "O007",
+   "O024",
+   "O027",
+   "O028",
+   "O030",
+   "O035"
+  ],
+  "fullGoals": [
+   "cover-C",
+   "cover-O",
+   "diff-101/31",
+   "diff-105/37",
+   "diff-108/14",
+   "diff-124/26",
+   "dup-104/3",
+   "dup-104/4",
+   "dup-104/9",
+   "dup-110/2",
+   "dup-125/9",
+   "face51",
+   "face52",
+   "fk-off",
+   "low-101/3",
+   "low-101/41",
+   "low-111/19",
+   "low-125/12",
+   "low-125/14",
+   "low-125/6",
+   "low-125/7",
+   "object-change",
+   "zero-101/0",
+   "zero-122/0",
+   "zero-124/0",
+   "zero-128/0"
+  ]
+ },
+ "graph": {
+  "charCompressed": 0,
+  "charEntries": 6773,
+  "charPackages": 348,
+  "compressed": 75,
+  "externalBuiltins": 237,
+  "externalChar": 72,
+  "externalCycleNodes": 0,
+  "externalEdges": 208,
+  "externalSources": 70,
+  "headerChar": 72,
+  "headerCycleNodes": 0,
+  "headerEdges": 81,
+  "headerSources": 42,
+  "indirect": 6,
+  "manifestChar": 108,
+  "manifestCycleNodes": 2,
+  "manifestEdges": 304,
+  "manifestSources": 81,
+  "nameDifferent": 1,
+  "nameMissing": 28,
+  "noRegistry": 107,
+  "nodes": 1233,
+  "objects": 843973,
+  "overlapEdgesFromScenes": 127,
+  "packages": 1205,
+  "preloadBuiltins": 1684,
+  "preloadChar": 72,
+  "preloadCycleNodes": 0,
+  "preloadEdges": 81,
+  "preloadSources": 42,
+  "streamed": 28,
+  "textureStreams": 4694,
+  "textures": 4695
+ },
+ "samples": {
+  "distinctKeys": 296,
+  "multiSlots": 114,
+  "outfits": 245,
+  "people": 40,
+  "placeholderSlots": 5432,
+  "slots": 7840,
+  "uniqueOutfits": 54,
+  "usedConflicts": 9,
+  "zeroActualSlots": 60
+ },
+ "sets": {
+  "ambiguous": 102,
+  "changed": 102,
+  "extra": 233,
+  "lowSmaller": 245,
+  "maxCaseDiff": 11884520,
+  "stats": {
+   "active": {
+    "maximum": 17,
+    "minimum": 6,
+    "n": 245,
+    "p50": 11,
+    "p95": 17
+   },
+   "activeDisk": {
+    "maximum": 3648624496,
+    "minimum": 104054336,
+    "n": 245,
+    "p50": 3028570672,
+    "p95": 3562287456
+   },
+   "bundles": {
+    "maximum": 15,
+    "minimum": 4,
+    "n": 245,
+    "p50": 9,
+    "p95": 14
+   },
+   "distinct": {
+    "maximum": 8082,
+    "minimum": 1885,
+    "n": 245,
+    "p50": 5036,
+    "p95": 6843
+   },
+   "externalDisk": {
+    "maximum": 3772466912,
+    "minimum": 104054336,
+    "n": 245,
+    "p50": 3325361232,
+    "p95": 3651758816
+   },
+   "extra": {
+    "maximum": 78995524,
+    "minimum": 0,
+    "n": 245,
+    "p50": 13457883,
+    "p95": 67110656
+   },
+   "high": {
+    "maximum": 249940234,
+    "minimum": 54205257,
+    "n": 245,
+    "p50": 141955387,
+    "p95": 229889172
+   },
+   "highB": {
+    "maximum": 249945098,
+    "minimum": 54205257,
+    "n": 245,
+    "p50": 144770394,
+    "p95": 238627756
+   },
+   "low": {
+    "maximum": 197482368,
+    "minimum": 38693925,
+    "n": 245,
+    "p50": 111864431,
+    "p95": 169757830
+   },
+   "lowB": {
+    "maximum": 203075016,
+    "minimum": 38693925,
+    "n": 245,
+    "p50": 112716527,
+    "p95": 174978635
+   },
+   "main": {
+    "maximum": 247842858,
+    "minimum": 41271917,
+    "n": 245,
+    "p50": 106693172,
+    "p95": 184624318
+   },
+   "manifestDisk": {
+    "maximum": 4077279600,
+    "minimum": 104054336,
+    "n": 245,
+    "p50": 3758471424,
+    "p95": 4040914448
+   },
+   "maximum": {
+    "maximum": 249945098,
+    "minimum": 54205257,
+    "n": 245,
+    "p50": 144770394,
+    "p95": 238627756
+   },
+   "mesh": {
+    "maximum": 9593992,
+    "minimum": 2181816,
+    "n": 245,
+    "p50": 4551740,
+    "p95": 6670140
+   },
+   "minimum": {
+    "maximum": 249940234,
+    "minimum": 54205257,
+    "n": 245,
+    "p50": 141955387,
+    "p95": 229889172
+   },
+   "numTextures": {
+    "maximum": 123,
+    "minimum": 26,
+    "n": 245,
+    "p50": 62,
+    "p95": 98
+   },
+   "repeated": {
+    "maximum": 42826776,
+    "minimum": 3145936,
+    "n": 245,
+    "p50": 24468264,
+    "p95": 38012099
+   },
+   "textures": {
+    "maximum": 242271794,
+    "minimum": 50506824,
+    "n": 245,
+    "p50": 136075590,
+    "p95": 223435784
+   }
+  },
+  "textureShare": 0.9558088424406632
+ },
+ "transitions": {
+  "changed": 36,
+  "noNewBundle": 36,
+  "noNewBundleButAdded": 36,
+  "robustNoNewBundleButAdded": 36,
+  "sameBundlesButAdded": 0,
+  "scopeChecks": 400,
+  "sharedFraction": 0.41699410717048263,
+  "stats": {
+   "add": {
+    "maximum": 168774339,
+    "minimum": 4349412,
+    "n": 240,
+    "p50": 75620346,
+    "p95": 140524679
+   },
+   "addB": {
+    "maximum": 168774339,
+    "minimum": 4349412,
+    "n": 240,
+    "p50": 75620346,
+    "p95": 143670615
+   },
+   "destBytes": {
+    "maximum": 229889172,
+    "minimum": 54205257,
+    "n": 240,
+    "p50": 131810974,
+    "p95": 195024511
+   },
+   "lowAdd": {
+    "maximum": 144966035,
+    "minimum": 2772892,
+    "n": 240,
+    "p50": 60187198,
+    "p95": 118876839
+   },
+   "maximum": {
+    "maximum": 168774339,
+    "minimum": 4349412,
+    "n": 240,
+    "p50": 75620346,
+    "p95": 143670615
+   },
+   "minimum": {
+    "maximum": 168774339,
+    "minimum": 4349412,
+    "n": 240,
+    "p50": 75620346,
+    "p95": 140524679
+   },
+   "peak": {
+    "maximum": 314182603,
+    "minimum": 118116459,
+    "n": 240,
+    "p50": 185461063,
+    "p95": 272839305
+   },
+   "remove": {
+    "maximum": 168774339,
+    "minimum": 4349412,
+    "n": 240,
+    "p50": 75620346,
+    "p95": 140524679
+   },
+   "retain": {
+    "maximum": 152074378,
+    "minimum": 25875407,
+    "n": 240,
+    "p50": 45434242,
+    "p95": 120097670
+   },
+   "sourceBytes": {
+    "maximum": 229889172,
+    "minimum": 54205257,
+    "n": 240,
+    "p50": 131810974,
+    "p95": 195024511
+   }
+  }
+ },
+ "uniqueSets": {
+  "ambiguous": 21,
+  "changed": 21,
+  "extra": 51,
+  "lowSmaller": 54,
+  "maxCaseDiff": 11884520,
+  "stats": {
+   "active": {
+    "maximum": 17,
+    "minimum": 6,
+    "n": 54,
+    "p50": 11,
+    "p95": 17
+   },
+   "activeDisk": {
+    "maximum": 3648624496,
+    "minimum": 104054336,
+    "n": 54,
+    "p50": 2789768848,
+    "p95": 3562287456
+   },
+   "bundles": {
+    "maximum": 15,
+    "minimum": 4,
+    "n": 54,
+    "p50": 9,
+    "p95": 14
+   },
+   "distinct": {
+    "maximum": 8082,
+    "minimum": 1885,
+    "n": 54,
+    "p50": 5036,
+    "p95": 6843
+   },
+   "externalDisk": {
+    "maximum": 3772466912,
+    "minimum": 104054336,
+    "n": 54,
+    "p50": 3104020608,
+    "p95": 3651758816
+   },
+   "extra": {
+    "maximum": 78995524,
+    "minimum": 0,
+    "n": 54,
+    "p50": 12759552,
+    "p95": 67110656
+   },
+   "high": {
+    "maximum": 249940234,
+    "minimum": 54205257,
+    "n": 54,
+    "p50": 136031810,
+    "p95": 218923120
+   },
+   "highB": {
+    "maximum": 249945098,
+    "minimum": 54205257,
+    "n": 54,
+    "p50": 140549558,
+    "p95": 218923120
+   },
+   "low": {
+    "maximum": 197482368,
+    "minimum": 38693925,
+    "n": 54,
+    "p50": 103665537,
+    "p95": 169757830
+   },
+   "lowB": {
+    "maximum": 203075016,
+    "minimum": 38693925,
+    "n": 54,
+    "p50": 109258185,
+    "p95": 174978635
+   },
+   "main": {
+    "maximum": 247842858,
+    "minimum": 41271917,
+    "n": 54,
+    "p50": 103773292,
+    "p95": 184624318
+   },
+   "manifestDisk": {
+    "maximum": 4077279600,
+    "minimum": 104054336,
+    "n": 54,
+    "p50": 3517556752,
+    "p95": 4040914448
+   },
+   "maximum": {
+    "maximum": 249945098,
+    "minimum": 54205257,
+    "n": 54,
+    "p50": 140549558,
+    "p95": 218923120
+   },
+   "mesh": {
+    "maximum": 9593992,
+    "minimum": 2181816,
+    "n": 54,
+    "p50": 4440584,
+    "p95": 6670140
+   },
+   "minimum": {
+    "maximum": 249940234,
+    "minimum": 54205257,
+    "n": 54,
+    "p50": 136031810,
+    "p95": 218923120
+   },
+   "numTextures": {
+    "maximum": 123,
+    "minimum": 26,
+    "n": 54,
+    "p50": 62,
+    "p95": 105
+   },
+   "repeated": {
+    "maximum": 42826776,
+    "minimum": 3145936,
+    "n": 54,
+    "p50": 21322328,
+    "p95": 38012099
+   },
+   "textures": {
+    "maximum": 242271794,
+    "minimum": 50506824,
+    "n": 54,
+    "p50": 130598088,
+    "p95": 212867520
+   }
+  },
+  "textureShare": 0.9551802051332077
+ },
+ "uniqueTransitions": {
+  "changed": 9,
+  "noNewBundle": 9,
+  "noNewBundleButAdded": 9,
+  "robustNoNewBundleButAdded": 9,
+  "sameBundlesButAdded": 0,
+  "scopeChecks": 100,
+  "sharedFraction": 0.41699410717048263,
+  "stats": {
+   "add": {
+    "maximum": 168774339,
+    "minimum": 4349412,
+    "n": 60,
+    "p50": 75620346,
+    "p95": 140524679
+   },
+   "addB": {
+    "maximum": 168774339,
+    "minimum": 4349412,
+    "n": 60,
+    "p50": 75620346,
+    "p95": 143670615
+   },
+   "destBytes": {
+    "maximum": 229889172,
+    "minimum": 54205257,
+    "n": 60,
+    "p50": 131810974,
+    "p95": 195024511
+   },
+   "lowAdd": {
+    "maximum": 144966035,
+    "minimum": 2772892,
+    "n": 60,
+    "p50": 60187198,
+    "p95": 118876839
+   },
+   "maximum": {
+    "maximum": 168774339,
+    "minimum": 4349412,
+    "n": 60,
+    "p50": 75620346,
+    "p95": 143670615
+   },
+   "minimum": {
+    "maximum": 168774339,
+    "minimum": 4349412,
+    "n": 60,
+    "p50": 75620346,
+    "p95": 140524679
+   },
+   "peak": {
+    "maximum": 314182603,
+    "minimum": 118116459,
+    "n": 60,
+    "p50": 185461063,
+    "p95": 272839305
+   },
+   "remove": {
+    "maximum": 168774339,
+    "minimum": 4349412,
+    "n": 60,
+    "p50": 75620346,
+    "p95": 140524679
+   },
+   "retain": {
+    "maximum": 152074378,
+    "minimum": 25875407,
+    "n": 60,
+    "p50": 45434242,
+    "p95": 120097670
+   },
+   "sourceBytes": {
+    "maximum": 229889172,
+    "minimum": 54205257,
+    "n": 60,
+    "p50": 131810974,
+    "p95": 195024511
+   }
+  }
+ }
+}

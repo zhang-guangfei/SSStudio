@@ -1,0 +1,27 @@
+{
+  "root": "E:\\ILLGAMES\\svs package\\SamabakeScramble",
+  "colorSpace": 1,
+  "pipeline": [
+    "UnityEngine.Rendering.Universal",
+    "UniversalRenderPipelineAsset",
+    "Unity.RenderPipelines.Universal.Runtime.dll"
+  ],
+  "qualityIndex": 0,
+  "qualityConfig": {
+    "name": "Windows",
+    "shadowDistance": 200.0,
+    "skinWeights": 4,
+    "antiAliasing": 8,
+    "vSyncCount": 1,
+    "lodBias": 2.0,
+    "customRenderPipeline": {
+      "m_FileID": 1,
+      "m_PathID": 5805
+    }
+  },
+  "UnityPlayer.dll": "504500006486",
+  "SamabakeScramble.exe": "504500006486",
+  "GameAssembly.dll": "504500006486",
+  "urpAssembly": true,
+  "il2cppMetadata": true
+}

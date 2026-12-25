@@ -1,0 +1,833 @@
+{
+  "blender": "5.3.1",
+  "deformationTests": true,
+  "files": [
+    {
+      "file": "body.glb",
+      "imported": true,
+      "errors": [],
+      "warnings": [],
+      "sourceMeshes": 1,
+      "blenderMeshes": 1,
+      "materials": 1,
+      "meshes": [
+        {
+          "source": {
+            "node": "o_body",
+            "mesh": "o_body",
+            "vertices": 10597,
+            "triangles": 19382,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 10597,
+            "uvLayers": 2,
+            "shapeKeys": 0,
+            "joints": 103
+          },
+          "blender": {
+            "node": "o_body",
+            "mesh": "o_body",
+            "vertices": 10597,
+            "triangles": 19382,
+            "shapeKeys": 0,
+            "uvLayers": 2,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              1.315686583518982,
+              0.24065133929252625,
+              1.4586578607559204
+            ],
+            "maxRestPositionErrorM": 4.598075896297791e-07,
+            "armatures": [
+              "p_cf_sv_body_00"
+            ],
+            "groups": 103,
+            "weightedBones": 103,
+            "maxInfluences": 4,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 1.0803341865539551e-07,
+            "poseTest": {
+              "name": "cf_s_waist02",
+              "localDeltaX": 0.01,
+              "movedVertices": 2262,
+              "maxDistanceM": 0.009688162244856358
+            }
+          },
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "armatures": {
+        "p_cf_sv_body_00": 249
+      },
+      "worldDimensionsM": [
+        1.315686583518982,
+        0.24065133929252625,
+        1.4586578607559204
+      ],
+      "sourceTotals": {
+        "vertices": 10597,
+        "triangles": 19382,
+        "shapeKeys": 0
+      },
+      "blenderTotals": {
+        "vertices": 10597,
+        "triangles": 19382,
+        "shapeKeys": 0,
+        "maxRestPositionErrorM": 4.598075896297791e-07,
+        "poseTestPasses": 1,
+        "morphTestPasses": 0,
+        "unweighted": 0,
+        "nonNormalized": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "hair.glb",
+      "imported": true,
+      "errors": [],
+      "warnings": [],
+      "sourceMeshes": 1,
+      "blenderMeshes": 1,
+      "materials": 1,
+      "meshes": [
+        {
+          "source": {
+            "node": "hair_s_o_01_00",
+            "mesh": "hair_s_o_01_00",
+            "vertices": 1658,
+            "triangles": 2428,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 1658,
+            "uvLayers": 3,
+            "shapeKeys": 0,
+            "joints": 9
+          },
+          "blender": {
+            "node": "hair_s_o_01_00",
+            "mesh": "hair_s_o_01_00",
+            "vertices": 1658,
+            "triangles": 2428,
+            "shapeKeys": 0,
+            "uvLayers": 3,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.2314518690109253,
+              0.08644653111696243,
+              0.24676740169525146
+            ],
+            "maxRestPositionErrorM": 3.5171651179056535e-08,
+            "armatures": [
+              "p_cf_hair_s_01_00"
+            ],
+            "groups": 9,
+            "weightedBones": 9,
+            "maxInfluences": 4,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 9.592622518539429e-08,
+            "poseTest": {
+              "name": "cf_J_hairS_01_02",
+              "localDeltaX": 0.01,
+              "movedVertices": 661,
+              "maxDistanceM": 0.009999997913837433
+            }
+          },
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "armatures": {
+        "p_cf_hair_s_01_00": 14
+      },
+      "worldDimensionsM": [
+        0.2314518690109253,
+        0.08644653111696243,
+        0.24676740169525146
+      ],
+      "sourceTotals": {
+        "vertices": 1658,
+        "triangles": 2428,
+        "shapeKeys": 0
+      },
+      "blenderTotals": {
+        "vertices": 1658,
+        "triangles": 2428,
+        "shapeKeys": 0,
+        "maxRestPositionErrorM": 3.5171651179056535e-08,
+        "poseTestPasses": 1,
+        "morphTestPasses": 0,
+        "unweighted": 0,
+        "nonNormalized": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "head.glb",
+      "imported": true,
+      "errors": [],
+      "warnings": [],
+      "sourceMeshes": 9,
+      "blenderMeshes": 9,
+      "materials": 8,
+      "meshes": [
+        {
+          "source": {
+            "node": "cf_O_face",
+            "mesh": "cf_O_face",
+            "vertices": 3446,
+            "triangles": 6174,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 3446,
+            "uvLayers": 5,
+            "shapeKeys": 53,
+            "joints": 42
+          },
+          "blender": {
+            "node": "cf_O_face",
+            "mesh": "cf_O_face",
+            "vertices": 3446,
+            "triangles": 6174,
+            "shapeKeys": 53,
+            "uvLayers": 5,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.2078801393508911,
+              0.20340359210968018,
+              0.24467268586158752
+            ],
+            "maxRestPositionErrorM": 3.6172835184314746e-08,
+            "morphTest": {
+              "name": "face.eye_f00_def_cl",
+              "value": 0.5,
+              "movedVertices": 424,
+              "maxDistanceM": 0.014844049699604511
+            },
+            "armatures": [
+              "p_cf_sv_head_00"
+            ],
+            "groups": 42,
+            "weightedBones": 41,
+            "maxInfluences": 4,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 1.043081283569336e-07,
+            "poseTest": {
+              "name": "cf_J_FaceUp_ty",
+              "localDeltaX": 0.01,
+              "movedVertices": 2249,
+              "maxDistanceM": 0.01000000536441803
+            }
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "source": {
+            "node": "cf_O_mayuge",
+            "mesh": "cf_O_mayuge",
+            "vertices": 650,
+            "triangles": 1152,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 650,
+            "uvLayers": 1,
+            "shapeKeys": 11,
+            "joints": 6
+          },
+          "blender": {
+            "node": "cf_O_mayuge",
+            "mesh": "cf_O_mayuge",
+            "vertices": 650,
+            "triangles": 1152,
+            "shapeKeys": 11,
+            "uvLayers": 1,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.16841888427734375,
+              0.03491682559251785,
+              0.027254953980445862
+            ],
+            "maxRestPositionErrorM": 2.729025614984081e-08,
+            "morphTest": {
+              "name": "mayuge.eye_f00_def_cl",
+              "value": 0.5,
+              "movedVertices": 650,
+              "maxDistanceM": 0.0012964680790901184
+            },
+            "armatures": [
+              "p_cf_sv_head_00"
+            ],
+            "groups": 6,
+            "weightedBones": 6,
+            "maxInfluences": 3,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 7.264316082000732e-08,
+            "poseTest": {
+              "name": "cf_J_Mayu_L",
+              "localDeltaX": 0.01,
+              "movedVertices": 325,
+              "maxDistanceM": 0.01000000536441803
+            }
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "source": {
+            "node": "cf_O_eyelash_up",
+            "mesh": "cf_O_eyelash_up",
+            "vertices": 358,
+            "triangles": 588,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 358,
+            "uvLayers": 1,
+            "shapeKeys": 13,
+            "joints": 42
+          },
+          "blender": {
+            "node": "cf_O_eyelash_up",
+            "mesh": "cf_O_eyelash_up",
+            "vertices": 358,
+            "triangles": 588,
+            "shapeKeys": 13,
+            "uvLayers": 1,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.17504075169563293,
+              0.03512522578239441,
+              0.05660548433661461
+            ],
+            "maxRestPositionErrorM": 4.2759446205888916e-08,
+            "morphTest": {
+              "name": "eyelash.eye_f00_def_cl",
+              "value": 0.5,
+              "movedVertices": 358,
+              "maxDistanceM": 0.015087484382092953
+            },
+            "armatures": [
+              "p_cf_sv_head_00"
+            ],
+            "groups": 42,
+            "weightedBones": 18,
+            "maxInfluences": 4,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 1.150183379650116e-07,
+            "poseTest": {
+              "name": "cf_J_Eye_rz_L",
+              "localDeltaX": 0.01,
+              "movedVertices": 179,
+              "maxDistanceM": 0.010000009089708328
+            }
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "source": {
+            "node": "cf_O_eyelid",
+            "mesh": "cf_O_eyelid",
+            "vertices": 152,
+            "triangles": 230,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 152,
+            "uvLayers": 1,
+            "shapeKeys": 13,
+            "joints": 42
+          },
+          "blender": {
+            "node": "cf_O_eyelid",
+            "mesh": "cf_O_eyelid",
+            "vertices": 152,
+            "triangles": 230,
+            "shapeKeys": 13,
+            "uvLayers": 1,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.15591616928577423,
+              0.032165318727493286,
+              0.03720175102353096
+            ],
+            "maxRestPositionErrorM": 3.0485250974163075e-08,
+            "morphTest": {
+              "name": "eyelid.eye_f00_def_cl",
+              "value": 0.5,
+              "movedVertices": 152,
+              "maxDistanceM": 0.014844049699604511
+            },
+            "armatures": [
+              "p_cf_sv_head_00"
+            ],
+            "groups": 42,
+            "weightedBones": 15,
+            "maxInfluences": 4,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 1.043081283569336e-07,
+            "poseTest": {
+              "name": "cf_J_Eye_rz_R",
+              "localDeltaX": 0.01,
+              "movedVertices": 76,
+              "maxDistanceM": 0.01000000350177288
+            }
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "source": {
+            "node": "cf_O_hitomi_L",
+            "mesh": "cf_O_hitomi_L",
+            "vertices": 211,
+            "triangles": 390,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 211,
+            "uvLayers": 1,
+            "shapeKeys": 0,
+            "joints": 1
+          },
+          "blender": {
+            "node": "cf_O_hitomi_L",
+            "mesh": "cf_O_hitomi_L",
+            "vertices": 211,
+            "triangles": 390,
+            "shapeKeys": 0,
+            "uvLayers": 1,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.050154753029346466,
+              0.02051520347595215,
+              0.04423367604613304
+            ],
+            "maxRestPositionErrorM": 1.4382192140714231e-08,
+            "armatures": [
+              "p_cf_sv_head_00"
+            ],
+            "groups": 1,
+            "weightedBones": 1,
+            "maxInfluences": 1,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 0.0,
+            "poseTest": {
+              "name": "cf_J_Eye_rz_L",
+              "localDeltaX": 0.01,
+              "movedVertices": 211,
+              "maxDistanceM": 0.01000000536441803
+            }
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "source": {
+            "node": "cf_O_hitomi_R",
+            "mesh": "cf_O_hitomi_R",
+            "vertices": 211,
+            "triangles": 390,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 211,
+            "uvLayers": 1,
+            "shapeKeys": 0,
+            "joints": 1
+          },
+          "blender": {
+            "node": "cf_O_hitomi_R",
+            "mesh": "cf_O_hitomi_R",
+            "vertices": 211,
+            "triangles": 390,
+            "shapeKeys": 0,
+            "uvLayers": 1,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.050154753029346466,
+              0.02051520347595215,
+              0.04423368349671364
+            ],
+            "maxRestPositionErrorM": 2.1161060183497574e-08,
+            "armatures": [
+              "p_cf_sv_head_00"
+            ],
+            "groups": 1,
+            "weightedBones": 1,
+            "maxInfluences": 1,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 0.0,
+            "poseTest": {
+              "name": "cf_J_Eye_rz_R",
+              "localDeltaX": 0.01,
+              "movedVertices": 211,
+              "maxDistanceM": 0.01000000536441803
+            }
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "source": {
+            "node": "cf_O_canine",
+            "mesh": "cf_O_canine",
+            "vertices": 42,
+            "triangles": 48,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 42,
+            "uvLayers": 1,
+            "shapeKeys": 4,
+            "joints": 1
+          },
+          "blender": {
+            "node": "cf_O_canine",
+            "mesh": "cf_O_canine",
+            "vertices": 42,
+            "triangles": 48,
+            "shapeKeys": 4,
+            "uvLayers": 1,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.01984664984047413,
+              0.003919534385204315,
+              0.008091569878160954
+            ],
+            "maxRestPositionErrorM": 2.3283133581023226e-10,
+            "morphTest": {
+              "name": "canine.f00_def_op",
+              "value": 0.5,
+              "movedVertices": 42,
+              "maxDistanceM": 0.00033994344994425774
+            },
+            "armatures": [
+              "p_cf_sv_head_00"
+            ],
+            "groups": 1,
+            "weightedBones": 1,
+            "maxInfluences": 1,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 0.0,
+            "poseTest": {
+              "name": "cf_J_MouthCavity",
+              "localDeltaX": 0.01,
+              "movedVertices": 42,
+              "maxDistanceM": 0.010000000707805157
+            }
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "source": {
+            "node": "cf_O_tooth",
+            "mesh": "cf_O_tooth",
+            "vertices": 242,
+            "triangles": 408,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 242,
+            "uvLayers": 1,
+            "shapeKeys": 5,
+            "joints": 1
+          },
+          "blender": {
+            "node": "cf_O_tooth",
+            "mesh": "cf_O_tooth",
+            "vertices": 242,
+            "triangles": 408,
+            "shapeKeys": 5,
+            "uvLayers": 1,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.03397713601589203,
+              0.02050013095140457,
+              0.015824878588318825
+            ],
+            "maxRestPositionErrorM": 2.328313531561704e-10,
+            "morphTest": {
+              "name": "tooth.f00_def_op",
+              "value": 0.5,
+              "movedVertices": 242,
+              "maxDistanceM": 0.006022825837135315
+            },
+            "armatures": [
+              "p_cf_sv_head_00"
+            ],
+            "groups": 1,
+            "weightedBones": 1,
+            "maxInfluences": 1,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 0.0,
+            "poseTest": {
+              "name": "cf_J_MouthCavity",
+              "localDeltaX": 0.01,
+              "movedVertices": 242,
+              "maxDistanceM": 0.010000001639127731
+            }
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "source": {
+            "node": "o_tango",
+            "mesh": "o_tango",
+            "vertices": 910,
+            "triangles": 1656,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 910,
+            "uvLayers": 1,
+            "shapeKeys": 8,
+            "joints": 1
+          },
+          "blender": {
+            "node": "o_tango",
+            "mesh": "o_tango",
+            "vertices": 910,
+            "triangles": 1656,
+            "shapeKeys": 8,
+            "uvLayers": 1,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.025418411940336227,
+              0.06365735828876495,
+              0.017988013103604317
+            ],
+            "maxRestPositionErrorM": 6.984917748370738e-10,
+            "morphTest": {
+              "name": "tang.f00_kuwae",
+              "value": 0.5,
+              "movedVertices": 892,
+              "maxDistanceM": 0.006680586375296116
+            },
+            "armatures": [
+              "p_cf_sv_head_00"
+            ],
+            "groups": 1,
+            "weightedBones": 1,
+            "maxInfluences": 1,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 0.0,
+            "poseTest": {
+              "name": "cf_J_MouthCavity",
+              "localDeltaX": 0.01,
+              "movedVertices": 910,
+              "maxDistanceM": 0.010000001639127731
+            }
+          },
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "armatures": {
+        "p_cf_sv_head_00": 68
+      },
+      "worldDimensionsM": [
+        0.2078801393508911,
+        0.20340359210968018,
+        0.24467268586158752
+      ],
+      "sourceTotals": {
+        "vertices": 6222,
+        "triangles": 11036,
+        "shapeKeys": 107
+      },
+      "blenderTotals": {
+        "vertices": 6222,
+        "triangles": 11036,
+        "shapeKeys": 107,
+        "maxRestPositionErrorM": 4.2759446205888916e-08,
+        "poseTestPasses": 9,
+        "morphTestPasses": 7,
+        "unweighted": 0,
+        "nonNormalized": 0
+      },
+      "ok": true
+    },
+    {
+      "file": "top.glb",
+      "imported": true,
+      "errors": [],
+      "warnings": [],
+      "sourceMeshes": 3,
+      "blenderMeshes": 3,
+      "materials": 1,
+      "meshes": [
+        {
+          "source": {
+            "node": "o_top_dirndltops00_a",
+            "mesh": "o_top_dirndltops00_a",
+            "vertices": 5682,
+            "triangles": 9057,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 5682,
+            "uvLayers": 2,
+            "shapeKeys": 0,
+            "joints": 26
+          },
+          "blender": {
+            "node": "o_top_dirndltops00_a",
+            "mesh": "o_top_dirndltops00_a",
+            "vertices": 5682,
+            "triangles": 9057,
+            "shapeKeys": 0,
+            "uvLayers": 2,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.21490460634231567,
+              0.1936359703540802,
+              0.3238515853881836
+            ],
+            "maxRestPositionErrorM": 3.555589561220036e-07,
+            "armatures": [
+              "p_cf_top_dirndltops00"
+            ],
+            "groups": 26,
+            "weightedBones": 26,
+            "maxInfluences": 4,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 1.3224780559539795e-07,
+            "poseTest": {
+              "name": "cf_s_spine03",
+              "localDeltaX": 0.01,
+              "movedVertices": 3959,
+              "maxDistanceM": 0.00932688731700182
+            }
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "source": {
+            "node": "o_top_dirndltops00_a_alpha",
+            "mesh": "o_top_dirndltops00_a_alpha",
+            "vertices": 356,
+            "triangles": 456,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 356,
+            "uvLayers": 2,
+            "shapeKeys": 0,
+            "joints": 19
+          },
+          "blender": {
+            "node": "o_top_dirndltops00_a_alpha",
+            "mesh": "o_top_dirndltops00_a_alpha",
+            "vertices": 356,
+            "triangles": 456,
+            "shapeKeys": 0,
+            "uvLayers": 2,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.21816927194595337,
+              0.1973404884338379,
+              0.07634973526000977
+            ],
+            "maxRestPositionErrorM": 2.696539649047862e-07,
+            "armatures": [
+              "p_cf_top_dirndltops00"
+            ],
+            "groups": 19,
+            "weightedBones": 17,
+            "maxInfluences": 4,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 1.3085082173347473e-07,
+            "poseTest": {
+              "name": "cf_s_spine03",
+              "localDeltaX": 0.01,
+              "movedVertices": 270,
+              "maxDistanceM": 0.009824378415942192
+            }
+          },
+          "errors": [],
+          "warnings": []
+        },
+        {
+          "source": {
+            "node": "o_top_dirndltops00_op1",
+            "mesh": "o_top_dirndltops00_op1",
+            "vertices": 902,
+            "triangles": 1580,
+            "unusedVertices": 0,
+            "splitVertices": 0,
+            "expectedBlenderVertices": 902,
+            "uvLayers": 2,
+            "shapeKeys": 0,
+            "joints": 10
+          },
+          "blender": {
+            "node": "o_top_dirndltops00_op1",
+            "mesh": "o_top_dirndltops00_op1",
+            "vertices": 902,
+            "triangles": 1580,
+            "shapeKeys": 0,
+            "uvLayers": 2,
+            "materialSlots": 1,
+            "worldDimensionsM": [
+              0.4766305983066559,
+              0.10411254316568375,
+              0.10078775882720947
+            ],
+            "maxRestPositionErrorM": 2.540814912288462e-07,
+            "armatures": [
+              "p_cf_top_dirndltops00"
+            ],
+            "groups": 10,
+            "weightedBones": 10,
+            "maxInfluences": 4,
+            "unweighted": 0,
+            "nonNormalized": 0,
+            "maxWeightError": 1.1362135410308838e-07,
+            "poseTest": {
+              "name": "cf_s_arm01_R",
+              "localDeltaX": 0.01,
+              "movedVertices": 451,
+              "maxDistanceM": 0.0074255624786019325
+            }
+          },
+          "errors": [],
+          "warnings": []
+        }
+      ],
+      "armatures": {
+        "p_cf_top_dirndltops00": 93
+      },
+      "worldDimensionsM": [
+        0.4766305983066559,
+        0.19888687133789062,
+        0.335917592048645
+      ],
+      "sourceTotals": {
+        "vertices": 6940,
+        "triangles": 11093,
+        "shapeKeys": 0
+      },
+      "blenderTotals": {
+        "vertices": 6940,
+        "triangles": 11093,
+        "shapeKeys": 0,
+        "maxRestPositionErrorM": 3.555589561220036e-07,
+        "poseTestPasses": 3,
+        "morphTestPasses": 0,
+        "unweighted": 0,
+        "nonNormalized": 0
+      },
+      "ok": true
+    }
+  ],
+  "ok": true
+}

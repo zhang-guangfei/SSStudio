@@ -1,0 +1,427 @@
+{
+  "study": "SSS.StaticFaceStudy",
+  "revision": 1,
+  "viewOnly": true,
+  "runtimeVerified": false,
+  "measurements": "vertex Euclidean distance in mm, 1 model unit = 1 m; median uses middle pair",
+  "sampleMeshSha256": "e0832d90dc3db12c801848396787ba65c673c66b772f688d242e466dfd9b3f0c",
+  "presetProof": [
+    {
+      "key": "00",
+      "sources": [
+        {
+          "location": "custom",
+          "activeIndex": 1,
+          "outer": "801c444d8854154254c63cedd9db6768ceee318f8333f5a750b675df4e0e5200",
+          "inner": "f90beba34c4c29f5989615abfe2705cf02c55a148d598c026907d8487d0ff5ce"
+        },
+        {
+          "location": "localization/00/defdata/custom",
+          "activeIndex": 1,
+          "outer": "801c444d8854154254c63cedd9db6768ceee318f8333f5a750b675df4e0e5200",
+          "inner": "f90beba34c4c29f5989615abfe2705cf02c55a148d598c026907d8487d0ff5ce"
+        },
+        {
+          "location": "localization/01/defdata/custom",
+          "activeIndex": 0,
+          "outer": "3732234b11abfcb18188f374c3e315bd6e36e5bf5d50d086cd7eea375144421c",
+          "inner": "6a5db0cd4bfc2f286b5a8e1b2151bd4ee02081614c7dcc86f7c182f1107ee629"
+        },
+        {
+          "location": "localization/02/defdata/custom",
+          "activeIndex": 0,
+          "outer": "3732234b11abfcb18188f374c3e315bd6e36e5bf5d50d086cd7eea375144421c",
+          "inner": "6a5db0cd4bfc2f286b5a8e1b2151bd4ee02081614c7dcc86f7c182f1107ee629"
+        },
+        {
+          "location": "localization/03/defdata/custom",
+          "activeIndex": 0,
+          "outer": "3732234b11abfcb18188f374c3e315bd6e36e5bf5d50d086cd7eea375144421c",
+          "inner": "6a5db0cd4bfc2f286b5a8e1b2151bd4ee02081614c7dcc86f7c182f1107ee629"
+        }
+      ]
+    },
+    {
+      "key": "00_02",
+      "sources": [
+        {
+          "location": "custom",
+          "activeIndex": 1,
+          "outer": "6d9fdc16c08bd0b33abdddce4c192b86fa994ca8fb51ee43cdf58f0bc5fb85a3",
+          "inner": "79196aed55024a13241d8254b0431c082aed10889c65a25fb6dc66f3bea98b50"
+        },
+        {
+          "location": "localization/00/defdata/custom",
+          "activeIndex": 1,
+          "outer": "6d9fdc16c08bd0b33abdddce4c192b86fa994ca8fb51ee43cdf58f0bc5fb85a3",
+          "inner": "79196aed55024a13241d8254b0431c082aed10889c65a25fb6dc66f3bea98b50"
+        },
+        {
+          "location": "localization/01/defdata/custom",
+          "activeIndex": 0,
+          "outer": "a9a096a1a19afd18066f465a11776d9c1cd14729dd2e774808a73bf1ca5a730c",
+          "inner": "821be7c518808d7ee60820b9e11bd5234c729484c4a15efd9d05a9658ccc3bf3"
+        },
+        {
+          "location": "localization/02/defdata/custom",
+          "activeIndex": 0,
+          "outer": "a9a096a1a19afd18066f465a11776d9c1cd14729dd2e774808a73bf1ca5a730c",
+          "inner": "821be7c518808d7ee60820b9e11bd5234c729484c4a15efd9d05a9658ccc3bf3"
+        },
+        {
+          "location": "localization/03/defdata/custom",
+          "activeIndex": 0,
+          "outer": "a9a096a1a19afd18066f465a11776d9c1cd14729dd2e774808a73bf1ca5a730c",
+          "inner": "821be7c518808d7ee60820b9e11bd5234c729484c4a15efd9d05a9658ccc3bf3"
+        }
+      ]
+    }
+  ],
+  "changed": [
+    26,
+    22,
+    3
+  ],
+  "top5": [
+    {
+      "label": "下眼睑形状3",
+      "id": 29,
+      "a": 50.727295875549316,
+      "b": 0
+    },
+    {
+      "label": "下眼睑形状2",
+      "id": 28,
+      "a": 47.832030057907104,
+      "b": 0
+    },
+    {
+      "label": "脸上部大小",
+      "id": 3,
+      "a": 30.73243796825409,
+      "b": 65.85169434547424
+    },
+    {
+      "label": "眉毛上下",
+      "id": 19,
+      "a": 17.803199589252472,
+      "b": 50.47037601470947
+    },
+    {
+      "label": "脸下部前后",
+      "id": 4,
+      "a": 20.944003760814667,
+      "b": 50.583285093307495
+    }
+  ],
+  "a": {
+    "max": 7.2213057384112265,
+    "median": 3.348575804174524,
+    "p95": 6.242480898287227,
+    "count": 3351,
+    "over1": 3084
+  },
+  "b": {
+    "max": 5.729921920824708,
+    "median": 1.411569331717357,
+    "p95": 4.797563920660798,
+    "count": 3295,
+    "over1": 1943
+  },
+  "between": {
+    "max": 12.951224467970675,
+    "median": 4.3284209028427565,
+    "p95": 10.919147368183394,
+    "count": 3351,
+    "over1": 3130
+  },
+  "reset": {
+    "max": 0,
+    "median": 0,
+    "p95": 0,
+    "count": 0,
+    "over1": 0
+  },
+  "nodes": 54,
+  "missing": [
+    "cf_J_megane_rx_ear"
+  ],
+  "vertices": 3446,
+  "triangles": 6174,
+  "coverage": [
+    {
+      "pixels": 637518,
+      "margin": [
+        211,
+        198,
+        45,
+        90
+      ]
+    },
+    {
+      "pixels": 716499,
+      "margin": [
+        188,
+        170,
+        50,
+        34
+      ]
+    },
+    {
+      "pixels": 718409,
+      "margin": [
+        187,
+        169,
+        49,
+        34
+      ]
+    }
+  ],
+  "files": {
+    "01-presets.png": "d61216c6ffabf78c6d00ff21ddf4a250fb34e36a95603eee2e0814591bf49a8f",
+    "02-shapes.png": "84eb32631d2e7804ba14d5812aacaba27fe2d88d33f8ddf5af768d0dbb26b0e8"
+  },
+  "sensitivity": {
+    "baseline": "00",
+    "singleControlDonor": "00_02",
+    "thresholdMm": 0.01,
+    "scope": "primary face surface and independent eyebrow geometry",
+    "browVertices": 650,
+    "samples": [
+      {
+        "name": "脸上部大小",
+        "parameter": 3,
+        "change": 35.119256377220154,
+        "affected": 2243,
+        "maximumMm": 13.966712410549905,
+        "browMaximumMm": 7.188532837859098,
+        "browAffected": 650
+      },
+      {
+        "name": "脸下部前后",
+        "parameter": 4,
+        "change": 29.63928133249283,
+        "affected": 1318,
+        "maximumMm": 2.5051080851924294,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "眼睛纵向宽度",
+        "parameter": 34,
+        "change": 17.10558831691742,
+        "affected": 939,
+        "maximumMm": 2.4714974380699815,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "脸整体的宽度",
+        "parameter": 0,
+        "change": 19.928526878356934,
+        "affected": 3158,
+        "maximumMm": 2.015990008829035,
+        "browMaximumMm": 1.653859599021059,
+        "browAffected": 650
+      },
+      {
+        "name": "下眼睑形状3",
+        "parameter": 29,
+        "change": 50.727295875549316,
+        "affected": 92,
+        "maximumMm": 1.9541205230957244,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "下巴上下",
+        "parameter": 8,
+        "change": 20.053529739379883,
+        "affected": 242,
+        "maximumMm": 1.8101776145553587,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "脸颊宽度",
+        "parameter": 16,
+        "change": 28.204098343849182,
+        "affected": 452,
+        "maximumMm": 1.639150788156868,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "眼睛横向宽度",
+        "parameter": 35,
+        "change": 21.246644854545593,
+        "affected": 939,
+        "maximumMm": 1.602302480440129,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "下眼睑形状2",
+        "parameter": 28,
+        "change": 47.832030057907104,
+        "affected": 144,
+        "maximumMm": 1.1887917138494255,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "脸上部上下",
+        "parameter": 2,
+        "change": 12.955385446548462,
+        "affected": 2243,
+        "maximumMm": 1.0154926361950207,
+        "browMaximumMm": 1.0154926376136637,
+        "browAffected": 650
+      },
+      {
+        "name": "眼睛横向位置",
+        "parameter": 31,
+        "change": 8.719730377197266,
+        "affected": 941,
+        "maximumMm": 0.8328864199743571,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "脸颊上下",
+        "parameter": 18,
+        "change": 13.636356592178345,
+        "affected": 448,
+        "maximumMm": 0.6818175269306677,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "上眼睑形状3",
+        "parameter": 26,
+        "change": 4.519474506378174,
+        "affected": 114,
+        "maximumMm": 0.6266998117175419,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "眼睛角度",
+        "parameter": 33,
+        "change": 2.181825041770935,
+        "affected": 929,
+        "maximumMm": 0.36327530592353546,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "嘴角角度",
+        "parameter": 44,
+        "change": 6.545409560203552,
+        "affected": 379,
+        "maximumMm": 0.1928653175354677,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "嘴角上下",
+        "parameter": 45,
+        "change": 5.454528331756592,
+        "affected": 362,
+        "maximumMm": 0.17090102101402418,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "眼睛上下",
+        "parameter": 30,
+        "change": 1.0908842086791992,
+        "affected": 1063,
+        "maximumMm": 0.14893431200260307,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "脸下部宽度",
+        "parameter": 5,
+        "change": 0.3850102424621582,
+        "affected": 302,
+        "maximumMm": 0.03351382992503809,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "眼睛前后",
+        "parameter": 32,
+        "change": 0.24589300155639648,
+        "affected": 671,
+        "maximumMm": 0.028872406927241787,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "下巴尖上下",
+        "parameter": 11,
+        "change": 0.51422119140625,
+        "affected": 44,
+        "maximumMm": 0.023511225771794004,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "嘴上下",
+        "parameter": 39,
+        "change": 0.4105806350708008,
+        "affected": 655,
+        "maximumMm": 0.019707837739175237,
+        "browMaximumMm": 0,
+        "browAffected": 0
+      },
+      {
+        "name": "眉毛上下",
+        "parameter": 19,
+        "change": 32.667176425457,
+        "affected": 0,
+        "maximumMm": 0,
+        "browMaximumMm": 6.7409940397563135,
+        "browAffected": 650
+      },
+      {
+        "name": "眉毛内侧形状",
+        "parameter": 22,
+        "change": 5.621030926704407,
+        "affected": 0,
+        "maximumMm": 0,
+        "browMaximumMm": 3.0213138036844223,
+        "browAffected": 528
+      },
+      {
+        "name": "眉毛外侧形状",
+        "parameter": 23,
+        "change": 4.5135498046875,
+        "affected": 0,
+        "maximumMm": 0,
+        "browMaximumMm": 2.4138662757938523,
+        "browAffected": 520
+      },
+      {
+        "name": "眉毛角度",
+        "parameter": 21,
+        "change": 1.520693302154541,
+        "affected": 0,
+        "maximumMm": 0,
+        "browMaximumMm": 0.43076193916948863,
+        "browAffected": 650
+      },
+      {
+        "name": "眉毛横向位置",
+        "parameter": 20,
+        "change": 0.5402207374572754,
+        "affected": 0,
+        "maximumMm": 0,
+        "browMaximumMm": 0.11246522625328606,
+        "browAffected": 650
+      }
+    ]
+  }
+}

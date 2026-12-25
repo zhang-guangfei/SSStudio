@@ -1,0 +1,96 @@
+{
+  "format": "charaAuto.StandingClips",
+  "version": 1,
+  "digest": "98e3262dd01c75ca7d92bda8d70079c2bd38afc36f81125b5d296d0ba86eca48",
+  "sources": {
+    "body.glb": "8f82928dc070fba47c4863469d7f2bbb2651e8a8fe5ab463d522ded66edd0cf4",
+    "05_Text/TextAsset/abdata/custom/list/pose/female/000_00.unity3d/cus_pose_f__-6491534011650050724.bytes": "ff564ea90bfd5b1a6b5cf3050783dafe492e180833984ec33d2eff812684782e",
+    "05_Text/TextAsset/abdata/custom/animation/f/000_00.unity3d/custom_pose_f__8214472542247205343.bytes": "3436a9d69cf887a06620128d0bda604c6afb5a7a14339dc06dc7072a57f2f7a7",
+    "01_Unity/abdata/custom/animation/f/000_00.unity3d/CAB-bb541421fcfae959a3320e6621a857b2": "0634c99c01f95843c3820b30564861924f7e909649ce427183cce839e7b0eedd"
+  },
+  "menuSize": 18,
+  "clips": [
+    {
+      "id": "f_pose_00_01",
+      "sourceId": 0,
+      "sourceName": "デフォルト待機",
+      "name": "默认待机",
+      "pathID": "-5536126628268368635",
+      "frames": 10,
+      "joints": 100
+    },
+    {
+      "id": "Idle_f_00_00",
+      "sourceId": 1,
+      "sourceName": "Aポーズ",
+      "name": "A 字站姿",
+      "pathID": "3367644720368429384",
+      "frames": 10,
+      "joints": 100
+    },
+    {
+      "id": "Default_Loop_000",
+      "sourceId": 3,
+      "sourceName": "待機：普通",
+      "name": "自然待机",
+      "pathID": "2744656279227805289",
+      "frames": 10,
+      "joints": 100
+    },
+    {
+      "id": "Default_Loop_001",
+      "sourceId": 4,
+      "sourceName": "待機：生意気",
+      "name": "轻快待机",
+      "pathID": "-3501821037078736319",
+      "frames": 10,
+      "joints": 100
+    },
+    {
+      "id": "Default_Loop_002",
+      "sourceId": 5,
+      "sourceName": "待機：クール",
+      "name": "冷静待机",
+      "pathID": "-2810306588709849936",
+      "frames": 10,
+      "joints": 100
+    },
+    {
+      "id": "f_pose_00_02",
+      "sourceId": 13,
+      "sourceName": "立ちポーズ02",
+      "name": "站姿 02",
+      "pathID": "-3624013708897379516",
+      "frames": 10,
+      "joints": 100
+    },
+    {
+      "id": "f_pose_00_03",
+      "sourceId": 15,
+      "sourceName": "立ちポーズ03",
+      "name": "站姿 03",
+      "pathID": "-8747414684070248497",
+      "frames": 10,
+      "joints": 100
+    },
+    {
+      "id": "f_pose_00_04",
+      "sourceId": 16,
+      "sourceName": "立ちポーズ04",
+      "name": "站姿 04",
+      "pathID": "-8351096701280707146",
+      "frames": 10,
+      "joints": 100
+    },
+    {
+      "id": "f_pose_00_05",
+      "sourceId": 17,
+      "sourceName": "立ちポーズ05",
+      "name": "站姿 05",
+      "pathID": "1060973202686272352",
+      "frames": 10,
+      "joints": 100
+    }
+  ],
+  "notes": "Local joint rotations and grounded hips only. No IK or physics."
+}

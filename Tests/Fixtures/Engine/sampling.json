@@ -1,0 +1,7770 @@
+{
+ "input": "abdata/list/customshape.unity3d",
+ "sha256": "1e6dfc0293b68003c64cd2bee15880b66c91f3c42fe2edfe0bac8c72bc4e6dc1",
+ "domains": {
+  "face": {
+   "enabled": 117,
+   "rawFlat": 1,
+   "active": 116,
+   "angular": 22,
+   "wrap": 19,
+   "reversals": 2,
+   "sameEndpoint": 2,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 68,
+     "gt5pct": 41,
+     "gt10pct": 30,
+     "medianPct": 1.518737,
+     "p95Pct": 31.788644,
+     "maxPct": 100.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 7,
+     "gt5pct": 3,
+     "gt10pct": 1,
+     "medianPct": 1.4e-05,
+     "p95Pct": 1.174787,
+     "maxPct": 11.125334
+    },
+    {
+     "keys": 5,
+     "gt1pct": 3,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 1.3e-05,
+     "p95Pct": 0.495328,
+     "maxPct": 8.900259
+    },
+    {
+     "keys": 7,
+     "gt1pct": 3,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 1.3e-05,
+     "p95Pct": 0.445791,
+     "maxPct": 6.675194
+    },
+    {
+     "keys": 9,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 0.396253,
+     "maxPct": 4.450151
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 0.059678,
+     "maxPct": 0.506403
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ],
+   "tracks": 92,
+   "byAxis": {
+    "P": {
+     "enabled": 70,
+     "rawFlat": 1,
+     "active": 69,
+     "angular": 0,
+     "wrap": 0,
+     "reversals": 2,
+     "sameEndpoint": 2,
+     "thinning": [
+      {
+       "keys": 2,
+       "gt1pct": 44,
+       "gt5pct": 31,
+       "gt10pct": 20,
+       "medianPct": 2.855901,
+       "p95Pct": 31.788644,
+       "maxPct": 100.0
+      },
+      {
+       "keys": 3,
+       "gt1pct": 1,
+       "gt5pct": 1,
+       "gt10pct": 1,
+       "medianPct": 1e-05,
+       "p95Pct": 0.544865,
+       "maxPct": 11.125334
+      },
+      {
+       "keys": 5,
+       "gt1pct": 1,
+       "gt5pct": 1,
+       "gt10pct": 0,
+       "medianPct": 9e-06,
+       "p95Pct": 0.495328,
+       "maxPct": 8.900259
+      },
+      {
+       "keys": 7,
+       "gt1pct": 1,
+       "gt5pct": 1,
+       "gt10pct": 0,
+       "medianPct": 9e-06,
+       "p95Pct": 0.445791,
+       "maxPct": 6.675194
+      },
+      {
+       "keys": 9,
+       "gt1pct": 1,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 1e-05,
+       "p95Pct": 0.396253,
+       "maxPct": 4.450151
+      },
+      {
+       "keys": 13,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 9e-06,
+       "p95Pct": 0.01963,
+       "maxPct": 0.506403
+      },
+      {
+       "keys": 25,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.0,
+       "p95Pct": 0.0,
+       "maxPct": 0.0
+      }
+     ]
+    },
+    "R": {
+     "enabled": 22,
+     "rawFlat": 0,
+     "active": 22,
+     "angular": 22,
+     "wrap": 19,
+     "reversals": 0,
+     "sameEndpoint": 0,
+     "thinning": [
+      {
+       "keys": 2,
+       "gt1pct": 12,
+       "gt5pct": 4,
+       "gt10pct": 4,
+       "medianPct": 1.225552,
+       "p95Pct": 50.000004,
+       "maxPct": 50.000004
+      },
+      {
+       "keys": 3,
+       "gt1pct": 6,
+       "gt5pct": 2,
+       "gt10pct": 0,
+       "medianPct": 0.042013,
+       "p95Pct": 9.085689,
+       "maxPct": 9.085689
+      },
+      {
+       "keys": 5,
+       "gt1pct": 2,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.014528,
+       "p95Pct": 3.260411,
+       "maxPct": 3.260411
+      },
+      {
+       "keys": 7,
+       "gt1pct": 2,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.006912,
+       "p95Pct": 1.591552,
+       "maxPct": 1.591552
+      },
+      {
+       "keys": 9,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.003598,
+       "p95Pct": 0.840877,
+       "maxPct": 0.840877
+      },
+      {
+       "keys": 13,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.001838,
+       "p95Pct": 0.431487,
+       "maxPct": 0.431487
+      },
+      {
+       "keys": 25,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.0,
+       "p95Pct": 0.0,
+       "maxPct": 0.0
+      }
+     ]
+    },
+    "S": {
+     "enabled": 25,
+     "rawFlat": 0,
+     "active": 25,
+     "angular": 0,
+     "wrap": 0,
+     "reversals": 0,
+     "sameEndpoint": 0,
+     "thinning": [
+      {
+       "keys": 2,
+       "gt1pct": 12,
+       "gt5pct": 6,
+       "gt10pct": 6,
+       "medianPct": 0.943882,
+       "p95Pct": 11.538469,
+       "maxPct": 16.666675
+      },
+      {
+       "keys": 3,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 2.2e-05,
+       "p95Pct": 6.9e-05,
+       "maxPct": 0.000213
+      },
+      {
+       "keys": 5,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 2.2e-05,
+       "p95Pct": 4.6e-05,
+       "maxPct": 0.000213
+      },
+      {
+       "keys": 7,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 2.2e-05,
+       "p95Pct": 4.6e-05,
+       "maxPct": 0.00016
+      },
+      {
+       "keys": 9,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 1.8e-05,
+       "p95Pct": 6.1e-05,
+       "maxPct": 0.000213
+      },
+      {
+       "keys": 13,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 2.2e-05,
+       "p95Pct": 4.6e-05,
+       "maxPct": 0.00016
+      },
+      {
+       "keys": 25,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.0,
+       "p95Pct": 0.0,
+       "maxPct": 0.0
+      }
+     ]
+    }
+   },
+   "parametersOver5pct": [
+    0,
+    2,
+    3,
+    8,
+    9,
+    11,
+    12,
+    13,
+    16,
+    17,
+    18,
+    20,
+    26,
+    30,
+    32,
+    34,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    45,
+    47
+   ]
+  },
+  "body": {
+   "enabled": 447,
+   "rawFlat": 50,
+   "active": 397,
+   "angular": 42,
+   "wrap": 20,
+   "reversals": 17,
+   "sameEndpoint": 8,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 335,
+     "gt5pct": 308,
+     "gt10pct": 247,
+     "medianPct": 16.666677,
+     "p95Pct": 53.24077,
+     "maxPct": 100.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 230,
+     "gt5pct": 105,
+     "gt10pct": 25,
+     "medianPct": 1.819936,
+     "p95Pct": 14.814816,
+     "maxPct": 27.341962
+    },
+    {
+     "keys": 5,
+     "gt1pct": 189,
+     "gt5pct": 48,
+     "gt10pct": 0,
+     "medianPct": 0.905982,
+     "p95Pct": 7.812504,
+     "maxPct": 9.375006
+    },
+    {
+     "keys": 7,
+     "gt1pct": 133,
+     "gt5pct": 7,
+     "gt10pct": 0,
+     "medianPct": 0.491973,
+     "p95Pct": 4.166667,
+     "maxPct": 5.555564
+    },
+    {
+     "keys": 9,
+     "gt1pct": 58,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.273326,
+     "p95Pct": 2.314815,
+     "maxPct": 3.241477
+    },
+    {
+     "keys": 13,
+     "gt1pct": 39,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.143489,
+     "p95Pct": 1.215284,
+     "maxPct": 1.737214
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ],
+   "tracks": 170,
+   "byAxis": {
+    "P": {
+     "enabled": 163,
+     "rawFlat": 18,
+     "active": 145,
+     "angular": 0,
+     "wrap": 0,
+     "reversals": 7,
+     "sameEndpoint": 4,
+     "thinning": [
+      {
+       "keys": 2,
+       "gt1pct": 121,
+       "gt5pct": 112,
+       "gt10pct": 94,
+       "medianPct": 21.428569,
+       "p95Pct": 53.240744,
+       "maxPct": 100.0
+      },
+      {
+       "keys": 3,
+       "gt1pct": 73,
+       "gt5pct": 40,
+       "gt10pct": 11,
+       "medianPct": 1.017519,
+       "p95Pct": 14.814816,
+       "maxPct": 14.814822
+      },
+      {
+       "keys": 5,
+       "gt1pct": 56,
+       "gt5pct": 20,
+       "gt10pct": 0,
+       "medianPct": 0.536556,
+       "p95Pct": 7.812501,
+       "maxPct": 9.375006
+      },
+      {
+       "keys": 7,
+       "gt1pct": 46,
+       "gt5pct": 3,
+       "gt10pct": 0,
+       "medianPct": 0.286175,
+       "p95Pct": 4.166667,
+       "maxPct": 5.555564
+      },
+      {
+       "keys": 9,
+       "gt1pct": 25,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.159011,
+       "p95Pct": 2.314815,
+       "maxPct": 3.240745
+      },
+      {
+       "keys": 13,
+       "gt1pct": 17,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.08349,
+       "p95Pct": 1.215278,
+       "maxPct": 1.736117
+      },
+      {
+       "keys": 25,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.0,
+       "p95Pct": 0.0,
+       "maxPct": 0.0
+      }
+     ]
+    },
+    "R": {
+     "enabled": 42,
+     "rawFlat": 9,
+     "active": 33,
+     "angular": 42,
+     "wrap": 20,
+     "reversals": 3,
+     "sameEndpoint": 1,
+     "thinning": [
+      {
+       "keys": 2,
+       "gt1pct": 29,
+       "gt5pct": 28,
+       "gt10pct": 26,
+       "medianPct": 30.060738,
+       "p95Pct": 78.121765,
+       "maxPct": 100.0
+      },
+      {
+       "keys": 3,
+       "gt1pct": 11,
+       "gt5pct": 10,
+       "gt10pct": 3,
+       "medianPct": 0.116679,
+       "p95Pct": 14.814816,
+       "maxPct": 27.341962
+      },
+      {
+       "keys": 5,
+       "gt1pct": 11,
+       "gt5pct": 7,
+       "gt10pct": 0,
+       "medianPct": 0.042291,
+       "p95Pct": 8.35261,
+       "maxPct": 9.375001
+      },
+      {
+       "keys": 7,
+       "gt1pct": 10,
+       "gt5pct": 1,
+       "gt10pct": 0,
+       "medianPct": 0.021095,
+       "p95Pct": 4.402773,
+       "maxPct": 5.554963
+      },
+      {
+       "keys": 9,
+       "gt1pct": 8,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.011248,
+       "p95Pct": 2.401197,
+       "maxPct": 3.241477
+      },
+      {
+       "keys": 13,
+       "gt1pct": 5,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.005476,
+       "p95Pct": 1.253556,
+       "maxPct": 1.737214
+      },
+      {
+       "keys": 25,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.0,
+       "p95Pct": 0.0,
+       "maxPct": 0.0
+      }
+     ]
+    },
+    "S": {
+     "enabled": 242,
+     "rawFlat": 23,
+     "active": 219,
+     "angular": 0,
+     "wrap": 0,
+     "reversals": 7,
+     "sameEndpoint": 3,
+     "thinning": [
+      {
+       "keys": 2,
+       "gt1pct": 185,
+       "gt5pct": 168,
+       "gt10pct": 127,
+       "medianPct": 15.005939,
+       "p95Pct": 53.240713,
+       "maxPct": 100.0
+      },
+      {
+       "keys": 3,
+       "gt1pct": 146,
+       "gt5pct": 55,
+       "gt10pct": 11,
+       "medianPct": 2.469128,
+       "p95Pct": 14.814817,
+       "maxPct": 14.814977
+      },
+      {
+       "keys": 5,
+       "gt1pct": 122,
+       "gt5pct": 21,
+       "gt10pct": 0,
+       "medianPct": 1.288936,
+       "p95Pct": 7.812542,
+       "maxPct": 9.375004
+      },
+      {
+       "keys": 7,
+       "gt1pct": 77,
+       "gt5pct": 3,
+       "gt10pct": 0,
+       "medianPct": 0.68744,
+       "p95Pct": 4.166657,
+       "maxPct": 5.555558
+      },
+      {
+       "keys": 9,
+       "gt1pct": 25,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.381907,
+       "p95Pct": 2.314815,
+       "maxPct": 3.24074
+      },
+      {
+       "keys": 13,
+       "gt1pct": 17,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.200525,
+       "p95Pct": 1.215285,
+       "maxPct": 1.736112
+      },
+      {
+       "keys": 25,
+       "gt1pct": 0,
+       "gt5pct": 0,
+       "gt10pct": 0,
+       "medianPct": 0.0,
+       "p95Pct": 0.0,
+       "maxPct": 0.0
+      }
+     ]
+    }
+   },
+   "parametersOver5pct": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39
+   ]
+  }
+ },
+ "params": [
+  {
+   "domain": "face",
+   "id": 0,
+   "name": "FaceBaseW",
+   "label": "脸整体的宽度",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 11.538469,
+     "p95Pct": 11.538469,
+     "maxPct": 11.538469
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6.9e-05,
+     "p95Pct": 6.9e-05,
+     "maxPct": 6.9e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.6e-05,
+     "p95Pct": 4.6e-05,
+     "maxPct": 4.6e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.6e-05,
+     "p95Pct": 4.6e-05,
+     "maxPct": 4.6e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6.1e-05,
+     "p95Pct": 6.1e-05,
+     "maxPct": 6.1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.6e-05,
+     "p95Pct": 4.6e-05,
+     "maxPct": 4.6e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 1,
+   "name": "FaceUpZ",
+   "label": "脸上部前后",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.653227,
+     "p95Pct": 2.314611,
+     "maxPct": 2.314611
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.464204,
+     "p95Pct": 0.928403,
+     "maxPct": 0.928403
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.422004,
+     "p95Pct": 0.844004,
+     "maxPct": 0.844004
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.379805,
+     "p95Pct": 0.759604,
+     "maxPct": 0.759604
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.337605,
+     "p95Pct": 0.675204,
+     "maxPct": 0.675204
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.253204,
+     "p95Pct": 0.506403,
+     "maxPct": 0.506403
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 2,
+   "name": "FaceUpY",
+   "label": "脸上部上下",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 15.581963,
+     "p95Pct": 15.581963,
+     "maxPct": 15.581963
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.1e-05,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 1.2e-05,
+     "maxPct": 1.2e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 3,
+   "name": "FaceUpSize",
+   "label": "脸上部大小",
+   "enabled": 3,
+   "rawFlat": 0,
+   "active": 3,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 4.543241,
+     "p95Pct": 10.088584,
+     "maxPct": 10.088584
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.7e-05,
+     "p95Pct": 0.000213,
+     "maxPct": 0.000213
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.6e-05,
+     "p95Pct": 0.000213,
+     "maxPct": 0.000213
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.7e-05,
+     "p95Pct": 0.00016,
+     "maxPct": 0.00016
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.6e-05,
+     "p95Pct": 0.000213,
+     "maxPct": 0.000213
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.7e-05,
+     "p95Pct": 0.00016,
+     "maxPct": 0.00016
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 4,
+   "name": "FaceLowZ",
+   "label": "脸下部前后",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.284767,
+     "p95Pct": 1.284767,
+     "maxPct": 1.284767
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.544865,
+     "p95Pct": 0.544865,
+     "maxPct": 0.544865
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.495328,
+     "p95Pct": 0.495328,
+     "maxPct": 0.495328
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.445791,
+     "p95Pct": 0.445791,
+     "maxPct": 0.445791
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.396253,
+     "p95Pct": 0.396253,
+     "maxPct": 0.396253
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.297179,
+     "p95Pct": 0.297179,
+     "maxPct": 0.297179
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 5,
+   "name": "FaceLowW",
+   "label": "脸下部宽度",
+   "enabled": 3,
+   "rawFlat": 0,
+   "active": 3,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.069066,
+     "p95Pct": 2.847275,
+     "maxPct": 2.847275
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.2e-05,
+     "p95Pct": 0.035986,
+     "maxPct": 0.035986
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.2e-05,
+     "p95Pct": 0.032716,
+     "maxPct": 0.032716
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.2e-05,
+     "p95Pct": 0.029444,
+     "maxPct": 0.029444
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.8e-05,
+     "p95Pct": 0.026174,
+     "maxPct": 0.026174
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.2e-05,
+     "p95Pct": 0.01963,
+     "maxPct": 0.01963
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 6,
+   "name": "ChinLowY",
+   "label": "下巴下部上下",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6.6e-05,
+     "p95Pct": 6.6e-05,
+     "maxPct": 6.6e-05
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.4e-05,
+     "p95Pct": 4.4e-05,
+     "maxPct": 4.4e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6.6e-05,
+     "p95Pct": 6.6e-05,
+     "maxPct": 6.6e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5.5e-05,
+     "p95Pct": 5.5e-05,
+     "maxPct": 5.5e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5.9e-05,
+     "p95Pct": 5.9e-05,
+     "maxPct": 5.9e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.4e-05,
+     "p95Pct": 4.4e-05,
+     "maxPct": 4.4e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 7,
+   "name": "ChinLowZ",
+   "label": "下巴下部深度",
+   "enabled": 4,
+   "rawFlat": 0,
+   "active": 4,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.001507,
+     "p95Pct": 0.055697,
+     "maxPct": 0.055697
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.4e-05,
+     "p95Pct": 2e-05,
+     "maxPct": 2e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.1e-05,
+     "p95Pct": 2.2e-05,
+     "maxPct": 2.2e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 2e-05,
+     "maxPct": 2e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 1.6e-05,
+     "maxPct": 1.6e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 1.6e-05,
+     "maxPct": 1.6e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 8,
+   "name": "ChinY",
+   "label": "下巴上下",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 16.752007,
+     "p95Pct": 16.752007,
+     "maxPct": 16.752007
+    },
+    {
+     "keys": 3,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 11.125334,
+     "p95Pct": 11.125334,
+     "maxPct": 11.125334
+    },
+    {
+     "keys": 5,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 8.900259,
+     "p95Pct": 8.900259,
+     "maxPct": 8.900259
+    },
+    {
+     "keys": 7,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 6.675194,
+     "p95Pct": 6.675194,
+     "maxPct": 6.675194
+    },
+    {
+     "keys": 9,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.450151,
+     "p95Pct": 4.450151,
+     "maxPct": 4.450151
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.2e-05,
+     "p95Pct": 3.2e-05,
+     "maxPct": 3.2e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 9,
+   "name": "ChinW",
+   "label": "下巴宽度",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 10.673472,
+     "p95Pct": 10.673472,
+     "maxPct": 10.673472
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.8e-05,
+     "p95Pct": 1.8e-05,
+     "maxPct": 1.8e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.1e-05,
+     "p95Pct": 2.1e-05,
+     "maxPct": 2.1e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.6e-05,
+     "p95Pct": 1.6e-05,
+     "maxPct": 1.6e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.1e-05,
+     "p95Pct": 2.1e-05,
+     "maxPct": 2.1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.6e-05,
+     "p95Pct": 1.6e-05,
+     "maxPct": 1.6e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 10,
+   "name": "ChinZ",
+   "label": "下巴前后",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.977068,
+     "p95Pct": 4.977068,
+     "maxPct": 4.977068
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.7e-05,
+     "p95Pct": 2.7e-05,
+     "maxPct": 2.7e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.9e-05,
+     "p95Pct": 1.9e-05,
+     "maxPct": 1.9e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.3e-05,
+     "p95Pct": 3.3e-05,
+     "maxPct": 3.3e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.1e-05,
+     "p95Pct": 3.1e-05,
+     "maxPct": 3.1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.8e-05,
+     "p95Pct": 2.8e-05,
+     "maxPct": 2.8e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 11,
+   "name": "ChinTipY",
+   "label": "下巴尖上下",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 6.681017,
+     "p95Pct": 6.681017,
+     "maxPct": 6.681017
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.013113,
+     "p95Pct": 0.013113,
+     "maxPct": 0.013113
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.011922,
+     "p95Pct": 0.011922,
+     "maxPct": 0.011922
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.01073,
+     "p95Pct": 0.01073,
+     "maxPct": 0.01073
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.009543,
+     "p95Pct": 0.009543,
+     "maxPct": 0.009543
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.00716,
+     "p95Pct": 0.00716,
+     "maxPct": 0.00716
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 12,
+   "name": "ChinTipZ",
+   "label": "下巴尖前后",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 15.319983,
+     "p95Pct": 15.319983,
+     "maxPct": 15.319983
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.4e-05,
+     "p95Pct": 1.4e-05,
+     "maxPct": 1.4e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 1.2e-05,
+     "maxPct": 1.2e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 1.2e-05,
+     "maxPct": 1.2e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 1.2e-05,
+     "maxPct": 1.2e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 13,
+   "name": "ChinTipW",
+   "label": "下巴尖宽度",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 16.666675,
+     "p95Pct": 16.666675,
+     "maxPct": 16.666675
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.1e-05,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.1e-05,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 1.2e-05,
+     "maxPct": 1.2e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 14,
+   "name": "CheekBoneW",
+   "label": "颚骨宽度",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.869605,
+     "p95Pct": 2.882078,
+     "maxPct": 2.882078
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 1.2e-05,
+     "maxPct": 1.2e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.4e-05,
+     "p95Pct": 1.6e-05,
+     "maxPct": 1.6e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.1e-05,
+     "p95Pct": 1.3e-05,
+     "maxPct": 1.3e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.1e-05,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.1e-05,
+     "p95Pct": 1.3e-05,
+     "maxPct": 1.3e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 15,
+   "name": "CheekBoneZ",
+   "label": "颚骨前后",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.862142,
+     "p95Pct": 2.868384,
+     "maxPct": 2.868384
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.4e-05,
+     "p95Pct": 1.8e-05,
+     "maxPct": 1.8e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.7e-05,
+     "p95Pct": 1.7e-05,
+     "maxPct": 1.7e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.3e-05,
+     "p95Pct": 1.5e-05,
+     "maxPct": 1.5e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.3e-05,
+     "p95Pct": 1.3e-05,
+     "maxPct": 1.3e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.5e-05,
+     "p95Pct": 2e-05,
+     "maxPct": 2e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 16,
+   "name": "CheekW",
+   "label": "脸颊宽度",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 2,
+     "medianPct": 25.881166,
+     "p95Pct": 25.979845,
+     "maxPct": 25.979845
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.9e-05,
+     "p95Pct": 5.3e-05,
+     "maxPct": 5.3e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.3e-05,
+     "p95Pct": 5.3e-05,
+     "maxPct": 5.3e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5.2e-05,
+     "p95Pct": 5.6e-05,
+     "maxPct": 5.6e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5.3e-05,
+     "p95Pct": 5.3e-05,
+     "maxPct": 5.3e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-05,
+     "p95Pct": 4.8e-05,
+     "maxPct": 4.8e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 17,
+   "name": "CheekZ",
+   "label": "脸颊前后",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 2,
+     "medianPct": 23.771391,
+     "p95Pct": 23.797474,
+     "maxPct": 23.797474
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.1e-05,
+     "p95Pct": 2.6e-05,
+     "maxPct": 2.6e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2e-05,
+     "p95Pct": 2.4e-05,
+     "maxPct": 2.4e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.1e-05,
+     "p95Pct": 2.4e-05,
+     "maxPct": 2.4e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2e-05,
+     "p95Pct": 2.4e-05,
+     "maxPct": 2.4e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.8e-05,
+     "p95Pct": 2.4e-05,
+     "maxPct": 2.4e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 18,
+   "name": "CheekY",
+   "label": "脸颊上下",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 25.000003,
+     "p95Pct": 25.000003,
+     "maxPct": 25.000003
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6e-06,
+     "p95Pct": 6e-06,
+     "maxPct": 6e-06
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 19,
+   "name": "EyebrowY",
+   "label": "眉毛上下",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.957645,
+     "p95Pct": 1.992211,
+     "maxPct": 1.992211
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-06,
+     "p95Pct": 4e-06,
+     "maxPct": 4e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-06,
+     "p95Pct": 5e-06,
+     "maxPct": 5e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-06,
+     "p95Pct": 4e-06,
+     "maxPct": 4e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-06,
+     "p95Pct": 5e-06,
+     "maxPct": 5e-06
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-06,
+     "p95Pct": 4e-06,
+     "maxPct": 4e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 20,
+   "name": "EyebrowX",
+   "label": "眉毛横向位置",
+   "enabled": 6,
+   "rawFlat": 0,
+   "active": 6,
+   "angular": 2,
+   "wrap": 2,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 6,
+     "gt5pct": 2,
+     "gt10pct": 2,
+     "medianPct": 1.225552,
+     "p95Pct": 50.0,
+     "maxPct": 50.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.016056,
+     "p95Pct": 1.225572,
+     "maxPct": 1.225572
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.014598,
+     "p95Pct": 0.444112,
+     "maxPct": 0.444112
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.013139,
+     "p95Pct": 0.21836,
+     "maxPct": 0.21836
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.011681,
+     "p95Pct": 0.115961,
+     "maxPct": 0.115961
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.008763,
+     "p95Pct": 0.059678,
+     "maxPct": 0.059678
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 21,
+   "name": "EyebrowRotZ",
+   "label": "眉毛角度",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 2,
+   "wrap": 2,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.042018,
+     "p95Pct": 0.042018,
+     "maxPct": 0.042018
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.042013,
+     "p95Pct": 0.042015,
+     "maxPct": 0.042015
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.014528,
+     "p95Pct": 0.014528,
+     "maxPct": 0.014528
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.006912,
+     "p95Pct": 0.006913,
+     "maxPct": 0.006913
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.003598,
+     "p95Pct": 0.003603,
+     "maxPct": 0.003603
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.001838,
+     "p95Pct": 0.00184,
+     "maxPct": 0.00184
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 22,
+   "name": "EyebrowInForm",
+   "label": "眉毛内侧形状",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 2,
+   "wrap": 2,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.518737,
+     "p95Pct": 1.518849,
+     "maxPct": 1.518849
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 1.8e-05,
+     "maxPct": 1.8e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1.3e-05,
+     "maxPct": 1.3e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 1.3e-05,
+     "maxPct": 1.3e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 1.3e-05,
+     "maxPct": 1.3e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 23,
+   "name": "EyebrowOutForm",
+   "label": "眉毛外侧形状",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 2,
+   "wrap": 2,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.518854,
+     "p95Pct": 1.518859,
+     "maxPct": 1.518859
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.7e-05,
+     "p95Pct": 1.8e-05,
+     "maxPct": 1.8e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.4e-05,
+     "p95Pct": 1.5e-05,
+     "maxPct": 1.5e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.4e-05,
+     "p95Pct": 1.5e-05,
+     "maxPct": 1.5e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.5e-05,
+     "p95Pct": 1.9e-05,
+     "maxPct": 1.9e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.4e-05,
+     "p95Pct": 1.5e-05,
+     "maxPct": 1.5e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 24,
+   "name": "EyelidsUpForm1",
+   "label": "上眼睑形状1",
+   "enabled": 4,
+   "rawFlat": 0,
+   "active": 4,
+   "angular": 2,
+   "wrap": 1,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.6e-05,
+     "p95Pct": 5.4e-05,
+     "maxPct": 5.4e-05
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.6e-05,
+     "p95Pct": 5.4e-05,
+     "maxPct": 5.4e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 5.4e-05,
+     "maxPct": 5.4e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.1e-05,
+     "p95Pct": 8e-05,
+     "maxPct": 8e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 5.4e-05,
+     "maxPct": 5.4e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 8e-05,
+     "maxPct": 8e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 25,
+   "name": "EyelidsUpForm2",
+   "label": "上眼睑形状2",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6e-06,
+     "p95Pct": 6e-06,
+     "maxPct": 6e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 26,
+   "name": "EyelidsUpForm3",
+   "label": "上眼睑形状3",
+   "enabled": 8,
+   "rawFlat": 0,
+   "active": 8,
+   "angular": 4,
+   "wrap": 2,
+   "reversals": 2,
+   "sameEndpoint": 2,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 5,
+     "gt5pct": 4,
+     "gt10pct": 4,
+     "medianPct": 26.293104,
+     "p95Pct": 100.0,
+     "maxPct": 100.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 0,
+     "medianPct": 0.099958,
+     "p95Pct": 9.085689,
+     "maxPct": 9.085689
+    },
+    {
+     "keys": 5,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.028721,
+     "p95Pct": 3.260411,
+     "maxPct": 3.260411
+    },
+    {
+     "keys": 7,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.012433,
+     "p95Pct": 1.591552,
+     "maxPct": 1.591552
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.006764,
+     "p95Pct": 0.840877,
+     "maxPct": 0.840877
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.003361,
+     "p95Pct": 0.431487,
+     "maxPct": 0.431487
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 27,
+   "name": "EyelidsLowForm1",
+   "label": "下眼睑形状1",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 28,
+   "name": "EyelidsLowForm2",
+   "label": "下眼睑形状2",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.306163,
+     "p95Pct": 0.612316,
+     "maxPct": 0.612316
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.292852,
+     "p95Pct": 0.585694,
+     "maxPct": 0.585694
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.266228,
+     "p95Pct": 0.532449,
+     "maxPct": 0.532449
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.239607,
+     "p95Pct": 0.479206,
+     "maxPct": 0.479206
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.212982,
+     "p95Pct": 0.425957,
+     "maxPct": 0.425957
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.159735,
+     "p95Pct": 0.319465,
+     "maxPct": 0.319465
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 29,
+   "name": "EyelidsLowForm3",
+   "label": "下眼睑形状3",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1.2e-05,
+     "maxPct": 1.2e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 30,
+   "name": "EyeY",
+   "label": "眼睛上下",
+   "enabled": 5,
+   "rawFlat": 0,
+   "active": 5,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 5,
+     "gt5pct": 5,
+     "gt10pct": 0,
+     "medianPct": 7.736743,
+     "p95Pct": 7.746478,
+     "maxPct": 7.746478
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6e-06,
+     "p95Pct": 6.8e-05,
+     "maxPct": 6.8e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 9.9e-05,
+     "maxPct": 9.9e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 7.5e-05,
+     "maxPct": 7.5e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 9.9e-05,
+     "maxPct": 9.9e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 7.5e-05,
+     "maxPct": 7.5e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 31,
+   "name": "EyeX",
+   "label": "眼睛横向位置",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.296629,
+     "p95Pct": 1.306933,
+     "maxPct": 1.306933
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 32,
+   "name": "EyeZ",
+   "label": "眼睛前后",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 13.023164,
+     "p95Pct": 13.023164,
+     "maxPct": 13.023164
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.7e-05,
+     "p95Pct": 2.7e-05,
+     "maxPct": 2.7e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.7e-05,
+     "p95Pct": 2.7e-05,
+     "maxPct": 2.7e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3e-05,
+     "p95Pct": 3e-05,
+     "maxPct": 3e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.7e-05,
+     "p95Pct": 2.7e-05,
+     "maxPct": 2.7e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2e-05,
+     "p95Pct": 2e-05,
+     "maxPct": 2e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 33,
+   "name": "EyeTilt",
+   "label": "眼睛角度",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 2,
+   "wrap": 2,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 34,
+   "name": "EyeH",
+   "label": "眼睛纵向宽度",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 2,
+     "medianPct": 11.538444,
+     "p95Pct": 11.538444,
+     "maxPct": 11.538444
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.8e-05,
+     "p95Pct": 1.8e-05,
+     "maxPct": 1.8e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.9e-05,
+     "p95Pct": 1.9e-05,
+     "maxPct": 1.9e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.7e-05,
+     "p95Pct": 1.7e-05,
+     "maxPct": 1.7e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.5e-05,
+     "p95Pct": 1.5e-05,
+     "maxPct": 1.5e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.1e-05,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 35,
+   "name": "EyeW",
+   "label": "眼睛横向宽度",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.54545,
+     "p95Pct": 4.54545,
+     "maxPct": 4.54545
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.2e-05,
+     "p95Pct": 3.2e-05,
+     "maxPct": 3.2e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.6e-05,
+     "p95Pct": 3.6e-05,
+     "maxPct": 3.6e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.1e-05,
+     "p95Pct": 4.1e-05,
+     "maxPct": 4.1e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.8e-05,
+     "p95Pct": 1.8e-05,
+     "maxPct": 1.8e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.7e-05,
+     "p95Pct": 2.7e-05,
+     "maxPct": 2.7e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 36,
+   "name": "NoseTipH",
+   "label": "鼻尖高度",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.755111,
+     "p95Pct": 4.755111,
+     "maxPct": 4.755111
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.1e-05,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.2e-05,
+     "p95Pct": 1.2e-05,
+     "maxPct": 1.2e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 37,
+   "name": "NoseY",
+   "label": "鼻子上下",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 11.328234,
+     "p95Pct": 11.328234,
+     "maxPct": 11.328234
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 38,
+   "name": "NoseBridgeH",
+   "label": "鼻梁高度",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 31.788644,
+     "p95Pct": 31.788644,
+     "maxPct": 31.788644
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1e-05,
+     "maxPct": 1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 39,
+   "name": "MouthY",
+   "label": "嘴上下",
+   "enabled": 2,
+   "rawFlat": 1,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 5.115716,
+     "p95Pct": 5.115716,
+     "maxPct": 5.115716
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.4e-05,
+     "p95Pct": 4.4e-05,
+     "maxPct": 4.4e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.1e-05,
+     "p95Pct": 4.1e-05,
+     "maxPct": 4.1e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.4e-05,
+     "p95Pct": 4.4e-05,
+     "maxPct": 4.4e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.5e-05,
+     "p95Pct": 3.5e-05,
+     "maxPct": 3.5e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.5e-05,
+     "p95Pct": 3.5e-05,
+     "maxPct": 3.5e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 40,
+   "name": "MouthW",
+   "label": "嘴宽度",
+   "enabled": 4,
+   "rawFlat": 0,
+   "active": 4,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 4,
+     "gt5pct": 4,
+     "gt10pct": 4,
+     "medianPct": 15.79918,
+     "p95Pct": 19.854416,
+     "maxPct": 19.854416
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 1.2e-05,
+     "maxPct": 1.2e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6e-06,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 7e-06,
+     "p95Pct": 1.3e-05,
+     "maxPct": 1.3e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 41,
+   "name": "MouthZ",
+   "label": "嘴前后",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 8.090133,
+     "p95Pct": 8.090133,
+     "maxPct": 8.090133
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-06,
+     "p95Pct": 4e-06,
+     "maxPct": 4e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 5e-06,
+     "maxPct": 5e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-06,
+     "p95Pct": 4e-06,
+     "maxPct": 4e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 5e-06,
+     "maxPct": 5e-06
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 5e-06,
+     "maxPct": 5e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 42,
+   "name": "MouthUpForm",
+   "label": "嘴的形状上",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 14.711063,
+     "p95Pct": 14.711063,
+     "maxPct": 14.711063
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.1e-05,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 43,
+   "name": "MouthLowForm",
+   "label": "嘴的形状下",
+   "enabled": 1,
+   "rawFlat": 0,
+   "active": 1,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 7.340847,
+     "p95Pct": 7.340847,
+     "maxPct": 7.340847
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 5e-06,
+     "maxPct": 5e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 5e-06,
+     "maxPct": 5e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 5e-06,
+     "maxPct": 5e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-06,
+     "p95Pct": 4e-06,
+     "maxPct": 4e-06
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 5e-06,
+     "maxPct": 5e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 44,
+   "name": "MouthCornerFormRot",
+   "label": "嘴角角度",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 2,
+   "wrap": 2,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.002915,
+     "p95Pct": 0.005825,
+     "maxPct": 0.005825
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.002912,
+     "p95Pct": 0.00582,
+     "maxPct": 0.00582
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.001024,
+     "p95Pct": 0.002044,
+     "maxPct": 0.002044
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.000499,
+     "p95Pct": 0.000994,
+     "maxPct": 0.000994
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.000273,
+     "p95Pct": 0.000542,
+     "maxPct": 0.000542
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.000141,
+     "p95Pct": 0.000279,
+     "maxPct": 0.000279
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 45,
+   "name": "MouthCornerFormY",
+   "label": "嘴角上下",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 0,
+     "medianPct": 8.262109,
+     "p95Pct": 8.333325,
+     "maxPct": 8.333325
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6e-06,
+     "p95Pct": 6e-06,
+     "maxPct": 6e-06
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6e-06,
+     "p95Pct": 6e-06,
+     "maxPct": 6e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 46,
+   "name": "EarSize",
+   "label": "耳朵大小",
+   "enabled": 6,
+   "rawFlat": 0,
+   "active": 6,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.5e-05,
+     "p95Pct": 3.5e-05,
+     "maxPct": 3.5e-05
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.7e-05,
+     "p95Pct": 3.9e-05,
+     "maxPct": 3.9e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.5e-05,
+     "p95Pct": 3.5e-05,
+     "maxPct": 3.5e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.3e-05,
+     "p95Pct": 3.9e-05,
+     "maxPct": 3.9e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.5e-05,
+     "p95Pct": 3.5e-05,
+     "maxPct": 3.5e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.6e-05,
+     "p95Pct": 2.6e-05,
+     "maxPct": 2.6e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 47,
+   "name": "EarRotY",
+   "label": "耳朵角度Y轴",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 2,
+   "wrap": 2,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 2,
+     "medianPct": 16.677501,
+     "p95Pct": 16.677506,
+     "maxPct": 16.677506
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.430271,
+     "p95Pct": 0.43029,
+     "maxPct": 0.43029
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.148607,
+     "p95Pct": 0.148625,
+     "maxPct": 0.148625
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.070929,
+     "p95Pct": 0.070949,
+     "maxPct": 0.070949
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.036842,
+     "p95Pct": 0.036846,
+     "maxPct": 0.036846
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.01874,
+     "p95Pct": 0.018746,
+     "maxPct": 0.018746
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 48,
+   "name": "EarRotZ",
+   "label": "耳朵角度Z轴",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 2,
+   "wrap": 2,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.515762,
+     "p95Pct": 1.515938,
+     "maxPct": 1.515938
+    },
+    {
+     "keys": 3,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.174762,
+     "p95Pct": 1.174787,
+     "maxPct": 1.174787
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.420616,
+     "p95Pct": 0.420635,
+     "maxPct": 0.420635
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.205304,
+     "p95Pct": 0.205316,
+     "maxPct": 0.205316
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.108574,
+     "p95Pct": 0.108608,
+     "maxPct": 0.108608
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.055759,
+     "p95Pct": 0.055804,
+     "maxPct": 0.055804
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 49,
+   "name": "EarUpForm",
+   "label": "耳朵上部形状",
+   "enabled": 10,
+   "rawFlat": 0,
+   "active": 10,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1.7e-05,
+     "maxPct": 1.7e-05
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1.5e-05,
+     "maxPct": 1.5e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1.3e-05,
+     "maxPct": 1.3e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 1.7e-05,
+     "maxPct": 1.7e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 1.3e-05,
+     "maxPct": 1.3e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 1.3e-05,
+     "maxPct": 1.3e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "face",
+   "id": 50,
+   "name": "EarLowForm",
+   "label": "耳朵下部形状",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1e-05,
+     "p95Pct": 1.1e-05,
+     "maxPct": 1.1e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 8e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 9e-06,
+     "p95Pct": 9e-06,
+     "maxPct": 9e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 0,
+   "name": "Height",
+   "label": "身高",
+   "enabled": 6,
+   "rawFlat": 0,
+   "active": 6,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.2e-05,
+     "p95Pct": 5.2e-05,
+     "maxPct": 5.2e-05
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.2e-05,
+     "p95Pct": 5.2e-05,
+     "maxPct": 5.2e-05
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.2e-05,
+     "p95Pct": 5.2e-05,
+     "maxPct": 5.2e-05
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.7e-05,
+     "p95Pct": 4.7e-05,
+     "maxPct": 4.7e-05
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.3e-05,
+     "p95Pct": 4.2e-05,
+     "maxPct": 4.2e-05
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.5e-05,
+     "p95Pct": 3.1e-05,
+     "maxPct": 3.1e-05
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 1,
+   "name": "HeadSize",
+   "label": "头部大小",
+   "enabled": 7,
+   "rawFlat": 0,
+   "active": 7,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 6,
+     "gt5pct": 6,
+     "gt10pct": 2,
+     "medianPct": 9.99999,
+     "p95Pct": 53.240744,
+     "maxPct": 53.240744
+    },
+    {
+     "keys": 3,
+     "gt1pct": 4,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 1.481477,
+     "p95Pct": 14.814821,
+     "maxPct": 14.814821
+    },
+    {
+     "keys": 5,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 0.78125,
+     "p95Pct": 7.8125,
+     "maxPct": 7.8125
+    },
+    {
+     "keys": 7,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.416684,
+     "p95Pct": 4.166667,
+     "maxPct": 4.166667
+    },
+    {
+     "keys": 9,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.231489,
+     "p95Pct": 2.314815,
+     "maxPct": 2.314815
+    },
+    {
+     "keys": 13,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.121534,
+     "p95Pct": 1.215276,
+     "maxPct": 1.215276
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 2,
+   "name": "NeckSize",
+   "label": "脖子宽度",
+   "enabled": 8,
+   "rawFlat": 0,
+   "active": 8,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 7,
+     "gt5pct": 5,
+     "gt10pct": 4,
+     "medianPct": 10.193691,
+     "p95Pct": 53.240741,
+     "maxPct": 53.240741
+    },
+    {
+     "keys": 3,
+     "gt1pct": 3,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 0.67341,
+     "p95Pct": 14.814815,
+     "maxPct": 14.814815
+    },
+    {
+     "keys": 5,
+     "gt1pct": 3,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 0.355114,
+     "p95Pct": 7.812499,
+     "maxPct": 7.812499
+    },
+    {
+     "keys": 7,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.189391,
+     "p95Pct": 4.166667,
+     "maxPct": 4.166667
+    },
+    {
+     "keys": 9,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.105229,
+     "p95Pct": 2.314815,
+     "maxPct": 2.314815
+    },
+    {
+     "keys": 13,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.055248,
+     "p95Pct": 1.215278,
+     "maxPct": 1.215278
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 3,
+   "name": "BustSize",
+   "label": "胸部",
+   "enabled": 56,
+   "rawFlat": 5,
+   "active": 51,
+   "angular": 5,
+   "wrap": 4,
+   "reversals": 7,
+   "sameEndpoint": 1,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 47,
+     "gt5pct": 44,
+     "gt10pct": 32,
+     "medianPct": 23.866654,
+     "p95Pct": 88.890453,
+     "maxPct": 100.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 22,
+     "gt5pct": 21,
+     "gt10pct": 4,
+     "medianPct": 0.000229,
+     "p95Pct": 14.814817,
+     "maxPct": 14.814817
+    },
+    {
+     "keys": 5,
+     "gt1pct": 22,
+     "gt5pct": 14,
+     "gt10pct": 0,
+     "medianPct": 0.000229,
+     "p95Pct": 7.812525,
+     "maxPct": 9.375
+    },
+    {
+     "keys": 7,
+     "gt1pct": 22,
+     "gt5pct": 2,
+     "gt10pct": 0,
+     "medianPct": 0.000339,
+     "p95Pct": 4.166662,
+     "maxPct": 5.555558
+    },
+    {
+     "keys": 9,
+     "gt1pct": 20,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.000228,
+     "p95Pct": 2.314815,
+     "maxPct": 3.24074
+    },
+    {
+     "keys": 13,
+     "gt1pct": 9,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.000341,
+     "p95Pct": 1.215288,
+     "maxPct": 1.736104
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 4,
+   "name": "BustY",
+   "label": "胸部上下位置",
+   "enabled": 5,
+   "rawFlat": 0,
+   "active": 5,
+   "angular": 1,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 5,
+     "gt5pct": 4,
+     "gt10pct": 2,
+     "medianPct": 7.446811,
+     "p95Pct": 50.0,
+     "maxPct": 50.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 4,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 1.103227,
+     "p95Pct": 9.025502,
+     "maxPct": 9.025502
+    },
+    {
+     "keys": 5,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.581781,
+     "p95Pct": 4.759543,
+     "maxPct": 4.759543
+    },
+    {
+     "keys": 7,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.310283,
+     "p95Pct": 2.538423,
+     "maxPct": 2.538423
+    },
+    {
+     "keys": 9,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.172378,
+     "p95Pct": 1.410236,
+     "maxPct": 1.410236
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.090497,
+     "p95Pct": 0.740374,
+     "maxPct": 0.740374
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 5,
+   "name": "BustRotX",
+   "label": "胸部左右开度",
+   "enabled": 5,
+   "rawFlat": 0,
+   "active": 5,
+   "angular": 2,
+   "wrap": 0,
+   "reversals": 2,
+   "sameEndpoint": 2,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 2,
+     "medianPct": 1.1e-05,
+     "p95Pct": 100.0,
+     "maxPct": 100.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 2,
+     "medianPct": 1.6e-05,
+     "p95Pct": 14.814822,
+     "maxPct": 14.814822
+    },
+    {
+     "keys": 5,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 0,
+     "medianPct": 1.6e-05,
+     "p95Pct": 7.812501,
+     "maxPct": 7.812501
+    },
+    {
+     "keys": 7,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.6e-05,
+     "p95Pct": 4.166667,
+     "maxPct": 4.166667
+    },
+    {
+     "keys": 9,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.3e-05,
+     "p95Pct": 2.314815,
+     "maxPct": 2.314815
+    },
+    {
+     "keys": 13,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.6e-05,
+     "p95Pct": 1.215278,
+     "maxPct": 1.215278
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 6,
+   "name": "BustX",
+   "label": "胸部左右位置",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.113901,
+     "p95Pct": 0.194153,
+     "maxPct": 0.194153
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.016879,
+     "p95Pct": 0.028765,
+     "maxPct": 0.028765
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.008913,
+     "p95Pct": 0.015181,
+     "maxPct": 0.015181
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.00475,
+     "p95Pct": 0.008093,
+     "maxPct": 0.008093
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.002639,
+     "p95Pct": 0.004495,
+     "maxPct": 0.004495
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.001383,
+     "p95Pct": 0.002356,
+     "maxPct": 0.002356
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 7,
+   "name": "BustRotY",
+   "label": "胸部上下角度",
+   "enabled": 7,
+   "rawFlat": 0,
+   "active": 7,
+   "angular": 3,
+   "wrap": 2,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 2,
+     "medianPct": 5e-06,
+     "p95Pct": 50.0,
+     "maxPct": 50.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 2.469209,
+     "maxPct": 2.469209
+    },
+    {
+     "keys": 5,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 1.302082,
+     "maxPct": 1.302082
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-06,
+     "p95Pct": 0.694439,
+     "maxPct": 0.694439
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 0.385876,
+     "maxPct": 0.385876
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 0.202635,
+     "maxPct": 0.202635
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 8,
+   "name": "BustSharp",
+   "label": "胸部尖度",
+   "enabled": 8,
+   "rawFlat": 0,
+   "active": 8,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 1,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 8,
+     "gt5pct": 8,
+     "gt10pct": 5,
+     "medianPct": 31.907256,
+     "p95Pct": 67.205453,
+     "maxPct": 67.205453
+    },
+    {
+     "keys": 3,
+     "gt1pct": 8,
+     "gt5pct": 4,
+     "gt10pct": 0,
+     "medianPct": 6.458906,
+     "p95Pct": 9.859282,
+     "maxPct": 9.859282
+    },
+    {
+     "keys": 5,
+     "gt1pct": 5,
+     "gt5pct": 4,
+     "gt10pct": 0,
+     "medianPct": 4.895206,
+     "p95Pct": 9.374999,
+     "maxPct": 9.374999
+    },
+    {
+     "keys": 7,
+     "gt1pct": 4,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 2.77376,
+     "p95Pct": 5.555564,
+     "maxPct": 5.555564
+    },
+    {
+     "keys": 9,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.58625,
+     "p95Pct": 3.240741,
+     "maxPct": 3.240741
+    },
+    {
+     "keys": 13,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.842967,
+     "p95Pct": 1.736111,
+     "maxPct": 1.736111
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 9,
+   "name": "BustForm1",
+   "label": "胸部形状",
+   "enabled": 29,
+   "rawFlat": 7,
+   "active": 22,
+   "angular": 5,
+   "wrap": 3,
+   "reversals": 6,
+   "sameEndpoint": 3,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 18,
+     "gt5pct": 15,
+     "gt10pct": 13,
+     "medianPct": 25.000003,
+     "p95Pct": 100.0,
+     "maxPct": 100.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 13,
+     "gt5pct": 8,
+     "gt10pct": 5,
+     "medianPct": 1.741784,
+     "p95Pct": 14.814821,
+     "maxPct": 27.341962
+    },
+    {
+     "keys": 5,
+     "gt1pct": 11,
+     "gt5pct": 6,
+     "gt10pct": 0,
+     "medianPct": 0.918518,
+     "p95Pct": 8.35261,
+     "maxPct": 9.375001
+    },
+    {
+     "keys": 7,
+     "gt1pct": 9,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 0.489876,
+     "p95Pct": 4.402773,
+     "maxPct": 5.554963
+    },
+    {
+     "keys": 9,
+     "gt1pct": 8,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.272153,
+     "p95Pct": 2.401197,
+     "maxPct": 3.241477
+    },
+    {
+     "keys": 13,
+     "gt1pct": 6,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.14288,
+     "p95Pct": 1.253556,
+     "maxPct": 1.737214
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 10,
+   "name": "BustForm2",
+   "label": "胸部基部角度",
+   "enabled": 7,
+   "rawFlat": 0,
+   "active": 7,
+   "angular": 4,
+   "wrap": 4,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 6,
+     "gt5pct": 5,
+     "gt10pct": 5,
+     "medianPct": 21.428574,
+     "p95Pct": 29.437868,
+     "maxPct": 29.437868
+    },
+    {
+     "keys": 3,
+     "gt1pct": 5,
+     "gt5pct": 4,
+     "gt10pct": 0,
+     "medianPct": 6.141538,
+     "p95Pct": 9.745147,
+     "maxPct": 9.745147
+    },
+    {
+     "keys": 5,
+     "gt1pct": 4,
+     "gt5pct": 3,
+     "gt10pct": 0,
+     "medianPct": 3.238704,
+     "p95Pct": 6.620106,
+     "maxPct": 6.620106
+    },
+    {
+     "keys": 7,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.727306,
+     "p95Pct": 3.691623,
+     "maxPct": 3.691623
+    },
+    {
+     "keys": 9,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.959613,
+     "p95Pct": 2.095406,
+     "maxPct": 2.095406
+    },
+    {
+     "keys": 13,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.503798,
+     "p95Pct": 1.110077,
+     "maxPct": 1.110077
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 11,
+   "name": "AreolaBulge",
+   "label": "乳晕鼓起",
+   "enabled": 15,
+   "rawFlat": 0,
+   "active": 15,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 15,
+     "gt5pct": 15,
+     "gt10pct": 0,
+     "medianPct": 9.620954,
+     "p95Pct": 9.620974,
+     "maxPct": 9.620974
+    },
+    {
+     "keys": 3,
+     "gt1pct": 15,
+     "gt5pct": 15,
+     "gt10pct": 0,
+     "medianPct": 9.62096,
+     "p95Pct": 9.620974,
+     "maxPct": 9.620974
+    },
+    {
+     "keys": 5,
+     "gt1pct": 15,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.515631,
+     "p95Pct": 3.515724,
+     "maxPct": 3.515724
+    },
+    {
+     "keys": 7,
+     "gt1pct": 15,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.736119,
+     "p95Pct": 1.736285,
+     "maxPct": 1.736285
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.925926,
+     "p95Pct": 0.926098,
+     "maxPct": 0.926098
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.477433,
+     "p95Pct": 0.477553,
+     "maxPct": 0.477553
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 12,
+   "name": "NipWeight",
+   "label": "乳头粗细",
+   "enabled": 6,
+   "rawFlat": 0,
+   "active": 6,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 6,
+     "gt5pct": 6,
+     "gt10pct": 6,
+     "medianPct": 25.757581,
+     "p95Pct": 27.419358,
+     "maxPct": 27.419358
+    },
+    {
+     "keys": 3,
+     "gt1pct": 6,
+     "gt5pct": 6,
+     "gt10pct": 0,
+     "medianPct": 6.249999,
+     "p95Pct": 6.249999,
+     "maxPct": 6.249999
+    },
+    {
+     "keys": 5,
+     "gt1pct": 6,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.012309,
+     "p95Pct": 2.142139,
+     "maxPct": 2.142139
+    },
+    {
+     "keys": 7,
+     "gt1pct": 6,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.073229,
+     "p95Pct": 1.142469,
+     "maxPct": 1.142469
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.596233,
+     "p95Pct": 0.634704,
+     "maxPct": 0.634704
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.313021,
+     "p95Pct": 0.333223,
+     "maxPct": 0.333223
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 13,
+   "name": "NipStand",
+   "label": "乳头突出",
+   "enabled": 3,
+   "rawFlat": 0,
+   "active": 3,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 3,
+     "gt5pct": 3,
+     "gt10pct": 0,
+     "medianPct": 9.620937,
+     "p95Pct": 9.620954,
+     "maxPct": 9.620954
+    },
+    {
+     "keys": 3,
+     "gt1pct": 3,
+     "gt5pct": 3,
+     "gt10pct": 0,
+     "medianPct": 9.620937,
+     "p95Pct": 9.620951,
+     "maxPct": 9.620951
+    },
+    {
+     "keys": 5,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.515625,
+     "p95Pct": 3.515627,
+     "maxPct": 3.515627
+    },
+    {
+     "keys": 7,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.73614,
+     "p95Pct": 1.73614,
+     "maxPct": 1.73614
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.925938,
+     "p95Pct": 0.925938,
+     "maxPct": 0.925938
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.477433,
+     "p95Pct": 0.477437,
+     "maxPct": 0.477437
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 14,
+   "name": "BodyShoulderW",
+   "label": "肩宽度",
+   "enabled": 12,
+   "rawFlat": 4,
+   "active": 8,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 7,
+     "gt5pct": 6,
+     "gt10pct": 5,
+     "medianPct": 10.000003,
+     "p95Pct": 28.947366,
+     "maxPct": 28.947366
+    },
+    {
+     "keys": 3,
+     "gt1pct": 5,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.481485,
+     "p95Pct": 4.288502,
+     "maxPct": 4.288502
+    },
+    {
+     "keys": 5,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.781248,
+     "p95Pct": 2.261515,
+     "maxPct": 2.261515
+    },
+    {
+     "keys": 7,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.416669,
+     "p95Pct": 1.206141,
+     "maxPct": 1.206141
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.231484,
+     "p95Pct": 0.67008,
+     "maxPct": 0.67008
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.12153,
+     "p95Pct": 0.38782,
+     "maxPct": 0.38782
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 15,
+   "name": "BodyShoulderZ",
+   "label": "肩厚度",
+   "enabled": 9,
+   "rawFlat": 1,
+   "active": 8,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 5,
+     "gt5pct": 5,
+     "gt10pct": 2,
+     "medianPct": 7.142861,
+     "p95Pct": 16.666667,
+     "maxPct": 16.666667
+    },
+    {
+     "keys": 3,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3.5e-05,
+     "p95Pct": 2.469128,
+     "maxPct": 2.469128
+    },
+    {
+     "keys": 5,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-05,
+     "p95Pct": 1.302083,
+     "maxPct": 1.302083
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.5e-05,
+     "p95Pct": 0.694454,
+     "maxPct": 0.694454
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.1e-05,
+     "p95Pct": 0.385814,
+     "maxPct": 0.385814
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3e-05,
+     "p95Pct": 0.202556,
+     "maxPct": 0.202556
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 16,
+   "name": "BodyUpW",
+   "label": "躯体上部宽度",
+   "enabled": 6,
+   "rawFlat": 2,
+   "active": 4,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 0.823239,
+     "p95Pct": 10.505166,
+     "maxPct": 10.505166
+    },
+    {
+     "keys": 3,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.121975,
+     "p95Pct": 2.779929,
+     "maxPct": 2.779929
+    },
+    {
+     "keys": 5,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.064337,
+     "p95Pct": 1.466,
+     "maxPct": 1.466
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.034336,
+     "p95Pct": 0.78187,
+     "maxPct": 0.78187
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.019085,
+     "p95Pct": 0.434359,
+     "maxPct": 0.434359
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.010028,
+     "p95Pct": 0.228035,
+     "maxPct": 0.228035
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 17,
+   "name": "BodyUpZ",
+   "label": "躯体上部厚度",
+   "enabled": 6,
+   "rawFlat": 0,
+   "active": 6,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 5,
+     "gt5pct": 4,
+     "gt10pct": 3,
+     "medianPct": 8.714397,
+     "p95Pct": 50.0,
+     "maxPct": 50.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.080805,
+     "p95Pct": 2.476637,
+     "maxPct": 2.476637
+    },
+    {
+     "keys": 5,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.042616,
+     "p95Pct": 1.306041,
+     "maxPct": 1.306041
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.022734,
+     "p95Pct": 0.696551,
+     "maxPct": 0.696551
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.012645,
+     "p95Pct": 0.386962,
+     "maxPct": 0.386962
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.00665,
+     "p95Pct": 0.203152,
+     "maxPct": 0.203152
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 18,
+   "name": "BodyLowW",
+   "label": "躯体下部宽度",
+   "enabled": 9,
+   "rawFlat": 4,
+   "active": 5,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 4,
+     "gt5pct": 4,
+     "gt10pct": 4,
+     "medianPct": 25.421843,
+     "p95Pct": 52.199073,
+     "maxPct": 52.199073
+    },
+    {
+     "keys": 3,
+     "gt1pct": 4,
+     "gt5pct": 2,
+     "gt10pct": 0,
+     "medianPct": 4.320073,
+     "p95Pct": 9.375007,
+     "maxPct": 9.375007
+    },
+    {
+     "keys": 5,
+     "gt1pct": 4,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 2.278154,
+     "p95Pct": 9.375004,
+     "maxPct": 9.375004
+    },
+    {
+     "keys": 7,
+     "gt1pct": 3,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 1.215037,
+     "p95Pct": 5.555553,
+     "maxPct": 5.555553
+    },
+    {
+     "keys": 9,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.675032,
+     "p95Pct": 3.240737,
+     "maxPct": 3.240737
+    },
+    {
+     "keys": 13,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.354396,
+     "p95Pct": 1.736112,
+     "maxPct": 1.736112
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 19,
+   "name": "BodyLowZ",
+   "label": "躯体下部厚度",
+   "enabled": 7,
+   "rawFlat": 2,
+   "active": 5,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 5,
+     "gt5pct": 5,
+     "gt10pct": 5,
+     "medianPct": 22.791876,
+     "p95Pct": 52.199074,
+     "maxPct": 52.199074
+    },
+    {
+     "keys": 3,
+     "gt1pct": 5,
+     "gt5pct": 2,
+     "gt10pct": 0,
+     "medianPct": 3.988607,
+     "p95Pct": 9.375006,
+     "maxPct": 9.375006
+    },
+    {
+     "keys": 5,
+     "gt1pct": 5,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 2.103369,
+     "p95Pct": 9.375006,
+     "maxPct": 9.375006
+    },
+    {
+     "keys": 7,
+     "gt1pct": 3,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 1.121797,
+     "p95Pct": 5.555555,
+     "maxPct": 5.555555
+    },
+    {
+     "keys": 9,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.623221,
+     "p95Pct": 3.240745,
+     "maxPct": 3.240745
+    },
+    {
+     "keys": 13,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.327193,
+     "p95Pct": 1.736117,
+     "maxPct": 1.736117
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 20,
+   "name": "WaistY",
+   "label": "腰部位置",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 3,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-06,
+     "p95Pct": 7e-06,
+     "maxPct": 7e-06
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 6e-06,
+     "p95Pct": 8e-06,
+     "maxPct": 8e-06
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 21,
+   "name": "Belly",
+   "label": "腹部",
+   "enabled": 28,
+   "rawFlat": 3,
+   "active": 25,
+   "angular": 1,
+   "wrap": 1,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 21,
+     "gt5pct": 17,
+     "gt10pct": 15,
+     "medianPct": 12.660367,
+     "p95Pct": 31.87733,
+     "maxPct": 52.199074
+    },
+    {
+     "keys": 3,
+     "gt1pct": 16,
+     "gt5pct": 4,
+     "gt10pct": 0,
+     "medianPct": 1.969688,
+     "p95Pct": 7.011733,
+     "maxPct": 9.375001
+    },
+    {
+     "keys": 5,
+     "gt1pct": 12,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 0.989091,
+     "p95Pct": 3.697595,
+     "maxPct": 9.375001
+    },
+    {
+     "keys": 7,
+     "gt1pct": 4,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 0.527515,
+     "p95Pct": 1.972051,
+     "maxPct": 5.55556
+    },
+    {
+     "keys": 9,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.293062,
+     "p95Pct": 1.095586,
+     "maxPct": 3.240741
+    },
+    {
+     "keys": 13,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.153857,
+     "p95Pct": 0.575184,
+     "maxPct": 1.736109
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 22,
+   "name": "WaistUpW",
+   "label": "腰上部宽度",
+   "enabled": 12,
+   "rawFlat": 0,
+   "active": 12,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 10,
+     "gt5pct": 9,
+     "gt10pct": 9,
+     "medianPct": 30.058029,
+     "p95Pct": 53.240744,
+     "maxPct": 53.240744
+    },
+    {
+     "keys": 3,
+     "gt1pct": 7,
+     "gt5pct": 7,
+     "gt10pct": 3,
+     "medianPct": 5.385337,
+     "p95Pct": 14.814823,
+     "maxPct": 14.814823
+    },
+    {
+     "keys": 5,
+     "gt1pct": 7,
+     "gt5pct": 3,
+     "gt10pct": 0,
+     "medianPct": 2.343729,
+     "p95Pct": 7.812542,
+     "maxPct": 7.812542
+    },
+    {
+     "keys": 7,
+     "gt1pct": 7,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.250014,
+     "p95Pct": 4.166668,
+     "maxPct": 4.166668
+    },
+    {
+     "keys": 9,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.694444,
+     "p95Pct": 2.314815,
+     "maxPct": 2.314815
+    },
+    {
+     "keys": 13,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.364572,
+     "p95Pct": 1.215284,
+     "maxPct": 1.215284
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 23,
+   "name": "WaistUpZ",
+   "label": "腰上部厚度",
+   "enabled": 18,
+   "rawFlat": 0,
+   "active": 18,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 16,
+     "gt5pct": 14,
+     "gt10pct": 13,
+     "medianPct": 25.411989,
+     "p95Pct": 53.240744,
+     "maxPct": 53.240744
+    },
+    {
+     "keys": 3,
+     "gt1pct": 11,
+     "gt5pct": 6,
+     "gt10pct": 3,
+     "medianPct": 2.148522,
+     "p95Pct": 14.814823,
+     "maxPct": 14.814823
+    },
+    {
+     "keys": 5,
+     "gt1pct": 9,
+     "gt5pct": 3,
+     "gt10pct": 0,
+     "medianPct": 1.133007,
+     "p95Pct": 7.812542,
+     "maxPct": 7.812542
+    },
+    {
+     "keys": 7,
+     "gt1pct": 6,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.60427,
+     "p95Pct": 4.166667,
+     "maxPct": 4.166667
+    },
+    {
+     "keys": 9,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.335706,
+     "p95Pct": 2.314815,
+     "maxPct": 2.314815
+    },
+    {
+     "keys": 13,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.176245,
+     "p95Pct": 1.215284,
+     "maxPct": 1.215284
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 24,
+   "name": "WaistLowW",
+   "label": "腰下部宽度",
+   "enabled": 22,
+   "rawFlat": 3,
+   "active": 19,
+   "angular": 6,
+   "wrap": 2,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 18,
+     "gt5pct": 18,
+     "gt10pct": 16,
+     "medianPct": 50.0,
+     "p95Pct": 50.000003,
+     "maxPct": 50.000003
+    },
+    {
+     "keys": 3,
+     "gt1pct": 6,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.094227,
+     "p95Pct": 3.703706,
+     "maxPct": 3.703706
+    },
+    {
+     "keys": 5,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.034376,
+     "p95Pct": 1.953126,
+     "maxPct": 1.953126
+    },
+    {
+     "keys": 7,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.017132,
+     "p95Pct": 1.041671,
+     "maxPct": 1.041671
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.009382,
+     "p95Pct": 0.578707,
+     "maxPct": 0.578707
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.004895,
+     "p95Pct": 0.30382,
+     "maxPct": 0.30382
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 25,
+   "name": "WaistLowZ",
+   "label": "腰下部厚度",
+   "enabled": 25,
+   "rawFlat": 2,
+   "active": 23,
+   "angular": 4,
+   "wrap": 4,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 22,
+     "gt5pct": 22,
+     "gt10pct": 19,
+     "medianPct": 24.999998,
+     "p95Pct": 53.24077,
+     "maxPct": 53.24077
+    },
+    {
+     "keys": 3,
+     "gt1pct": 11,
+     "gt5pct": 5,
+     "gt10pct": 4,
+     "medianPct": 0.904457,
+     "p95Pct": 14.814977,
+     "maxPct": 14.814977
+    },
+    {
+     "keys": 5,
+     "gt1pct": 8,
+     "gt5pct": 4,
+     "gt10pct": 0,
+     "medianPct": 0.476937,
+     "p95Pct": 7.81291,
+     "maxPct": 7.81291
+    },
+    {
+     "keys": 7,
+     "gt1pct": 6,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.25436,
+     "p95Pct": 4.166615,
+     "maxPct": 4.166615
+    },
+    {
+     "keys": 9,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.141345,
+     "p95Pct": 2.315029,
+     "maxPct": 2.315029
+    },
+    {
+     "keys": 13,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.074226,
+     "p95Pct": 1.21564,
+     "maxPct": 1.21564
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 26,
+   "name": "HipSize",
+   "label": "腰下部大小",
+   "enabled": 11,
+   "rawFlat": 0,
+   "active": 11,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 11,
+     "gt5pct": 10,
+     "gt10pct": 9,
+     "medianPct": 16.666667,
+     "p95Pct": 36.526123,
+     "maxPct": 36.526123
+    },
+    {
+     "keys": 3,
+     "gt1pct": 10,
+     "gt5pct": 2,
+     "gt10pct": 0,
+     "medianPct": 3.777399,
+     "p95Pct": 6.349263,
+     "maxPct": 6.349263
+    },
+    {
+     "keys": 5,
+     "gt1pct": 9,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.27191,
+     "p95Pct": 3.348243,
+     "maxPct": 3.348243
+    },
+    {
+     "keys": 7,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.667638,
+     "p95Pct": 1.78573,
+     "maxPct": 1.78573
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.367924,
+     "p95Pct": 0.992074,
+     "maxPct": 0.992074
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.192483,
+     "p95Pct": 0.520839,
+     "maxPct": 0.520839
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 27,
+   "name": "HipRotX",
+   "label": "臀部角度",
+   "enabled": 4,
+   "rawFlat": 0,
+   "active": 4,
+   "angular": 2,
+   "wrap": 0,
+   "reversals": 1,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 3,
+     "gt5pct": 3,
+     "gt10pct": 2,
+     "medianPct": 30.0,
+     "p95Pct": 62.002314,
+     "maxPct": 62.002314
+    },
+    {
+     "keys": 3,
+     "gt1pct": 2,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 0.753821,
+     "p95Pct": 14.814811,
+     "maxPct": 14.814811
+    },
+    {
+     "keys": 5,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 0.397518,
+     "p95Pct": 7.8125,
+     "maxPct": 7.8125
+    },
+    {
+     "keys": 7,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.212012,
+     "p95Pct": 4.166665,
+     "maxPct": 4.166665
+    },
+    {
+     "keys": 9,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.117783,
+     "p95Pct": 2.314813,
+     "maxPct": 2.314813
+    },
+    {
+     "keys": 13,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.061837,
+     "p95Pct": 1.215279,
+     "maxPct": 1.215279
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 28,
+   "name": "ThighUpSize",
+   "label": "大腿上部宽度",
+   "enabled": 24,
+   "rawFlat": 7,
+   "active": 17,
+   "angular": 5,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 17,
+     "gt5pct": 16,
+     "gt10pct": 16,
+     "medianPct": 30.000007,
+     "p95Pct": 50.000003,
+     "maxPct": 50.000003
+    },
+    {
+     "keys": 3,
+     "gt1pct": 11,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.469139,
+     "p95Pct": 4.44444,
+     "maxPct": 4.44444
+    },
+    {
+     "keys": 5,
+     "gt1pct": 9,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.302085,
+     "p95Pct": 2.343744,
+     "maxPct": 2.343744
+    },
+    {
+     "keys": 7,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.694446,
+     "p95Pct": 1.249999,
+     "maxPct": 1.249999
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.385805,
+     "p95Pct": 0.694434,
+     "maxPct": 0.694434
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.202549,
+     "p95Pct": 0.364578,
+     "maxPct": 0.364578
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 29,
+   "name": "ThighLowSize",
+   "label": "大腿下部宽度",
+   "enabled": 20,
+   "rawFlat": 6,
+   "active": 14,
+   "angular": 4,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 2,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 14,
+     "gt5pct": 14,
+     "gt10pct": 14,
+     "medianPct": 17.201818,
+     "p95Pct": 100.0,
+     "maxPct": 100.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 10,
+     "gt5pct": 4,
+     "gt10pct": 0,
+     "medianPct": 2.469136,
+     "p95Pct": 8.641973,
+     "maxPct": 8.641973
+    },
+    {
+     "keys": 5,
+     "gt1pct": 8,
+     "gt5pct": 2,
+     "gt10pct": 0,
+     "medianPct": 1.302078,
+     "p95Pct": 5.468746,
+     "maxPct": 5.468746
+    },
+    {
+     "keys": 7,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.694439,
+     "p95Pct": 3.009259,
+     "maxPct": 3.009259
+    },
+    {
+     "keys": 9,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.385801,
+     "p95Pct": 1.697532,
+     "maxPct": 1.697532
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.202547,
+     "p95Pct": 0.896991,
+     "maxPct": 0.896991
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 30,
+   "name": "Calf",
+   "label": "小腿",
+   "enabled": 16,
+   "rawFlat": 2,
+   "active": 14,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 10,
+     "gt5pct": 10,
+     "gt10pct": 6,
+     "medianPct": 9.999998,
+     "p95Pct": 50.0,
+     "maxPct": 50.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 6,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-05,
+     "p95Pct": 3.367005,
+     "maxPct": 3.367005
+    },
+    {
+     "keys": 5,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 5e-05,
+     "p95Pct": 1.775568,
+     "maxPct": 1.775568
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.5e-05,
+     "p95Pct": 0.946961,
+     "maxPct": 0.946961
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-05,
+     "p95Pct": 0.526081,
+     "maxPct": 0.526081
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3e-05,
+     "p95Pct": 0.276192,
+     "maxPct": 0.276192
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 31,
+   "name": "KneeSize",
+   "label": "膝盖宽度",
+   "enabled": 4,
+   "rawFlat": 0,
+   "active": 4,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 4,
+     "gt5pct": 4,
+     "gt10pct": 4,
+     "medianPct": 31.140354,
+     "p95Pct": 33.333339,
+     "maxPct": 33.333339
+    },
+    {
+     "keys": 3,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.613385,
+     "p95Pct": 4.938268,
+     "maxPct": 4.938268
+    },
+    {
+     "keys": 5,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.432848,
+     "p95Pct": 2.604169,
+     "maxPct": 2.604169
+    },
+    {
+     "keys": 7,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.297516,
+     "p95Pct": 1.388885,
+     "maxPct": 1.388885
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.720838,
+     "p95Pct": 0.771604,
+     "maxPct": 0.771604
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.378439,
+     "p95Pct": 0.405093,
+     "maxPct": 0.405093
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 32,
+   "name": "AnkleSize",
+   "label": "脚踝宽度",
+   "enabled": 6,
+   "rawFlat": 0,
+   "active": 6,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 2,
+     "medianPct": 3.5e-05,
+     "p95Pct": 26.923089,
+     "maxPct": 26.923089
+    },
+    {
+     "keys": 3,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 0,
+     "medianPct": 3.5e-05,
+     "p95Pct": 6.250001,
+     "maxPct": 6.250001
+    },
+    {
+     "keys": 5,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4e-05,
+     "p95Pct": 2.103343,
+     "maxPct": 2.103343
+    },
+    {
+     "keys": 7,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 4.5e-05,
+     "p95Pct": 1.121782,
+     "maxPct": 1.121782
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2e-05,
+     "p95Pct": 0.623214,
+     "maxPct": 0.623214
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 3e-05,
+     "p95Pct": 0.327188,
+     "maxPct": 0.327188
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 33,
+   "name": "ShoulderW",
+   "label": "肩宽",
+   "enabled": 4,
+   "rawFlat": 2,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 2,
+     "gt5pct": 2,
+     "gt10pct": 2,
+     "medianPct": 13.757593,
+     "p95Pct": 16.66667,
+     "maxPct": 16.66667
+    },
+    {
+     "keys": 3,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.803596,
+     "p95Pct": 1.607189,
+     "maxPct": 1.607189
+    },
+    {
+     "keys": 5,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.423772,
+     "p95Pct": 0.847539,
+     "maxPct": 0.847539
+    },
+    {
+     "keys": 7,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.226013,
+     "p95Pct": 0.452022,
+     "maxPct": 0.452022
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.125563,
+     "p95Pct": 0.251122,
+     "maxPct": 0.251122
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.065921,
+     "p95Pct": 0.131838,
+     "maxPct": 0.131838
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 34,
+   "name": "ShoulderZ",
+   "label": "肩部宽度",
+   "enabled": 12,
+   "rawFlat": 1,
+   "active": 11,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 9,
+     "gt5pct": 5,
+     "gt10pct": 5,
+     "medianPct": 4.430328,
+     "p95Pct": 50.0,
+     "maxPct": 50.0
+    },
+    {
+     "keys": 3,
+     "gt1pct": 5,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.656393,
+     "p95Pct": 4.938264,
+     "maxPct": 4.938264
+    },
+    {
+     "keys": 5,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.346119,
+     "p95Pct": 2.604167,
+     "maxPct": 2.604167
+    },
+    {
+     "keys": 7,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.184627,
+     "p95Pct": 1.388888,
+     "maxPct": 1.388888
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.102613,
+     "p95Pct": 0.771599,
+     "maxPct": 0.771599
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.053881,
+     "p95Pct": 0.405088,
+     "maxPct": 0.405088
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 35,
+   "name": "ArmUpSize",
+   "label": "上臂宽度",
+   "enabled": 8,
+   "rawFlat": 0,
+   "active": 8,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 7,
+     "gt5pct": 7,
+     "gt10pct": 7,
+     "medianPct": 21.428567,
+     "p95Pct": 53.240741,
+     "maxPct": 53.240741
+    },
+    {
+     "keys": 3,
+     "gt1pct": 7,
+     "gt5pct": 2,
+     "gt10pct": 1,
+     "medianPct": 3.439152,
+     "p95Pct": 14.814816,
+     "maxPct": 14.814816
+    },
+    {
+     "keys": 5,
+     "gt1pct": 7,
+     "gt5pct": 1,
+     "gt10pct": 0,
+     "medianPct": 1.785721,
+     "p95Pct": 7.812501,
+     "maxPct": 7.812501
+    },
+    {
+     "keys": 7,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.892856,
+     "p95Pct": 4.166666,
+     "maxPct": 4.166666
+    },
+    {
+     "keys": 9,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.49603,
+     "p95Pct": 2.314815,
+     "maxPct": 2.314815
+    },
+    {
+     "keys": 13,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.260421,
+     "p95Pct": 1.215278,
+     "maxPct": 1.215278
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 36,
+   "name": "ElbowSize",
+   "label": "手肘宽度",
+   "enabled": 2,
+   "rawFlat": 0,
+   "active": 2,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 1,
+     "gt5pct": 1,
+     "gt10pct": 1,
+     "medianPct": 15.000016,
+     "p95Pct": 30.000006,
+     "maxPct": 30.000006
+    },
+    {
+     "keys": 3,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.222233,
+     "p95Pct": 4.44444,
+     "maxPct": 4.44444
+    },
+    {
+     "keys": 5,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.171889,
+     "p95Pct": 2.343753,
+     "maxPct": 2.343753
+    },
+    {
+     "keys": 7,
+     "gt1pct": 1,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.625011,
+     "p95Pct": 1.249999,
+     "maxPct": 1.249999
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.347229,
+     "p95Pct": 0.694438,
+     "maxPct": 0.694438
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.182296,
+     "p95Pct": 0.364578,
+     "maxPct": 0.364578
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 37,
+   "name": "ArmFront",
+   "label": "小臂",
+   "enabled": 8,
+   "rawFlat": 0,
+   "active": 8,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 8,
+     "gt5pct": 6,
+     "gt10pct": 6,
+     "medianPct": 19.047622,
+     "p95Pct": 27.777775,
+     "maxPct": 27.777775
+    },
+    {
+     "keys": 3,
+     "gt1pct": 6,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.821868,
+     "p95Pct": 4.115237,
+     "maxPct": 4.115237
+    },
+    {
+     "keys": 5,
+     "gt1pct": 6,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.488101,
+     "p95Pct": 2.170139,
+     "maxPct": 2.170139
+    },
+    {
+     "keys": 7,
+     "gt1pct": 2,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.79365,
+     "p95Pct": 1.157403,
+     "maxPct": 1.157403
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.440918,
+     "p95Pct": 0.643006,
+     "maxPct": 0.643006
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.231484,
+     "p95Pct": 0.337587,
+     "maxPct": 0.337587
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 38,
+   "name": "WristSize",
+   "label": "手腕宽度",
+   "enabled": 6,
+   "rawFlat": 0,
+   "active": 6,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 6,
+     "gt5pct": 6,
+     "gt10pct": 6,
+     "medianPct": 24.603171,
+     "p95Pct": 30.843267,
+     "maxPct": 30.843267
+    },
+    {
+     "keys": 3,
+     "gt1pct": 6,
+     "gt5pct": 2,
+     "gt10pct": 0,
+     "medianPct": 4.569375,
+     "p95Pct": 6.249997,
+     "maxPct": 6.249997
+    },
+    {
+     "keys": 5,
+     "gt1pct": 4,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 2.033728,
+     "p95Pct": 2.409646,
+     "maxPct": 2.409646
+    },
+    {
+     "keys": 7,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.025121,
+     "p95Pct": 1.28514,
+     "maxPct": 1.28514
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.569515,
+     "p95Pct": 0.713964,
+     "maxPct": 0.713964
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.299004,
+     "p95Pct": 0.374827,
+     "maxPct": 0.374827
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  },
+  {
+   "domain": "body",
+   "id": 39,
+   "name": "HandW",
+   "label": "手和手指的粗细",
+   "enabled": 6,
+   "rawFlat": 0,
+   "active": 6,
+   "angular": 0,
+   "wrap": 0,
+   "reversals": 0,
+   "sameEndpoint": 0,
+   "thinning": [
+    {
+     "keys": 2,
+     "gt1pct": 3,
+     "gt5pct": 3,
+     "gt10pct": 3,
+     "medianPct": 12.500026,
+     "p95Pct": 24.999993,
+     "maxPct": 24.999993
+    },
+    {
+     "keys": 3,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 1.851878,
+     "p95Pct": 3.703704,
+     "maxPct": 3.703704
+    },
+    {
+     "keys": 5,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.976604,
+     "p95Pct": 1.953155,
+     "maxPct": 1.953155
+    },
+    {
+     "keys": 7,
+     "gt1pct": 3,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.52087,
+     "p95Pct": 1.041681,
+     "maxPct": 1.041681
+    },
+    {
+     "keys": 9,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.289382,
+     "p95Pct": 0.578711,
+     "maxPct": 0.578711
+    },
+    {
+     "keys": 13,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.15193,
+     "p95Pct": 0.30382,
+     "maxPct": 0.30382
+    },
+    {
+     "keys": 25,
+     "gt1pct": 0,
+     "gt5pct": 0,
+     "gt10pct": 0,
+     "medianPct": 0.0,
+     "p95Pct": 0.0,
+     "maxPct": 0.0
+    }
+   ]
+  }
+ ]
+}

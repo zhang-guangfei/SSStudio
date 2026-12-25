@@ -1,0 +1,16 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.wav binary
+*.mp3 binary
+*.glb binary
+*.bytes binary
+*.zip binary
+
+# The registry validates the exact bytes of these files on every platform.
+SSS/abdata/** -text
+SSS/abdata/**/*.md text eol=lf
+SSS/Shaders/SVS/Vendor/svs.mjs text eol=lf
+SSS/Core/Engine/Clothes/shirt-hems.generated.mjs text eol=lf

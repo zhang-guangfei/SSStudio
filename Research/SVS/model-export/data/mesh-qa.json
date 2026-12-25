@@ -1,0 +1,526 @@
+{
+  "body": {
+    "ok": true,
+    "pass": true,
+    "errors": [],
+    "warnings": [
+      "o_body: duplicate verts=879 loose verts=0",
+      "hidden back-to-back faces: o_body (1 pairs) - delete to save tris",
+      "asset lowest point z=0.0185 (not resting on ground plane z=0)"
+    ],
+    "ground_z": 0.0185,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+      {
+        "where": "o_body",
+        "tri_pairs": 1
+      }
+    ],
+    "enclosed": [],
+    "objects": {
+      "o_body": {
+        "verts": 10597,
+        "faces": 19382,
+        "tris": 19382,
+        "ngons": 0,
+        "boundary_edges": 1804,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 879,
+        "islands": 16,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 2,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 58.3
+      }
+    }
+  },
+  "hair": {
+    "ok": true,
+    "pass": false,
+    "errors": [
+      "hair_s_o_01_00: 5 zero-area UV faces"
+    ],
+    "warnings": [
+      "hair_s_o_01_00: duplicate verts=389 loose verts=0",
+      "asset lowest point z=-0.1959 (not resting on ground plane z=0)"
+    ],
+    "ground_z": -0.1959,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [],
+    "objects": {
+      "hair_s_o_01_00": {
+        "verts": 1658,
+        "faces": 2428,
+        "tris": 2428,
+        "ngons": 0,
+        "boundary_edges": 840,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 389,
+        "islands": 24,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 3,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 5,
+        "uv_overlap_pct": 0.23,
+        "uv_coverage_pct": 58.1
+      }
+    }
+  },
+  "head": {
+    "ok": true,
+    "pass": false,
+    "errors": [
+      "o_tango: degenerate faces=2 zero-len edges=2",
+      "z-fighting: cf_O_canine<->cf_O_tooth (4 overlapping coplanar tri pairs)"
+    ],
+    "warnings": [
+      "cf_O_face: duplicate verts=268 loose verts=0",
+      "cf_O_mayuge: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "cf_O_eyelash_up: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "cf_O_eyelid: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "cf_O_canine: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "cf_O_canine: duplicate verts=6 loose verts=0",
+      "cf_O_tooth: duplicate verts=34 loose verts=0",
+      "o_tango: duplicate verts=79 loose verts=0",
+      "2 parts fully enclosed, not touching (eyes/internals?): ['cf_O_face', 'cf_O_face']",
+      "asset lowest point z=-0.0374 (not resting on ground plane z=0)"
+    ],
+    "ground_z": -0.0374,
+    "zfighting": [
+      {
+        "where": "cf_O_canine<->cf_O_tooth",
+        "tri_pairs": 4
+      }
+    ],
+    "floating": [],
+    "back_to_back": [],
+    "enclosed": [
+      {
+        "object": "cf_O_face",
+        "island_verts": 124,
+        "center": [
+          0.049,
+          -0.068,
+          0.057
+        ]
+      },
+      {
+        "object": "cf_O_face",
+        "island_verts": 123,
+        "center": [
+          -0.049,
+          -0.068,
+          0.057
+        ]
+      }
+    ],
+    "objects": {
+      "cf_O_face": {
+        "verts": 3446,
+        "faces": 6174,
+        "tris": 6174,
+        "ngons": 0,
+        "boundary_edges": 738,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 268,
+        "islands": 11,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 5,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 70.4
+      },
+      "cf_O_mayuge": {
+        "verts": 650,
+        "faces": 1152,
+        "tris": 1152,
+        "ngons": 0,
+        "boundary_edges": 144,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 2,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 100.0,
+        "uv_coverage_pct": 27.8
+      },
+      "cf_O_eyelash_up": {
+        "verts": 358,
+        "faces": 588,
+        "tris": 588,
+        "ngons": 0,
+        "boundary_edges": 128,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 2,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 100.0,
+        "uv_coverage_pct": 31.2
+      },
+      "cf_O_eyelid": {
+        "verts": 152,
+        "faces": 230,
+        "tris": 230,
+        "ngons": 0,
+        "boundary_edges": 70,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 2,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 100.0,
+        "uv_coverage_pct": 31.2
+      },
+      "cf_O_hitomi_L": {
+        "verts": 211,
+        "faces": 390,
+        "tris": 390,
+        "ngons": 0,
+        "boundary_edges": 30,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 31.9
+      },
+      "cf_O_hitomi_R": {
+        "verts": 211,
+        "faces": 390,
+        "tris": 390,
+        "ngons": 0,
+        "boundary_edges": 30,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 0,
+        "islands": 1,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 31.9
+      },
+      "cf_O_canine": {
+        "verts": 42,
+        "faces": 48,
+        "tris": 48,
+        "ngons": 0,
+        "boundary_edges": 32,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 6,
+        "islands": 2,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 100.0,
+        "uv_coverage_pct": 2.6
+      },
+      "cf_O_tooth": {
+        "verts": 242,
+        "faces": 408,
+        "tris": 408,
+        "ngons": 0,
+        "boundary_edges": 72,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 34,
+        "islands": 2,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 79.7
+      },
+      "o_tango": {
+        "verts": 910,
+        "faces": 1656,
+        "tris": 1656,
+        "ngons": 0,
+        "boundary_edges": 160,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 2,
+        "zero_length_edges": 2,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 79,
+        "islands": 2,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 1,
+        "uv_oob_pct": 100.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 0.0,
+        "uv_coverage_pct": 0.0
+      }
+    }
+  },
+  "top": {
+    "ok": true,
+    "pass": false,
+    "errors": [
+      "o_top_dirndltops00_a: 321 zero-area UV faces"
+    ],
+    "warnings": [
+      "o_top_dirndltops00_a: duplicate verts=845 loose verts=0",
+      "o_top_dirndltops00_a_alpha: duplicate verts=18 loose verts=0",
+      "o_top_dirndltops00_op1: ~100.0% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+      "o_top_dirndltops00_op1: duplicate verts=57 loose verts=0",
+      "hidden back-to-back faces: o_top_dirndltops00_a (1 pairs) - delete to save tris",
+      "asset lowest point z=1.0634 (not resting on ground plane z=0)"
+    ],
+    "ground_z": 1.0634,
+    "zfighting": [],
+    "floating": [],
+    "back_to_back": [
+      {
+        "where": "o_top_dirndltops00_a",
+        "tri_pairs": 1
+      }
+    ],
+    "enclosed": [],
+    "objects": {
+      "o_top_dirndltops00_a": {
+        "verts": 5682,
+        "faces": 9057,
+        "tris": 9057,
+        "ngons": 0,
+        "boundary_edges": 2185,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 845,
+        "islands": 63,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 2,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 321,
+        "uv_overlap_pct": 4.82,
+        "uv_coverage_pct": 46.7
+      },
+      "o_top_dirndltops00_a_alpha": {
+        "verts": 356,
+        "faces": 456,
+        "tris": 456,
+        "ngons": 0,
+        "boundary_edges": 244,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 18,
+        "islands": 6,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 2,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 1.85,
+        "uv_coverage_pct": 6.3
+      },
+      "o_top_dirndltops00_op1": {
+        "verts": 902,
+        "faces": 1580,
+        "tris": 1580,
+        "ngons": 0,
+        "boundary_edges": 224,
+        "nonmanifold_edges": 0,
+        "wire_edges": 0,
+        "loose_verts": 0,
+        "degenerate_faces": 0,
+        "zero_length_edges": 0,
+        "inconsistent_normals_edges": 0,
+        "duplicate_verts": 57,
+        "islands": 4,
+        "inside_out_islands": 0,
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "materials": 1,
+        "unweighted_verts": 0,
+        "verts_over_4_influences": 0,
+        "uv_maps": 2,
+        "uv_oob_pct": 0.0,
+        "uv_zero_area_faces": 0,
+        "uv_overlap_pct": 100.0,
+        "uv_coverage_pct": 6.8
+      }
+    }
+  }
+}

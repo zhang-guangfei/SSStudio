@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' file:; script-src 'self' file:; img-src 'none'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>SSStudio　|　双卡差异检查</title><link rel="stylesheet" href="../lab/lab.css">
+<style>
+.wrap{max-width:1120px}.inputs,.numbers{display:grid;grid-template-columns:1fr 1fr;gap:14px}.white,.pick{background:white;border:1px solid var(--line);border-radius:15px;min-width:0;padding:22px}h2{margin-bottom:10px}h3{margin:19px 0 8px;font-size:16px}p{max-width:none}.intro p{max-width:480px}.pick{border:1px dashed #8cb2b1;position:relative;display:block;cursor:pointer}.pick:hover,.pick:focus-within{border-color:var(--mint);background:#fbfffd;outline:1px solid var(--mint)}
+.pick strong{display:block;font-size:21px;margin-bottom:5px}.pick .icon{font:600 17px/1.5 var(--mono);padding:5px 10px;background:var(--soft);border-radius:8px;color:var(--mint);float:right}
+.pick input{position:absolute;width:100%;height:100%;inset:0;opacity:0;cursor:pointer}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.buttons button:first-child:not(:disabled){background:var(--ink);color:white}
+.white{margin:16px 0}.bar{font-size:15px;color:var(--mint);font-weight:600}.bad{color:var(--amber)}.numbers{grid-template-columns:repeat(4,1fr);padding:10px 0}.numbers div{background:#f3f7f7;padding:12px 15px;border-radius:8px;color:var(--muted);font-size:13px}.numbers b{display:block;font:600 25px/1.4 var(--mono);color:var(--ink)}
+.bands{display:flex;gap:7px;flex-wrap:wrap}.bands span{background:#e5f2f0;padding:4px 9px;border-radius:6px;color:#0c625b;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th,td{border-bottom:1px solid var(--line);padding:7px 10px;overflow-wrap:anywhere}th{background:#eff5f5}p+p{margin-top:8px}.white .mini{margin-top:12px;font-size:13px;color:var(--muted)}
+@media(max-width:650px){.intro{display:block}.inputs{grid-template-columns:1fr}.white,.pick{padding:15px}.pick strong{font-size:18px}.numbers{grid-template-columns:1fr 1fr}td,th{padding:6px 3px}table{font-size:12px}.buttons{gap:6px}}
+</style>
+<script defer src="reader.js"></script><script defer src="labels.js"></script><script defer src="view.js"></script></head>
+<body>
+<header><div class="wrap top"><a href="../index.html">←　SSStudio　/　底层研究</a><a href="../report.html#cards">读写边界　↗</a></div></header>
+<main class="wrap"><div class="intro"><div><div class="meta">A / B　·　READ ONLY</div><h1>双卡差异检查</h1></div><p>选取同类型的两份本地 PNG，比较一次编辑或一次游戏另存带来的变化。读取过程离线进行，不显示图片、人物姓名或原始参数值。</p></div>
+<section class="inputs">
+<label class="pick"><span class="icon">A</span><strong>选择基线文件</strong><p id="a-info">编辑前的原始副本</p><input id="a" type="file" accept=".png,image/png" aria-label="选择基线文件"></label>
+<label class="pick"><span class="icon">B</span><strong>选择对照文件</strong><p id="b-info">编辑后或重新保存的副本</p><input id="b" type="file" accept=".png,image/png" aria-label="选择对照文件"></label>
+</section>
+<div class="buttons"><button id="export" disabled>导出差异摘要 JSON</button><button id="swap">交换 A / B</button><button id="clear">清空</button></div>
+<section class="white"><div id="msg" class="bar" role="status">等待选择两份文件</div><div id="output"></div></section>
+<section class="white"><h2>怎样使用这份对照</h2>
+<p><b>先做空白对照。</b> 对同一份测试卡仅执行另存，再和原卡比较。记录预览、状态及其他块是否被游戏自动更新。</p>
+<p><b>每次只改一个设置。</b> 比较基线与改动副本，检查是否还有其他形状参数、搭配覆盖或额外面部元素改变。配合 <a href="../index.html#param/body0">参数检索</a> 确认字段所在区域。</p>
+<p><b>区分区域与字段。</b> 区域按原始字节比较，父块和子段会同时出现。形状、覆盖值、开关及额外面部元素单独比较。其他字段只定位到块或分段，无法判断所有变化是否合理。</p>
+<p class="mini">仅支持与本批次结构一致的女性人物卡及服装卡，单文件最多 8 MiB。校验范围包括 PNG 容器、版本、字段类型与段界限。结果仅用于定位差异。页面不写入原文件，不发送数据，不保存浏览器历史快照。导出只含摘要。</p>
+</section>
+<footer><a href="../data/acceptance.csv">下载后续验收清单 ↗</a><a href="../data/compare-tests.json">对比器自检结果 ↗</a></footer>
+</main></body></html>

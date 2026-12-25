@@ -1,0 +1,198 @@
+{
+  "craft/map/sv_map000_00.unity3d": {
+    "bundle_name": "craft/map/sv_map000_00.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map000_00_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map000_01.unity3d": {
+    "bundle_name": "craft/map/sv_map000_01.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map000_01_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map000_02.unity3d": {
+    "bundle_name": "craft/map/sv_map000_02.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map000_02_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map001_00.unity3d": {
+    "bundle_name": "craft/map/sv_map001_00.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map001_00_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map001_01.unity3d": {
+    "bundle_name": "craft/map/sv_map001_01.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map001_01_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map001_02.unity3d": {
+    "bundle_name": "craft/map/sv_map001_02.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map001_02_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map002_00.unity3d": {
+    "bundle_name": "craft/map/sv_map002_00.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map002_00_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map002_01.unity3d": {
+    "bundle_name": "craft/map/sv_map002_01.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map002_01_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map002_02.unity3d": {
+    "bundle_name": "craft/map/sv_map002_02.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map002_02_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map003_00.unity3d": {
+    "bundle_name": "craft/map/sv_map003_00.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_02/map003_00_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map003_01.unity3d": {
+    "bundle_name": "craft/map/sv_map003_01.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_02/map003_01_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map003_02.unity3d": {
+    "bundle_name": "craft/map/sv_map003_02.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_02/map003_02_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map004_00.unity3d": {
+    "bundle_name": "craft/map/sv_map004_00.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_02/map004_00_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map004_01.unity3d": {
+    "bundle_name": "craft/map/sv_map004_01.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_02/map004_01_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map004_02.unity3d": {
+    "bundle_name": "craft/map/sv_map004_02.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_02/map004_02_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map005_00.unity3d": {
+    "bundle_name": "craft/map/sv_map005_00.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map005_00_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map005_01.unity3d": {
+    "bundle_name": "craft/map/sv_map005_01.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map005_01_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map005_02.unity3d": {
+    "bundle_name": "craft/map/sv_map005_02.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map005_02_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map006_00.unity3d": {
+    "bundle_name": "craft/map/sv_map006_00.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map006_00_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map006_01.unity3d": {
+    "bundle_name": "craft/map/sv_map006_01.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map006_01_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "craft/map/sv_map006_02.unity3d": {
+    "bundle_name": "craft/map/sv_map006_02.unity3d",
+    "scene_paths": [
+      "Assets/DigitalCraft/assetbundle/map/020_00/map006_02_sv.unity"
+    ],
+    "streamed_scene": true
+  },
+  "map/scene/000_00/00.unity3d": {
+    "bundle_name": "map/scene/000_00/00.unity3d",
+    "scene_paths": [
+      "Assets/ILLGames/assetbundle/map/scene/000_00/map000.unity"
+    ],
+    "streamed_scene": true
+  },
+  "map/scene/000_00/01.unity3d": {
+    "bundle_name": "map/scene/000_00/01.unity3d",
+    "scene_paths": [
+      "Assets/ILLGames/assetbundle/map/scene/000_00/map001.unity"
+    ],
+    "streamed_scene": true
+  },
+  "map/scene/000_00/02.unity3d": {
+    "bundle_name": "map/scene/000_00/02.unity3d",
+    "scene_paths": [
+      "Assets/ILLGames/assetbundle/map/scene/000_00/map002.unity"
+    ],
+    "streamed_scene": true
+  },
+  "map/scene/000_00/03.unity3d": {
+    "bundle_name": "map/scene/000_00/03.unity3d",
+    "scene_paths": [
+      "Assets/ILLGames/assetbundle/map/scene/000_00/map003.unity"
+    ],
+    "streamed_scene": true
+  },
+  "map/scene/000_00/04.unity3d": {
+    "bundle_name": "map/scene/000_00/04.unity3d",
+    "scene_paths": [
+      "Assets/ILLGames/assetbundle/map/scene/000_00/map004.unity"
+    ],
+    "streamed_scene": true
+  },
+  "map/scene/000_00/05.unity3d": {
+    "bundle_name": "map/scene/000_00/05.unity3d",
+    "scene_paths": [
+      "Assets/ILLGames/assetbundle/map/scene/000_00/map005.unity"
+    ],
+    "streamed_scene": true
+  },
+  "map/scene/000_00/06.unity3d": {
+    "bundle_name": "map/scene/000_00/06.unity3d",
+    "scene_paths": [
+      "Assets/ILLGames/assetbundle/map/scene/000_00/map006.unity"
+    ],
+    "streamed_scene": true
+  }
+}

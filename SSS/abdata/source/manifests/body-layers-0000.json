@@ -1,0 +1,196 @@
+{
+  "format": "charaAuto.BodyLayers",
+  "version": 1,
+  "source": "30_ShaderDelivery/runtime/controls.json",
+  "sha256": "721b41a6b6acf4dcedaf3d5ce879c61594788fee7ed3d08d70cdfbfc5d951ead",
+  "slots": {
+    "nipId": {
+      "0": {
+        "asset": "3e3b0b8355563a714dfb84dd437d94036daa29b643132d20082ab5f305dee5b9.png",
+        "encoding": "srgb",
+        "name": "cf_t_nip_00",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_nip_000_01.unity3d/cf_t_nip_00__274936612061037465.png",
+        "pathID": "274936612061037465"
+      },
+      "1": {
+        "asset": "1ec8e33946de9bc9e26a90a4655dee7952531162270eb3acb5c8952eff3f3350.png",
+        "encoding": "srgb",
+        "name": "cf_t_nip_01",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_nip_000_01.unity3d/cf_t_nip_01__6010725666297750297.png",
+        "pathID": "6010725666297750297"
+      },
+      "2": {
+        "asset": "cdceb176532247a87106fc2d88c58136b027665c2c8f8a4682b3fc18c4533a9b.png",
+        "encoding": "srgb",
+        "name": "cf_t_nip_02",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_nip_000_01.unity3d/cf_t_nip_02__-8531148476914291.png",
+        "pathID": "-8531148476914291"
+      },
+      "3": {
+        "asset": "7ef7d974ead18583d69a23d8c17c8dd23110af2a03f21d33f52cac918f665386.png",
+        "encoding": "srgb",
+        "name": "cf_t_nip_03",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_nip_000_01.unity3d/cf_t_nip_03__1598972203113605511.png",
+        "pathID": "1598972203113605511"
+      },
+      "4": {
+        "asset": "5a69759a20544354918802505cdc041b5bee2ea25e468209b2f503b879e48dbc.png",
+        "encoding": "srgb",
+        "name": "cf_t_nip_04",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_nip_000_01.unity3d/cf_t_nip_04__26345034939025036.png",
+        "pathID": "26345034939025036"
+      },
+      "5": {
+        "asset": "ea9c146ca561de4f11a2c89b1dd5217d707976fd86ab9f69dbe6266ea707023a.png",
+        "encoding": "srgb",
+        "name": "cf_t_nip_05",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_nip_000_01.unity3d/cf_t_nip_05__6773983066026635897.png",
+        "pathID": "6773983066026635897"
+      },
+      "6": {
+        "asset": "86f047f69f98dbd1d64e79a3833530eba4472b7dfdaa920a6b838777356bf03f.png",
+        "encoding": "srgb",
+        "name": "cf_t_nip_06",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_nip_000_01.unity3d/cf_t_nip_06__3444070627392918676.png",
+        "pathID": "3444070627392918676"
+      }
+    },
+    "underhairId": {
+      "0": {
+        "asset": null,
+        "name": "无"
+      },
+      "1": {
+        "asset": "ade53981695ab82fdf60ab0045452d162fec1678c8ef9e836cd322a708c7d5d2.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_01_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_01_t__-8836115214487585185.png",
+        "pathID": "-8836115214487585185"
+      },
+      "2": {
+        "asset": "658d910060c171ed1fbccc8cd597210b9cb1f3e1e38b7aa18626130efb661a12.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_02_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_02_t__-201745747609182397.png",
+        "pathID": "-201745747609182397"
+      },
+      "3": {
+        "asset": "7966bb4ef71d97cc13b2655f28bc4b13f2923fa0bf1db56ab8b2ac9113e69172.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_03_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_03_t__-7474669915487878048.png",
+        "pathID": "-7474669915487878048"
+      },
+      "4": {
+        "asset": "3c1427fc5c53c1b5e0e4724a78bc9adecce5e9ff084b0ae598c07271a44906d5.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_04_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_04_t__-9167767528630874131.png",
+        "pathID": "-9167767528630874131"
+      },
+      "5": {
+        "asset": "37b9072394d07529787825934bd0bd06d69f1b37b371f4e0e436ca7adb498486.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_05_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_05_t__3078327458024715571.png",
+        "pathID": "3078327458024715571"
+      },
+      "6": {
+        "asset": "98eb4b3813bb3616ae52281b525281fecd22c11e3f3140a718459a2ab82d8a4d.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_06_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_06_t__8348418259550136869.png",
+        "pathID": "8348418259550136869"
+      },
+      "7": {
+        "asset": "3ff8a0f2c79ad41d491b554b261d958dbd3cc41e08c7a48ac2f620c27673fc05.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_07_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_07_t__5368741848131461263.png",
+        "pathID": "5368741848131461263"
+      },
+      "8": {
+        "asset": "6c98d1bcb4216d9b713af63c91b81c6c50fbb9807c812be80946408a4cbb542d.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_08_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_08_t__-467707735405032321.png",
+        "pathID": "-467707735405032321"
+      },
+      "9": {
+        "asset": "3591b908ebecb240565e46d23a34b12b303fba27c70d5929081af5912b43c867.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_09_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_09_t__-4258933179018618280.png",
+        "pathID": "-4258933179018618280"
+      },
+      "10": {
+        "asset": "3e9f04d0dc082ec8e0cf806017cd95dececdffb7e8c15893cfd164256b2a77d1.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_10_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_10_t__77268357769564573.png",
+        "pathID": "77268357769564573"
+      },
+      "11": {
+        "asset": "e56a3cc58644ab6c2a28004c566f72b41e842d34980723cd318ce4f4e23e4921.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_13_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_13_t__3277502647283111096.png",
+        "pathID": "3277502647283111096"
+      },
+      "12": {
+        "asset": "6af0f2f60c8107013436f0333a63bdb97ff870867c85ecd7d6936b259ee9402e.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_11_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_11_t__5434387691194829330.png",
+        "pathID": "5434387691194829330"
+      },
+      "13": {
+        "asset": "0d9242ef35c0e43b48b85ce1764c751eeba96aa0409c69b97d81b84bce1d00eb.png",
+        "encoding": "unorm",
+        "name": "cf_mnpk_12_t",
+        "width": 512,
+        "height": 512,
+        "source": "02_Images/Texture2D/abdata/chara/mt_underhair_000_01.unity3d/cf_mnpk_12_t__882181296689786906.png",
+        "pathID": "882181296689786906"
+      }
+    }
+  }
+}

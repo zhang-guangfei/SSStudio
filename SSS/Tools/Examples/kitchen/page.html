@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>晨间烘焙 · Three.js</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#332921;color:#fff9f2;font:14px system-ui,"Microsoft YaHei",sans-serif}
+canvas{display:block;width:100vw;height:100dvh;touch-action:none}
+#status{position:fixed;inset:46% 0 auto;text-align:center;letter-spacing:.14em}
+nav{position:fixed;bottom:max(17px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;width:min(94%,610px);padding:6px 12px;border-radius:26px;background:#201813bf;backdrop-filter:blur(16px);box-shadow:0 3px 24px #22110030;opacity:1;transition:opacity .32s;border:1px solid #fff3}
+.quiet nav:not(:hover):not(:has(:focus-visible)){opacity:0}
+.quiet canvas{cursor:none}
+button{color:inherit;background:transparent;border:0;min-width:32px;min-height:32px;border-radius:20px;cursor:pointer;padding:6px;display:grid;place-items:center}
+button:hover{background:#fff2}button:focus-visible,input:focus-visible{outline:2px solid #f6c389}
+svg{height:18px;width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+input{min-width:42px;flex:1;accent-color:#ffcf95;cursor:pointer}
+time{font:12px ui-monospace,monospace;white-space:nowrap}
+#mode{border:1px solid #fff4;font-size:12px;min-width:48px;background:#ffeecc24}#mode[aria-pressed=false]{background:transparent}#view{font-size:13px;white-space:nowrap;display:flex;gap:5px}
+[hidden]{display:none}
+@media(max-width:365px){time{display:none}}@media(max-width:470px){nav{gap:3px;padding:5px 7px}#view svg{display:none}time{font-size:11px}}
+</style>
+<canvas id="stage" aria-label="晨间烘焙，点击切换播放或暂停"></canvas>
+<div id="status">正在准备厨房…</div>
+<nav hidden aria-label="动画控制">
+<button id="play" title="播放或暂停（空格）" aria-label="暂停"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h3v16H6z M15 4h3v16h-3z"/></svg></button>
+<input id="track" aria-label="播放位置" type="range" min="0" max="8" step=".001" value="0">
+<time>0.0 / 8s</time>
+<button id="mode" title="切换基础材质与成片（B）" aria-pressed="true">成片</button>
+<button id="view" title="切换机位（C）"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="m15 10 7-4v12l-7-4"/></svg><span>运镜</span></button>
+<button id="save" title="保存当前画面（S）" aria-label="保存 PNG"><svg viewBox="0 0 24 24"><path d="M9 4h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2h3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button id="wide" title="全屏（F）" aria-label="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+</nav>
+<script id="model" type="application/octet-stream">/* MODEL */</script>
+<script>/* APP */</script>
+</html>

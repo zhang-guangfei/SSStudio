@@ -1,0 +1,29 @@
+<section id="guide" aria-labelledby="guide-title">
+ <div class="guide-scene">
+  <img id="guide-art" alt="" src="__GUIDE_PORTRAIT__" width="756" height="1344" fetchpriority="high" draggable="false">
+  <div class="guide-sky" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="guide-copy">
+   <div class="guide-brand"><!--LOGO--><b>chara<span>Auto</span></b></div>
+   <h1 id="guide-title">欢迎回来<i aria-hidden="true"></i></h1>
+   <p class="guide-line">今天，我们一起创造谁呢？</p>
+   <div class="guide-actions">
+    <button class="guide-import" data-act="import" aria-expanded="false" aria-controls="popover">导入角色卡或模型</button>
+    <button class="guide-show" data-act="show-all">显示所有网格</button>
+    <button data-guide-voice hidden>
+     <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 8v4"/><path d="M6 5v10"/><path d="M10 2v16"/><path d="M14 6v8"/><path d="M18 8v4"/>
+     </svg>
+     <span>播放欢迎语</span>
+    </button>
+    <button id="guide-retry" hidden>重新加载</button>
+   </div>
+   <div class="guide-loading" role="status">
+    <div class="guide-track" aria-hidden="true"></div>
+    <span id="guide-status">正在载入人物与资料库</span>
+   </div>
+   <p id="maker-empty-message">当前装配没有可见网格</p>
+  </div>
+ </div>
+</section>
+<audio id="guide-audio" preload="auto" data-src="__GUIDE_VOICE__"></audio>
+<!--GUIDE_SCRIPT-->

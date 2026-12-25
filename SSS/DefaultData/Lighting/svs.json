@@ -1,0 +1,18 @@
+{
+  "key": 1.85,
+  "keyColor": "#fffaf9",
+  "environment": 0.82,
+  "fill": 0.48,
+  "fillColor": "#d9ebff",
+  "rim": 0.35,
+  "rimColor": "#f0f8ff",
+  "exposure": 1,
+  "stylize": 0.84,
+  "shade": "#d8aac0",
+  "shadowMode": "custom",
+  "sharp": {
+    "shadowMode": "sharp",
+    "softness": 0.01,
+    "threshold": -0.04
+  }
+}

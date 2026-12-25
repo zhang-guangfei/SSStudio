@@ -1,0 +1,13 @@
+{
+  "format": "charaAuto.Music",
+  "version": 1,
+  "id": "sv_bgm_01",
+  "source": "04_Audio/AudioClip/abdata/sound/data/bgm/sv_bgm_01.unity3d/sv_bgm_01__-6692501544043058923.wav",
+  "sourceSHA256": "facf09b6e274c6a0d3150486f7c4827362a608ea6f026166beaf768731052dfa",
+  "asset": "3466c439bce08202361845fe80913cc53cb97530ad7a983d037a1018033bc264.mp3",
+  "channels": 2,
+  "sampleRate": 48000,
+  "frames": 4147199,
+  "loop": true,
+  "bytes": 2977965
+}

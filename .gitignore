@@ -1,0 +1,57 @@
+# Local dependencies, tools and private settings
+node_modules/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.npmrc
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.bak
+*.pem
+*.key
+*.pfx
+*.p12
+*.blend[0-9]*
+test-results/
+playwright-report/
+
+# Local test and build products. Release folders never contain source code.
+/Tests/Reports/
+/Tests/Screenshots/
+/Tests/Temp/
+/Packaging/Temp/
+/Packaging/Archive/
+/Packaging/Releases/
+
+# The editor writes personal records and saved characters here.
+/SSS/UserData/*
+!/SSS/UserData/README.md
+/SSS/Tools/Builtin/female/
+# Keep only registered source files, the active bundles and their indexes.
+# New content-addressed files require explicit registration before tracking.
+/SSS/abdata/source/*
+!/SSS/abdata/source/README.md
+!/SSS/abdata/source/manifests/
+/SSS/abdata/source/manifests/samples-*.json
+/SSS/abdata/standard/
+/SSS/abdata/material/shaders/
+/SSS/abdata/bundles/
+/SSS/abdata/reports/
+/SSS/abdata/registry/
+
+# The independent material lab, local research scratch space and old exports.
+/Research/StylizedPBR/
+/Research/SVS/_scan/
+/Research/SVS/archives/
+/Research/SVS/output/
+/Research/SVS/animation-draft/
+/Research/SVS/model-export/samples/
+/Research/SVS/model-export/casual/
+/Research/SVS/**/*.xlsx

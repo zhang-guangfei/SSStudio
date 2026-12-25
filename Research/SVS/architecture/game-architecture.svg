@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1056" viewBox="0 0 1500 1056" role="group" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">SamabakeScramble 游戏架构</title>
+<desc id="arch-desc">Windows 播放器与 IL2CPP 游戏代码、场景模块、BepInEx 扩展、Unity 资源和用户文件。实线代表直接证据，虚线代表推断。</desc>
+<defs><marker id="solidarr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L6 3L0 6Z" fill="#356384"/></marker>
+<marker id="dasharr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" viewBox="0 0 7 6"><path d="M0 0L6 3L0 6Z" fill="#77939e"/></marker>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif} .num{font-variant-numeric:tabular-nums}</style></defs>
+<rect width="1500" height="1056" fill="#f8fafc"/>
+<text x="32" y="49" font-size="34" fill="#132f47" font-weight="720" text-anchor="start">SamabakeScramble</text>
+<text x="368" y="48" font-size="26" fill="#132f47" font-weight="650" text-anchor="start">游戏架构与文件定位</text>
+<text x="33" y="82" font-size="17" fill="#476476" font-weight="400" text-anchor="start">Windows x64     /     Unity 2021.3.33f1     /     IL2CPP     /     本机安装快照     2026.12.22</text>
+<path d="M908 41H956" fill="none" stroke="#356384" stroke-width="2.15"  marker-end="url(#solidarr)" stroke-linejoin="round"/>
+<text x="968" y="47" font-size="16" fill="#476476" font-weight="400" text-anchor="start">导入、配置或静态引用</text>
+<path d="M1172 41H1220" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<text x="1232" y="47" font-size="16" fill="#476476" font-weight="400" text-anchor="start">候选调用或功能关联</text>
+<text x="1466" y="82" font-size="16" fill="#476476" font-weight="400" text-anchor="end">分组表示职责，场景编号不表示执行顺序</text>
+<rect x="32" y="102" width="1436" height="1" rx="0" fill="#d4e2ea" stroke="none" stroke-width="1.65"/>
+<text x="32" y="138" font-size="16" fill="#00796e" font-weight="700" text-anchor="start">01</text>
+<text x="69" y="138" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">原生启动</text>
+<text x="173" y="138" font-size="16" fill="#476476" font-weight="400" text-anchor="start">程序入口、引擎和本机游戏代码</text>
+<text x="1092" y="138" font-size="16" fill="#00796e" font-weight="700" text-anchor="start">02</text>
+<text x="1129" y="138" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">插件环境</text>
+<g data-id="exe" aria-label="SamabakeScramble.exe"><title>SamabakeScramble.exe</title>
+<rect x="32" y="159" width="267" height="95" rx="12" fill="#132f47" stroke="#132f47" stroke-width="1.65"/>
+<text x="51" y="191" font-size="19.5" fill="#ffffff" font-weight="700" text-anchor="start">SamabakeScramble.exe</text>
+<text x="51" y="219" font-size="16.7" fill="#c1dfec" font-weight="400" text-anchor="start">PE 导入 UnityMain</text>
+</g>
+<g data-id="player" aria-label="UnityPlayer.dll"><title>UnityPlayer.dll</title>
+<rect x="349" y="159" width="296" height="95" rx="12" fill="#fff" stroke="#c2d2dc" stroke-width="1.65"/>
+<text x="368" y="191" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">UnityPlayer.dll</text>
+<text x="368" y="219" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">Unity 播放器 · HID.DLL 导入</text>
+</g>
+<g data-id="native" aria-label="GameAssembly.dll"><title>GameAssembly.dll</title>
+<rect x="696" y="159" width="345" height="95" rx="12" fill="#fff" stroke="#c2d2dc" stroke-width="1.65"/>
+<text x="715" y="191" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">GameAssembly.dll</text>
+<text x="715" y="219" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">IL2CPP 代码 · 导入 baselib.dll</text>
+</g>
+<path d="M299 206H347" fill="none" stroke="#356384" stroke-width="2.15"  marker-end="url(#solidarr)" stroke-linejoin="round"/>
+<path d="M645 206H694" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<g data-id="door" aria-label="Doorstop 与根目录 hid.dll"><title>Doorstop 与根目录 hid.dll</title>
+<rect x="1092" y="159" width="376" height="95" rx="12" fill="#f1effb" stroke="#b1a7da" stroke-width="1.65"/>
+<text x="1111" y="191" font-size="20" fill="#4f3a8e" font-weight="700" text-anchor="start">Doorstop 与根目录 hid.dll</text>
+<text x="1111" y="219" font-size="16.7" fill="#574e7c" font-weight="400" text-anchor="start">配置指向 .NET 与 BepInEx</text>
+</g>
+<path d="M620 159V116H1067V206H1090" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<path d="M1280 254V310" fill="none" stroke="#356384" stroke-width="2.15"  marker-end="url(#solidarr)" stroke-linejoin="round"/>
+<g data-id="framework" aria-label="BepInEx 6.0.0-dev"><title>BepInEx 6.0.0-dev</title>
+<rect x="1092" y="313" width="376" height="108" rx="12" fill="#f1effb" stroke="#b1a7da" stroke-width="1.65"/>
+<text x="1111" y="345" font-size="20" fill="#4f3a8e" font-weight="700" text-anchor="start">BepInEx 6.0.0-dev</text>
+<text x="1111" y="373" font-size="16.7" fill="#574e7c" font-weight="400" text-anchor="start">dotnet/coreclr.dll  ·  .NET 6.0.7</text>
+<text x="1111" y="397" font-size="16.7" fill="#574e7c" font-weight="400" text-anchor="start">core/BepInEx.Unity.IL2CPP.dll</text>
+</g>
+<path d="M1280 421V464" fill="none" stroke="#356384" stroke-width="2.15"  marker-end="url(#solidarr)" stroke-linejoin="round"/>
+<g data-id="plugins" aria-label="插件与补丁组件"><title>插件与补丁组件</title>
+<rect x="1092" y="466" width="376" height="111" rx="12" fill="#f1effb" stroke="#b1a7da" stroke-width="1.65"/>
+<text x="1111" y="498" font-size="20" fill="#4f3a8e" font-weight="700" text-anchor="start">插件与补丁组件</text>
+<text x="1111" y="526" font-size="16.7" fill="#574e7c" font-weight="400" text-anchor="start">日志匹配 19 个插件、5 个补丁组件</text>
+<text x="1111" y="550" font-size="16.7" fill="#574e7c" font-weight="400" text-anchor="start">plugins/   ·   patchers/   ·   config/</text>
+</g>
+<text x="32" y="297" font-size="16" fill="#00796e" font-weight="700" text-anchor="start">03</text>
+<text x="69" y="297" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">内置场景</text>
+<text x="173" y="297" font-size="16" fill="#476476" font-weight="400" text-anchor="start">BuildSettings 与 Addressables 共同登记 10 项</text>
+<g data-id="init" aria-label="启动与标志"><title>启动与标志</title>
+<rect x="32" y="319" width="267" height="103" rx="12" fill="#fff" stroke="#c2d2dc" stroke-width="1.65"/>
+<text x="51" y="351" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">启动与标志</text>
+<text x="51" y="379" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">level0   Init</text>
+<text x="51" y="403" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">level1   Logo</text>
+</g>
+<g data-id="title" aria-label="主菜单"><title>主菜单</title>
+<rect x="349" y="319" width="296" height="103" rx="12" fill="#132f47" stroke="#132f47" stroke-width="1.65"/>
+<text x="368" y="351" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start">主菜单</text>
+<text x="368" y="379" font-size="16.7" fill="#c1dfec" font-weight="400" text-anchor="start">level2   Title</text>
+<text x="368" y="403" font-size="16.7" fill="#c1dfec" font-weight="400" text-anchor="start">SV.Title.TitleScene</text>
+</g>
+<g data-id="net" aria-label="联网与内容分享"><title>联网与内容分享</title>
+<rect x="696" y="319" width="345" height="103" rx="12" fill="#fff" stroke="#c2d2dc" stroke-width="1.65"/>
+<text x="715" y="351" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">联网与内容分享</text>
+<text x="715" y="379" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">level6 至 9   昵称、检查、上传、下载</text>
+<text x="715" y="403" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">Network.*</text>
+</g>
+<path d="M299 371H347" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<path d="M645 371H694" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<path d="M497 422V464" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<path d="M497 444H165V464" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<g data-id="maker" aria-label="角色制作"><title>角色制作</title>
+<rect x="32" y="466" width="267" height="111" rx="12" fill="#e5f5f0" stroke="#7bbab0" stroke-width="1.65"/>
+<text x="51" y="498" font-size="20" fill="#075e55" font-weight="700" text-anchor="start">角色制作</text>
+<text x="51" y="526" font-size="16.7" fill="#245950" font-weight="400" text-anchor="start">level3   CustomScene</text>
+<text x="51" y="550" font-size="15.2" fill="#245950" font-weight="400" text-anchor="start">CharacterCreation.HumanCustom</text>
+</g>
+<g data-id="sim" aria-label="日常模拟"><title>日常模拟</title>
+<rect x="349" y="466" width="296" height="111" rx="12" fill="#e5f5f0" stroke="#7bbab0" stroke-width="1.65"/>
+<text x="368" y="498" font-size="20" fill="#075e55" font-weight="700" text-anchor="start">日常模拟</text>
+<text x="368" y="526" font-size="16.7" fill="#245950" font-weight="400" text-anchor="start">level4   Simulation</text>
+<text x="368" y="550" font-size="16.7" fill="#245950" font-weight="400" text-anchor="start">SimulationManager · ADVManager</text>
+</g>
+<g data-id="convert" aria-label="人物数据转换"><title>人物数据转换</title>
+<rect x="696" y="466" width="345" height="111" rx="12" fill="#fff" stroke="#c2d2dc" stroke-width="1.65"/>
+<text x="715" y="498" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">人物数据转换</text>
+<text x="715" y="526" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">level5   ConvertHumanDataScene</text>
+<text x="715" y="550" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">SV.ConvertHumanDataScene</text>
+</g>
+<path d="M869 254V269H578V317" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<text x="32" y="621" font-size="16" fill="#00796e" font-weight="700" text-anchor="start">04</text>
+<text x="69" y="621" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">脚本与运行时</text>
+<text x="215" y="621" font-size="16" fill="#476476" font-weight="400" text-anchor="start">从场景脚本、初始化表和互操作类型定位</text>
+<g data-id="actors" aria-label="人物与编辑状态"><title>人物与编辑状态</title>
+<rect x="32" y="641" width="317" height="111" rx="12" fill="#e5f5f0" stroke="#7bbab0" stroke-width="1.65"/>
+<text x="51" y="673" font-size="20" fill="#075e55" font-weight="700" text-anchor="start">人物与编辑状态</text>
+<text x="51" y="701" font-size="16.7" fill="#245950" font-weight="400" text-anchor="start">Character.Human / HumanData</text>
+<text x="51" y="725" font-size="16.7" fill="#245950" font-weight="400" text-anchor="start">角色数据、形变、服饰、搭配</text>
+</g>
+<g data-id="world" aria-label="模拟与交互"><title>模拟与交互</title>
+<rect x="381" y="641" width="316" height="111" rx="12" fill="#fff" stroke="#c2d2dc" stroke-width="1.65"/>
+<text x="400" y="673" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">模拟与交互</text>
+<text x="400" y="701" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">SV / ADV / SaveData</text>
+<text x="400" y="725" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">时间、行为、会话、地图、存档</text>
+</g>
+<g data-id="common" aria-label="共用服务"><title>共用服务</title>
+<rect x="729" y="641" width="312" height="111" rx="12" fill="#fff" stroke="#c2d2dc" stroke-width="1.65"/>
+<text x="748" y="673" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">共用服务</text>
+<text x="748" y="701" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">Manager / ILLGames.Unity</text>
+<text x="748" y="725" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">资源、本地化、音频、配置</text>
+</g>
+<g data-id="interop" aria-label="互操作程序集索引"><title>互操作程序集索引</title>
+<rect x="1092" y="641" width="376" height="111" rx="12" fill="#f1effb" stroke="#b1a7da" stroke-width="1.65"/>
+<text x="1111" y="673" font-size="20" fill="#4f3a8e" font-weight="700" text-anchor="start">互操作程序集索引</text>
+<text x="1111" y="701" font-size="16.7" fill="#574e7c" font-weight="400" text-anchor="start">Assembly-CSharp.dll  ·  IL.dll 等</text>
+<text x="1111" y="725" font-size="16.7" fill="#574e7c" font-weight="400" text-anchor="start">三份代理程序集中的 2,525 个顶层类型</text>
+</g>
+<path d="M1280 577V639" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<path d="M1092 695H1043" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<path d="M165 577V590H18V695H30" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<path d="M497 577V588H715V695H699" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<text x="32" y="800" font-size="16" fill="#00796e" font-weight="700" text-anchor="start">05</text>
+<text x="69" y="800" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">资源与持久化</text>
+<path d="M272 752V826" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<path d="M796 752V777H541V826" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<path d="M934 752V826" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<path d="M539 752V763H1280V826" fill="none" stroke="#77939e" stroke-width="2.15" stroke-dasharray="7 6" marker-end="url(#dasharr)" stroke-linejoin="round"/>
+<g data-id="data" aria-label="abdata/"><title>abdata/</title>
+<rect x="32" y="828" width="317" height="133" rx="12" fill="#e5f5f0" stroke="#7bbab0" stroke-width="1.65"/>
+<text x="51" y="860" font-size="20" fill="#075e55" font-weight="700" text-anchor="start">abdata/</text>
+<text x="51" y="888" font-size="16.7" fill="#245950" font-weight="400" text-anchor="start">1,205 个内容包，46 份清单</text>
+<text x="51" y="912" font-size="16.7" fill="#245950" font-weight="400" text-anchor="start">人物、剧情、地图、声音等</text>
+<text x="51" y="936" font-size="16.7" fill="#245950" font-weight="400" text-anchor="start">含 304 条清单直接依赖</text>
+</g>
+<g data-id="unity" aria-label="SamabakeScramble_Data/"><title>SamabakeScramble_Data/</title>
+<rect x="381" y="828" width="316" height="133" rx="12" fill="#fff" stroke="#c2d2dc" stroke-width="1.65"/>
+<text x="400" y="860" font-size="19" fill="#132f47" font-weight="700" text-anchor="start">SamabakeScramble_Data/</text>
+<text x="400" y="888" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">level*  ·  sharedassets*</text>
+<text x="400" y="912" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">StreamingAssets/aa/ 另有 9 包</text>
+<text x="400" y="936" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">globalgamemanagers</text>
+</g>
+<g data-id="default" aria-label="DefaultData/"><title>DefaultData/</title>
+<rect x="729" y="828" width="312" height="133" rx="12" fill="#fff" stroke="#c2d2dc" stroke-width="1.65"/>
+<text x="748" y="860" font-size="20" fill="#132f47" font-weight="700" text-anchor="start">DefaultData/</text>
+<text x="748" y="888" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">181 张原厂角色及服装卡</text>
+<text x="748" y="912" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">背景、卡框、系统预置</text>
+<text x="748" y="936" font-size="16.7" fill="#476476" font-weight="400" text-anchor="start">与玩家自建文件分开</text>
+</g>
+<g data-id="user" aria-label="UserData/"><title>UserData/</title>
+<rect x="1092" y="828" width="376" height="133" rx="12" fill="#fff4e5" stroke="#eac18c" stroke-width="1.65"/>
+<text x="1111" y="860" font-size="20" fill="#884319" font-weight="700" text-anchor="start">UserData/</text>
+<text x="1111" y="888" font-size="16.7" fill="#7e5434" font-weight="400" text-anchor="start">本地设置、个人数据、进度与编辑偏好</text>
+<text x="1111" y="912" font-size="16.7" fill="#7e5434" font-weight="400" text-anchor="start">save/  ·  custom/  ·  system/</text>
+<text x="1111" y="936" font-size="16.7" fill="#7e5434" font-weight="400" text-anchor="start">仅记录路径、大小与修改时间</text>
+</g>
+<rect x="32" y="988" width="1436" height="1" rx="0" fill="#d4e2ea" stroke="none" stroke-width="1.65"/>
+<text x="32" y="1026" font-size="16" fill="#99551e" font-weight="700" text-anchor="start">注意</text>
+<text x="83" y="1026" font-size="16" fill="#476476" font-weight="400" text-anchor="start">level10 未在两份场景表登记。插件环境来自本机安装，日志记录不能证明当前功能可用。</text>
+<text x="1467" y="1026" font-size="16" fill="#00796e" font-weight="650" text-anchor="end">SSStudio    /    2,121 个文件    /    25.91 GiB</text>
+</svg>

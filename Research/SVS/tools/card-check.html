@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UHqy+R4k7Q+xc7Y/pr8Gyoxx9ngrnvAxdWOJfvcSUUE='; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角色卡与服装卡结构检查 · SSStudio</title>
+<style>
+  :root { color-scheme: light; --navy:#102e4b; --teal:#00786f; --muted:#50677a; --line:#d6e2ea; }
+  * { box-sizing:border-box }
+  body { margin:0; color:var(--navy); background:#fff; font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif }
+  main { width:min(100% - 40px,950px); margin:auto; padding:clamp(20px,5vh,55px) 0 28px }
+  header, .actions, .head { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+  header,.head { justify-content:space-between }
+  header { color:var(--teal); font-weight:650; font-size:13px }
+  header span:first-child { color:var(--navy); letter-spacing:.06em }
+  h1 { font-size:clamp(24px,4.4vw,36px); line-height:1.3; margin:22px 0 8px }
+  h2 { font-size:19px; margin:0 }
+  p { margin:0; color:var(--muted) }
+  .actions { margin:22px 0 12px }
+  label,button { border:1px solid var(--teal); color:var(--teal); background:white; border-radius:7px; padding:9px 18px; cursor:pointer; font:inherit; font-weight:600 }
+  label:first-child { background:var(--teal); color:#fff }
+  label:hover,button:hover { box-shadow:0 0 0 3px #e0f2f1 }
+  label:focus-within,button:focus-visible { outline:3px solid #459fc6; outline-offset:3px }
+  input { position:absolute; width:1px; height:1px; opacity:0 }
+  button { border-color:var(--line); color:var(--muted) }
+  label:has(:disabled) { opacity:.5; cursor:wait }
+  #status,.head span,footer { font-size:13px; color:var(--muted) }
+  .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:22px 0 28px }
+  .stats div { background:#f5f9fb; padding:14px 20px; color:var(--muted); font-size:14px }
+  .stats strong { color:var(--navy); font-size:30px; font-weight:650; display:block; line-height:1.35; font-variant-numeric:tabular-nums }
+  .stats #chars,.stats #costumes { color:var(--teal) }
+  .stats #fails.warn,#issues { color:#983e12 }
+  .scroll { overflow-x:auto }
+  table { margin:10px 0 14px; border-collapse:collapse; width:100%; white-space:nowrap; text-align:right; font-variant-numeric:tabular-nums; font-size:14px }
+  th,td { border-bottom:1px solid var(--line); padding:10px 12px }
+  th { font-weight:500; color:var(--muted); background:#f5f9fb }
+  th:first-child,td:first-child { text-align:left }
+  td:last-child { font-weight:650 }
+  td[colspan] { color:var(--muted); text-align:center; padding:22px; font-weight:400 }
+  #finding,#issues { font-size:14px; padding:11px 15px; border-left:3px solid; margin:12px 0 }
+  #finding { background:#ecf8f6; color:#00645d }
+  #issues { background:#fff4eb; white-space:pre-line }
+  footer { border-top:1px solid var(--line); margin-top:24px; padding-top:15px }
+  @media (max-width:600px) {
+    .stats { grid-template-columns:1fr 1fr }
+    .stats div { padding:10px 16px }
+    label,button { padding:8px 12px; font-size:14px }
+    th,td { padding:8px }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header><span>SSStudio &nbsp; / &nbsp; 迁移验证</span><span>本机只读 · 无网络请求</span></header>
+  <h1>角色卡与服装卡结构检查</h1>
+  <p>选择游戏目录中的 <b>DefaultData</b> 文件夹，或直接选择多张原厂女性卡 PNG。仅检查数据结构，不显示卡图、姓名或文件名。</p>
+  <div class="actions">
+    <label>选择 DefaultData<input type="file" id="folder" webkitdirectory multiple></label>
+    <label>选择 PNG 卡片<input type="file" id="files" multiple accept=".png,image/png"></label>
+    <button type="button" id="reset">清空</button>
+  </div>
+  <p role="status" id="status" aria-live="polite">等待选择。文件夹模式仅读取 0–3 下 chara 和 coordinate 中的 female 目录。</p>
+  <section id="results" aria-label="检查结果">
+    <div class="stats">
+      <div>已检查<strong id="total">0</strong></div>
+      <div>角色卡通过<strong id="chars">0</strong></div>
+      <div>服装卡通过<strong id="costumes">0</strong></div>
+      <div>未通过<strong id="fails">0</strong></div>
+    </div>
+    <div class="head"><h2>数据布局</h2><span>按文件计数，包含重复样本</span></div>
+    <div class="scroll">
+      <table>
+        <thead><tr><th scope="col">类型</th><th scope="col">脸形值</th><th scope="col">体形值</th><th scope="col">套数</th><th scope="col">每套衣物 / 饰品 / 发型槽</th><th scope="col">文件数</th></tr></thead>
+        <tbody id="layoutRows"></tbody>
+      </table>
+    </div>
+    <p id="finding" hidden></p>
+    <p id="issues" hidden></p>
+  </section>
+  <footer>
+    <p>检查 PNG 块与 CRC、卡片标记、长度及 MessagePack 结构。角色卡核对 8 个数据块，服装数据逐套核对 5 段。通过仅代表符合本次原厂样本布局，无法证明游戏可回读。</p>
+    <p>每批最多 256 张，每张至多 8 MiB，合计至多 128 MiB。页面不上传、不持久保存、不改写文件。直接选卡时请自行确认来源及性别。</p>
+  </footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const MiB = 1024 * 1024;
+class CardError extends Error {}
+function check(ok, message = "长度越界或文件截断") {
+  if (!ok) throw new CardError(message);
+}
+const utf8 = new TextDecoder("utf-8", {fatal: true});
+class Reader {
+  constructor(data, budget = {tokens: 180000}) {
+    this.data = data;
+    this.view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+    this.p = 0;
+    this.budget = budget;
+  }
+  get left() { return this.data.length - this.p; }
+  step(n) {
+    check(Number.isSafeInteger(n) && n >= 0 && n <= this.left);
+    const start = this.p;
+    this.p += n;
+    return start;
+  }
+  bytes(n) { return this.data.subarray(this.step(n), this.p); }
+  part(n) { return new Reader(this.bytes(n), this.budget); }
+  byte() { return this.data[this.step(1)]; }
+  u16() { return this.view.getUint16(this.step(2)); }
+  u32(le = false) { return this.view.getUint32(this.step(4), le); }
+  text(n) {
+    check(n <= 128, "字段标识超长");
+    return utf8.decode(this.bytes(n));
+  }
+  label(skip = false) {
+    let n = 0;
+    for (let i = 0; i < 5; ++i) {
+      const b = this.byte();
+      n += (b & 127) * 2 ** (7 * i);
+      if (b < 128) {
+        if (skip) return this.step(n);
+        return this.text(n);
+      }
+    }
+    throw new CardError("无效字符串长度");
+  }
+  done() { check(this.left === 0, "段长度不符或有未识别的附加数据"); }
+}
+
+// CRC 只用于核对 PNG 字节，不解码图像。
+const crcTable = Uint32Array.from({length:256}, (_, i) => {
+  for (let k = 0; k < 8; k++) i = (i >>> 1) ^ ((i & 1) ? 0xedb88320 : 0);
+  return i >>> 0;
+});
+function png(r) {
+  check(r.u32() === 0x89504e47 && r.u32() === 0x0d0a1a0a, "未识别 PNG 文件头");
+  let hasData = false;
+  for (let i = 0; i < 2048; i++) {
+    const size = r.u32(), start = r.p, kind = r.u32();
+    r.step(size);
+    let crc = 0xffffffff;
+    for (let j = start; j < r.p; j++) crc = crcTable[(crc ^ r.data[j]) & 255] ^ (crc >>> 8);
+    check(((~crc) >>> 0) === r.u32(), "PNG 块 CRC 不匹配");
+    if (i === 0) check(kind === 0x49484452 && size === 13, "PNG 缺少有效 IHDR");
+    if (kind === 0x49444154) hasData = true;
+    if (kind === 0x49454e44) {
+      check(!size && hasData && r.left > 0, "PNG 缺少图像数据或卡片尾部");
+      return;
+    }
+  }
+  throw new CardError("PNG 块数超限");
+}
+
+// 仅按白名单读取结构字段。其他字符串和二进制数据直接跳过。
+function readMP(r, want = null, depth = 0) {
+  check(depth <= 20 && --r.budget.tokens >= 0, "嵌套深度或字段总数超限");
+  const t = r.byte(), d = depth + 1;
+  if (t < 128) return t;
+  if (t >= 224) return t - 256;
+  if ((t & 240) === 128 || t === 222 || t === 223) {
+    const n = t === 223 ? r.u32() : t === 222 ? r.u16() : t & 15;
+    check(n <= 4096, "映射项数超限");
+    const select = want && typeof want === "object" && !Array.isArray(want);
+    const out = select ? Object.create(null) : null;
+    for (let i = 0; i < n; i++) {
+      const key = readMP(r, select ? "text" : null, d);
+      if (select && typeof key === "string" && Object.hasOwn(want, key)) {
+        check(!Object.hasOwn(out,key), "重复的关键字段");
+        out[key] = readMP(r,want[key],d);
+      } else readMP(r,null,d);
+    }
+    return out;
+  }
+  if ((t & 240) === 144 || t === 220 || t === 221) {
+    const n = t === 221 ? r.u32() : t === 220 ? r.u16() : t & 15;
+    const list = Array.isArray(want);
+    check(n <= (list ? 32 : 8192), "数组长度超限");
+    const out = list ? [] : null;
+    for (let i = 0; i < n; i++) {
+      const v = readMP(r, list ? want[0] : null, d);
+      if (list) out.push(v);
+      if (want === "shape") check(Number.isFinite(v), "脸形或体形数据不是有限数值");
+    }
+    return list ? out : want === "shape" || want === "slots" ? {count:n} : null;
+  }
+  if ((t & 224) === 160 || (t >= 217 && t <= 219)) {
+    const n = t === 219 ? r.u32() : t === 218 ? r.u16() : t === 217 ? r.byte() : t & 31;
+    if (want === "text") return r.text(n);
+    r.step(n);
+    return null;
+  }
+  if (t >= 196 && t <= 198) {
+    const n = t === 198 ? r.u32() : t === 197 ? r.u16() : r.byte();
+    if (want === "bin") return r.part(n);
+    r.step(n);
+    return null;
+  }
+  switch (t) {
+    case 192: case 194: case 195: return null;
+    case 202: return r.view.getFloat32(r.step(4));
+    case 203: return r.view.getFloat64(r.step(8));
+    case 204: return r.byte();
+    case 205: return r.u16();
+    case 206: return r.u32();
+    case 207: return Number(r.view.getBigUint64(r.step(8)));
+    case 208: return r.view.getInt8(r.step(1));
+    case 209: return r.view.getInt16(r.step(2));
+    case 210: return r.view.getInt32(r.step(4));
+    case 211: return Number(r.view.getBigInt64(r.step(8)));
+    default: throw new CardError("遇到不支持的 MessagePack 类型");
+  }
+}
+function packed(r, fields) {
+  const data = readMP(r, fields);
+  r.done();
+  return data;
+}
+function section(r, fields) {
+  const out = packed(r.part(r.u32(true)), fields);
+  check(out && typeof out === "object" && !Array.isArray(out), "分段类型不匹配");
+  return out;
+}
+function outfit(r) {
+  check(r instanceof Reader, "套装载荷格式不匹配");
+  const slots = [];
+  for (const expected of [8,20,0,4,0]) {
+    const entry = section(r, {parts:"slots",version:"text"});
+    check(typeof entry.version === "string", "套装段缺少版本");
+    if (expected) {
+      check(entry.parts?.count === expected, "衣物、饰品或发型槽数与样本不同");
+      slots.push(entry.parts.count);
+    }
+  }
+  r.done();
+  return slots.join(" / ");
+}
+function inspectCard(buffer) {
+  check(buffer.byteLength <= 8 * MiB, "文件超过 8 MiB");
+  const r = new Reader(new Uint8Array(buffer));
+  png(r);
+  const code = r.u32(true), marker = r.label(), version = r.label();
+  check(code === 100 || code === 200, "卡片前置数值与样本不同");
+  check(version === "0.0.0", "卡片版本与样本不同");
+  if (marker === "【SVClothes】") {
+    r.step(1);
+    r.label(true);
+    const slots = outfit(r.part(r.u32(true)));
+    r.done();
+    return ["服装卡","—","—",1,slots];
+  }
+  check(marker === "【SVChara】", "无法识别卡片标记");
+  r.step(4);
+  const dir = section(r,{lstInfo:[{name:"text",pos:"number",size:"number"}]}).lstInfo;
+  const required = new Set(["Custom","Coordinate","Parameter","Status","Graphic","About","GameParameter_SV","GameInfo_SV"]);
+  check(Array.isArray(dir) && dir.length === required.size, "角色目录不含预期的 8 个数据块");
+  const total = r.u32(true);
+  check(!r.u32(true) && total === r.left, "角色数据总长不匹配");
+  const start = r.p;
+  let face, body, count, slots;
+  for (const entry of dir) {
+    check(required.delete(entry?.name) && entry.pos === r.p - start, "块名重复、未知或偏移不符");
+    const block = r.part(entry.size);
+    if (entry.name === "Custom") {
+      face = section(block, {shapeValueFace:"shape"}).shapeValueFace?.count;
+      body = section(block, {shapeValueBody:"shape"}).shapeValueBody?.count;
+      block.done();
+      check((face === 51 || face === 52) && body === 40, "脸形或体形数组长度与样本不同");
+    } else if (entry.name === "Coordinate") {
+      const data = packed(block,["bin"]);
+      check(Array.isArray(data) && data.length === 3, "角色的套装数量与样本不同");
+      count = data.length;
+      for (const item of data) slots = outfit(item);
+    } else {
+      check(packed(block, {}) !== null, "角色块缺少映射结构");
+    }
+  }
+  r.done();
+  return ["角色卡",face,body,count,slots];
+}
+
+let generation = 0;
+const initial = $("status").textContent;
+function show(id, value) { $(id).textContent = String(value); }
+function note(id, message) { show(id, message); $(id).hidden = !message; }
+function render(rows = new Map(), issues = new Map()) {
+  const table = $("layoutRows");
+  table.replaceChildren();
+  let chars = 0, clothes = 0, failed = 0, short = 0, long = 0;
+  for (const [row, n] of [...rows.values()].sort((a,b) => a[0][1] - b[0][1])) {
+    const tr = table.insertRow();
+    for (const value of [...row,n]) tr.insertCell().textContent = value;
+    if (row[0] === "角色卡") {
+      chars += n;
+      if (row[1] === 51) short += n; else long += n;
+    } else clothes += n;
+  }
+  if (!rows.size) {
+    const td = table.insertRow().insertCell();
+    td.colSpan = 6;
+    td.textContent = issues.size ? "没有通过结构检查的卡片" : "选择卡片后，在这里查看分组统计";
+  }
+  const errors = [];
+  for (const [reason,n] of issues) {
+    errors.push(reason + "（" + n + " 张）");
+    failed += n;
+  }
+  show("total", chars + clothes + failed);
+  show("chars", chars);
+  show("costumes", clothes);
+  show("fails", failed);
+  $("fails").classList.toggle("warn", failed > 0);
+  note("issues", errors.join("\n"));
+  note("finding", chars ? "脸形数组中，51 项有 " + short + " 张，52 项有 " + long +
+    " 张。两种长度均见于原厂卡，应保留各自长度和顺序。数组长度不能直接视为界面滑条数。" : "");
+}
+function busy(active) { $("files").disabled = $("folder").disabled = active; }
+function clearAll() {
+  generation++;
+  busy(false);
+  $("files").value = $("folder").value = "";
+  show("status", initial);
+  render();
+}
+async function run(input, folder) {
+  const id = ++generation;
+  const rows = new Map(), issues = new Map(), batch = [];
+  const picked = input.files.length;
+  if (!picked) return;
+  render();
+  let sum = 0;
+  for (const file of input.files) {
+    if (folder && !/^(?:DefaultData\/)?[0-3]\/(?:chara|coordinate)\/female\/[^/]+\.png$/i.test(file.webkitRelativePath)) continue;
+    if (!folder && !/\.png$/i.test(file.name)) continue;
+    batch.push(file);
+    sum += file.size;
+    if (batch.length > 256 || sum > 128 * MiB) {
+      input.value = "";
+      show("status","超过每批 256 张或 128 MiB 的限制，请分批选择。本次未读取内容。");
+      return;
+    }
+  }
+  input.value = "";
+  if (!batch.length) {
+    show("status",folder ? "没有匹配的文件。请直接选择 DefaultData 文件夹，或改用多选 PNG。" : "未找到 PNG 文件，请重新选择。");
+    return;
+  }
+  busy(true);
+  for (const [i,file] of batch.entries()) {
+    show("status","正在检查 " + (i + 1) + " / " + batch.length);
+    try {
+      check(file.size <= 8 * MiB, "单张文件超过 8 MiB");
+      const buffer = await file.arrayBuffer();
+      if (generation !== id) return;
+      const row = inspectCard(buffer), key = row.join("|");
+      if (!rows.has(key)) rows.set(key,[row,0]);
+      rows.get(key)[1]++;
+    } catch (error) {
+      if (generation !== id) return;
+      const reason = error instanceof CardError ? error.message : "文件无法读取或编码无效";
+      issues.set(reason,(issues.get(reason) || 0) + 1);
+    }
+  }
+  render(rows,issues);
+  busy(false);
+  show("status","检查完成。已检查 " + batch.length + " 张，按选择范围跳过 " + (picked - batch.length) + " 个文件。");
+}
+$("files").addEventListener("change", event => run(event.target,false));
+$("folder").addEventListener("change", event => run(event.target,true));
+$("reset").addEventListener("click", clearAll);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 224" fill="none" aria-hidden="true" class="diagram">
+ <defs>
+  <linearGradient id="dia-top" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="#fbffff"/><stop offset=".42" stop-color="#d8faf6"/><stop offset="1" stop-color="#83d8d0"/>
+  </linearGradient>
+  <linearGradient id="dia-left" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="#65d6c7"/><stop offset="1" stop-color="#36aeab"/>
+  </linearGradient>
+  <linearGradient id="dia-right" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="#1ba49c"/><stop offset="1" stop-color="#097879"/>
+  </linearGradient>
+  <linearGradient id="dia-sheet" x1="0" x2="1" y2="1">
+   <stop stop-color="#f8fbff"/><stop offset="1" stop-color="#c5deeb"/>
+  </linearGradient>
+  <radialGradient id="dia-shadow"><stop stop-color="#2d7792" stop-opacity=".22"/><stop offset="1" stop-color="#286681" stop-opacity="0"/></radialGradient>
+  <pattern id="dia-hatch" patternUnits="userSpaceOnUse" width="5" height="5" patternTransform="rotate(22)">
+   <path d="M0 0V5" stroke="#d9f6fa" stroke-width="2"/>
+  </pattern>
+ </defs>
+ <ellipse cx="172" cy="177" rx="127" ry="42" fill="url(#dia-shadow)"/>
+ <g stroke="#88aabd" stroke-width=".95" opacity=".72">
+  <path d="M172 4V216 M35 84l270 132 M35 216 305 84 M21 151l151-74 151 74-151 73z" stroke-dasharray="3 5"/>
+  <path d="M45 76h10m-5-5v10m222-39h10m-5-5v10M56 169h10m-5-5v10m237-48h10m-5-5v10"/>
+ </g>
+ <g stroke-linejoin="round">
+  <path d="M77 146v8l95 47 95-47v-8" fill="#b2cddb" stroke="#83a7bc"/>
+  <path d="M77 146v8l95 47v-8z" fill="#dfedf6" stroke="#9abaca"/>
+  <path d="m77 146 95-47 95 47-95 47z" fill="url(#dia-sheet)" stroke="#87acbf"/>
+  <path d="M89 146l83-41 83 41-83 41z" fill="url(#dia-hatch)" stroke="white"/>
+  <path d="m107 146 65-32 65 32-65 32z" stroke="#7da9b5" stroke-dasharray="3 4"/>
+  <path d="M77 146v-40m190 40v-40M172 193v-36m-63-25V62m126 70V62" stroke="#348e96" opacity=".65" stroke-dasharray="4 4"/>
+  <path d="m77 106 95-47 95 47-95 47z" fill="#bcf1ea" fill-opacity=".65" stroke="#37a79f" stroke-width="1.3"/>
+  <path d="m86 106 86-42 86 42-86 42z" stroke="white" opacity=".92"/>
+  <path d="m111 106 61-30 61 30-61 31z" fill="#14787b" opacity=".14"/>
+  <g stroke="#208e8e" stroke-width="1.25">
+   <path fill="url(#dia-left)" d="m109 58 63 31v44l-63-31z"/>
+   <path fill="url(#dia-right)" d="m235 58-63 31v44l63-31z"/>
+   <path fill="url(#dia-top)" d="m109 58 63-31 63 31-63 31z"/>
+  </g>
+  <path d="m112 58 60-29 60 29-60 29zM172 90v42" stroke="white" opacity=".76"/>
+  <path d="m135 58 37-18 37 18-37 18z" stroke="#56b3ab" stroke-dasharray="3 3"/>
+  <path d="m163 58 9-4.5 9 4.5-9 4.5Z" fill="#fff" stroke="#299d97"/>
+  <path d="M120 73v22l42 20M222 73l-37 18v29" stroke="#c1fff6" opacity=".58"/>
+  <path d="M235 58 259 46h20m-170 56-30 15H48m124 35 67 33h32" stroke="#4b9397"/>
+  <g fill="white" stroke="#259a95" stroke-width="1.55">
+   <circle cx="77" cy="106" r="3.4"/><circle cx="267" cy="106" r="3.4"/><circle cx="172" cy="153" r="3.4"/>
+   <circle cx="235" cy="58" r="3.4"/><circle cx="109" cy="102" r="3.4"/><circle cx="172" cy="27" r="3.4"/>
+  </g>
+  <g fill="#439f9e"><circle cx="48" cy="117" r="2.5"/><circle cx="279" cy="46" r="2.5"/><circle cx="271" cy="185" r="2.5"/></g>
+ </g>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="724" viewBox="0 0 1460 724" role="img" aria-labelledby="title desc" lang="zh-CN">
+<title id="title">SamabakeScramble 女性人物制作器的静态结构</title>
+<desc id="desc">面板与主控分别连接到卡片数据和运行对象。面部按名称命中骨架，身体需另行核实源到目标转换。实线为引用或明确类型，虚线为推断。</desc>
+<style>
+text{font:18px "Segoe UI","Microsoft YaHei",sans-serif;fill:#163347}
+.head{font-size:29px;font-weight:700}.lane{font-size:16px;font-weight:700;letter-spacing:1px;fill:#536d81}
+.small{font-size:16px;fill:#405a70}.name{font-size:21px;font-weight:650}.mono{font:17px Consolas,monospace;fill:#335069}
+.e{font:15px "Microsoft YaHei",sans-serif;fill:#506b7c}.blue{fill:#195aca}.green{fill:#006e68}.orange{fill:#9c5216}
+.box{fill:#fff;stroke:#bbcedc;stroke-width:1.4}.blu{fill:#edf4ff;stroke:#91b5ef}.grn{fill:#e7f7f4;stroke:#81c8bd}.warn{fill:#fff5e9;stroke:#e8b170}
+.link{fill:none;stroke:#4d7085;stroke-width:2;marker-end:url(#tip)}
+.dot{stroke:#aa671f;stroke-dasharray:6 5;marker-end:url(#alt)}
+</style>
+<defs>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3.3" orient="auto"><path d="M0 0L6 3.3 0 6.6Z" fill="#4d7085"/></marker>
+<marker id="alt" markerWidth="7" markerHeight="7" refX="6" refY="3.3" orient="auto"><path d="M0 0L6 3.3 0 6.6Z" fill="#aa671f"/></marker>
+</defs>
+<rect width="1460" height="724" fill="#f6f9fc" rx="18"/>
+<text x="36" y="50" class="head">从编辑面板到角色模型</text>
+<text x="38" y="83" class="small">SSStudio　/　SamabakeScramble　·　Unity 2021.3.33f1　·　静态证据</text>
+<path class="link" d="M888 53h49"/><text x="950" y="59" class="small">序列化引用或声明类型</text>
+<path class="link dot" d="M1169 53h49"/><text x="1231" y="59" class="small">跨表关联或待测逻辑</text>
+<path stroke="#d2e0e9" d="M36 107h1388"/>
+<text x="36" y="141" class="lane">01　场景与菜单</text>
+<text x="396" y="141" class="lane">02　编辑与数据</text>
+<text x="756" y="141" class="lane">03　形变与换装</text>
+<text x="1116" y="141" class="lane">04　模型与文件证据</text>
+<g transform="translate(36,158)">
+<rect class="box blu" width="308" height="131" rx="12"/>
+<text class="name blue" x="18" y="34">CustomScene · level3</text>
+<text x="18" y="70">根对象 #108</text><text class="mono" x="18" y="104">HumanCustom #1099</text>
+</g>
+<g transform="translate(36,349)">
+<rect class="box" width="308" height="127" rx="12"/>
+<text class="name" x="18" y="35">CategoryTop</text>
+<text x="18" y="68">62 个绑定 → 33 个面板</text><text class="small" x="18" y="101">Face_07　/　Body_09</text>
+</g>
+<g transform="translate(36,535)">
+<rect class="box" width="308" height="127" rx="12"/>
+<text class="name" x="18" y="35">ParameterWindow</text>
+<text x="18" y="68">复用滑杆和数值输入模板</text><text class="mono" x="18" y="101">InputSliderButton</text>
+</g>
+<g transform="translate(396,158)">
+<rect class="box blu" width="308" height="131" rx="12"/>
+<text class="name blue" x="18" y="34">HumanData</text>
+<text x="18" y="70">Custom　脸部与身体</text><text x="18" y="104">Coordinates　三套搭配</text>
+</g>
+<g transform="translate(396,349)">
+<rect class="box" width="308" height="127" rx="12"/>
+<text class="name" x="18" y="35">ShapeAllEdit</text>
+<text x="18" y="68">持有数据与运行对象引用</text><text class="mono" x="18" y="101">HumanFace / HumanBody</text>
+</g>
+<g transform="translate(396,535)">
+<rect class="box" width="308" height="127" rx="12"/>
+<text class="name" x="18" y="35">HumanCustom.EntryUndo</text>
+<text x="18" y="68">取值、设置与复位委托</text><text class="small" x="18" y="101">拖动与撤销的粒度待测</text>
+</g>
+<g transform="translate(756,158)">
+<rect class="box" width="308" height="131" rx="12"/>
+<text class="name" x="18" y="34">HumanDataCoordinate</text>
+<text x="18" y="70">衣物、饰品、面妆</text><text x="18" y="104">头发与身体妆容</text>
+</g>
+<g transform="translate(756,349)">
+<rect class="box grn" width="308" height="127" rx="12"/>
+<text class="name green" x="18" y="35">ShapeInfoBase</text>
+<text class="mono" x="18" y="68">dictSrc / dictDst</text><text class="small" x="18" y="101">头部与身体分别实现 Update</text>
+</g>
+<g transform="translate(756,535)">
+<rect class="box grn" width="308" height="127" rx="12"/>
+<text class="name green" x="18" y="35">customshape.unity3d</text>
+<text x="18" y="68">86 行面部 + 186 行身体</text><text class="small" x="18" y="101">两组轨道，每条 25 个样本</text>
+</g>
+<g transform="translate(1116,158)">
+<rect class="box warn" width="308" height="131" rx="12"/>
+<text class="name orange" x="18" y="34">衣物覆盖值</text>
+<text class="mono" x="18" y="70">coverInfos[i].infoTable</text><text class="small" x="18" y="104">6 份非空表，优先级待测</text>
+</g>
+<g transform="translate(1116,349)">
+<rect class="box grn" width="308" height="127" rx="12"/>
+<text class="name green" x="18" y="35">脸部 · 55 个同名节点</text>
+<text x="18" y="68">37 个蒙皮引用，11 个祖先</text><text class="small" x="18" y="101">其余 7 个仅命中层级名称</text>
+</g>
+<g transform="translate(1116,535)">
+<rect class="box warn" width="308" height="127" rx="12"/>
+<text class="name orange" x="18" y="35">身体 · 150 个源名称</text>
+<text x="18" y="68">141 个目标名跨头身骨架</text><text class="small" x="18" y="101">转换、校正和组合规则待测</text>
+</g>
+<path d="M344 223H395" class="link"/>
+<path d="M704 223H755" class="link"/>
+<path d="M1064 223H1115" class="link"/>
+<path d="M344 414H395" class="link"/>
+<path d="M704 414H755" class="link"/>
+<path d="M191 289V348" class="link dot"/>
+<path d="M191 476V534" class="link dot"/>
+<path d="M344 598H395" class="link dot"/>
+<path d="M549 349V290" class="link dot"/>
+<path d="M911 476V534" class="link dot"/>
+<path d="M1064 414H1115" class="link dot"/>
+<path d="M1064 440H1090V598H1115" class="link dot"/>
+<text class="e orange" x="204" y="325">名称匹配</text>
+<text class="e orange" x="204" y="511">动态绑定待测</text>
+<text class="e orange" x="562" y="325">子对象关联</text>
+<text class="e orange" x="925" y="511">表结构匹配</text>
+<text class="small" x="36" y="702">读图说明　连线用于定位证据，不表示调用先后。蒙皮引用以 head_00 的 cf_O_face 为准。身体目标名中有 1 个仅在头部骨架命中。</text>
+</svg>

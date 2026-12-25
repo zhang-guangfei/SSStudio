@@ -1,0 +1,4409 @@
+{
+  "schemaVersion": 1,
+  "scope": "读取三个现有互操作程序集的 PE 元数据。按程序集和命名空间分别统计顶层类型，包含类、接口、枚举、结构等。剔除嵌套类型、模块占位、匿名类型、私有实现容器和指定编译器辅助命名空间。",
+  "totals": {
+    "count": 2525,
+    "assemblyCount": 3,
+    "domainCount": 17,
+    "namespaceCount": 228,
+    "uniqueNamespaceCount": 217,
+    "evidenceTypeCount": 95
+  },
+  "assemblies": [
+    {
+      "name": "Assembly-CSharp.dll",
+      "path": "BepInEx/SamabakeScramble/interop/Assembly-CSharp.dll",
+      "sha256": "544FFA387D448541EFA9B64AF3AECE00B51A3B00E0587F93D553075A602BE28B",
+      "count": 1919,
+      "namespaceCount": 165,
+      "typeDefinitions": 5532,
+      "nestedExcluded": 3593,
+      "generatedExcluded": 20,
+      "references": [
+        "Assembly-CSharp-firstpass",
+        "AstarPathfindingProject",
+        "Beautify.Universal.Runtime",
+        "BehaviorDesigner.Runtime",
+        "Coffee.CompositeCanvas",
+        "Coffee.UnmaskForUGUI",
+        "DOTween",
+        "GraphAndChart",
+        "IL",
+        "Il2CppInterop.Common",
+        "Il2CppInterop.Runtime",
+        "Il2CppSystem",
+        "Il2CppSystem.Core",
+        "Il2CppSystem.Xml",
+        "Il2Cppmscorlib",
+        "Ionic.Zip",
+        "LeTai.TranslucentImage",
+        "LitMotion",
+        "MagicaCloth",
+        "MemoryPack",
+        "MessagePack",
+        "Obi",
+        "RaindropFX.URP",
+        "SuperScrollView",
+        "UIAnimator",
+        "UniRx",
+        "UniTask",
+        "Unity.Postprocessing.Runtime",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime",
+        "Unity.ResourceManager",
+        "Unity.TextMeshPro",
+        "Unity.Timeline",
+        "UnityEngine.AnimationModule",
+        "UnityEngine.AudioModule",
+        "UnityEngine.CoreModule",
+        "UnityEngine.DirectorModule",
+        "UnityEngine.IMGUIModule",
+        "UnityEngine.ParticleSystemModule",
+        "UnityEngine.Physics2DModule",
+        "UnityEngine.PhysicsModule",
+        "UnityEngine.TextRenderingModule",
+        "UnityEngine.UI",
+        "UnityEngine.UIModule",
+        "UnityEngine.UnityWebRequestModule",
+        "UnityEngine.VideoModule",
+        "mscorlib"
+      ]
+    },
+    {
+      "name": "IL.dll",
+      "path": "BepInEx/SamabakeScramble/interop/IL.dll",
+      "sha256": "A6C0A8840E4651B3AC417DD84F34DB48C444B9D924C94B5566BE025D34F8DF3F",
+      "count": 386,
+      "namespaceCount": 56,
+      "typeDefinitions": 1023,
+      "nestedExcluded": 626,
+      "generatedExcluded": 11,
+      "references": [
+        "Il2CppInterop.Common",
+        "Il2CppInterop.Runtime",
+        "Il2CppSystem",
+        "Il2CppSystem.Core",
+        "Il2CppSystem.Xml",
+        "Il2Cppmscorlib",
+        "LitMotion",
+        "MemoryPack",
+        "UniRx",
+        "UniTask",
+        "Unity.TextMeshPro",
+        "UnityEngine.AIModule",
+        "UnityEngine.AnimationModule",
+        "UnityEngine.AssetBundleModule",
+        "UnityEngine.AudioModule",
+        "UnityEngine.CoreModule",
+        "UnityEngine.IMGUIModule",
+        "UnityEngine.Physics2DModule",
+        "UnityEngine.PhysicsModule",
+        "UnityEngine.TextRenderingModule",
+        "UnityEngine.UI",
+        "UnityEngine.UIModule",
+        "UnityEngine.UnityWebRequestWWWModule",
+        "mscorlib"
+      ]
+    },
+    {
+      "name": "Assembly-CSharp-firstpass.dll",
+      "path": "BepInEx/SamabakeScramble/interop/Assembly-CSharp-firstpass.dll",
+      "sha256": "33828C223C571FE5FEF2191002389161EF60BE682B26A183124E521DAAAF1944",
+      "count": 220,
+      "namespaceCount": 7,
+      "typeDefinitions": 453,
+      "nestedExcluded": 231,
+      "generatedExcluded": 2,
+      "references": [
+        "DOTween",
+        "Il2CppInterop.Common",
+        "Il2CppInterop.Runtime",
+        "Il2Cppmscorlib",
+        "UnityEngine.AnimationModule",
+        "UnityEngine.AudioModule",
+        "UnityEngine.CoreModule",
+        "UnityEngine.ParticleSystemModule",
+        "UnityEngine.Physics2DModule",
+        "UnityEngine.PhysicsModule",
+        "UnityEngine.UI",
+        "UnityEngine.UIModule",
+        "mscorlib"
+      ]
+    }
+  ],
+  "domains": [
+    {
+      "id": "core",
+      "title": "启动与全局管理",
+      "summary": "启动组件、场景切换、标题菜单，以及游戏和全局设置入口。",
+      "count": 21,
+      "namespaceCount": 6,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 20,
+        "IL.dll": 1
+      },
+      "examples": [
+        "GameSetup.Setup",
+        "SceneNames",
+        "InitScene",
+        "LogoScene"
+      ],
+      "evidence": [
+        {
+          "type": "GameSetup.Setup",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "InitializeBeforeSceneLoad",
+            "InstantiateRequireComponents",
+            "CreateDialog"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SceneNames",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [],
+          "properties": [
+            "Init",
+            "Logo",
+            "ADV",
+            "Title",
+            "CustomScene",
+            "Simulation",
+            "ConvertHumanDataScene",
+            "EntryHandleName",
+            "NetworkCheck",
+            "Uploader",
+            "Downloader"
+          ]
+        },
+        {
+          "type": "InitScene",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Awake",
+            "Start"
+          ],
+          "properties": []
+        },
+        {
+          "type": "LogoScene",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Start"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Manager.Scene",
+          "assembly": "IL.dll",
+          "methods": [
+            "LoadReserveAsync",
+            "LoadSceneAsync",
+            "UnloadSceneAsync",
+            "ReloadAsync"
+          ],
+          "properties": [
+            "BaseScene",
+            "ActiveScene",
+            "NowSceneNames"
+          ]
+        },
+        {
+          "type": "Manager.GameSystem",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "InitializeBeforeSceneLoad",
+            "WaitUntilSetup",
+            "LoadVersion",
+            "SetLanguage"
+          ],
+          "properties": [
+            "GameVersion"
+          ]
+        },
+        {
+          "type": "Manager.Game",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "GotoTitle",
+            "NewGame",
+            "Load"
+          ],
+          "properties": [
+            "globalData",
+            "saveData",
+            "Charas",
+            "AICharas"
+          ]
+        },
+        {
+          "type": "SV.Title.TitleScene",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "GotoSimulationScene",
+            "GotoCustomScene",
+            "GotoNetworkScene",
+            "OnStart",
+            "OnLoad",
+            "OnOption"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "simulation",
+      "title": "日常模拟与角色登记",
+      "summary": "按星期和时段组织行动、早晚事件、个人房间、角色登记与换装选择。",
+      "count": 76,
+      "namespaceCount": 11,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 76
+      },
+      "examples": [
+        "SV.SimulationScene",
+        "Manager.SimulationManager",
+        "SV.EntryScene.CharaEntry",
+        "SV.MyRoomScene.MyRoom"
+      ],
+      "evidence": [
+        {
+          "type": "SV.SimulationScene",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Initialize",
+            "UpdateActionScene",
+            "MorningRoomProc"
+          ],
+          "properties": [
+            "mapID"
+          ]
+        },
+        {
+          "type": "Manager.SimulationManager",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "LoadWeekInfo",
+            "AILoadAll",
+            "GetNextTimeZoneShift",
+            "GetNowTimeZone",
+            "GetSameRoomMembers",
+            "GetHFromADVCamera"
+          ],
+          "properties": [
+            "Mode",
+            "TableWeek"
+          ]
+        },
+        {
+          "type": "SV.EntryScene.CharaEntry",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Open",
+            "Entry",
+            "SetPlayer",
+            "Close"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.MyRoomScene.MyRoom",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Open",
+            "SetWeekText",
+            "OnNextObservable"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.CharaSelectScene.CharaSelect",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Open",
+            "GetStatusActor"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.CoordeSelectScene.CoordeSelect",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Open",
+            "Change",
+            "CreateHiPoly",
+            "DeleteHiPoly"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.MorningEventManager",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Judge",
+            "ConditionsJudge"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.NightEventManager",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Judge",
+            "ConditionsJudge"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.GlobalListLoad",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "LoadJobNames",
+            "LoadTimezoneTrainingData",
+            "LoadCostData"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "title": "行为决策与关系",
+      "summary": "行为树、个体行动、互动条件、好感、关系判定和关系图。",
+      "count": 120,
+      "namespaceCount": 4,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 120
+      },
+      "examples": [
+        "SV.BehaviorTreeCtrl",
+        "SV.SVBehaviorTree",
+        "SV.ThinkingManager",
+        "SV.Chara.AI"
+      ],
+      "evidence": [
+        {
+          "type": "SV.BehaviorTreeCtrl",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "GetBehaviorTree",
+            "ChangeMode",
+            "GetNowTask"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.SVBehaviorTree",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "CreateAIBehaviorManager",
+            "EnableBehavior"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.ThinkingManager",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "LoadCourseOfAction",
+            "LoadInterpersonalChoice",
+            "LoadTraining",
+            "LoadChangeOfClothes"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.Chara.AI",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "CreateAsync",
+            "Replace",
+            "LoadAnimator",
+            "ChangeNowCoordinate"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.GameChara",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "FindCharaAI",
+            "FindCharaActor",
+            "SetPlayer",
+            "GetAI"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.RelationshipManager",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "GetRelationshipInfoParam",
+            "LoadCombinationList",
+            "Calc"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.FavourableImpressionManager",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "LoadCorrectionList",
+            "NormalJudge",
+            "DayEnd"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.CorrelationDiagramScene.CorrelationDiagram",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Open",
+            "GetFormatRelationship",
+            "GetAffinity"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "map",
+      "title": "地图与导航",
+      "summary": "地图选择、地点切换、场景碰撞、路径、移动点及环境配置。",
+      "count": 28,
+      "namespaceCount": 5,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 26,
+        "IL.dll": 2
+      },
+      "examples": [
+        "Manager.MapManager",
+        "SV.MapSelectScene.MapSelect",
+        "SV.MapMoveUI",
+        "SV.SVRichAI"
+      ],
+      "evidence": [
+        {
+          "type": "Manager.MapManager",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "LoadMapInfo",
+            "LoadNavMeshInfo",
+            "LoadCollisionAndPointAsync",
+            "ChangeMap",
+            "GetJobMap",
+            "IsRoomMap"
+          ],
+          "properties": [
+            "MapID",
+            "NavMeshInfoTable"
+          ]
+        },
+        {
+          "type": "SV.MapSelectScene.MapSelect",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Open",
+            "GetRootData"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.MapMoveUI",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "SetMoveButtonAction",
+            "SetPCActionButton"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.SVRichAI",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "OnPathComplete",
+            "ClampToNavmesh",
+            "GetRemainingPath"
+          ],
+          "properties": [
+            "reachedDestination"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "talk",
+      "title": "互动与会话任务",
+      "summary": "调度玩家和 NPC 的对话任务，处理到达、取消、角色精度切换与剧情衔接。",
+      "count": 49,
+      "namespaceCount": 3,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 49
+      },
+      "examples": [
+        "Manager.TalkManager",
+        "SV.Talk.TalkTaskBase",
+        "SV.Talk.PCActiveTalkTask",
+        "SV.Talk.NPCTalkTask"
+      ],
+      "evidence": [
+        {
+          "type": "Manager.TalkManager",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "SetTask",
+            "GetTask",
+            "AllCancelAsync",
+            "IsAllTaskEnd"
+          ],
+          "properties": [
+            "Tasks"
+          ]
+        },
+        {
+          "type": "SV.Talk.TalkTaskBase",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Action",
+            "IsSameMapArrival",
+            "LoadHighPoly",
+            "ADVStartInPlayer",
+            "ContactFinishMemoryUpdate"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.Talk.PCActiveTalkTask",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Start",
+            "Action",
+            "End",
+            "Cancel"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.Talk.NPCTalkTask",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Action",
+            "CreateADVAssetName",
+            "AfterAction"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.YesNoJudgeManager",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Judge",
+            "InterventionJudge"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "adv",
+      "title": "剧情脚本与命令",
+      "summary": "ADV 剧情、文本、选项、镜头、角色和声音命令。ADV.Commands 下的跨域命令统一归此。",
+      "count": 379,
+      "namespaceCount": 28,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 379
+      },
+      "examples": [
+        "ADV.ADVScene",
+        "ADV.ADVManager",
+        "ADV.Program",
+        "ADV.ADVLoader"
+      ],
+      "evidence": [
+        {
+          "type": "ADV.ADVScene",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Init",
+            "ADVCameraSetting",
+            "ADVCharaSetting"
+          ],
+          "properties": []
+        },
+        {
+          "type": "ADV.ADVManager",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "InitADV",
+            "OpenADVAsync",
+            "CloseADV",
+            "InsertADV"
+          ],
+          "properties": []
+        },
+        {
+          "type": "ADV.Program",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "ScenarioBundle",
+            "FindADVBundleFilePath",
+            "Open"
+          ],
+          "properties": []
+        },
+        {
+          "type": "ADV.ADVLoader",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "LoadCommandKeyTableFromADV",
+            "LoadCommandKeyTable"
+          ],
+          "properties": []
+        },
+        {
+          "type": "ADV.TextScenario",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "LoadFile",
+            "SearchTagJumpOrOpenFile",
+            "ChoicesInit",
+            "VoicePlayAsync",
+            "RequestNextLine"
+          ],
+          "properties": []
+        },
+        {
+          "type": "ADV.CommandController",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "AddChara",
+            "SetObject",
+            "RestoreCameraPosition"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "h",
+      "title": "H 场景与动作状态",
+      "summary": "独立的场景控制、动作状态、配置表、角色同步及专用界面。场景控制类型不等同于一个独立场景文件。",
+      "count": 203,
+      "namespaceCount": 30,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 203
+      },
+      "examples": [
+        "SV.H.HScene",
+        "SV.H.HSceneList",
+        "SV.H.Motion.Base.Controller",
+        "SV.H.HSceneEvaluation"
+      ],
+      "evidence": [
+        {
+          "type": "SV.H.HScene",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Create",
+            "Initialize",
+            "SyncAnimation",
+            "SwapActor",
+            "ChangePosture",
+            "End"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.H.HSceneList",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Load",
+            "GetAnimationInfo",
+            "GetLightInfo"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.H.Motion.Base.Controller",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "GetStateControllers",
+            "StateChanged",
+            "OnClothesChanged"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.H.HSceneEvaluation",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Load",
+            "Result",
+            "Simulation",
+            "GetPoint"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "creator",
+      "title": "角色创作与卡片管理",
+      "summary": "角色编辑器、简易设定、融合、搭配复制、撤销、拍摄和卡片转换。",
+      "count": 262,
+      "namespaceCount": 23,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 262
+      },
+      "examples": [
+        "CharacterCreation.HumanCustom",
+        "CharacterCreation.UI.FusionV2Edit",
+        "CharacterCreation.UI.CustomCharaFile",
+        "CharacterCreation.UI.CustomCoordinateFile"
+      ],
+      "evidence": [
+        {
+          "type": "CharacterCreation.HumanCustom",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "LoadChara",
+            "EntryUndo",
+            "CaptureAsync",
+            "UpdateUI"
+          ],
+          "properties": [
+            "Human",
+            "HumanData",
+            "EditHumanData"
+          ]
+        },
+        {
+          "type": "CharacterCreation.UI.FusionV2Edit",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "GetShapeLerpValue",
+            "GetLerpColor"
+          ],
+          "properties": []
+        },
+        {
+          "type": "CharacterCreation.UI.CustomCharaFile",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "ChangeLoadMode",
+            "ChangeSaveMode",
+            "OverwriteCharaFileWithCapture"
+          ],
+          "properties": []
+        },
+        {
+          "type": "CharacterCreation.UI.CustomCoordinateFile",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "CreateCoordinateFile",
+            "OutputPngFile"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.ConvertHumanDataScene",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "ConvertCharaAsync",
+            "ConvertCoordeAsync"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "character",
+      "title": "角色数据与运行时",
+      "summary": "角色及穿搭数据、模型实例、骨骼变形、纹理合成与换装。包含共用的表情、视线和骨骼工具。",
+      "count": 148,
+      "namespaceCount": 15,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 96,
+        "IL.dll": 52
+      },
+      "examples": [
+        "Character.Human",
+        "Character.HumanData",
+        "Character.HumanDataCoordinate",
+        "Character.HumanFace"
+      ],
+      "evidence": [
+        {
+          "type": "Character.Human",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Create",
+            "CreateLowPoly",
+            "CreateCustom",
+            "ReloadCoordinate"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Character.HumanData",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "LoadCharaFile",
+            "SaveCharaFile",
+            "ToBytes"
+          ],
+          "properties": [
+            "Custom",
+            "Coordinates",
+            "Parameter"
+          ]
+        },
+        {
+          "type": "Character.HumanDataCoordinate",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "SaveFile",
+            "LoadFile"
+          ],
+          "properties": [
+            "Hair",
+            "Clothes",
+            "Accessory",
+            "FaceMakeup",
+            "BodyMakeup"
+          ]
+        },
+        {
+          "type": "Character.HumanFace",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "SetShapeFaceValue"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Character.HumanBody",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "SetShapeBodyValue"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Character.HumanCloth",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "ChangeClothesTop",
+            "UpdateAlphaMask"
+          ],
+          "properties": []
+        },
+        {
+          "type": "ILLGames.Unity.ShapeInfoBase",
+          "assembly": "IL.dll",
+          "methods": [
+            "GetDstBoneInfo",
+            "ChangeValue"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Character.CustomTextureCreate",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "RebuildTextureAndSetMaterial"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "save",
+      "title": "世界与全局存档",
+      "summary": "全局进度、世界时间、参与角色、存档槽与自动保存。单人角色卡的编解码归角色运行时。",
+      "count": 42,
+      "namespaceCount": 5,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 42
+      },
+      "examples": [
+        "SaveData.GlobalData",
+        "SaveData.WorldData",
+        "SaveData.Actor",
+        "SV.SaveLoadScene.SaveLoad"
+      ],
+      "evidence": [
+        {
+          "type": "SaveData.GlobalData",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Save",
+            "Load",
+            "ComplementWithVersion"
+          ],
+          "properties": [
+            "UnlockedHelpStates",
+            "IsEntryTutorial"
+          ]
+        },
+        {
+          "type": "SaveData.WorldData",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Save",
+            "Load",
+            "GetWorldTime",
+            "ComplementWithVersion"
+          ],
+          "properties": [
+            "Charas",
+            "WorldTime",
+            "Week",
+            "Day"
+          ]
+        },
+        {
+          "type": "SaveData.Actor",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "GetBytes",
+            "SetBytes",
+            "ChaFileUpdate"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SV.SaveLoadScene.SaveLoad",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Open",
+            "AutoSave",
+            "Save",
+            "Load",
+            "OnUpdateThumb"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SaveAssist.AssetBundleAssist",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Save",
+            "Load"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "assets",
+      "title": "资源包与配置表",
+      "summary": "资源清单、变体、依赖加载与卸载，以及表格和角色目录查询。",
+      "count": 24,
+      "namespaceCount": 8,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 7,
+        "IL.dll": 17
+      },
+      "examples": [
+        "AssetBundleManager",
+        "AssetBundleData",
+        "CommonLib",
+        "ILLGames.Serialization.TableData`1"
+      ],
+      "evidence": [
+        {
+          "type": "AssetBundleManager",
+          "assembly": "IL.dll",
+          "methods": [
+            "ManifestAdd",
+            "LoadDependenciesAsync",
+            "LoadAssetAsync",
+            "LoadLevelAsync",
+            "UnloadBundleAndDependencies"
+          ],
+          "properties": []
+        },
+        {
+          "type": "AssetBundleData",
+          "assembly": "IL.dll",
+          "methods": [
+            "LoadBundleAsync",
+            "GetAssetAsync",
+            "UnloadBundle"
+          ],
+          "properties": []
+        },
+        {
+          "type": "CommonLib",
+          "assembly": "IL.dll",
+          "methods": [
+            "GetAssetBundleNameListFromPath",
+            "LoadAssetAsync"
+          ],
+          "properties": []
+        },
+        {
+          "type": "ILLGames.Serialization.TableData`1",
+          "assembly": "IL.dll",
+          "methods": [
+            "LoadListAllAsync",
+            "VerifyBundle",
+            "GetCategoryInfo",
+            "GetInfo"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Character.ChaListControl",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "GetListInfo",
+            "GetFilePath",
+            "LoadListInfoAll"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "title": "网络与内容分享",
+      "summary": "连接检查、上传和下载界面，含角色与场景两个分支。未访问远端服务。",
+      "count": 64,
+      "namespaceCount": 11,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 63,
+        "IL.dll": 1
+      },
+      "examples": [
+        "Network.Check.NetworkCheckScene",
+        "Network.Uploader.UploadScene",
+        "Network.Uploader.Chara.UpUIControl",
+        "Network.Uploader.Scene.UpUIControl"
+      ],
+      "evidence": [
+        {
+          "type": "Network.Check.NetworkCheckScene",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Start",
+            "CheckNetworkAsync"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Network.Uploader.UploadScene",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Start"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Network.Uploader.Chara.UpUIControl",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "LoadHumanData",
+            "ChangeUploadData"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Network.Uploader.Scene.UpUIControl",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "CaptureAsync",
+            "ChangeUploadData"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Network.Downloader.DownloadScene",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Start"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Network.Downloader.Chara.DownUIControl",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "UpdateSearchList",
+            "SaveDownloadFile"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Network.Downloader.Scene.DownUIControl",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "UpdateSearchList",
+            "SaveDownloadFile"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "presentation",
+      "title": "视听、镜头与截图",
+      "summary": "相机堆叠、声音与语音、转场、动画、截图和后处理控制。",
+      "count": 135,
+      "namespaceCount": 16,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 90,
+        "IL.dll": 45
+      },
+      "examples": [
+        "Manager.CameraStack",
+        "Manager.Sound",
+        "Manager.Voice",
+        "GameScreenShot"
+      ],
+      "evidence": [
+        {
+          "type": "Manager.CameraStack",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "SetCameraStack",
+            "SetPostEffect"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Manager.Sound",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "PlayBGM",
+            "PlayAsync",
+            "CreateCache"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Manager.Voice",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "OncePlayCharaAsync",
+            "PlayAsync",
+            "ReleaseCache"
+          ],
+          "properties": [
+            "LipSyncTargets"
+          ]
+        },
+        {
+          "type": "GameScreenShot",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Capture",
+            "UnityCapture"
+          ],
+          "properties": []
+        },
+        {
+          "type": "ILLGames.Unity.Component.ScreenshotHandlerURP",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "OnEndCameraRendering"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "ui",
+      "title": "通用界面、配置与本地化",
+      "summary": "选项、语言切换、文本与字体绑定、文件列表和可复用控件。各玩法专用界面随其功能域统计。",
+      "count": 221,
+      "namespaceCount": 26,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 147,
+        "IL.dll": 74
+      },
+      "examples": [
+        "Manager.Config",
+        "SV.Config.ConfigWindow",
+        "Localize.Translate.Manager",
+        "SceneAssist.PointerAction"
+      ],
+      "evidence": [
+        {
+          "type": "Manager.Config",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "InitializeBeforeSceneLoad",
+            "Load",
+            "Reset"
+          ],
+          "properties": [
+            "CameraData",
+            "GraphicData",
+            "SoundData"
+          ]
+        },
+        {
+          "type": "SV.Config.ConfigWindow",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Setup",
+            "Reload",
+            "ReloadLanguage"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Localize.Translate.Manager",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "SetLanguage",
+            "LoadUIBinder",
+            "BindFont",
+            "GetScenarioCharaName"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SceneAssist.PointerAction",
+          "assembly": "IL.dll",
+          "methods": [
+            "OnPointerClick",
+            "OnPointerEnter"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "serializers",
+      "title": "序列化适配器",
+      "summary": "独立统计 MessagePack 格式化器、解析器和少量 MemoryPack 适配器，减少重复模式对业务域的干扰。",
+      "count": 73,
+      "namespaceCount": 7,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 67,
+        "IL.dll": 6
+      },
+      "examples": [
+        "MessagePack.Formatters.SaveData.WorldDataFormatter",
+        "MessagePack.Formatters.Character.HumanDataFaceFormatter",
+        "MessagePack.Resolvers.GeneratedResolver",
+        "ILLGames.Serialization.Entry"
+      ],
+      "evidence": [
+        {
+          "type": "MessagePack.Formatters.SaveData.WorldDataFormatter",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Serialize",
+            "Deserialize",
+            "GetSpan_WorldTime"
+          ],
+          "properties": []
+        },
+        {
+          "type": "MessagePack.Formatters.Character.HumanDataFaceFormatter",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "Serialize",
+            "Deserialize",
+            "GetSpan_shapeValueFace"
+          ],
+          "properties": []
+        },
+        {
+          "type": "MessagePack.Resolvers.GeneratedResolver",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "GetFormatter"
+          ],
+          "properties": []
+        },
+        {
+          "type": "ILLGames.Serialization.Entry",
+          "assembly": "IL.dll",
+          "methods": [
+            "RegisterFormatter",
+            "Serialize",
+            "Deserialize"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "middleware",
+      "title": "第三方组件与示例",
+      "summary": "按包名及类型名识别的通用组件、图表示例、效果和 firstpass 程序集。不能据此判断实际启用。",
+      "count": 443,
+      "namespaceCount": 25,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 219,
+        "IL.dll": 4,
+        "Assembly-CSharp-firstpass.dll": 220
+      },
+      "examples": [
+        "RootMotion.FinalIK.FullBodyBipedIK",
+        "SensorToolkit.Sensor",
+        "Funly.SkyStudio.TimeOfDayController",
+        "DynamicBone"
+      ],
+      "evidence": [
+        {
+          "type": "RootMotion.FinalIK.FullBodyBipedIK",
+          "assembly": "Assembly-CSharp-firstpass.dll",
+          "methods": [
+            "SetReferences",
+            "GetIKSolver"
+          ],
+          "properties": []
+        },
+        {
+          "type": "SensorToolkit.Sensor",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "GetDetected",
+            "GetVisibility"
+          ],
+          "properties": []
+        },
+        {
+          "type": "Funly.SkyStudio.TimeOfDayController",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "UpdateSkyForCurrentTime"
+          ],
+          "properties": []
+        },
+        {
+          "type": "DynamicBone",
+          "assembly": "Assembly-CSharp.dll",
+          "methods": [
+            "SetupParticles",
+            "UpdateDynamicBones"
+          ],
+          "properties": []
+        }
+      ]
+    },
+    {
+      "id": "foundation",
+      "title": "公共工具与未单列类型",
+      "summary": "对象池、集合、文件与线程工具、日志，以及没有足够证据细分的顶层类型。",
+      "count": 237,
+      "namespaceCount": 40,
+      "assemblyCounts": {
+        "Assembly-CSharp.dll": 53,
+        "IL.dll": 184
+      },
+      "examples": [
+        "ILLGames.Recycling.ObjectPool`1",
+        "ILLGames.Unity.Threading.Tasks.UniTaskCancellationExtensions",
+        "ILLGames.IO.PngFile",
+        "FolderManager"
+      ],
+      "evidence": [
+        {
+          "type": "ILLGames.Recycling.ObjectPool`1",
+          "assembly": "IL.dll",
+          "methods": [
+            "Rent",
+            "Return",
+            "PreloadAsync"
+          ],
+          "properties": []
+        },
+        {
+          "type": "ILLGames.Unity.Threading.Tasks.UniTaskCancellationExtensions",
+          "assembly": "IL.dll",
+          "methods": [
+            "GetCancellationTokenOnDisable"
+          ],
+          "properties": []
+        },
+        {
+          "type": "ILLGames.IO.PngFile",
+          "assembly": "IL.dll",
+          "methods": [
+            "GetPngSize",
+            "SkipPng",
+            "LoadPngBytes"
+          ],
+          "properties": []
+        },
+        {
+          "type": "FolderManager",
+          "assembly": "IL.dll",
+          "methods": [
+            "FolderSearch"
+          ],
+          "properties": []
+        }
+      ]
+    }
+  ],
+  "namespaces": [
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "(global)",
+      "count": 167,
+      "domainCounts": {
+        "middleware": 41,
+        "foundation": 39,
+        "presentation": 42,
+        "simulation": 5,
+        "ui": 15,
+        "ai": 1,
+        "h": 9,
+        "adv": 1,
+        "character": 6,
+        "assets": 2,
+        "core": 5,
+        "map": 1
+      },
+      "examples": [
+        "AmplifyColorBase",
+        "AmplifyColorEffect",
+        "AmplifyColorTriggerProxy",
+        "AmplifyColorTriggerProxy2D"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV",
+      "count": 52,
+      "domainCounts": {
+        "adv": 52
+      },
+      "examples": [
+        "ADVScene",
+        "ICommandData",
+        "CommandDataExtension",
+        "CommandData"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Animation",
+      "count": 1,
+      "domainCounts": {
+        "adv": 1
+      },
+      "examples": [
+        "Sequence"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Backup",
+      "count": 1,
+      "domainCounts": {
+        "adv": 1
+      },
+      "examples": [
+        "CameraData"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Base",
+      "count": 64,
+      "domainCounts": {
+        "adv": 64
+      },
+      "examples": [
+        "BackGroundLoad",
+        "BackGroundRelease",
+        "BackGroundVisible",
+        "Calc"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Camera",
+      "count": 30,
+      "domainCounts": {
+        "adv": 30
+      },
+      "examples": [
+        "Active",
+        "AnimeLoad",
+        "AnimePlay",
+        "AnimeWait"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.CameraEffect",
+      "count": 8,
+      "domainCounts": {
+        "adv": 8
+      },
+      "examples": [
+        "BlurEffect",
+        "CrossFade",
+        "DOFTarget",
+        "DOFTargetMove"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Chara",
+      "count": 51,
+      "domainCounts": {
+        "adv": 51
+      },
+      "examples": [
+        "Create",
+        "FixCreate",
+        "MobCreate",
+        "CreateEmpty"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Effect",
+      "count": 15,
+      "domainCounts": {
+        "adv": 15
+      },
+      "examples": [
+        "Fade",
+        "FadeColor",
+        "SceneFade",
+        "SceneFadeRegulate"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.EventCG",
+      "count": 6,
+      "domainCounts": {
+        "adv": 6
+      },
+      "examples": [
+        "Common",
+        "Setting",
+        "Release",
+        "Next"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Game",
+      "count": 22,
+      "domainCounts": {
+        "adv": 22
+      },
+      "examples": [
+        "CameraLookAt",
+        "CameraCorrectLightOffset",
+        "CameraCorrectLightActive",
+        "CameraCorrectLightAngle"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Game.Apartment",
+      "count": 20,
+      "domainCounts": {
+        "adv": 20
+      },
+      "examples": [
+        "Judgement",
+        "CharaCount",
+        "ChangeBundle",
+        "SetCommandNo"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Game.Apartment.CommandSelect",
+      "count": 27,
+      "domainCounts": {
+        "adv": 27
+      },
+      "examples": [
+        "CommandParameter",
+        "CommandName",
+        "CommandPriority",
+        "Intro"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Game.Fortune",
+      "count": 2,
+      "domainCounts": {
+        "adv": 2
+      },
+      "examples": [
+        "OpenUI",
+        "CloseUI"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Game.LowChara",
+      "count": 41,
+      "domainCounts": {
+        "adv": 41
+      },
+      "examples": [
+        "CommandPriority",
+        "NPCCommandBase",
+        "NPCTag",
+        "LowPolyRandomVar"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Game.LowChara.NoUse",
+      "count": 1,
+      "domainCounts": {
+        "adv": 1
+      },
+      "examples": [
+        "LowPolySetCommand"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Game.Tutorial",
+      "count": 5,
+      "domainCounts": {
+        "adv": 5
+      },
+      "examples": [
+        "TutorialOpen",
+        "TutorialClose",
+        "TutorialTitle",
+        "TutorialMask"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.H",
+      "count": 5,
+      "domainCounts": {
+        "adv": 5
+      },
+      "examples": [
+        "MozVisible",
+        "LookAtDankonAdd",
+        "LookAtDankonRemove",
+        "MotionShakeAdd"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Map",
+      "count": 1,
+      "domainCounts": {
+        "adv": 1
+      },
+      "examples": [
+        "MapObjectAnimation"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Movie",
+      "count": 1,
+      "domainCounts": {
+        "adv": 1
+      },
+      "examples": [
+        "Play"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Object",
+      "count": 10,
+      "domainCounts": {
+        "adv": 10
+      },
+      "examples": [
+        "Create",
+        "Load",
+        "Delete",
+        "Position"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Sound.Base",
+      "count": 2,
+      "domainCounts": {
+        "adv": 2
+      },
+      "examples": [
+        "Play",
+        "Stop"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Sound.BGM",
+      "count": 2,
+      "domainCounts": {
+        "adv": 2
+      },
+      "examples": [
+        "Play",
+        "Stop"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Sound.ENV",
+      "count": 2,
+      "domainCounts": {
+        "adv": 2
+      },
+      "examples": [
+        "Play",
+        "Stop"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Sound.SE2D",
+      "count": 2,
+      "domainCounts": {
+        "adv": 2
+      },
+      "examples": [
+        "Play",
+        "Stop"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Commands.Sound.SE3D",
+      "count": 2,
+      "domainCounts": {
+        "adv": 2
+      },
+      "examples": [
+        "Play",
+        "Stop"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.EventCG",
+      "count": 3,
+      "domainCounts": {
+        "adv": 3
+      },
+      "examples": [
+        "CameraData",
+        "Chara",
+        "Data"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ADV.Serialization",
+      "count": 2,
+      "domainCounts": {
+        "adv": 2
+      },
+      "examples": [
+        "Category",
+        "TableData"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "AmplifyColor",
+      "count": 10,
+      "domainCounts": {
+        "middleware": 10
+      },
+      "examples": [
+        "Quality",
+        "Tonemapping",
+        "VersionInfo",
+        "VolumeEffectField"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ARPGFX",
+      "count": 7,
+      "domainCounts": {
+        "middleware": 7
+      },
+      "examples": [
+        "ARPGFXCycler",
+        "ARPGFXLoopScript",
+        "ARPGSceneSelect",
+        "ARPGFXLightFade"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ARYKEI",
+      "count": 2,
+      "domainCounts": {
+        "middleware": 2
+      },
+      "examples": [
+        "Itohiki",
+        "KissReceiver"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Beautify.Demos",
+      "count": 1,
+      "domainCounts": {
+        "middleware": 1
+      },
+      "examples": [
+        "Demo"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Beautify.Universal",
+      "count": 3,
+      "domainCounts": {
+        "middleware": 3
+      },
+      "examples": [
+        "CameraAnimator",
+        "LUTBlending",
+        "SphereAnimator"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "BehaviorDesigner.Runtime",
+      "count": 3,
+      "domainCounts": {
+        "middleware": 3
+      },
+      "examples": [
+        "SharedRichAI",
+        "SharedRigidbody",
+        "SharedCharaController"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ChaLoad",
+      "count": 2,
+      "domainCounts": {
+        "character": 2
+      },
+      "examples": [
+        "ChaPreparationBodyBone",
+        "ChaPreparationHeadBone"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Character",
+      "count": 60,
+      "domainCounts": {
+        "character": 56,
+        "assets": 4
+      },
+      "examples": [
+        "BustNormal",
+        "ChaAccessoryComponent",
+        "ChaClothesComponent",
+        "ChaCustomHairComponent"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Character.Extention",
+      "count": 1,
+      "domainCounts": {
+        "character": 1
+      },
+      "examples": [
+        "ShapeInfoExtention"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Character.PupilPreset",
+      "count": 8,
+      "domainCounts": {
+        "character": 8
+      },
+      "examples": [
+        "Define",
+        "SettingFlag",
+        "PupilPresetDataList",
+        "PupilPresetData"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation",
+      "count": 60,
+      "domainCounts": {
+        "creator": 60
+      },
+      "examples": [
+        "CameraEffectorColorMask",
+        "ButtonPreset",
+        "CaptureFrame",
+        "CategoryEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.ConfirmDialog",
+      "count": 8,
+      "domainCounts": {
+        "creator": 8
+      },
+      "examples": [
+        "BaseInfoComponent",
+        "DialogType",
+        "Parameter",
+        "SetupParameter"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.ListInfo",
+      "count": 13,
+      "domainCounts": {
+        "creator": 13
+      },
+      "examples": [
+        "ListBaseData",
+        "NormalInfo",
+        "NormalData",
+        "BGMInfo"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.ListInfo.CustomImage",
+      "count": 5,
+      "domainCounts": {
+        "creator": 5
+      },
+      "examples": [
+        "CustomImageInfo",
+        "GroupTitle",
+        "CustomImageData",
+        "Parameter"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.ListInfo.SampleVoice",
+      "count": 5,
+      "domainCounts": {
+        "creator": 5
+      },
+      "examples": [
+        "SampleVoiceInfo",
+        "SampleVoiceData",
+        "PlayData",
+        "VoiceData"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.SaveData",
+      "count": 5,
+      "domainCounts": {
+        "creator": 5
+      },
+      "examples": [
+        "Hair",
+        "Accessory",
+        "MoveAxis",
+        "BGM"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI",
+      "count": 81,
+      "domainCounts": {
+        "creator": 81
+      },
+      "examples": [
+        "MoveWindow",
+        "ParameterWindow",
+        "ThumbnailWindow",
+        "Face_00"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View",
+      "count": 7,
+      "domainCounts": {
+        "creator": 7
+      },
+      "examples": [
+        "IResultable`1",
+        "IChangable`1",
+        "IUpdatable",
+        "BaseView"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.Accessory",
+      "count": 8,
+      "domainCounts": {
+        "creator": 8
+      },
+      "examples": [
+        "AcsCategorySelectEdit",
+        "AcsEdit",
+        "AcsGroupEdit",
+        "FKEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.Body",
+      "count": 10,
+      "domainCounts": {
+        "creator": 10
+      },
+      "examples": [
+        "BodyEdit",
+        "SimpleEdit",
+        "UpperEdit",
+        "NipEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.Body.HandNail",
+      "count": 3,
+      "domainCounts": {
+        "creator": 3
+      },
+      "examples": [
+        "NailEdit",
+        "NailInitEdit",
+        "NailPaintEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.Body.LegNail",
+      "count": 3,
+      "domainCounts": {
+        "creator": 3
+      },
+      "examples": [
+        "NailEdit",
+        "NailInitEdit",
+        "NailPaintEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.CharaGraphic",
+      "count": 7,
+      "domainCounts": {
+        "creator": 7
+      },
+      "examples": [
+        "GraphicEdit",
+        "PresetData",
+        "PresetDataList",
+        "GraphicPresetEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.Clothes",
+      "count": 6,
+      "domainCounts": {
+        "creator": 6
+      },
+      "examples": [
+        "ClothesEdit",
+        "CoverEdit",
+        "InitColorEdit",
+        "OptionEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.Face",
+      "count": 25,
+      "domainCounts": {
+        "creator": 25
+      },
+      "examples": [
+        "DetailEdit",
+        "FaceEdit",
+        "MoleEdit",
+        "MoleLayoutEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.Fusion",
+      "count": 1,
+      "domainCounts": {
+        "creator": 1
+      },
+      "examples": [
+        "FusionView"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.Hair",
+      "count": 5,
+      "domainCounts": {
+        "creator": 5
+      },
+      "examples": [
+        "CommonEdit",
+        "HairEdit",
+        "MoveEdit",
+        "OptionEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.ImageCustom",
+      "count": 5,
+      "domainCounts": {
+        "creator": 5
+      },
+      "examples": [
+        "DropdownImage",
+        "KindCheck",
+        "KindImage",
+        "LockEnter"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.Profile",
+      "count": 1,
+      "domainCounts": {
+        "creator": 1
+      },
+      "examples": [
+        "ProfileEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.Profile.Feature",
+      "count": 1,
+      "domainCounts": {
+        "creator": 1
+      },
+      "examples": [
+        "FeatureEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.Profile.FeatureH",
+      "count": 1,
+      "domainCounts": {
+        "creator": 1
+      },
+      "examples": [
+        "FeatureHEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "CharacterCreation.UI.View.Profile.Other",
+      "count": 1,
+      "domainCounts": {
+        "creator": 1
+      },
+      "examples": [
+        "ToggleOptionEdit"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ChartAndGraph",
+      "count": 3,
+      "domainCounts": {
+        "middleware": 3
+      },
+      "examples": [
+        "SelectScene",
+        "BubbleGraphFeed",
+        "GapEnum"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "DigitalCraft",
+      "count": 4,
+      "domainCounts": {
+        "ui": 4
+      },
+      "examples": [
+        "TextEffect",
+        "TextMeshSlideEffectCtrl",
+        "TextSlideEffect",
+        "TextSlideEffectCtrl"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "FileListUI",
+      "count": 10,
+      "domainCounts": {
+        "ui": 10
+      },
+      "examples": [
+        "CategoryData",
+        "CategoryFile",
+        "CategoryInfo",
+        "SortAscend"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Funly.SkyStudio",
+      "count": 91,
+      "domainCounts": {
+        "middleware": 91
+      },
+      "examples": [
+        "OrbitingBody",
+        "RotateBody",
+        "NearbyStarRenderer",
+        "BaseArtItem"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "GameSetup",
+      "count": 1,
+      "domainCounts": {
+        "core": 1
+      },
+      "examples": [
+        "Setup"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "GUITree",
+      "count": 9,
+      "domainCounts": {
+        "ui": 9
+      },
+      "examples": [
+        "ITreeLayoutElement",
+        "LayoutUtility",
+        "ListPool`1",
+        "ObjectPool`1"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "H",
+      "count": 7,
+      "domainCounts": {
+        "h": 7
+      },
+      "examples": [
+        "CameraWetMapCol",
+        "EliminateScale",
+        "HBaseCameraSync",
+        "ParticleCollisionNotice"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Anime",
+      "count": 7,
+      "domainCounts": {
+        "presentation": 7
+      },
+      "examples": [
+        "Controller",
+        "ItemHandler",
+        "Loader",
+        "StateObserver"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Anime.Information",
+      "count": 4,
+      "domainCounts": {
+        "presentation": 4
+      },
+      "examples": [
+        "ItemParentInfo",
+        "ItemInfo",
+        "PlayState",
+        "AnimePlayStateParameter"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Component",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "AnimationChangeState"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Component.Correct",
+      "count": 5,
+      "domainCounts": {
+        "character": 5
+      },
+      "examples": [
+        "BaseCorrect",
+        "BaseData",
+        "FingerCorrect",
+        "FrameCorrect"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Component.Correct.Process",
+      "count": 5,
+      "domainCounts": {
+        "character": 5
+      },
+      "examples": [
+        "FrameSync",
+        "IKAfterProcess",
+        "IKBeforeOfDankonProcess",
+        "IKBeforeProcess"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Component.UI",
+      "count": 9,
+      "domainCounts": {
+        "ui": 9
+      },
+      "examples": [
+        "BackGroundParam",
+        "ButtonPlaySE",
+        "PageScroller",
+        "SelectUIPlaySE"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.HCustomAttributes",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "HDisabledAttribute"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Rigging",
+      "count": 12,
+      "domainCounts": {
+        "character": 12
+      },
+      "examples": [
+        "IKProcAgain",
+        "MotionIK",
+        "MotionIKData",
+        "State"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Unity",
+      "count": 7,
+      "domainCounts": {
+        "foundation": 4,
+        "presentation": 3
+      },
+      "examples": [
+        "ImageSpriteSheet",
+        "IKLoader",
+        "Scene",
+        "CameraController"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Unity.Animations",
+      "count": 1,
+      "domainCounts": {
+        "character": 1
+      },
+      "examples": [
+        "EyeLookMaterialControll"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Unity.Array",
+      "count": 3,
+      "domainCounts": {
+        "foundation": 3
+      },
+      "examples": [
+        "Byte8",
+        "Bool8",
+        "Float16"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Unity.Component",
+      "count": 1,
+      "domainCounts": {
+        "presentation": 1
+      },
+      "examples": [
+        "ScreenshotHandlerURP"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Unity.Elements",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "Single"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Unity.Elements.EasyLoader",
+      "count": 8,
+      "domainCounts": {
+        "presentation": 8
+      },
+      "examples": [
+        "Expression",
+        "Item",
+        "BaseMotion",
+        "Motion"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Unity.Extensions",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "SelectableExtensions"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILLGames.Unity.UI",
+      "count": 2,
+      "domainCounts": {
+        "ui": 2
+      },
+      "examples": [
+        "TypefaceAnimatorTMPro",
+        "TypefaceAnimatorTMProEx"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ILSetUtility.TimeUtility",
+      "count": 2,
+      "domainCounts": {
+        "foundation": 2
+      },
+      "examples": [
+        "TimeUtility",
+        "TimeUtilityDrawer"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "KriptoFX.BloodFX",
+      "count": 2,
+      "domainCounts": {
+        "middleware": 2
+      },
+      "examples": [
+        "UVTextureAnimator",
+        "BFX_TextureShaderProperties"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Localize.Translate",
+      "count": 26,
+      "domainCounts": {
+        "ui": 26
+      },
+      "examples": [
+        "BaseFileListSelecter`1",
+        "CoordinateFileListSelecter",
+        "CustomFileListSelecter",
+        "FileListControler"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Manager",
+      "count": 14,
+      "domainCounts": {
+        "presentation": 3,
+        "ui": 2,
+        "core": 3,
+        "simulation": 1,
+        "talk": 1,
+        "foundation": 1,
+        "map": 1,
+        "network": 2
+      },
+      "examples": [
+        "CameraStack",
+        "Config",
+        "Game",
+        "SimulationManager"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Manager.AudioComponent",
+      "count": 2,
+      "domainCounts": {
+        "presentation": 2
+      },
+      "examples": [
+        "SoundComponent",
+        "VoiceComponent"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "MessagePack.Formatters.Character",
+      "count": 33,
+      "domainCounts": {
+        "serializers": 33
+      },
+      "examples": [
+        "AnswerBaseFormatter",
+        "BlockHeaderFormatter",
+        "BlockHeader_InfoFormatter",
+        "HumanDataAboutFormatter"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "MessagePack.Formatters.SaveData",
+      "count": 30,
+      "domainCounts": {
+        "serializers": 30
+      },
+      "examples": [
+        "LogInfo_DisposalFormatter",
+        "SensitivityParameter_RankFormatter",
+        "StateParameter_StateKindFormatter",
+        "CharaDataFormatter"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "MessagePack.Formatters.SV.H.Words",
+      "count": 2,
+      "domainCounts": {
+        "serializers": 2
+      },
+      "examples": [
+        "DebugWordListFormatter",
+        "DebugWordList_DataFormatter"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "MessagePack.Resolvers",
+      "count": 2,
+      "domainCounts": {
+        "serializers": 2
+      },
+      "examples": [
+        "GeneratedResolver",
+        "GeneratedResolverGetFormatterHelper"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Network",
+      "count": 11,
+      "domainCounts": {
+        "network": 11
+      },
+      "examples": [
+        "LogView",
+        "Processing",
+        "NetCacheControl",
+        "NetPhpControl"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Network.Check",
+      "count": 1,
+      "domainCounts": {
+        "network": 1
+      },
+      "examples": [
+        "NetworkCheckScene"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Network.Downloader",
+      "count": 12,
+      "domainCounts": {
+        "network": 12
+      },
+      "examples": [
+        "DLInformationBaseView",
+        "DownUIControlBase",
+        "DLHandleNameView",
+        "DLMenuView"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Network.Downloader.Chara",
+      "count": 6,
+      "domainCounts": {
+        "network": 6
+      },
+      "examples": [
+        "DLFile",
+        "DLInformationView",
+        "DLMainView",
+        "DLSearchContentView"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Network.Downloader.DLFileInfo",
+      "count": 5,
+      "domainCounts": {
+        "network": 5
+      },
+      "examples": [
+        "DLFileBase`1",
+        "InfoApplause",
+        "InfoDate",
+        "InfoRanking"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Network.Downloader.Scene",
+      "count": 8,
+      "domainCounts": {
+        "network": 8
+      },
+      "examples": [
+        "ThumbData",
+        "DLFile",
+        "DLInformationView",
+        "DLMainView"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Network.Uploader",
+      "count": 4,
+      "domainCounts": {
+        "network": 4
+      },
+      "examples": [
+        "UpUIControlBase",
+        "HandleNameChanger",
+        "UIController",
+        "UploadScene"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Network.Uploader.Chara",
+      "count": 9,
+      "domainCounts": {
+        "network": 9
+      },
+      "examples": [
+        "ThumbnailView",
+        "UpDialog",
+        "UPFileInfo",
+        "UPFile"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Network.Uploader.Scene",
+      "count": 5,
+      "domainCounts": {
+        "network": 5
+      },
+      "examples": [
+        "ResetDialog",
+        "ThumbnailView",
+        "UpDialog",
+        "UpPhpControl"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "Obi",
+      "count": 1,
+      "domainCounts": {
+        "middleware": 1
+      },
+      "examples": [
+        "SolverUpdater"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "PlanarReflections4",
+      "count": 4,
+      "domainCounts": {
+        "middleware": 4
+      },
+      "examples": [
+        "PlanarReflectionCaster",
+        "PlanarReflectionSettings",
+        "ReflectionData",
+        "PlanarReflectionRenderer"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "ReachableGames.AutoProbe",
+      "count": 5,
+      "domainCounts": {
+        "middleware": 5
+      },
+      "examples": [
+        "AutoProbe",
+        "ForceLightProbeHere",
+        "FlyCamera",
+        "RotationPerFrame"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SaveAssist",
+      "count": 2,
+      "domainCounts": {
+        "save": 2
+      },
+      "examples": [
+        "BlockHeader",
+        "AssetBundleAssist"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SaveData",
+      "count": 24,
+      "domainCounts": {
+        "save": 24
+      },
+      "examples": [
+        "Actor",
+        "ADVActor",
+        "CharaData",
+        "GlobalData"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SaveData.Extension",
+      "count": 2,
+      "domainCounts": {
+        "save": 2
+      },
+      "examples": [
+        "ActorExtension",
+        "ActorExtensionH"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SensorToolkit",
+      "count": 21,
+      "domainCounts": {
+        "middleware": 21
+      },
+      "examples": [
+        "FOVCollider",
+        "FOVCollider2D",
+        "LOSTargets",
+        "RangeSensor"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SensorToolkit.Example",
+      "count": 20,
+      "domainCounts": {
+        "middleware": 20
+      },
+      "examples": [
+        "ScoreZone",
+        "SoldierAI",
+        "BoxSpawner",
+        "Bullet"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV",
+      "count": 232,
+      "domainCounts": {
+        "ai": 103,
+        "map": 22,
+        "presentation": 16,
+        "simulation": 38,
+        "ui": 24,
+        "talk": 28,
+        "creator": 1
+      },
+      "examples": [
+        "BehaviorTreeCtrl",
+        "SVBehaviorTree",
+        "SVBathChangeClothesWait",
+        "SVBathMoveToDo"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.Additional",
+      "count": 9,
+      "domainCounts": {
+        "ui": 9
+      },
+      "examples": [
+        "AdditionalWindow",
+        "CommandLimitationsSetting",
+        "CommandSetting",
+        "FavourableSetting"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.Animation",
+      "count": 2,
+      "domainCounts": {
+        "presentation": 2
+      },
+      "examples": [
+        "CurveTweenProcess",
+        "DefaultTweenProcess"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.Animation.Tween",
+      "count": 2,
+      "domainCounts": {
+        "presentation": 2
+      },
+      "examples": [
+        "Modes",
+        "Process"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.Chara",
+      "count": 2,
+      "domainCounts": {
+        "ai": 2
+      },
+      "examples": [
+        "AI",
+        "Base"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.CharaSelectScene",
+      "count": 4,
+      "domainCounts": {
+        "simulation": 4
+      },
+      "examples": [
+        "CharaListView",
+        "CharaSelect",
+        "CharaStatusView",
+        "CharaUI"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.CommonUI",
+      "count": 3,
+      "domainCounts": {
+        "ui": 3
+      },
+      "examples": [
+        "IOpenTransitionUI",
+        "IOpenUI",
+        "ITransitionUI"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.CommonUI.CharaSelect",
+      "count": 10,
+      "domainCounts": {
+        "ui": 10
+      },
+      "examples": [
+        "CharaListViewUI`1",
+        "ListViewer",
+        "ICharaStatusInformationViewUI",
+        "ICharaSelectViewUI"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.Config",
+      "count": 22,
+      "domainCounts": {
+        "ui": 22
+      },
+      "examples": [
+        "ConfigEffectorVolume",
+        "ConfigSubWindow",
+        "BaseSystem",
+        "CameraSystem"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.CoordeSelectScene",
+      "count": 3,
+      "domainCounts": {
+        "simulation": 3
+      },
+      "examples": [
+        "CoordeSelect",
+        "CoordeSelectAnimeInfo",
+        "CoordeSelectAnimeInfoParam"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.CorrelationDiagramScene",
+      "count": 14,
+      "domainCounts": {
+        "ai": 14
+      },
+      "examples": [
+        "ActiveFrame",
+        "OneFrame",
+        "PairFrame",
+        "CharaListView"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.EntryScene",
+      "count": 12,
+      "domainCounts": {
+        "simulation": 12
+      },
+      "examples": [
+        "CharaCreateView",
+        "CharaEntry",
+        "CharaListView",
+        "EntryFileInfo"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.EntryScene.ConfirmDialog",
+      "count": 2,
+      "domainCounts": {
+        "simulation": 2
+      },
+      "examples": [
+        "CharaExtensionEntryDialog",
+        "CharaRandomEntryDialog"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.EntryScene.TutorialScene",
+      "count": 5,
+      "domainCounts": {
+        "simulation": 5
+      },
+      "examples": [
+        "Tutorial",
+        "TutorialMask",
+        "TutorialScenario",
+        "TutorialScreenFilter"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H",
+      "count": 42,
+      "domainCounts": {
+        "h": 42
+      },
+      "examples": [
+        "AnimLayerMaskCtrl",
+        "HEyeNeckCtrl",
+        "FemaleEyeNeckCtrl",
+        "MaleEyeNeckCtrl"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Cobwebbing",
+      "count": 3,
+      "domainCounts": {
+        "h": 3
+      },
+      "examples": [
+        "CobwebbingComponent",
+        "CobwebbingManager",
+        "CobwebbingTrigger"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.List",
+      "count": 27,
+      "domainCounts": {
+        "h": 27
+      },
+      "examples": [
+        "AssetInfo",
+        "AnimeFile",
+        "AnimationInfo",
+        "PostureData"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.List.EyeNeck",
+      "count": 6,
+      "domainCounts": {
+        "h": 6
+      },
+      "examples": [
+        "EyeNeckParam",
+        "FacialExpression",
+        "EyeNeckFemaleParam",
+        "EyeNeckMaleParam"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.List.LayerMask",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "LayerMaskData"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.List.LookAt.Penis",
+      "count": 3,
+      "domainCounts": {
+        "h": 3
+      },
+      "examples": [
+        "LookAtData",
+        "OffsetInfo",
+        "LookAtParam"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.List.Words",
+      "count": 6,
+      "domainCounts": {
+        "h": 6
+      },
+      "examples": [
+        "EyeNeck",
+        "FacialExpression",
+        "WordParam",
+        "WordData"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "CancelType"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Base",
+      "count": 2,
+      "domainCounts": {
+        "h": 2
+      },
+      "examples": [
+        "Controller",
+        "StateController"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Caress",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Caress.Caress00",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Caress.Caress01",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Insert",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Insert.Insert00",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Insert.Insert01",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Les",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Les00",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Les01",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Service",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Service.Service00",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Service.Service01",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Service.Service02",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Service.Service03",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.Standby",
+      "count": 1,
+      "domainCounts": {
+        "h": 1
+      },
+      "examples": [
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Motion.State",
+      "count": 50,
+      "domainCounts": {
+        "h": 50
+      },
+      "examples": [
+        "State",
+        "Base`1",
+        "Idle",
+        "Insert"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.UI",
+      "count": 15,
+      "domainCounts": {
+        "h": 15
+      },
+      "examples": [
+        "Animation2D",
+        "CharaShift",
+        "Finish",
+        "Gauge"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.UI.ClothesSettingMenu",
+      "count": 6,
+      "domainCounts": {
+        "h": 6
+      },
+      "examples": [
+        "ButtonEx",
+        "SelectAccessoryState",
+        "SelectCategory",
+        "SelectClothesState"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.H.Words",
+      "count": 10,
+      "domainCounts": {
+        "h": 10
+      },
+      "examples": [
+        "Updater",
+        "BaseWords",
+        "BreathWords",
+        "DebugWordList"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.MapSelectScene",
+      "count": 2,
+      "domainCounts": {
+        "map": 2
+      },
+      "examples": [
+        "MapInfo",
+        "MapSelect"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.MyRoomScene",
+      "count": 3,
+      "domainCounts": {
+        "simulation": 3
+      },
+      "examples": [
+        "ImageSprite",
+        "ImageSpriteText",
+        "MyRoom"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.MyRoomScene.ConfirmDialog",
+      "count": 1,
+      "domainCounts": {
+        "simulation": 1
+      },
+      "examples": [
+        "NextDialog"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.SaveLoadScene",
+      "count": 10,
+      "domainCounts": {
+        "save": 10
+      },
+      "examples": [
+        "InformationBaseView",
+        "InformationEditView",
+        "InformationStatusView",
+        "InformationView"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.SaveLoadScene.ConfirmDialog",
+      "count": 4,
+      "domainCounts": {
+        "save": 4
+      },
+      "examples": [
+        "DeleteDialog",
+        "LoadDialog",
+        "NewSaveDialog",
+        "OverrideSaveDialog"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.Talk",
+      "count": 20,
+      "domainCounts": {
+        "talk": 20
+      },
+      "examples": [
+        "TalkTaskBase",
+        "TalkTaskDown",
+        "TalkTaskGetOut",
+        "TalkTaskNPC"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.Threading",
+      "count": 2,
+      "domainCounts": {
+        "simulation": 2
+      },
+      "examples": [
+        "DestructionLinkedCTS",
+        "SimpleTween"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.Title",
+      "count": 8,
+      "domainCounts": {
+        "core": 8
+      },
+      "examples": [
+        "LogoBaseAnimation",
+        "LogoStep1Animation",
+        "LogoStep2Animation",
+        "PressAnyAnimation"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.TOS",
+      "count": 3,
+      "domainCounts": {
+        "core": 3
+      },
+      "examples": [
+        "TermsOfServiceDialog",
+        "TermsOfServiceProvider",
+        "TermsOfServiceView"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SV.UI",
+      "count": 1,
+      "domainCounts": {
+        "ui": 1
+      },
+      "examples": [
+        "PopButton"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "SVLibrary",
+      "count": 1,
+      "domainCounts": {
+        "assets": 1
+      },
+      "examples": [
+        "Load"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "UIAnimatorCore",
+      "count": 1,
+      "domainCounts": {
+        "ui": 1
+      },
+      "examples": [
+        "SVUIAnimatorEx"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "UnityEngine.Timeline",
+      "count": 4,
+      "domainCounts": {
+        "middleware": 4
+      },
+      "examples": [
+        "VideoPlayableBehaviour",
+        "VideoSchedulerPlayableBehaviour",
+        "VideoScriptPlayableAsset",
+        "VideoScriptPlayableTrack"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp.dll",
+      "namespace": "UTJ.NormalView",
+      "count": 1,
+      "domainCounts": {
+        "middleware": 1
+      },
+      "examples": [
+        "NormalView"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "(global)",
+      "count": 70,
+      "domainCounts": {
+        "presentation": 30,
+        "foundation": 23,
+        "assets": 10,
+        "character": 1,
+        "ui": 6
+      },
+      "examples": [
+        "AnimatorRandom",
+        "AnimationAssist",
+        "AnimeReserv",
+        "AnimeReservEX"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "DigitalCraft",
+      "count": 1,
+      "domainCounts": {
+        "assets": 1
+      },
+      "examples": [
+        "AssetBundleCheck"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "DigitalCraft.SceneAssist",
+      "count": 2,
+      "domainCounts": {
+        "ui": 2
+      },
+      "examples": [
+        "ContentSizeChange",
+        "SceneManager"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "Il2CppSystem.Linq",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "AnonymousComparer"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames",
+      "count": 2,
+      "domainCounts": {
+        "foundation": 2
+      },
+      "examples": [
+        "RangeValue`1",
+        "Define"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.AI",
+      "count": 2,
+      "domainCounts": {
+        "map": 2
+      },
+      "examples": [
+        "NavMeshAreaEnumAttribute",
+        "NavMeshAreaEnumMaskAttribute"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Collections",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "HashHelpers"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Collections.Generic",
+      "count": 3,
+      "domainCounts": {
+        "foundation": 3
+      },
+      "examples": [
+        "ThreadsafeTypeKeyHashTable`1",
+        "UnitySerializedDictionary`2",
+        "UnitySerializedDictionary`1"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Collections.Generic.Optimized",
+      "count": 2,
+      "domainCounts": {
+        "foundation": 2
+      },
+      "examples": [
+        "IntKeyDictionary`1",
+        "ReadOnlyIntDictionary`1"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Component",
+      "count": 10,
+      "domainCounts": {
+        "foundation": 10
+      },
+      "examples": [
+        "DontDestroyParent",
+        "GizmosObjectDrawer",
+        "ScreenShot",
+        "ShortcutKeyScope"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Component.UI",
+      "count": 3,
+      "domainCounts": {
+        "ui": 3
+      },
+      "examples": [
+        "PointerClickCheck",
+        "TextWindow",
+        "UIIgnoreHit"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Component.UI.ToolTip",
+      "count": 3,
+      "domainCounts": {
+        "ui": 3
+      },
+      "examples": [
+        "InfoPos",
+        "InfoText",
+        "InfoTextPos"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Config",
+      "count": 2,
+      "domainCounts": {
+        "ui": 2
+      },
+      "examples": [
+        "SliderToUIText",
+        "SoundData"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Crypto",
+      "count": 2,
+      "domainCounts": {
+        "foundation": 2
+      },
+      "examples": [
+        "CryptoAssist",
+        "AesCryptography"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.CustomAttributes",
+      "count": 17,
+      "domainCounts": {
+        "foundation": 17
+      },
+      "examples": [
+        "ButtonAttribute",
+        "ButtonRegulateAttribute",
+        "DisabledGroupAttribute",
+        "EnumFlags2Attribute"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Elements.Culling",
+      "count": 2,
+      "domainCounts": {
+        "foundation": 2
+      },
+      "examples": [
+        "ICullingListRecieveMessage",
+        "CullingList`1"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Elements.Enum",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "BaseEnumFlags"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Elements.Reference",
+      "count": 2,
+      "domainCounts": {
+        "foundation": 2
+      },
+      "examples": [
+        "Pointer`1",
+        "AutoIndexer`1"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Elements.Tree",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "Simple`1"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Elements.Xml",
+      "count": 2,
+      "domainCounts": {
+        "foundation": 2
+      },
+      "examples": [
+        "Data",
+        "Control"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Extensions",
+      "count": 34,
+      "domainCounts": {
+        "foundation": 34
+      },
+      "examples": [
+        "RangeValueExtension",
+        "AnimatorExtensions",
+        "AnimatorStateInfoExtensions",
+        "BitArrayExtensions"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Extensions.AI",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "NavMeshExtensions"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Extensions.Deconstructions",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "Deconstructors"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Globalization",
+      "count": 5,
+      "domainCounts": {
+        "ui": 5
+      },
+      "examples": [
+        "Boolean",
+        "Float",
+        "String",
+        "Culture"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.IO",
+      "count": 5,
+      "domainCounts": {
+        "foundation": 5
+      },
+      "examples": [
+        "PngFile",
+        "FileData",
+        "UserData",
+        "DefaultData"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.IO.Xml",
+      "count": 3,
+      "domainCounts": {
+        "foundation": 3
+      },
+      "examples": [
+        "Seializer",
+        "Control",
+        "Data"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.MemoryPack.Formatters",
+      "count": 1,
+      "domainCounts": {
+        "serializers": 1
+      },
+      "examples": [
+        "IntKeyDictionaryFormatter`1"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Network",
+      "count": 1,
+      "domainCounts": {
+        "network": 1
+      },
+      "examples": [
+        "Network"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Recycling",
+      "count": 4,
+      "domainCounts": {
+        "foundation": 4
+      },
+      "examples": [
+        "HashSetPool`1",
+        "InstantHashSet`1",
+        "ObjectPool`1",
+        "StringBuilderPool"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Rx",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "Single"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Serialization",
+      "count": 5,
+      "domainCounts": {
+        "assets": 3,
+        "serializers": 2
+      },
+      "examples": [
+        "BinaryAsset",
+        "ElementData",
+        "Entry",
+        "TableDataBase"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Serialize",
+      "count": 3,
+      "domainCounts": {
+        "serializers": 3
+      },
+      "examples": [
+        "TableBase`3",
+        "KeyValuePair`2",
+        "Xml"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Structure",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "Range"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Threading",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "CancellationUtils"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity",
+      "count": 50,
+      "domainCounts": {
+        "assets": 1,
+        "foundation": 20,
+        "character": 25,
+        "presentation": 4
+      },
+      "examples": [
+        "BundleLib",
+        "HsvColor",
+        "OutputAnmInfo",
+        "OutputShapeCalcScript"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.Analysis",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "AllocMem"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.AnimationKeyInfo",
+      "count": 3,
+      "domainCounts": {
+        "character": 3
+      },
+      "examples": [
+        "SaveData",
+        "Data",
+        "Controller"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.Animations",
+      "count": 17,
+      "domainCounts": {
+        "character": 17
+      },
+      "examples": [
+        "EYE_LOOK_TYPE",
+        "EYE_LR",
+        "EyeObject",
+        "EyeTypeState"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.Component",
+      "count": 21,
+      "domainCounts": {
+        "foundation": 12,
+        "presentation": 9
+      },
+      "examples": [
+        "ChangePtnAnime",
+        "DDComponent",
+        "EventSystemMessage",
+        "LogCallback"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.CustomAttributes",
+      "count": 19,
+      "domainCounts": {
+        "foundation": 19
+      },
+      "examples": [
+        "ButtonAttribute",
+        "ButtonRegulateAttribute",
+        "DisabledGroupAttribute",
+        "EnumFlags2Attribute"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.Excel",
+      "count": 2,
+      "domainCounts": {
+        "assets": 2
+      },
+      "examples": [
+        "ExcelData",
+        "ExcelDataSeek"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.FBSAssist",
+      "count": 3,
+      "domainCounts": {
+        "character": 3
+      },
+      "examples": [
+        "TimeProgressCtrl",
+        "TimeProgressCtrlRandom",
+        "AudioAssist"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.MorphAssist",
+      "count": 3,
+      "domainCounts": {
+        "character": 3
+      },
+      "examples": [
+        "TimeProgressCtrl",
+        "TimeProgressCtrlRandom",
+        "AudioAssist"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.Threading.Tasks",
+      "count": 1,
+      "domainCounts": {
+        "foundation": 1
+      },
+      "examples": [
+        "UniTaskCancellationExtensions"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.Threading.Tasks.Triggers",
+      "count": 2,
+      "domainCounts": {
+        "foundation": 2
+      },
+      "examples": [
+        "AsyncTriggerExtensions",
+        "AsyncDisableCancellationTrigger"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.UI",
+      "count": 20,
+      "domainCounts": {
+        "ui": 20
+      },
+      "examples": [
+        "BaseMeshEffect",
+        "ToggleStateItem",
+        "SpriteInfo",
+        "ColorTint"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.UI.Animation",
+      "count": 11,
+      "domainCounts": {
+        "ui": 11
+      },
+      "examples": [
+        "AnimationSequenceUI",
+        "AnimationUI",
+        "PlayAnimationUI",
+        "FadeAnimationUI"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.UI.Animation.Extensions",
+      "count": 1,
+      "domainCounts": {
+        "ui": 1
+      },
+      "examples": [
+        "AnimationUIExtensions"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "ILLGames.Unity.UI.ColorPicker",
+      "count": 15,
+      "domainCounts": {
+        "ui": 15
+      },
+      "examples": [
+        "PresetData",
+        "UI_ColorPresets",
+        "UI_ColorPresetsInfo",
+        "UI_SampleColor"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "Manager",
+      "count": 1,
+      "domainCounts": {
+        "core": 1
+      },
+      "examples": [
+        "Scene"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "Manager.AudioComponent",
+      "count": 1,
+      "domainCounts": {
+        "presentation": 1
+      },
+      "examples": [
+        "AudioComponent"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "OutputLogControl",
+      "count": 3,
+      "domainCounts": {
+        "foundation": 3
+      },
+      "examples": [
+        "LogData",
+        "LogInfo",
+        "OutputLog"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "SceneAssist",
+      "count": 6,
+      "domainCounts": {
+        "ui": 6
+      },
+      "examples": [
+        "PointerAction",
+        "PointerDownAction",
+        "PointerEnterAction",
+        "PointerEnterExitAction"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "Slack",
+      "count": 6,
+      "domainCounts": {
+        "foundation": 6
+      },
+      "examples": [
+        "Payload",
+        "Attachment",
+        "Field",
+        "IncomingWebhooks"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "Sound",
+      "count": 1,
+      "domainCounts": {
+        "presentation": 1
+      },
+      "examples": [
+        "FadePlayer"
+      ]
+    },
+    {
+      "assembly": "IL.dll",
+      "namespace": "UnityEngine.UI.RadarChart",
+      "count": 4,
+      "domainCounts": {
+        "middleware": 4
+      },
+      "examples": [
+        "BaseDrawer",
+        "FillDrawer",
+        "LineDrawer",
+        "RadarDrawer"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp-firstpass.dll",
+      "namespace": "(global)",
+      "count": 3,
+      "domainCounts": {
+        "middleware": 3
+      },
+      "examples": [
+        "BulletHole",
+        "LightShafts",
+        "LightShaftsShadowmapMode"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp-firstpass.dll",
+      "namespace": "DG.Tweening",
+      "count": 8,
+      "domainCounts": {
+        "middleware": 8
+      },
+      "examples": [
+        "DOTweenModuleAudio",
+        "DOTweenModulePhysics",
+        "DOTweenModulePhysics2D",
+        "DOTweenModuleSprite"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp-firstpass.dll",
+      "namespace": "RootMotion",
+      "count": 20,
+      "domainCounts": {
+        "middleware": 20
+      },
+      "examples": [
+        "CameraController",
+        "CameraControllerFPS",
+        "Axis",
+        "AxisTools"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp-firstpass.dll",
+      "namespace": "RootMotion.Demos",
+      "count": 66,
+      "domainCounts": {
+        "middleware": 66
+      },
+      "examples": [
+        "AimBoxing",
+        "SimpleAimingSystem",
+        "TerrainOffset",
+        "BipedIKvsAnimatorIK"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp-firstpass.dll",
+      "namespace": "RootMotion.FinalIK",
+      "count": 72,
+      "domainCounts": {
+        "middleware": 72
+      },
+      "examples": [
+        "BipedIK",
+        "BipedIKSolvers",
+        "Constraint",
+        "ConstraintPosition"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp-firstpass.dll",
+      "namespace": "UnityStandardAssets.CinematicEffects",
+      "count": 8,
+      "domainCounts": {
+        "middleware": 8
+      },
+      "examples": [
+        "AntiAliasing",
+        "Bloom",
+        "ImageEffectHelper",
+        "MinAttribute"
+      ]
+    },
+    {
+      "assembly": "Assembly-CSharp-firstpass.dll",
+      "namespace": "UnityStandardAssets.ImageEffects",
+      "count": 43,
+      "domainCounts": {
+        "middleware": 43
+      },
+      "examples": [
+        "AAMode",
+        "Antialiasing",
+        "Bloom",
+        "LensflareStyle34"
+      ]
+    }
+  ],
+  "unmatchedEvidence": [],
+  "limitations": [
+    "功能域是基于名称和人工规则的互斥归类。类型数不能代表代码体积、开发工作量、运行开销或功能数量。",
+    "namespaceCount 按程序集与命名空间的组合计数，(global) 表示没有命名空间。相同命名空间可以跨域，各域的 namespaceCount 不可相加。",
+    "成员名仅证明静态声明存在。方法重载合并为同一名称，没有读取方法体或验证调用顺序、场景加载和网络可用性。",
+    "程序集引用来自 AssemblyRef 表。出现引用不保证功能启用，缺少引用也不排除动态加载。未扫描其他库的类型。",
+    "结果对应本机已有的互操作缓存，可能与当前原生程序或其他版本不完全匹配。unmatchedEvidence 列出与预设证据不同的名称。"
+  ]
+}

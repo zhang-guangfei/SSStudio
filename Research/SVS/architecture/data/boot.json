@@ -1,0 +1,832 @@
+{
+  "scope": "SamabakeScramble。仅检查本机安装文件和既有日志，未启动游戏、插件或运行时。路径均相对于游戏目录。",
+  "static": {
+    "config_file": "doorstop_config.ini",
+    "doorstop": {
+      "General.enabled": true,
+      "General.target_assembly": {
+        "path": "BepInEx/core/BepInEx.Unity.IL2CPP.dll",
+        "exists": true
+      },
+      "Il2Cpp.coreclr_path": {
+        "path": "dotnet/coreclr.dll",
+        "exists": true
+      },
+      "Il2Cpp.corlib_dir": {
+        "path": "dotnet",
+        "exists": true
+      }
+    },
+    "native_pe": {
+      "SamabakeScramble.exe": {
+        "machine": "IMAGE_FILE_MACHINE_AMD64",
+        "has_clr_directory": false,
+        "selected_imports": {
+          "UnityPlayer.dll": {
+            "table": "IMPORT",
+            "count": 1,
+            "selected_symbols": [
+              "UnityMain"
+            ]
+          }
+        },
+        "selected_exports": [],
+        "ProductVersion": "2021.3.33f1 (ee5a2aa03ab2)"
+      },
+      "UnityPlayer.dll": {
+        "machine": "IMAGE_FILE_MACHINE_AMD64",
+        "has_clr_directory": false,
+        "selected_imports": {
+          "HID.DLL": {
+            "table": "IMPORT",
+            "count": 14,
+            "selected_symbols": []
+          }
+        },
+        "selected_exports": [
+          "UnityMain"
+        ],
+        "ProductName": "Unity",
+        "FileDescription": "Unity playback engine",
+        "ProductVersion": "2021.3.33f1 (ee5a2aa03ab2)",
+        "literal_markers_only": [
+          "GameAssembly.dll",
+          "il2cpp_init"
+        ]
+      },
+      "GameAssembly.dll": {
+        "machine": "IMAGE_FILE_MACHINE_AMD64",
+        "has_clr_directory": false,
+        "selected_imports": {
+          "baselib.dll": {
+            "table": "IMPORT",
+            "count": 13,
+            "selected_symbols": []
+          }
+        },
+        "selected_exports": [
+          "il2cpp_init"
+        ]
+      },
+      "baselib.dll": {
+        "machine": "IMAGE_FILE_MACHINE_AMD64",
+        "has_clr_directory": false,
+        "selected_imports": {},
+        "selected_exports": []
+      },
+      "hid.dll": {
+        "machine": "IMAGE_FILE_MACHINE_AMD64",
+        "has_clr_directory": false,
+        "selected_imports": {},
+        "selected_exports": [],
+        "ProductName": "NeighTools",
+        "FileDescription": ".NET code preloader for Unity",
+        "ProductVersion": "4.3.0svs",
+        "literal_markers_only": [
+          "il2cpp_init",
+          "doorstop_config.ini",
+          "coreclr_initialize"
+        ]
+      },
+      "dotnet/coreclr.dll": {
+        "machine": "IMAGE_FILE_MACHINE_AMD64",
+        "has_clr_directory": false,
+        "selected_imports": {},
+        "selected_exports": [
+          "coreclr_initialize"
+        ],
+        "ProductName": "Microsoft® .NET",
+        "FileDescription": "Microsoft .NET Runtime",
+        "ProductVersion": "6,0,722,32202"
+      }
+    },
+    "dll_counts_recursive": {
+      "dotnet": 187,
+      "BepInEx/core": 31,
+      "BepInEx/patchers": 5,
+      "BepInEx/plugins": 46,
+      "BepInEx/SamabakeScramble/interop": 139,
+      "BepInEx/SamabakeScramble/unity-libs": 66
+    },
+    "core": [
+      {
+        "path": "BepInEx/core/BepInEx.Unity.IL2CPP.dll",
+        "name": "BepInEx.Unity.IL2CPP",
+        "IL_only": true,
+        "requires_32bit": false,
+        "selected_references": [
+          "0Harmony",
+          "BepInEx.Core",
+          "BepInEx.Preloader.Core",
+          "BepInEx.Unity.Common",
+          "Cpp2IL.Core",
+          "Il2CppInterop.Common",
+          "Il2CppInterop.Generator",
+          "Il2CppInterop.HarmonySupport",
+          "Il2CppInterop.Runtime",
+          "LibCpp2IL",
+          "UnityEngine.CoreModule"
+        ]
+      }
+    ],
+    "patchers": [
+      {
+        "path": "BepInEx/patchers/BepInEx.SplashScreen/BepInEx.SplashScreen.Patcher.BepInEx6.dll",
+        "name": "BepInEx.SplashScreen.Patcher.BepInEx6",
+        "version": "2.2.1.0"
+      },
+      {
+        "path": "BepInEx/patchers/CultureFix_IL2CPP.dll",
+        "name": "CultureFix_IL2CPP",
+        "version": "22.0.3.0"
+      },
+      {
+        "path": "BepInEx/patchers/IMGUI.HiDPI.Patcher.IL2CPP.dll",
+        "name": "IMGUI.HiDPI.Patcher.IL2CPP",
+        "version": "0.0.3.0"
+      },
+      {
+        "path": "BepInEx/patchers/Patcher_ProcessorAffinityOverride.dll",
+        "name": "Patcher_ProcessorAffinityOverride",
+        "version": "1.0.0.0"
+      },
+      {
+        "path": "BepInEx/patchers/SVS_IMGUIModule.Il2Cpp.CoreCLR.Patcher.dll",
+        "name": "IMGUIModule.Il2Cpp.CoreCLR.Patcher",
+        "version": "1.0.0.0"
+      }
+    ],
+    "plugins": [
+      {
+        "path": "BepInEx/plugins/ConfigurationManager/ConfigurationManager.dll",
+        "guid": "com.bepis.bepinex.configurationmanager",
+        "name": "Configuration Manager",
+        "version": "18.4.1",
+        "selected_references": [
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/RuntimeUnityEditor/RuntimeUnityEditor.Bepin6.IL2CPP.dll",
+        "guid": "RuntimeUnityEditor",
+        "name": "Runtime Unity Editor",
+        "version": "6.1",
+        "selected_references": [
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_BepisPlugins/SVS_BGMLoader.dll",
+        "guid": "com.bepis.bgmloader",
+        "name": "BGM Loader",
+        "version": "20.0",
+        "selected_references": [
+          "0Harmony",
+          "Assembly-CSharp",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "IL",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_BepisPlugins/SVS_ConfigurationManager.dll",
+        "guid": "HC_com.bepis.bepinex.configurationmanager",
+        "name": "Configuration Manager wrapper for HoneyCome",
+        "version": "20.0",
+        "selected_references": [
+          "0Harmony",
+          "Assembly-CSharp",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "IL",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule",
+          "UnityEngine.UI"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/MessageCenterIL2CPP_net6.dll",
+        "guid": "BepInEx.MessageCenterIL2CPP_net6",
+        "name": "Message Center",
+        "version": "0.7",
+        "selected_references": [
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/MuteInBackgroundIL2CPP_net6.dll",
+        "guid": "BepInEx.MuteInBackgroundIL2CPP_net6",
+        "name": "Mute In Background",
+        "version": "0.7",
+        "selected_references": [
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/SVS_CheatTools.dll",
+        "guid": "CheatTools",
+        "name": "Cheat Tools",
+        "version": "3.5",
+        "selected_references": [
+          "0Harmony",
+          "Assembly-CSharp",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "IL",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule",
+          "UnityEngine.UI"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/SVS_ClothingStateMenu.dll",
+        "guid": "ClothingStateMenu",
+        "name": "Clothing State Menu",
+        "version": "5.0",
+        "selected_references": [
+          "0Harmony",
+          "Assembly-CSharp",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "IL",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule",
+          "UnityEngine.UI"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/SVS_EveryoneTakeOffYourClothes.dll",
+        "guid": "SVS_EveryoneTakeOffYourClothes",
+        "name": "SVS Everyone Take Off Your Clothes",
+        "version": "1.0.0",
+        "selected_references": [
+          "0Harmony",
+          "Assembly-CSharp",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "IL",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule",
+          "UnityEngine.UI"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/SVS_FutanariSon.dll",
+        "guid": "SVS_FutanariSon",
+        "name": "SVS_FutanariSon",
+        "version": "0.0.1",
+        "selected_references": [
+          "0Harmony",
+          "Assembly-CSharp",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/SVS_HStartClothingState.dll",
+        "guid": "SVS_HStartClothingState",
+        "name": "SVS H Start Clothing State",
+        "version": "1.0.0",
+        "selected_references": [
+          "0Harmony",
+          "Assembly-CSharp",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/SVS_PostHClothingStatePersistence.dll",
+        "guid": "SVS_PostHClothingStatePersistence",
+        "name": "SVS Post H Clothing State Persistence",
+        "version": "1.0.4",
+        "selected_references": [
+          "0Harmony",
+          "Assembly-CSharp",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/SVS_PovX.dll",
+        "guid": "SVS_PovX",
+        "name": "SVS_PovX",
+        "version": "0.0.1",
+        "selected_references": [
+          "0Harmony",
+          "Assembly-CSharp",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "IL",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule",
+          "UnityEngine.UI"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/SVS_SliderUnlock.dll",
+        "guid": "SVS_SliderUnlock",
+        "name": "SVS_SliderUnlock",
+        "version": "3.0.3",
+        "selected_references": [
+          "0Harmony",
+          "Assembly-CSharp",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "IL",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule",
+          "UnityEngine.UI"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/SVS_TMPFontChanger.dll",
+        "guid": "SVS_TMPFontChanger",
+        "name": "SVS_TMPFontChanger",
+        "version": "0.0.1",
+        "selected_references": [
+          "0Harmony",
+          "Assembly-CSharp",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "IL",
+          "Il2CppInterop.Runtime",
+          "UnityEngine.CoreModule"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/TextureTrigger.dll",
+        "guid": "Texture_Trigger",
+        "name": "Texture Trigger",
+        "version": "0.2",
+        "selected_references": [
+          "0Harmony",
+          "Assembly-CSharp",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP",
+          "UnityEngine.CoreModule",
+          "UnityEngine.UI"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/SVS_plugins/WebRequestMask.dll",
+        "guid": "WebRequestMask",
+        "name": "WebRequestMask",
+        "version": "0.0.1",
+        "selected_references": [
+          "0Harmony",
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/XUnity.AutoTranslator/XUnity.AutoTranslator.Plugin.BepInEx-IL2CPP.dll",
+        "guid": "gravydevsupreme.xunity.autotranslator",
+        "name": "XUnity Auto Translator",
+        "version": "5.4.4",
+        "selected_references": [
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP"
+        ]
+      },
+      {
+        "path": "BepInEx/plugins/XUnity.ResourceRedirector/XUnity.ResourceRedirector.BepInEx-IL2CPP.dll",
+        "guid": "gravydevsupreme.xunity.resourceredirector",
+        "name": "XUnity Resource Redirector",
+        "version": "2.1.0",
+        "selected_references": [
+          "BepInEx.Core",
+          "BepInEx.Unity.IL2CPP"
+        ]
+      }
+    ],
+    "dlls_without_plugin_declaration": [
+      "BepInEx/plugins/ConfigurationManager/BepInEx.KeyboardShortcut.dll",
+      "BepInEx/plugins/RuntimeUnityEditor/mcs.dll",
+      "BepInEx/plugins/RuntimeUnityEditor/RuntimeUnityEditor.Core.IL2CPP.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/ExIni.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/BaiduTranslate.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/BingTranslate.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/BingTranslateLegitimate.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/CustomTranslate.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/DeepLTranslate.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/ezTransXP.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/FullNET/Common.ExtProtocol.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/FullNET/DeepLTranslate.ExtProtocol.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/FullNET/GoogleTranslateCompat.ExtProtocol.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/FullNET/Http.ExtProtocol.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/FullNET/Newtonsoft.Json.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/FullNET/XUnity.AutoTranslator.Plugin.ExtProtocol.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/GoogleTranslate.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/GoogleTranslateCompat.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/GoogleTranslateLegitimate.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/LecPowerTranslator15.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/LingoCloudTranslate.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/PapagoTranslate.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/WatsonTranslate.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/Translators/YandexTranslate.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/XUnity.AutoTranslator.Plugin.Core.dll",
+      "BepInEx/plugins/XUnity.AutoTranslator/XUnity.AutoTranslator.Plugin.ExtProtocol.dll",
+      "BepInEx/plugins/XUnity.ResourceRedirector/XUnity.ResourceRedirector.dll"
+    ],
+    "metadata_read_failed": []
+  },
+  "log_observed": {
+    "file": "BepInEx/LogOutput.log",
+    "exists": true,
+    "events": {
+      "bepinex": {
+        "line": 1,
+        "value": "6.0.0-dev"
+      },
+      "bitness": {
+        "line": 4,
+        "value": "64-bit (x64)"
+      },
+      "unity": {
+        "line": 5,
+        "value": "2021.3.33f1"
+      },
+      "runtime": {
+        "line": 7,
+        "value": ".NET 6.0.7"
+      },
+      "patcher_count": {
+        "line": 13,
+        "value": 5
+      },
+      "assemblies_discovered": {
+        "line": 14,
+        "value": 5
+      },
+      "assembly_patches_executing": {
+        "line": 16,
+        "value": 0
+      },
+      "chainloader_initialized": {
+        "line": 17,
+        "value": true
+      },
+      "planned_plugin_count": {
+        "line": 20,
+        "value": 19
+      },
+      "slider_unlock_self_report": {
+        "line": 54,
+        "value": true
+      },
+      "slider_character_creation_undo": {
+        "line": 55,
+        "value": true
+      },
+      "chainloader_startup_complete": {
+        "line": 121,
+        "value": true
+      }
+    },
+    "patchers_loaded": [
+      {
+        "line": 8,
+        "name": "CultureFix_IL2CPP",
+        "version": "22.0.3.0"
+      },
+      {
+        "line": 9,
+        "name": "IMGUI.HiDPI.Patcher.IL2CPP",
+        "version": "0.0.3.0"
+      },
+      {
+        "line": 10,
+        "name": "Patcher_ProcessorAffinityOverride",
+        "version": "1.0.0.0"
+      },
+      {
+        "line": 11,
+        "name": "IMGUIModule.Il2Cpp.CoreCLR.Patcher",
+        "version": "1.0.0.0"
+      },
+      {
+        "line": 12,
+        "name": "BepInEx.SplashScreen.Patcher.BepInEx6",
+        "version": "2.2.1.0"
+      }
+    ],
+    "plugins_loading": [
+      {
+        "line": 21,
+        "name": "Message Center",
+        "version": "0.7.0"
+      },
+      {
+        "line": 24,
+        "name": "Mute In Background",
+        "version": "0.7.0"
+      },
+      {
+        "line": 26,
+        "name": "Runtime Unity Editor",
+        "version": "6.1.0"
+      },
+      {
+        "line": 31,
+        "name": "Cheat Tools",
+        "version": "3.5.0"
+      },
+      {
+        "line": 32,
+        "name": "Clothing State Menu",
+        "version": "5.0.0"
+      },
+      {
+        "line": 35,
+        "name": "Configuration Manager",
+        "version": "18.4.1"
+      },
+      {
+        "line": 38,
+        "name": "BGM Loader",
+        "version": "20.0.0"
+      },
+      {
+        "line": 39,
+        "name": "XUnity Auto Translator",
+        "version": "5.4.4"
+      },
+      {
+        "line": 43,
+        "name": "XUnity Resource Redirector",
+        "version": "2.1.0"
+      },
+      {
+        "line": 44,
+        "name": "Configuration Manager wrapper for HoneyCome",
+        "version": "20.0.0"
+      },
+      {
+        "line": 46,
+        "name": "SVS Everyone Take Off Your Clothes",
+        "version": "1.0.0"
+      },
+      {
+        "line": 48,
+        "name": "SVS_FutanariSon",
+        "version": "0.0.1"
+      },
+      {
+        "line": 49,
+        "name": "SVS H Start Clothing State",
+        "version": "1.0.0"
+      },
+      {
+        "line": 50,
+        "name": "SVS Post H Clothing State Persistence",
+        "version": "1.0.4"
+      },
+      {
+        "line": 52,
+        "name": "SVS_PovX",
+        "version": "0.0.1"
+      },
+      {
+        "line": 53,
+        "name": "SVS_SliderUnlock",
+        "version": "3.0.3"
+      },
+      {
+        "line": 60,
+        "name": "SVS_TMPFontChanger",
+        "version": "0.0.1"
+      },
+      {
+        "line": 61,
+        "name": "Texture Trigger",
+        "version": "0.2.0"
+      },
+      {
+        "line": 62,
+        "name": "WebRequestMask",
+        "version": "0.0.1"
+      }
+    ],
+    "interop_registration_lines": 12,
+    "slider_success_lines": 5,
+    "errors_by_source": {
+      "Il2CppInterop": 1,
+      "BGM Loader": 4,
+      "Unity": 20
+    },
+    "warnings_by_source": {
+      "Il2CppInterop": 1,
+      "HarmonyX": 10,
+      "XUnity.AutoTranslator": 4,
+      "Unity": 1
+    }
+  },
+  "correlation": {
+    "plugins": {
+      "unique_matches": 19,
+      "by_log_event": [
+        {
+          "log_line": 21,
+          "name": "Message Center",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/MessageCenterIL2CPP_net6.dll"
+          ]
+        },
+        {
+          "log_line": 24,
+          "name": "Mute In Background",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/MuteInBackgroundIL2CPP_net6.dll"
+          ]
+        },
+        {
+          "log_line": 26,
+          "name": "Runtime Unity Editor",
+          "candidate_paths": [
+            "BepInEx/plugins/RuntimeUnityEditor/RuntimeUnityEditor.Bepin6.IL2CPP.dll"
+          ]
+        },
+        {
+          "log_line": 31,
+          "name": "Cheat Tools",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/SVS_CheatTools.dll"
+          ]
+        },
+        {
+          "log_line": 32,
+          "name": "Clothing State Menu",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/SVS_ClothingStateMenu.dll"
+          ]
+        },
+        {
+          "log_line": 35,
+          "name": "Configuration Manager",
+          "candidate_paths": [
+            "BepInEx/plugins/ConfigurationManager/ConfigurationManager.dll"
+          ]
+        },
+        {
+          "log_line": 38,
+          "name": "BGM Loader",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_BepisPlugins/SVS_BGMLoader.dll"
+          ]
+        },
+        {
+          "log_line": 39,
+          "name": "XUnity Auto Translator",
+          "candidate_paths": [
+            "BepInEx/plugins/XUnity.AutoTranslator/XUnity.AutoTranslator.Plugin.BepInEx-IL2CPP.dll"
+          ]
+        },
+        {
+          "log_line": 43,
+          "name": "XUnity Resource Redirector",
+          "candidate_paths": [
+            "BepInEx/plugins/XUnity.ResourceRedirector/XUnity.ResourceRedirector.BepInEx-IL2CPP.dll"
+          ]
+        },
+        {
+          "log_line": 44,
+          "name": "Configuration Manager wrapper for HoneyCome",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_BepisPlugins/SVS_ConfigurationManager.dll"
+          ]
+        },
+        {
+          "log_line": 46,
+          "name": "SVS Everyone Take Off Your Clothes",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/SVS_EveryoneTakeOffYourClothes.dll"
+          ]
+        },
+        {
+          "log_line": 48,
+          "name": "SVS_FutanariSon",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/SVS_FutanariSon.dll"
+          ]
+        },
+        {
+          "log_line": 49,
+          "name": "SVS H Start Clothing State",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/SVS_HStartClothingState.dll"
+          ]
+        },
+        {
+          "log_line": 50,
+          "name": "SVS Post H Clothing State Persistence",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/SVS_PostHClothingStatePersistence.dll"
+          ]
+        },
+        {
+          "log_line": 52,
+          "name": "SVS_PovX",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/SVS_PovX.dll"
+          ]
+        },
+        {
+          "log_line": 53,
+          "name": "SVS_SliderUnlock",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/SVS_SliderUnlock.dll"
+          ]
+        },
+        {
+          "log_line": 60,
+          "name": "SVS_TMPFontChanger",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/SVS_TMPFontChanger.dll"
+          ]
+        },
+        {
+          "log_line": 61,
+          "name": "Texture Trigger",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/TextureTrigger.dll"
+          ]
+        },
+        {
+          "log_line": 62,
+          "name": "WebRequestMask",
+          "candidate_paths": [
+            "BepInEx/plugins/SVS_plugins/WebRequestMask.dll"
+          ]
+        }
+      ]
+    },
+    "patchers": {
+      "unique_matches": 5,
+      "by_log_event": [
+        {
+          "log_line": 8,
+          "name": "CultureFix_IL2CPP",
+          "candidate_paths": [
+            "BepInEx/patchers/CultureFix_IL2CPP.dll"
+          ]
+        },
+        {
+          "log_line": 9,
+          "name": "IMGUI.HiDPI.Patcher.IL2CPP",
+          "candidate_paths": [
+            "BepInEx/patchers/IMGUI.HiDPI.Patcher.IL2CPP.dll"
+          ]
+        },
+        {
+          "log_line": 10,
+          "name": "Patcher_ProcessorAffinityOverride",
+          "candidate_paths": [
+            "BepInEx/patchers/Patcher_ProcessorAffinityOverride.dll"
+          ]
+        },
+        {
+          "log_line": 11,
+          "name": "IMGUIModule.Il2Cpp.CoreCLR.Patcher",
+          "candidate_paths": [
+            "BepInEx/patchers/SVS_IMGUIModule.Il2Cpp.CoreCLR.Patcher.dll"
+          ]
+        },
+        {
+          "log_line": 12,
+          "name": "BepInEx.SplashScreen.Patcher.BepInEx6",
+          "candidate_paths": [
+            "BepInEx/patchers/BepInEx.SplashScreen/BepInEx.SplashScreen.Patcher.BepInEx6.dll"
+          ]
+        }
+      ]
+    }
+  },
+  "reading_notes": [
+    "PE 仅列出相关模块和符号。导入表显示所需模块名，字符串和版本资源只能支持候选关系，无法确定进程实际加载的完整路径。",
+    "Doorstop 配置显示本地 CoreCLR 和 BepInEx 目标。IL2CPP 游戏代码与 .NET 插件运行环境分列。配置生效状态仍取决于该次启动。",
+    "插件目录递归统计含依赖和翻译适配库。插件身份取自 BepInEx.BepInPlugin 特性，补丁程序集用 Assembly 名和版本。",
+    "候选路径按日志中名称及版本匹配，版本缺位补零。唯一匹配仍非运行时模块路径追踪。程序集引用不等于方法实际执行。",
+    "日志行号从 1 开始，记录一次既有文件中的事件。Loading 表示加载尝试。Chainloader 完成不能证明每项功能可用。",
+    "patcher 加载数与 AssemblyPatcher 执行数是两个指标。后者不能衡量插件后续的运行时行为。错误和警告按日志头计数。"
+  ]
+}

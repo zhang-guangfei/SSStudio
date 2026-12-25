@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "wardrobe": "wardrobe-0000.json",
+  "parts": [
+    {
+      "slot": "top",
+      "selection": 19,
+      "parent": "5fd0eb7a0b7049ad0916e25a49d22156c7c5001116b6d7c39abf7a7ad811a9d0.glb",
+      "glb": "ab482f7bf1555c5318d27560daf045f602a84b918864572a3c570b0fbefb307a.glb",
+      "replaces": "o_top_blous00_in_b_a",
+      "materialID": "-4025159337029287950",
+      "renderer": "o_top_blous00_out1_b_a",
+      "rendererID": "-5839850042425687039",
+      "pathID": "-8502645141164142804",
+      "sourceJoints": 13,
+      "baseSHA256": "8f82928dc070fba47c4863469d7f2bbb2651e8a8fe5ab463d522ded66edd0cf4",
+      "vertices": 985,
+      "triangles": 1638,
+      "bindSlots": 103,
+      "usedSlots": 13,
+      "weightSumError": 1.1920928955078125e-07,
+      "singleIndex": false,
+      "influenceHistogram": [
+        0,
+        0,
+        0,
+        158,
+        827
+      ]
+    },
+    {
+      "slot": "top",
+      "selection": 52,
+      "parent": "2a19fb38e068bf0f2aa1f768193441923880017d581c31f2ea1e287b81308ad2.glb",
+      "glb": "38a662cf0001285494c0c373b782cefcdc243da1b5e669b8b47917390efc592b.glb",
+      "replaces": "o_top_ssg00_in_b_a",
+      "materialID": "2241590670387735644",
+      "renderer": "o_top_ssg00_out1_b_a",
+      "rendererID": "8160916899614382701",
+      "pathID": "-3931881156968436936",
+      "sourceJoints": 10,
+      "baseSHA256": "8f82928dc070fba47c4863469d7f2bbb2651e8a8fe5ab463d522ded66edd0cf4",
+      "vertices": 839,
+      "triangles": 1476,
+      "bindSlots": 103,
+      "usedSlots": 10,
+      "weightSumError": 1.1920928955078125e-07,
+      "singleIndex": false,
+      "influenceHistogram": [
+        0,
+        0,
+        0,
+        148,
+        691
+      ]
+    }
+  ],
+  "module": "SSS/Core/Engine/Clothes/shirt-hems.generated.mjs",
+  "sha256": "9de0c123dea7d2e41b5b1c332b283cedaf5d3cc5e0c2919afc473321e8724b84"
+}

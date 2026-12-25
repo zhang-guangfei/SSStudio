@@ -1,0 +1,2409 @@
+{
+  "addressables": {
+    "build_scene_path_difference": [],
+    "build_target": "StandaloneWindows64",
+    "bundle_count": 9,
+    "bundles": [
+      {
+        "address": "AdditionalScene",
+        "bytes": 24043168,
+        "catalog_locations": 12,
+        "dependencies": [],
+        "file": "group_assets_additionalscene.bundle",
+        "object_count": 1327,
+        "objects": {
+          "AssetBundle": 1,
+          "Canvas": 2,
+          "CanvasGroup": 2,
+          "CanvasRenderer": 178,
+          "Font": 1,
+          "GameObject": 280,
+          "Material": 6,
+          "MonoBehaviour": 470,
+          "MonoScript": 26,
+          "RectTransform": 279,
+          "Shader": 2,
+          "Sprite": 70,
+          "SpriteAtlas": 2,
+          "Texture2D": 7,
+          "Transform": 1
+        },
+        "prefab": "Assets/ILLGames/RefData/Additional/AdditionalScene.prefab",
+        "streamed_scene": false
+      },
+      {
+        "address": "ADVScene",
+        "bytes": 25273630,
+        "catalog_locations": 26,
+        "dependencies": [],
+        "file": "group_assets_advscene.bundle",
+        "object_count": 630,
+        "objects": {
+          "AnimationClip": 4,
+          "Animator": 2,
+          "AnimatorController": 1,
+          "AssetBundle": 1,
+          "Camera": 3,
+          "Canvas": 5,
+          "CanvasGroup": 7,
+          "CanvasRenderer": 71,
+          "Font": 1,
+          "GameObject": 124,
+          "Material": 11,
+          "MonoBehaviour": 162,
+          "MonoScript": 37,
+          "RectTransform": 99,
+          "Shader": 4,
+          "Sprite": 66,
+          "SpriteAtlas": 1,
+          "Texture2D": 6,
+          "Transform": 25
+        },
+        "prefab": "Assets/ILLGames/RefData/ADV/ADVScene.prefab",
+        "streamed_scene": false
+      },
+      {
+        "address": "Config",
+        "bytes": 25054457,
+        "catalog_locations": 27,
+        "dependencies": [],
+        "file": "group_assets_config.bundle",
+        "object_count": 3055,
+        "objects": {
+          "AssetBundle": 1,
+          "Canvas": 4,
+          "CanvasGroup": 4,
+          "CanvasRenderer": 445,
+          "Font": 1,
+          "GameObject": 636,
+          "Material": 8,
+          "MonoBehaviour": 919,
+          "MonoScript": 41,
+          "RectTransform": 635,
+          "Shader": 2,
+          "Sprite": 345,
+          "SpriteAtlas": 4,
+          "Texture2D": 9,
+          "Transform": 1
+        },
+        "prefab": "Assets/ILLGames/RefData/Config/ConfigScene.prefab",
+        "streamed_scene": false
+      },
+      {
+        "address": "ConfirmDialog",
+        "bytes": 28161349,
+        "catalog_locations": 10,
+        "dependencies": [],
+        "file": "group_assets_confirmdialog.bundle",
+        "object_count": 341,
+        "objects": {
+          "AssetBundle": 1,
+          "Canvas": 1,
+          "CanvasGroup": 2,
+          "CanvasRenderer": 24,
+          "Font": 1,
+          "GameObject": 32,
+          "Material": 9,
+          "MonoBehaviour": 91,
+          "MonoScript": 20,
+          "RectTransform": 32,
+          "Shader": 2,
+          "Sprite": 118,
+          "SpriteAtlas": 2,
+          "Texture2D": 6
+        },
+        "prefab": "Assets/ILLGames/RefData/Dialog/ConfirmDialog.prefab",
+        "streamed_scene": false
+      },
+      {
+        "address": "ExitDialog",
+        "bytes": 28162466,
+        "catalog_locations": 10,
+        "dependencies": [],
+        "file": "group_assets_exitdialog.bundle",
+        "object_count": 245,
+        "objects": {
+          "AssetBundle": 1,
+          "Canvas": 1,
+          "CanvasGroup": 1,
+          "CanvasRenderer": 11,
+          "Font": 1,
+          "GameObject": 15,
+          "Material": 7,
+          "MonoBehaviour": 45,
+          "MonoScript": 20,
+          "RectTransform": 15,
+          "Shader": 2,
+          "Sprite": 118,
+          "SpriteAtlas": 2,
+          "Texture2D": 6
+        },
+        "prefab": "Assets/ILLGames/RefData/Dialog/ExitDialog.prefab",
+        "streamed_scene": false
+      },
+      {
+        "address": "Help",
+        "bytes": 24333152,
+        "catalog_locations": 18,
+        "dependencies": [],
+        "file": "group_assets_help.bundle",
+        "object_count": 291,
+        "objects": {
+          "AssetBundle": 1,
+          "Canvas": 3,
+          "CanvasGroup": 4,
+          "CanvasRenderer": 17,
+          "Font": 1,
+          "GameObject": 36,
+          "Material": 7,
+          "MonoBehaviour": 61,
+          "MonoScript": 23,
+          "RectTransform": 36,
+          "Shader": 2,
+          "Sprite": 85,
+          "SpriteAtlas": 2,
+          "Texture2D": 13
+        },
+        "prefab": "Assets/ILLGames/RefData/Dialog/Help.prefab",
+        "streamed_scene": false
+      },
+      {
+        "address": "ShortcutViewDialog",
+        "bytes": 7637743,
+        "catalog_locations": 3,
+        "dependencies": [],
+        "file": "group_assets_shortcutviewdialog.bundle",
+        "object_count": 25,
+        "objects": {
+          "AssetBundle": 1,
+          "Canvas": 1,
+          "CanvasGroup": 1,
+          "CanvasRenderer": 1,
+          "GameObject": 2,
+          "MonoBehaviour": 6,
+          "MonoScript": 6,
+          "RectTransform": 2,
+          "Sprite": 3,
+          "SpriteAtlas": 1,
+          "Texture2D": 1
+        },
+        "prefab": "Assets/ILLGames/RefData/Dialog/ShortcutViewDialog.prefab",
+        "streamed_scene": false
+      },
+      {
+        "address": "TOSDialog",
+        "bytes": 94886672,
+        "catalog_locations": 16,
+        "dependencies": [],
+        "file": "group_assets_tosdialog.bundle",
+        "object_count": 530,
+        "objects": {
+          "AssetBundle": 1,
+          "Canvas": 3,
+          "CanvasGroup": 2,
+          "CanvasRenderer": 34,
+          "Font": 1,
+          "GameObject": 45,
+          "Material": 132,
+          "MonoBehaviour": 108,
+          "MonoScript": 26,
+          "RectTransform": 45,
+          "Shader": 2,
+          "Sprite": 117,
+          "SpriteAtlas": 2,
+          "Texture2D": 12
+        },
+        "prefab": "Assets/ILLGames/RefData/Dialog/TOSDialog.prefab",
+        "streamed_scene": false
+      },
+      {
+        "address": "Manager",
+        "bytes": 50540382,
+        "catalog_locations": 12,
+        "dependencies": [],
+        "file": "managed_assets_manager.bundle",
+        "object_count": 274,
+        "objects": {
+          "AnimationClip": 10,
+          "Animator": 1,
+          "AnimatorController": 1,
+          "AssetBundle": 1,
+          "AudioListener": 1,
+          "AudioMixerController": 1,
+          "AudioMixerGroupController": 6,
+          "AudioMixerSnapshotController": 2,
+          "AudioSource": 7,
+          "Camera": 3,
+          "Canvas": 4,
+          "CanvasGroup": 2,
+          "CanvasRenderer": 8,
+          "GameObject": 43,
+          "Material": 1,
+          "MonoBehaviour": 54,
+          "MonoScript": 40,
+          "RectTransform": 15,
+          "Shader": 1,
+          "Sprite": 39,
+          "SpriteAtlas": 2,
+          "Texture2D": 4,
+          "Transform": 28
+        },
+        "prefab": "Assets/ILLGames/RefData/Manager.prefab",
+        "streamed_scene": false
+      }
+    ],
+    "catalog_scene_paths": {
+      "ConvertHumanDataScene": "Assets/ILLGames/Game/Scene/ConvertHumanDataScene.unity",
+      "CustomScene": "Assets/ILLGames/Game/Scene/CustomScene.unity",
+      "Downloader": "Assets/ILLGames/Game/Scene/Network/Downloader.unity",
+      "EntryHandleName": "Assets/ILLGames/Game/Scene/Network/EntryHandleName.unity",
+      "Init": "Assets/ILLGames/Game/Scene/Init.unity",
+      "Logo": "Assets/ILLGames/Game/Scene/Logo.unity",
+      "NetworkCheck": "Assets/ILLGames/Game/Scene/Network/NetworkCheck.unity",
+      "Simulation": "Assets/ILLGames/Game/Scene/Simulation.unity",
+      "Title": "Assets/ILLGames/Game/Scene/Title.unity",
+      "Uploader": "Assets/ILLGames/Game/Scene/Network/Uploader.unity"
+    },
+    "internal_id_count": 178,
+    "key_count": 358,
+    "location_count": 623,
+    "locator": "AddressablesMainContentCatalog",
+    "provider_counts": {
+      "AssetBundleProvider": 9,
+      "BundledAssetProvider": 134,
+      "LegacyResourcesProvider": 470,
+      "SceneInstance (empty provider)": 10
+    },
+    "settings_catalogs": [
+      "{UnityEngine.AddressableAssets.Addressables.RuntimePath}/catalog.json"
+    ],
+    "uncataloged_bundle_files": [],
+    "version": "1.19.19"
+  },
+  "assemblies": {
+    "by_name": {
+      "AllIn1SpriteShaderAssembly.dll": 16,
+      "AmplifyColor.dll": 16,
+      "Assembly-CSharp-firstpass.dll": 16,
+      "Assembly-CSharp.dll": 16,
+      "AstarPathfindingProject.dll": 16,
+      "Beautify.Universal.Runtime.dll": 16,
+      "BehaviorDesigner.Runtime.dll": 16,
+      "Cinemachine.dll": 16,
+      "Coffee.CompositeCanvas.dll": 16,
+      "Coffee.UnmaskForUGUI.dll": 16,
+      "DOTween.dll": 16,
+      "GraphAndChart.dll": 16,
+      "I18N.CJK.dll": 16,
+      "I18N.MidEast.dll": 16,
+      "I18N.Other.dll": 16,
+      "I18N.Rare.dll": 16,
+      "I18N.West.dll": 16,
+      "I18N.dll": 16,
+      "IL.dll": 16,
+      "InspectPlus.Runtime.dll": 16,
+      "Ionic.Zip.dll": 16,
+      "LeTai.TranslucentImage.Demo.dll": 16,
+      "LeTai.TranslucentImage.UniversalRP.dll": 16,
+      "LeTai.TranslucentImage.dll": 16,
+      "LitMotion.Extensions.dll": 16,
+      "LitMotion.dll": 16,
+      "Lux.dll": 16,
+      "LuxSRPGrassDisplacement.Demo.dll": 16,
+      "LuxSRPGrassDisplacement.dll": 16,
+      "MKToon.dll": 16,
+      "MagicaCloth.dll": 16,
+      "MemoryPack.dll": 16,
+      "MessagePack.Annotations.dll": 16,
+      "MessagePack.dll": 16,
+      "Microsoft.NET.StringTools.dll": 16,
+      "Obi.dll": 16,
+      "Pathfinding.ClipperLib.dll": 16,
+      "Pathfinding.Ionic.Zip.Reduced.dll": 16,
+      "Pathfinding.Poly2Tri.dll": 16,
+      "QHierarchyNullable.dll": 16,
+      "QHierarchyRuntime.dll": 16,
+      "RaindropFX.URP.dll": 16,
+      "RiverAutoMaterial.dll": 16,
+      "Runtime.SceneCoverage.UnityShaderVariantLogerForEditor.dll": 16,
+      "Runtime.UnityShaderVariantLogerForEditor.dll": 16,
+      "Sirenix.OdinInspector.Attributes.dll": 16,
+      "SuperScrollView.dll": 16,
+      "System.Runtime.CompilerServices.Unsafe.dll": 16,
+      "UIAnimator.dll": 16,
+      "UniRx.dll": 16,
+      "UniTask.Addressables.dll": 16,
+      "UniTask.DOTween.dll": 16,
+      "UniTask.Linq.dll": 16,
+      "UniTask.TextMeshPro.dll": 16,
+      "UniTask.dll": 16,
+      "Unity.Addressables.dll": 16,
+      "Unity.Burst.Unsafe.dll": 16,
+      "Unity.Burst.dll": 16,
+      "Unity.Collections.LowLevel.ILSupport.dll": 16,
+      "Unity.Collections.dll": 16,
+      "Unity.Mathematics.dll": 16,
+      "Unity.MemoryProfiler.dll": 16,
+      "Unity.PlayableGraphVisualizer.dll": 16,
+      "Unity.Postprocessing.Runtime.dll": 16,
+      "Unity.ProBuilder.Csg.dll": 16,
+      "Unity.ProBuilder.KdTree.dll": 16,
+      "Unity.ProBuilder.Poly2Tri.dll": 16,
+      "Unity.ProBuilder.Stl.dll": 16,
+      "Unity.ProBuilder.dll": 16,
+      "Unity.Recorder.Base.dll": 16,
+      "Unity.Recorder.dll": 16,
+      "Unity.RenderPipeline.Universal.ShaderLibrary.dll": 16,
+      "Unity.RenderPipelines.Core.Runtime.dll": 16,
+      "Unity.RenderPipelines.Core.ShaderLibrary.dll": 16,
+      "Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll": 16,
+      "Unity.RenderPipelines.Universal.Runtime.dll": 16,
+      "Unity.RenderPipelines.Universal.Shaders.dll": 16,
+      "Unity.ResourceManager.dll": 16,
+      "Unity.ScriptableBuildPipeline.dll": 16,
+      "Unity.TextMeshPro.dll": 16,
+      "Unity.Timeline.dll": 16,
+      "UnityEngine.AIModule.dll": 2,
+      "UnityEngine.ARModule.dll": 2,
+      "UnityEngine.AccessibilityModule.dll": 2,
+      "UnityEngine.AndroidJNIModule.dll": 2,
+      "UnityEngine.AnimationModule.dll": 2,
+      "UnityEngine.AssetBundleModule.dll": 2,
+      "UnityEngine.AudioModule.dll": 2,
+      "UnityEngine.ClothModule.dll": 2,
+      "UnityEngine.ClusterInputModule.dll": 2,
+      "UnityEngine.ClusterRendererModule.dll": 2,
+      "UnityEngine.CoreModule.dll": 2,
+      "UnityEngine.CrashReportingModule.dll": 2,
+      "UnityEngine.DSPGraphModule.dll": 2,
+      "UnityEngine.DirectorModule.dll": 2,
+      "UnityEngine.GIModule.dll": 2,
+      "UnityEngine.GameCenterModule.dll": 2,
+      "UnityEngine.GridModule.dll": 2,
+      "UnityEngine.HotReloadModule.dll": 2,
+      "UnityEngine.IMGUIModule.dll": 2,
+      "UnityEngine.ImageConversionModule.dll": 2,
+      "UnityEngine.InputLegacyModule.dll": 2,
+      "UnityEngine.InputModule.dll": 2,
+      "UnityEngine.JSONSerializeModule.dll": 2,
+      "UnityEngine.LocalizationModule.dll": 2,
+      "UnityEngine.NVIDIAModule.dll": 2,
+      "UnityEngine.ParticleSystemModule.dll": 2,
+      "UnityEngine.PerformanceReportingModule.dll": 2,
+      "UnityEngine.Physics2DModule.dll": 2,
+      "UnityEngine.PhysicsModule.dll": 2,
+      "UnityEngine.ProfilerModule.dll": 2,
+      "UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll": 2,
+      "UnityEngine.ScreenCaptureModule.dll": 2,
+      "UnityEngine.SharedInternalsModule.dll": 2,
+      "UnityEngine.SpriteMaskModule.dll": 2,
+      "UnityEngine.SpriteShapeModule.dll": 2,
+      "UnityEngine.StreamingModule.dll": 2,
+      "UnityEngine.SubstanceModule.dll": 2,
+      "UnityEngine.SubsystemsModule.dll": 2,
+      "UnityEngine.TLSModule.dll": 2,
+      "UnityEngine.TerrainModule.dll": 2,
+      "UnityEngine.TerrainPhysicsModule.dll": 2,
+      "UnityEngine.TextCoreFontEngineModule.dll": 2,
+      "UnityEngine.TextCoreTextEngineModule.dll": 2,
+      "UnityEngine.TextRenderingModule.dll": 2,
+      "UnityEngine.TilemapModule.dll": 2,
+      "UnityEngine.UI.dll": 16,
+      "UnityEngine.UIElementsModule.dll": 2,
+      "UnityEngine.UIElementsNativeModule.dll": 2,
+      "UnityEngine.UIModule.dll": 2,
+      "UnityEngine.UNETModule.dll": 2,
+      "UnityEngine.UmbraModule.dll": 2,
+      "UnityEngine.UnityAnalyticsCommonModule.dll": 2,
+      "UnityEngine.UnityAnalyticsModule.dll": 2,
+      "UnityEngine.UnityConnectModule.dll": 2,
+      "UnityEngine.UnityCurlModule.dll": 2,
+      "UnityEngine.UnityTestProtocolModule.dll": 2,
+      "UnityEngine.UnityWebRequestAssetBundleModule.dll": 2,
+      "UnityEngine.UnityWebRequestAudioModule.dll": 2,
+      "UnityEngine.UnityWebRequestModule.dll": 2,
+      "UnityEngine.UnityWebRequestTextureModule.dll": 2,
+      "UnityEngine.UnityWebRequestWWWModule.dll": 2,
+      "UnityEngine.VFXModule.dll": 2,
+      "UnityEngine.VRModule.dll": 2,
+      "UnityEngine.VehiclesModule.dll": 2,
+      "UnityEngine.VideoModule.dll": 2,
+      "UnityEngine.VirtualTexturingModule.dll": 2,
+      "UnityEngine.WindModule.dll": 2,
+      "UnityEngine.XRModule.dll": 2,
+      "UnityEngine.dll": 2,
+      "Vectrosity.dll": 16,
+      "ZString.dll": 16,
+      "sc.posteffects.runtime.dll": 16
+    },
+    "count": 153,
+    "runtime_init": [
+      {
+        "assembly": "Assembly-CSharp",
+        "load_type": 1,
+        "method": "GameSetup.Setup.InitializeBeforeSceneLoad"
+      },
+      {
+        "assembly": "Assembly-CSharp",
+        "load_type": 1,
+        "method": "Localize.Translate.Manager.InitializeBeforeSceneLoad"
+      },
+      {
+        "assembly": "Assembly-CSharp",
+        "load_type": 1,
+        "method": "FileListUI.CategoryFile.InitializeBeforeSceneLoad"
+      },
+      {
+        "assembly": "Assembly-CSharp",
+        "load_type": 1,
+        "method": "Manager.Config.InitializeBeforeSceneLoad"
+      },
+      {
+        "assembly": "Assembly-CSharp",
+        "load_type": 1,
+        "method": "Manager.OutputLogText.RuntimeInitializeOnLoadMethod"
+      },
+      {
+        "assembly": "Assembly-CSharp",
+        "load_type": 1,
+        "method": "Manager.GameSystem.InitializeBeforeSceneLoad"
+      },
+      {
+        "assembly": "Assembly-CSharp",
+        "load_type": 1,
+        "method": "Character.HumanManager.InitializeBeforeSceneLoad"
+      },
+      {
+        "assembly": "Assembly-CSharp",
+        "load_type": 0,
+        "method": "SV.ExitDialog.Exit"
+      },
+      {
+        "assembly": "BehaviorDesigner.Runtime",
+        "load_type": 4,
+        "method": "BehaviorDesigner.Runtime.BehaviorManager.DomainReset"
+      },
+      {
+        "assembly": "BehaviorDesigner.Runtime",
+        "load_type": 4,
+        "method": "BehaviorDesigner.Runtime.GlobalVariables.DomainReset"
+      },
+      {
+        "assembly": "Unity.Collections",
+        "load_type": 2,
+        "method": "$BurstDirectCallInitializer.Initialize"
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Core.Runtime",
+        "load_type": 0,
+        "method": "UnityEngine.Rendering.DebugUpdater.RuntimeInit"
+      },
+      {
+        "assembly": "MagicaCloth",
+        "load_type": 4,
+        "method": "MagicaCloth.MagicaPhysicsManager.Init"
+      },
+      {
+        "assembly": "MagicaCloth",
+        "load_type": 0,
+        "method": "MagicaCloth.MagicaPhysicsManager.InitCustomGameLoop"
+      },
+      {
+        "assembly": "MagicaCloth",
+        "load_type": 4,
+        "method": "MagicaCloth.SimpleInputManager.Init"
+      },
+      {
+        "assembly": "LitMotion.Extensions",
+        "load_type": 2,
+        "method": "LitMotion.Extensions.TextMeshProMotionAnimator.Init"
+      },
+      {
+        "assembly": "Coffee.CompositeCanvas",
+        "load_type": 1,
+        "method": "CompositeCanvas.CompositeCanvasProcess.InitializeOnLoad"
+      },
+      {
+        "assembly": "Coffee.CompositeCanvas",
+        "load_type": 1,
+        "method": "CompositeCanvas.UIExtraCallbacks.InitializeOnLoad"
+      },
+      {
+        "assembly": "LitMotion",
+        "load_type": 2,
+        "method": "LitMotion.PlayerLoopHelper.Init"
+      },
+      {
+        "assembly": "LitMotion",
+        "load_type": 1,
+        "method": "LitMotion.MotionDispatcher.Init"
+      },
+      {
+        "assembly": "LitMotion",
+        "load_type": 2,
+        "method": "$BurstDirectCallInitializer.Initialize"
+      },
+      {
+        "assembly": "IL",
+        "load_type": 1,
+        "method": "AssetBundleManager.InitializeBeforeSceneLoad"
+      },
+      {
+        "assembly": "UniTask",
+        "load_type": 2,
+        "method": "Cysharp.Threading.Tasks.PlayerLoopHelper.Init"
+      },
+      {
+        "assembly": "Cinemachine",
+        "load_type": 0,
+        "method": "Cinemachine.CinemachineStoryboard.InitializeModule"
+      },
+      {
+        "assembly": "Cinemachine",
+        "load_type": 0,
+        "method": "Cinemachine.CinemachineCore.InitializeModule"
+      },
+      {
+        "assembly": "Cinemachine",
+        "load_type": 0,
+        "method": "Cinemachine.UpdateTracker.InitializeModule"
+      },
+      {
+        "assembly": "Cinemachine",
+        "load_type": 0,
+        "method": "Cinemachine.CinemachineImpulseManager.InitializeModule"
+      },
+      {
+        "assembly": "Cinemachine",
+        "load_type": 0,
+        "method": "Cinemachine.PostFX.CinemachinePostProcessing.InitializeModule"
+      },
+      {
+        "assembly": "Cinemachine",
+        "load_type": 0,
+        "method": "Cinemachine.PostFX.CinemachineVolumeSettings.InitializeModule"
+      },
+      {
+        "assembly": "Unity.MemoryProfiler",
+        "load_type": 3,
+        "method": "Unity.MemoryProfiler.MetadataInjector.PlayerInitMetadata"
+      },
+      {
+        "assembly": "Unity.RenderPipelines.Universal.Runtime",
+        "load_type": 3,
+        "method": "UnityEngine.Rendering.Universal.XRSystem.XRSystemInit"
+      },
+      {
+        "assembly": "Sirenix.Utilities.Editor",
+        "load_type": 1,
+        "method": "Sirenix.Utilities.AssemblyUtilities.DoNothing"
+      },
+      {
+        "assembly": "Sirenix.Utilities",
+        "load_type": 1,
+        "method": "Sirenix.Utilities.UnityVersion.EnsureLoaded"
+      },
+      {
+        "assembly": "Sirenix.Serialization",
+        "load_type": 1,
+        "method": "Sirenix.Serialization.UnitySerializationInitializer.InitializeRuntime"
+      },
+      {
+        "assembly": "Sirenix.Serialization",
+        "load_type": 1,
+        "method": "Sirenix.Serialization.Utilities.UnityVersion.EnsureLoaded"
+      },
+      {
+        "assembly": "Sirenix.Serialization",
+        "load_type": 1,
+        "method": "Sirenix.Serialization.UnitySerializationInitializer.InitializeRuntime"
+      },
+      {
+        "assembly": "Sirenix.Serialization",
+        "load_type": 1,
+        "method": "Sirenix.Serialization.Utilities.UnityVersion.EnsureLoaded"
+      },
+      {
+        "assembly": "Sirenix.Utilities",
+        "load_type": 1,
+        "method": "Sirenix.Utilities.UnityVersion.EnsureLoaded"
+      },
+      {
+        "assembly": "Sirenix.Utilities",
+        "load_type": 1,
+        "method": "Sirenix.Utilities.UnityVersion.EnsureLoaded"
+      },
+      {
+        "assembly": "Sirenix.Serialization",
+        "load_type": 1,
+        "method": "Sirenix.Serialization.UnitySerializationInitializer.InitializeRuntime"
+      },
+      {
+        "assembly": "Sirenix.Serialization",
+        "load_type": 1,
+        "method": "Sirenix.Serialization.Utilities.UnityVersion.EnsureLoaded"
+      }
+    ],
+    "runtime_init_count": 41,
+    "type_code_counts": {
+      "2": 68,
+      "16": 85
+    }
+  },
+  "build": {
+    "company": "ILLGAMES",
+    "debug_build": false,
+    "global_assets": {
+      "bytes": 39355780,
+      "externals": [
+        "Library/unity default resources",
+        "Resources/unity_builtin_extra"
+      ],
+      "file": "globalgamemanagers.assets",
+      "object_count": 5821,
+      "objects": {
+        "Material": 3,
+        "MonoBehaviour": 26,
+        "MonoScript": 5645,
+        "PreloadData": 1,
+        "Shader": 100,
+        "ShaderVariantCollection": 1,
+        "Texture2D": 45
+      },
+      "platform_id": 19,
+      "resS_bytes": 2899456,
+      "unity_version": "2021.3.33f1"
+    },
+    "global_managers": {
+      "bytes": 476852,
+      "externals": [
+        "globalgamemanagers.assets",
+        "Resources/unity_builtin_extra",
+        "Library/unity default resources",
+        "resources.assets",
+        "sharedassets0.assets",
+        "sharedassets3.assets"
+      ],
+      "file": "globalgamemanagers",
+      "object_count": 18,
+      "objects": {
+        "AudioManager": 1,
+        "BuildSettings": 1,
+        "DelayedCallManager": 1,
+        "GraphicsSettings": 1,
+        "InputManager": 1,
+        "MonoManager": 1,
+        "NavMeshProjectSettings": 1,
+        "Physics2DSettings": 1,
+        "PhysicsManager": 1,
+        "PlayerSettings": 1,
+        "QualitySettings": 1,
+        "ResourceManager": 1,
+        "RuntimeInitializeOnLoadManager": 1,
+        "ScriptMapper": 1,
+        "StreamingManager": 1,
+        "TagManager": 1,
+        "TimeManager": 1,
+        "VFXManager": 1
+      },
+      "platform_id": 19,
+      "resS_bytes": 0,
+      "unity_version": "2021.3.33f1"
+    },
+    "graphics_api_ids": [
+      2
+    ],
+    "missing_level_indices": [],
+    "player_bundle_version": "1.0.0",
+    "product": "SamabakeScramble",
+    "resources_assets": {
+      "bytes": 11134800,
+      "externals": [
+        "Library/unity default resources",
+        "globalgamemanagers.assets",
+        "Resources/unity_builtin_extra"
+      ],
+      "file": "resources.assets",
+      "object_count": 4196,
+      "objects": {
+        "AnimationClip": 1,
+        "AnimatorController": 1,
+        "BoxCollider": 26,
+        "Canvas": 2,
+        "CanvasRenderer": 231,
+        "CapsuleCollider": 4,
+        "ComputeShader": 1,
+        "Cubemap": 6,
+        "FixedJoint": 3,
+        "Font": 2,
+        "GameObject": 1396,
+        "Halo": 1,
+        "Light": 3,
+        "LineRenderer": 1,
+        "Material": 122,
+        "Mesh": 2,
+        "MeshCollider": 6,
+        "MeshFilter": 59,
+        "MeshRenderer": 60,
+        "MonoBehaviour": 734,
+        "ParticleSystem": 6,
+        "ParticleSystemRenderer": 6,
+        "PhysicMaterial": 1,
+        "RectTransform": 378,
+        "Rigidbody": 16,
+        "Shader": 38,
+        "SphereCollider": 7,
+        "Sprite": 10,
+        "TextAsset": 2,
+        "Texture2D": 53,
+        "Transform": 1018
+      },
+      "platform_id": 19,
+      "resS_bytes": 4484896,
+      "unity_version": "2021.3.33f1"
+    },
+    "scene_count": 10,
+    "scene_paths": [
+      "Assets/ILLGames/Game/Scene/Init.unity",
+      "Assets/ILLGames/Game/Scene/Logo.unity",
+      "Assets/ILLGames/Game/Scene/Title.unity",
+      "Assets/ILLGames/Game/Scene/CustomScene.unity",
+      "Assets/ILLGames/Game/Scene/Simulation.unity",
+      "Assets/ILLGames/Game/Scene/ConvertHumanDataScene.unity",
+      "Assets/ILLGames/Game/Scene/Network/EntryHandleName.unity",
+      "Assets/ILLGames/Game/Scene/Network/NetworkCheck.unity",
+      "Assets/ILLGames/Game/Scene/Network/Uploader.unity",
+      "Assets/ILLGames/Game/Scene/Network/Downloader.unity"
+    ],
+    "unity_version": "2021.3.33f1",
+    "unregistered_level_files": [
+      "level10"
+    ]
+  },
+  "levels": [
+    {
+      "bytes": 5324,
+      "externals": [
+        "globalgamemanagers.assets",
+        "sharedassets0.assets",
+        "Library/unity default resources"
+      ],
+      "file": "level0",
+      "game_scripts": {
+        "InitScene": 1
+      },
+      "index": 0,
+      "object_count": 11,
+      "objects": {
+        "Camera": 1,
+        "Cubemap": 1,
+        "GameObject": 2,
+        "LightmapSettings": 1,
+        "MonoBehaviour": 2,
+        "NavMeshSettings": 1,
+        "RenderSettings": 1,
+        "Transform": 2
+      },
+      "platform_id": 19,
+      "registered": true,
+      "resS_bytes": 131232,
+      "roots": [
+        "InitScene"
+      ],
+      "scene_name": "Init",
+      "scene_path": "Assets/ILLGames/Game/Scene/Init.unity",
+      "script_assemblies": {
+        "Assembly-CSharp.dll": 1,
+        "Unity.RenderPipelines.Universal.Runtime.dll": 1
+      },
+      "unity_version": "2021.3.33f1",
+      "unresolved_scripts": 0
+    },
+    {
+      "bytes": 5600,
+      "externals": [
+        "globalgamemanagers.assets",
+        "sharedassets0.assets",
+        "Library/unity default resources",
+        "sharedassets1.assets"
+      ],
+      "file": "level1",
+      "game_scripts": {
+        "LogoScene": 1
+      },
+      "index": 1,
+      "object_count": 16,
+      "objects": {
+        "Canvas": 1,
+        "CanvasRenderer": 1,
+        "Cubemap": 1,
+        "GameObject": 3,
+        "LightmapSettings": 1,
+        "MonoBehaviour": 4,
+        "NavMeshSettings": 1,
+        "RectTransform": 2,
+        "RenderSettings": 1,
+        "Transform": 1
+      },
+      "platform_id": 19,
+      "registered": true,
+      "resS_bytes": 131232,
+      "roots": [
+        "LogoScene"
+      ],
+      "scene_name": "Logo",
+      "scene_path": "Assets/ILLGames/Game/Scene/Logo.unity",
+      "script_assemblies": {
+        "Assembly-CSharp.dll": 1,
+        "UnityEngine.UI.dll": 3
+      },
+      "unity_version": "2021.3.33f1",
+      "unresolved_scripts": 0
+    },
+    {
+      "bytes": 141432,
+      "externals": [
+        "globalgamemanagers.assets",
+        "sharedassets2.assets",
+        "sharedassets0.assets",
+        "Library/unity default resources"
+      ],
+      "file": "level2",
+      "game_scripts": {
+        "CharacterCreation.UI.UI_IconStateObjectEvent": 19,
+        "FadeCanvas": 2,
+        "ILLGames.Unity.UI.Animation.AnimationUI": 46,
+        "ILLGames.Unity.UI.Animation.FadeAnimationUI": 45,
+        "ILLGames.Unity.UI.Animation.MoveAnimationUI": 2,
+        "ILLGames.Unity.UI.Animation.PopAnimationUI": 19,
+        "ILLGames.Unity.UI.Animation.ScaleAnimationUI": 43,
+        "ILLGames.Unity.UI.UIText": 1,
+        "Localize.Translate.UIBindData": 26,
+        "Localize.Translate.UIBinder": 1,
+        "SV.Title.LanguageDLG": 1,
+        "SV.Title.LogoStep1Animation": 1,
+        "SV.Title.LogoStep2Animation": 1,
+        "SV.Title.PressAnyAnimation": 1,
+        "SV.Title.SelectMenuAnimation": 1,
+        "SV.Title.TitleMenuButton": 19,
+        "SV.Title.TitleScene": 1
+      },
+      "index": 2,
+      "object_count": 1129,
+      "objects": {
+        "Animator": 76,
+        "Camera": 1,
+        "Canvas": 1,
+        "CanvasGroup": 25,
+        "CanvasRenderer": 132,
+        "Cubemap": 1,
+        "GameObject": 223,
+        "Light": 1,
+        "LightmapSettings": 1,
+        "MonoBehaviour": 443,
+        "NavMeshSettings": 1,
+        "RectTransform": 218,
+        "RenderSettings": 1,
+        "Transform": 5
+      },
+      "platform_id": 19,
+      "registered": true,
+      "resS_bytes": 131232,
+      "roots": [
+        "Directional Light",
+        "Global Volume",
+        "Main Camera",
+        "Title",
+        "RVOSimulator"
+      ],
+      "scene_name": "Title",
+      "scene_path": "Assets/ILLGames/Game/Scene/Title.unity",
+      "script_assemblies": {
+        "Assembly-CSharp.dll": 71,
+        "AstarPathfindingProject.dll": 2,
+        "Beautify.Universal.Runtime.dll": 1,
+        "Coffee.CompositeCanvas.dll": 2,
+        "IL.dll": 158,
+        "LeTai.TranslucentImage.dll": 1,
+        "Unity.RenderPipelines.Core.Runtime.dll": 1,
+        "Unity.RenderPipelines.Universal.Runtime.dll": 2,
+        "Unity.TextMeshPro.dll": 26,
+        "UnityEngine.UI.dll": 179
+      },
+      "unity_version": "2021.3.33f1",
+      "unresolved_scripts": 0
+    },
+    {
+      "bytes": 207476,
+      "externals": [
+        "globalgamemanagers.assets",
+        "sharedassets3.assets",
+        "Library/unity default resources",
+        "sharedassets0.assets",
+        "sharedassets2.assets"
+      ],
+      "file": "level3",
+      "game_scripts": {
+        "CharacterCreation.CameraEffectorColorMask": 1,
+        "CharacterCreation.CategoryEdit": 1,
+        "CharacterCreation.CategoryKindToggle": 1,
+        "CharacterCreation.CategoryView": 1,
+        "CharacterCreation.CoordinateTypeChange": 1,
+        "CharacterCreation.CustomWindowDragMove": 3,
+        "CharacterCreation.GuideLimit": 3,
+        "CharacterCreation.GuideMove": 10,
+        "CharacterCreation.GuideObject": 1,
+        "CharacterCreation.GuideRotation": 3,
+        "CharacterCreation.GuideScale": 4,
+        "CharacterCreation.GuideSelection": 1,
+        "CharacterCreation.HumanCustom": 1,
+        "CharacterCreation.ObjectActive": 1,
+        "CharacterCreation.SaveFrame": 1,
+        "CharacterCreation.StateMiniSelection": 1,
+        "CharacterCreation.Text": 4,
+        "CharacterCreation.ThumbnailColor": 2,
+        "CharacterCreation.UI.UI_ToggleIcon": 1,
+        "FadeCanvas": 9,
+        "GameScreenShot": 1,
+        "ILLGames.Unity.CameraController": 1,
+        "ILLGames.Unity.Component.ScreenshotHandlerURP": 1,
+        "ILLGames.Unity.UI.PatternChanger": 1,
+        "ILLGames.Unity.UI.PatternChangerInput": 4,
+        "ILLGames.Unity.UI.UIText": 2,
+        "Localize.Translate.UIBindData": 55,
+        "Localize.Translate.UIBinder": 8,
+        "MonoTone": 1,
+        "SceneFadeCanvas": 1
+      },
+      "index": 3,
+      "object_count": 1566,
+      "objects": {
+        "BoxCollider": 2,
+        "Camera": 4,
+        "Canvas": 23,
+        "CanvasGroup": 12,
+        "CanvasRenderer": 198,
+        "Cubemap": 1,
+        "GameObject": 364,
+        "Light": 1,
+        "LightingSettings": 1,
+        "LightmapSettings": 1,
+        "MeshCollider": 15,
+        "MeshFilter": 19,
+        "MeshRenderer": 19,
+        "MonoBehaviour": 539,
+        "NavMeshSettings": 1,
+        "RectTransform": 328,
+        "RenderSettings": 1,
+        "SphereCollider": 1,
+        "Transform": 36
+      },
+      "platform_id": 19,
+      "registered": true,
+      "resS_bytes": 131232,
+      "roots": [
+        "CustomScene"
+      ],
+      "scene_name": "CustomScene",
+      "scene_path": "Assets/ILLGames/Game/Scene/CustomScene.unity",
+      "script_assemblies": {
+        "Assembly-CSharp.dll": 107,
+        "IL.dll": 18,
+        "Unity.RenderPipelines.Core.Runtime.dll": 1,
+        "Unity.RenderPipelines.Universal.Runtime.dll": 5,
+        "Unity.TextMeshPro.dll": 58,
+        "UnityEngine.UI.dll": 350
+      },
+      "unity_version": "2021.3.33f1",
+      "unresolved_scripts": 0
+    },
+    {
+      "bytes": 57800,
+      "externals": [
+        "globalgamemanagers.assets",
+        "sharedassets4.assets",
+        "Library/unity default resources",
+        "sharedassets2.assets",
+        "sharedassets3.assets"
+      ],
+      "file": "level4",
+      "game_scripts": {
+        "ADV.ADVManager": 1,
+        "CharacterCreation.UI.UI_IconStateObjectEvent": 6,
+        "CharacterCreation.UI.UI_ToggleButton": 1,
+        "CircleOutline": 1,
+        "CrossFadeURP": 1,
+        "FadeCanvas": 2,
+        "ILLGames.Component.InteractableAlphaChangerBaseButton": 8,
+        "ILLGames.Component.UI.SpriteChangeCtrl": 2,
+        "ILLGames.Unity.Component.ScreenshotHandlerURP": 1,
+        "ILLGames.Unity.UI.Animation.PopAnimationUI": 7,
+        "ILLGames.Unity.UI.UIText": 3,
+        "Localize.Translate.UIBindData": 19,
+        "Localize.Translate.UIBinder": 2,
+        "Manager.SimulationManager": 1,
+        "SV.MyRoomScene.ImageSpriteText": 1,
+        "SV.SimulationScene": 1,
+        "SV.SimulationUICtrl": 1,
+        "UIAnimatorCore.SVUIAnimatorEx": 2
+      },
+      "index": 4,
+      "object_count": 384,
+      "objects": {
+        "Camera": 2,
+        "Canvas": 2,
+        "CanvasGroup": 2,
+        "CanvasRenderer": 51,
+        "Cubemap": 1,
+        "GameObject": 81,
+        "Light": 1,
+        "LightmapSettings": 1,
+        "MonoBehaviour": 160,
+        "NavMeshSettings": 1,
+        "RectTransform": 69,
+        "RenderSettings": 1,
+        "Transform": 12
+      },
+      "platform_id": 19,
+      "registered": true,
+      "resS_bytes": 131232,
+      "roots": [
+        "SimulationScene"
+      ],
+      "scene_name": "Simulation",
+      "scene_path": "Assets/ILLGames/Game/Scene/Simulation.unity",
+      "script_assemblies": {
+        "Assembly-CSharp.dll": 39,
+        "AstarPathfindingProject.dll": 2,
+        "Beautify.Universal.Runtime.dll": 1,
+        "IL.dll": 21,
+        "LeTai.TranslucentImage.dll": 2,
+        "UIAnimator.dll": 4,
+        "Unity.RenderPipelines.Core.Runtime.dll": 1,
+        "Unity.RenderPipelines.Universal.Runtime.dll": 3,
+        "Unity.TextMeshPro.dll": 20,
+        "UnityEngine.UI.dll": 67
+      },
+      "unity_version": "2021.3.33f1",
+      "unresolved_scripts": 0
+    },
+    {
+      "bytes": 15728,
+      "externals": [
+        "globalgamemanagers.assets",
+        "sharedassets0.assets",
+        "Library/unity default resources",
+        "sharedassets2.assets",
+        "sharedassets5.assets"
+      ],
+      "file": "level5",
+      "game_scripts": {
+        "ILLGames.Unity.UI.UIText": 2,
+        "Localize.Translate.UIBindData": 7,
+        "Localize.Translate.UIBinder": 1,
+        "SV.ConvertHumanDataScene": 1
+      },
+      "index": 5,
+      "object_count": 99,
+      "objects": {
+        "Canvas": 1,
+        "CanvasRenderer": 11,
+        "Cubemap": 1,
+        "GameObject": 26,
+        "LightmapSettings": 1,
+        "MonoBehaviour": 31,
+        "NavMeshSettings": 1,
+        "RectTransform": 25,
+        "RenderSettings": 1,
+        "Transform": 1
+      },
+      "platform_id": 19,
+      "registered": true,
+      "resS_bytes": 131232,
+      "roots": [
+        "ConvertScene"
+      ],
+      "scene_name": "ConvertHumanDataScene",
+      "scene_path": "Assets/ILLGames/Game/Scene/ConvertHumanDataScene.unity",
+      "script_assemblies": {
+        "Assembly-CSharp.dll": 9,
+        "IL.dll": 2,
+        "Unity.TextMeshPro.dll": 7,
+        "UnityEngine.UI.dll": 13
+      },
+      "unity_version": "2021.3.33f1",
+      "unresolved_scripts": 0
+    },
+    {
+      "bytes": 19808,
+      "externals": [
+        "globalgamemanagers.assets",
+        "sharedassets0.assets",
+        "Library/unity default resources",
+        "sharedassets2.assets",
+        "sharedassets4.assets",
+        "sharedassets6.assets"
+      ],
+      "file": "level6",
+      "game_scripts": {
+        "CharacterCreation.ConfirmDialog.BaseInfoComponent": 1,
+        "CharacterCreation.Text": 3,
+        "CharacterCreation.UI.UI_IconStateObjectEvent": 1,
+        "ILLGames.Unity.UI.Animation.AnimationUI": 1,
+        "ILLGames.Unity.UI.Animation.FadeAnimationUI": 1,
+        "ILLGames.Unity.UI.Animation.MoveAnimationUI": 1,
+        "ILLGames.Unity.UI.Animation.PopAnimationUI": 2,
+        "ILLGames.Unity.UI.UIText": 2,
+        "Localize.Translate.UIBindData": 8,
+        "Localize.Translate.UIBinder": 1,
+        "Network.EntryHandleName": 1,
+        "SV.ConfirmDialogTheme": 1
+      },
+      "index": 6,
+      "object_count": 127,
+      "objects": {
+        "Canvas": 1,
+        "CanvasGroup": 1,
+        "CanvasRenderer": 16,
+        "Cubemap": 1,
+        "GameObject": 24,
+        "LightmapSettings": 1,
+        "MonoBehaviour": 57,
+        "NavMeshSettings": 1,
+        "RectTransform": 23,
+        "RenderSettings": 1,
+        "Transform": 1
+      },
+      "platform_id": 19,
+      "registered": true,
+      "resS_bytes": 131232,
+      "roots": [
+        "EntryHandleName"
+      ],
+      "scene_name": "EntryHandleName",
+      "scene_path": "Assets/ILLGames/Game/Scene/Network/EntryHandleName.unity",
+      "script_assemblies": {
+        "Assembly-CSharp.dll": 16,
+        "IL.dll": 7,
+        "Unity.TextMeshPro.dll": 9,
+        "UnityEngine.UI.dll": 25
+      },
+      "unity_version": "2021.3.33f1",
+      "unresolved_scripts": 0
+    },
+    {
+      "bytes": 7992,
+      "externals": [
+        "globalgamemanagers.assets",
+        "sharedassets0.assets",
+        "Library/unity default resources",
+        "sharedassets2.assets",
+        "sharedassets6.assets"
+      ],
+      "file": "level7",
+      "game_scripts": {
+        "ILLGames.Unity.UI.UIText": 1,
+        "Localize.Translate.UIBindData": 2,
+        "Localize.Translate.UIBinder": 1,
+        "Network.Check.NetworkCheckScene": 1
+      },
+      "index": 7,
+      "object_count": 36,
+      "objects": {
+        "Canvas": 1,
+        "CanvasRenderer": 4,
+        "Cubemap": 1,
+        "GameObject": 8,
+        "LightmapSettings": 1,
+        "MonoBehaviour": 11,
+        "NavMeshSettings": 1,
+        "RectTransform": 7,
+        "RenderSettings": 1,
+        "Transform": 1
+      },
+      "platform_id": 19,
+      "registered": true,
+      "resS_bytes": 131232,
+      "roots": [
+        "NetworkCheck"
+      ],
+      "scene_name": "NetworkCheck",
+      "scene_path": "Assets/ILLGames/Game/Scene/Network/NetworkCheck.unity",
+      "script_assemblies": {
+        "Assembly-CSharp.dll": 4,
+        "IL.dll": 1,
+        "Unity.TextMeshPro.dll": 2,
+        "UnityEngine.UI.dll": 4
+      },
+      "unity_version": "2021.3.33f1",
+      "unresolved_scripts": 0
+    },
+    {
+      "bytes": 280492,
+      "externals": [
+        "globalgamemanagers.assets",
+        "sharedassets0.assets",
+        "Library/unity default resources",
+        "sharedassets2.assets",
+        "sharedassets6.assets",
+        "sharedassets4.assets",
+        "sharedassets8.assets"
+      ],
+      "file": "level8",
+      "game_scripts": {
+        "ActivateH": 2,
+        "CharacterCreation.UI.UI_IconStateObjectEvent": 9,
+        "CharacterCreation.UI.UI_ToggleButton": 6,
+        "ILLGames.Unity.UI.Animation.AnimationUI": 3,
+        "ILLGames.Unity.UI.Animation.FadeAnimationUI": 3,
+        "ILLGames.Unity.UI.Animation.MoveAnimationUI": 3,
+        "ILLGames.Unity.UI.Animation.PopAnimationUI": 13,
+        "ILLGames.Unity.UI.ToggleStateItem": 3,
+        "ILLGames.Unity.UI.UIText": 76,
+        "Localize.Translate.UIBindData": 119,
+        "Localize.Translate.UIBinder": 4,
+        "Network.LogView": 1,
+        "Network.NetCacheControl": 1,
+        "Network.NetworkInformation": 1,
+        "Network.PopupMsg": 1,
+        "Network.Processing": 1,
+        "Network.SelectField": 19,
+        "Network.Uploader.Chara.ThumbnailView": 1,
+        "Network.Uploader.Chara.UPFile": 2,
+        "Network.Uploader.Chara.UPFileListCtrl": 2,
+        "Network.Uploader.Chara.UPFileWindow": 2,
+        "Network.Uploader.Chara.UPInformationView": 1,
+        "Network.Uploader.Chara.UpDialog": 1,
+        "Network.Uploader.Chara.UpUIControl": 1,
+        "Network.Uploader.HandleNameChanger": 2,
+        "Network.Uploader.Scene.ResetDialog": 1,
+        "Network.Uploader.Scene.ThumbnailView": 2,
+        "Network.Uploader.Scene.UpDialog": 1,
+        "Network.Uploader.Scene.UpUIControl": 1,
+        "Network.Uploader.UIController": 1,
+        "Network.Uploader.UploadScene": 1,
+        "SV.ConfirmDialogTheme": 3,
+        "SV.MyRoomScene.ImageSprite": 2,
+        "SV.SaveLoadScene.SaveDataInfoComponent": 2,
+        "SV.SaveLoadScene.SaveDataListView": 1,
+        "SV.SexualTargetUI": 2,
+        "SceneFadeCanvas": 1
+      },
+      "index": 8,
+      "object_count": 2060,
+      "objects": {
+        "Camera": 1,
+        "Canvas": 6,
+        "CanvasGroup": 6,
+        "CanvasRenderer": 299,
+        "Cubemap": 1,
+        "GameObject": 454,
+        "LightmapSettings": 1,
+        "MonoBehaviour": 836,
+        "NavMeshSettings": 1,
+        "RectTransform": 450,
+        "RenderSettings": 1,
+        "Transform": 4
+      },
+      "platform_id": 19,
+      "registered": true,
+      "resS_bytes": 131232,
+      "roots": [
+        "NetworkInformation",
+        "UploadScene"
+      ],
+      "scene_name": "Uploader",
+      "scene_path": "Assets/ILLGames/Game/Scene/Network/Uploader.unity",
+      "script_assemblies": {
+        "Assembly-CSharp.dll": 193,
+        "IL.dll": 102,
+        "SuperScrollView.dll": 3,
+        "Unity.RenderPipelines.Universal.Runtime.dll": 1,
+        "Unity.TextMeshPro.dll": 116,
+        "UnityEngine.UI.dll": 421
+      },
+      "unity_version": "2021.3.33f1",
+      "unresolved_scripts": 0
+    },
+    {
+      "bytes": 772764,
+      "externals": [
+        "globalgamemanagers.assets",
+        "sharedassets0.assets",
+        "Library/unity default resources",
+        "sharedassets2.assets",
+        "sharedassets3.assets",
+        "sharedassets9.assets",
+        "sharedassets6.assets",
+        "resources.assets"
+      ],
+      "file": "level9",
+      "game_scripts": {
+        "ActivateH": 2,
+        "CharacterCreation.ObjectActive": 3,
+        "CharacterCreation.UI.UI_IconStateObjectEvent": 8,
+        "ILLGames.Unity.UI.Animation.PopAnimationUI": 7,
+        "ILLGames.Unity.UI.ToggleStateItem": 1,
+        "ILLGames.Unity.UI.UIText": 243,
+        "Localize.Translate.UIBindData": 324,
+        "Localize.Translate.UIBinder": 4,
+        "Network.Downloader.Chara.DLFile": 21,
+        "Network.Downloader.Chara.DLInformationView": 1,
+        "Network.Downloader.Chara.DLMainView": 1,
+        "Network.Downloader.Chara.DLSearchContentView": 1,
+        "Network.Downloader.Chara.DownUIControl": 1,
+        "Network.Downloader.DLFileInfo.InfoApplause": 39,
+        "Network.Downloader.DLFileInfo.InfoDate": 39,
+        "Network.Downloader.DLFileInfo.InfoRanking": 39,
+        "Network.Downloader.DLHandleNameView": 1,
+        "Network.Downloader.DLMenuView": 1,
+        "Network.Downloader.DLSearchView": 1,
+        "Network.Downloader.DownloadScene": 1,
+        "Network.Downloader.HandleNameFile": 1,
+        "Network.Downloader.HandleNameView": 1,
+        "Network.Downloader.Scene.DLFile": 18,
+        "Network.Downloader.Scene.DLInformationView": 1,
+        "Network.Downloader.Scene.DLMainView": 1,
+        "Network.Downloader.Scene.DLSearchContentView": 1,
+        "Network.Downloader.Scene.DownUIControl": 1,
+        "Network.Downloader.Scene.SexualTargetUI": 18,
+        "Network.Downloader.UIController": 1,
+        "Network.Downloader.UIPageChanger": 1,
+        "Network.Downloader.UI_ToggleStateEvent": 24,
+        "Network.LogView": 1,
+        "Network.NetCacheControl": 1,
+        "Network.NetworkInformation": 1,
+        "Network.PopupMsg": 1,
+        "Network.Processing": 1,
+        "Network.SelectField": 23,
+        "SceneFadeCanvas": 1
+      },
+      "index": 9,
+      "object_count": 5727,
+      "objects": {
+        "Canvas": 6,
+        "CanvasGroup": 2,
+        "CanvasRenderer": 958,
+        "Cubemap": 1,
+        "GameObject": 1313,
+        "LightmapSettings": 1,
+        "MonoBehaviour": 2131,
+        "NavMeshSettings": 1,
+        "RectTransform": 1311,
+        "RenderSettings": 1,
+        "Transform": 2
+      },
+      "platform_id": 19,
+      "registered": true,
+      "resS_bytes": 131232,
+      "roots": [
+        "DownloadScene",
+        "NetworkInformation"
+      ],
+      "scene_name": "Downloader",
+      "scene_path": "Assets/ILLGames/Game/Scene/Network/Downloader.unity",
+      "script_assemblies": {
+        "Assembly-CSharp.dll": 583,
+        "Coffee.UnmaskForUGUI.dll": 2,
+        "IL.dll": 252,
+        "SuperScrollView.dll": 1,
+        "Unity.TextMeshPro.dll": 322,
+        "UnityEngine.UI.dll": 971
+      },
+      "unity_version": "2021.3.33f1",
+      "unresolved_scripts": 0
+    },
+    {
+      "bytes": 773364,
+      "externals": [
+        "globalgamemanagers.assets",
+        "sharedassets0.assets",
+        "Library/unity default resources",
+        "sharedassets2.assets",
+        "sharedassets4.assets",
+        "sharedassets10.assets",
+        "sharedassets7.assets",
+        "resources.assets"
+      ],
+      "file": "level10",
+      "game_scripts": null,
+      "index": 10,
+      "object_count": 5721,
+      "objects": {
+        "Canvas": 6,
+        "CanvasGroup": 2,
+        "CanvasRenderer": 958,
+        "Cubemap": 1,
+        "GameObject": 1313,
+        "LightmapSettings": 1,
+        "MonoBehaviour": 2125,
+        "NavMeshSettings": 1,
+        "RectTransform": 1311,
+        "RenderSettings": 1,
+        "Transform": 2
+      },
+      "platform_id": 19,
+      "registered": false,
+      "resS_bytes": 131232,
+      "roots": [
+        "DownloadScene",
+        "NetworkInformation"
+      ],
+      "scene_name": null,
+      "scene_path": null,
+      "script_assemblies": null,
+      "unity_version": "2021.3.33f1",
+      "unresolved_scripts": null
+    }
+  ],
+  "manifests": {
+    "by_manifest": {
+      "craft020_00": {
+        "categories": {
+          "craft": 27
+        },
+        "edges": 89,
+        "entries": 27,
+        "revision_in_header": "0.0.0"
+      },
+      "craft020_01": {
+        "categories": {
+          "craft": 4
+        },
+        "edges": 0,
+        "entries": 4,
+        "revision_in_header": "0.0.0"
+      },
+      "craft020_02": {
+        "categories": {
+          "craft": 12
+        },
+        "edges": 11,
+        "entries": 12,
+        "revision_in_header": "0.0.0"
+      },
+      "craft021_00": {
+        "categories": {
+          "craft": 3
+        },
+        "edges": 0,
+        "entries": 3,
+        "revision_in_header": "0.0.0"
+      },
+      "craft022_00": {
+        "categories": {
+          "craft": 3
+        },
+        "edges": 0,
+        "entries": 3,
+        "revision_in_header": "0.0.0"
+      },
+      "craft023_00": {
+        "categories": {
+          "craft": 4
+        },
+        "edges": 0,
+        "entries": 4,
+        "revision_in_header": "0.0.0"
+      },
+      "craft023_01": {
+        "categories": {
+          "craft": 2
+        },
+        "edges": 0,
+        "entries": 2,
+        "revision_in_header": "0.0.0"
+      },
+      "craft025_00": {
+        "categories": {
+          "craft": 3
+        },
+        "edges": 0,
+        "entries": 3,
+        "revision_in_header": "0.0.0"
+      },
+      "craft026_00": {
+        "categories": {
+          "craft": 3
+        },
+        "edges": 0,
+        "entries": 3,
+        "revision_in_header": "0.0.0"
+      },
+      "craft027_00": {
+        "categories": {
+          "craft": 1
+        },
+        "edges": 0,
+        "entries": 1,
+        "revision_in_header": "0.0.0"
+      },
+      "craft028_00": {
+        "categories": {
+          "craft": 3
+        },
+        "edges": 0,
+        "entries": 3,
+        "revision_in_header": "0.0.0"
+      },
+      "craft030_01": {
+        "categories": {
+          "craft": 1
+        },
+        "edges": 0,
+        "entries": 1,
+        "revision_in_header": "0.0.0"
+      },
+      "craft031_00": {
+        "categories": {
+          "craft": 3
+        },
+        "edges": 0,
+        "entries": 3,
+        "revision_in_header": "0.0.0"
+      },
+      "craft032_00": {
+        "categories": {
+          "craft": 3
+        },
+        "edges": 0,
+        "entries": 3,
+        "revision_in_header": "0.0.0"
+      },
+      "craft033_00": {
+        "categories": {
+          "craft": 3
+        },
+        "edges": 0,
+        "entries": 3,
+        "revision_in_header": "0.0.0"
+      },
+      "sv_abdata": {
+        "categories": {
+          "action": 25,
+          "adv": 80,
+          "chara": 117,
+          "custom": 17,
+          "etcetra": 6,
+          "gamedata": 2,
+          "list": 5,
+          "map": 27,
+          "sound": 2
+        },
+        "edges": 197,
+        "entries": 281,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_abdata_01": {
+        "categories": {
+          "action": 10,
+          "adv": 5,
+          "chara": 12,
+          "etcetra": 2,
+          "gamedata": 2,
+          "h": 73,
+          "hscene": 1,
+          "list": 2,
+          "map": 2,
+          "sound": 3
+        },
+        "edges": 2,
+        "entries": 112,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_abdata_02": {
+        "categories": {
+          "chara": 41,
+          "custom": 1,
+          "list": 1
+        },
+        "edges": 2,
+        "entries": 43,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add003_00": {
+        "categories": {
+          "chara": 18,
+          "list": 1
+        },
+        "edges": 0,
+        "entries": 19,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add005_00": {
+        "categories": {
+          "action": 3,
+          "adv": 2,
+          "chara": 22,
+          "etcetra": 2,
+          "list": 2,
+          "map": 2
+        },
+        "edges": 1,
+        "entries": 33,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add005_01": {
+        "categories": {
+          "etcetra": 1
+        },
+        "edges": 0,
+        "entries": 1,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add005_02": {
+        "categories": {
+          "chara": 1,
+          "list": 1
+        },
+        "edges": 0,
+        "entries": 2,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add008_00": {
+        "categories": {
+          "chara": 24,
+          "list": 1
+        },
+        "edges": 1,
+        "entries": 25,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add008_02": {
+        "categories": {
+          "chara": 1,
+          "list": 1
+        },
+        "edges": 0,
+        "entries": 2,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add010_00": {
+        "categories": {
+          "adv": 1,
+          "chara": 6,
+          "list": 1
+        },
+        "edges": 0,
+        "entries": 8,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add011_00": {
+        "categories": {
+          "adv": 1,
+          "chara": 29,
+          "list": 1
+        },
+        "edges": 0,
+        "entries": 31,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add013_00": {
+        "categories": {
+          "adv": 1,
+          "chara": 11,
+          "list": 1
+        },
+        "edges": 0,
+        "entries": 13,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add020_00": {
+        "categories": {
+          "action": 2,
+          "adv": 41,
+          "custom": 1,
+          "etcetra": 2,
+          "gamedata": 2
+        },
+        "edges": 0,
+        "entries": 48,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add020_01": {
+        "categories": {
+          "adv": 1,
+          "h": 18
+        },
+        "edges": 0,
+        "entries": 19,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add021_00": {
+        "categories": {
+          "chara": 22,
+          "list": 1
+        },
+        "edges": 0,
+        "entries": 23,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add023_00": {
+        "categories": {
+          "adv": 3,
+          "chara": 1,
+          "list": 1
+        },
+        "edges": 0,
+        "entries": 5,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add023_01": {
+        "categories": {
+          "action": 1,
+          "h": 3
+        },
+        "edges": 0,
+        "entries": 4,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add027_00": {
+        "categories": {
+          "adv": 1,
+          "chara": 14,
+          "list": 1
+        },
+        "edges": 0,
+        "entries": 16,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add030_00": {
+        "categories": {
+          "chara": 12,
+          "list": 1
+        },
+        "edges": 1,
+        "entries": 13,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add033_00": {
+        "categories": {
+          "chara": 16,
+          "list": 1
+        },
+        "edges": 0,
+        "entries": 17,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add036_00": {
+        "categories": {
+          "chara": 1,
+          "list": 1
+        },
+        "edges": 0,
+        "entries": 2,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add100_00": {
+        "categories": {
+          "action": 2,
+          "adv": 67,
+          "custom": 1,
+          "etcetra": 2,
+          "localization": 97,
+          "map": 2
+        },
+        "edges": 0,
+        "entries": 171,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add100_01": {
+        "categories": {
+          "adv": 13,
+          "etcetra": 1,
+          "h": 1,
+          "localization": 48
+        },
+        "edges": 0,
+        "entries": 63,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add100_02": {
+        "categories": {
+          "localization": 6
+        },
+        "edges": 0,
+        "entries": 6,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add101_00": {
+        "categories": {
+          "localization": 3
+        },
+        "edges": 0,
+        "entries": 3,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add102_00": {
+        "categories": {
+          "localization": 3
+        },
+        "edges": 0,
+        "entries": 3,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add103_00": {
+        "categories": {
+          "localization": 3
+        },
+        "edges": 0,
+        "entries": 3,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add105_00": {
+        "categories": {
+          "action": 1,
+          "adv": 12,
+          "localization": 1
+        },
+        "edges": 0,
+        "entries": 14,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add120_00": {
+        "categories": {
+          "adv": 40,
+          "localization": 3
+        },
+        "edges": 0,
+        "entries": 43,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add120_01": {
+        "categories": {
+          "adv": 1
+        },
+        "edges": 0,
+        "entries": 1,
+        "revision_in_header": "2021.3.33f1"
+      },
+      "sv_add121_00": {
+        "categories": {
+          "localization": 3
+        },
+        "edges": 0,
+        "entries": 3,
+        "revision_in_header": "2021.3.33f1"
+      }
+    },
+    "count": 46,
+    "direct_mutual_pairs": [
+      [
+        "chara/co_bot_000_00.unity3d",
+        "chara/co_top_000_00.unity3d"
+      ]
+    ],
+    "distinct_edges": 304,
+    "duplicates": {
+      "custom/ui.unity3d": [
+        "sv_abdata",
+        "sv_add100_00"
+      ],
+      "h/scene/hscene.unity3d": [
+        "sv_abdata_01",
+        "sv_add100_01"
+      ],
+      "list/characustom/000_00.unity3d": [
+        "sv_abdata",
+        "sv_add005_00"
+      ],
+      "list/characustom/000_02.unity3d": [
+        "sv_abdata_02",
+        "sv_add005_02"
+      ]
+    },
+    "edges": 304,
+    "entries_with_dependencies": 81,
+    "manifest_index_file": "manifest-index.json",
+    "missing_files": [],
+    "on_disk_unity3d": 1205,
+    "record_count": 1102,
+    "source_categories": {
+      "action": 1,
+      "adv": 1,
+      "chara": 41,
+      "craft": 23,
+      "gamedata": 1,
+      "map": 14
+    },
+    "top_dependency_targets": [
+      [
+        "chara/mt_ramp_000_00.unity3d",
+        45
+      ],
+      [
+        "craft/map/data/sv_t000.unity3d",
+        16
+      ],
+      [
+        "craft/map/data/sv_t006.unity3d",
+        16
+      ],
+      [
+        "craft/map/data/sv_tt000.unity3d",
+        16
+      ],
+      [
+        "craft/map/data/sv_t002.unity3d",
+        14
+      ],
+      [
+        "map/data/ttree_000_00.unity3d",
+        13
+      ],
+      [
+        "map/data/t_00.unity3d",
+        13
+      ],
+      [
+        "map/data/t_06.unity3d",
+        13
+      ],
+      [
+        "map/data/t_02.unity3d",
+        12
+      ],
+      [
+        "craft/map/data/sv_t005.unity3d",
+        10
+      ],
+      [
+        "craft/map/data/sv_a000.unity3d",
+        10
+      ],
+      [
+        "map/data/t_05.unity3d",
+        10
+      ]
+    ],
+    "unique_paths": 1098,
+    "unlisted_categories": {
+      "sound": 107
+    },
+    "unlisted_count": 107,
+    "unlisted_files": [
+      "sound/data/bgm/sv_bgm_00.unity3d",
+      "sound/data/bgm/sv_bgm_01.unity3d",
+      "sound/data/bgm/sv_bgm_02.unity3d",
+      "sound/data/bgm/sv_bgm_03.unity3d",
+      "sound/data/bgm/sv_bgm_04.unity3d",
+      "sound/data/bgm/sv_bgm_05.unity3d",
+      "sound/data/bgm/sv_bgm_06.unity3d",
+      "sound/data/bgm/sv_bgm_07.unity3d",
+      "sound/data/bgm/sv_bgm_08.unity3d",
+      "sound/data/bgm/sv_bgm_09.unity3d",
+      "sound/data/bgm/sv_bgm_10.unity3d",
+      "sound/data/bgm/sv_bgm_11.unity3d",
+      "sound/data/bgm/sv_bgm_12.unity3d",
+      "sound/data/bgm/sv_bgm_13.unity3d",
+      "sound/data/bgm/sv_bgm_14.unity3d",
+      "sound/data/env/00.unity3d",
+      "sound/data/pcm/brandcall/000_00.unity3d",
+      "sound/data/pcm/brandcall/020_00.unity3d",
+      "sound/data/pcm/c000/000_00/000/00.unity3d",
+      "sound/data/pcm/c000/000_01/000/00.unity3d",
+      "sound/data/pcm/c000/000_01/001/00.unity3d",
+      "sound/data/pcm/c000/000_01/002/00.unity3d",
+      "sound/data/pcm/c000/000_01/003/00.unity3d",
+      "sound/data/pcm/c001/000_00/000/00.unity3d",
+      "sound/data/pcm/c001/000_01/000/00.unity3d",
+      "sound/data/pcm/c001/000_01/001/00.unity3d",
+      "sound/data/pcm/c001/000_01/002/00.unity3d",
+      "sound/data/pcm/c001/000_01/003/00.unity3d",
+      "sound/data/pcm/c002/000_00/000/00.unity3d",
+      "sound/data/pcm/c002/000_01/000/00.unity3d",
+      "sound/data/pcm/c002/000_01/001/00.unity3d",
+      "sound/data/pcm/c002/000_01/002/00.unity3d",
+      "sound/data/pcm/c002/000_01/003/00.unity3d",
+      "sound/data/pcm/c003/000_00/000/00.unity3d",
+      "sound/data/pcm/c003/000_01/000/00.unity3d",
+      "sound/data/pcm/c003/000_01/001/00.unity3d",
+      "sound/data/pcm/c003/000_01/002/00.unity3d",
+      "sound/data/pcm/c003/000_01/003/00.unity3d",
+      "sound/data/pcm/c004/000_00/000/00.unity3d",
+      "sound/data/pcm/c004/000_01/000/00.unity3d",
+      "sound/data/pcm/c004/000_01/001/00.unity3d",
+      "sound/data/pcm/c004/000_01/002/00.unity3d",
+      "sound/data/pcm/c004/000_01/003/00.unity3d",
+      "sound/data/pcm/c005/000_00/000/00.unity3d",
+      "sound/data/pcm/c005/000_01/000/00.unity3d",
+      "sound/data/pcm/c005/000_01/001/00.unity3d",
+      "sound/data/pcm/c005/000_01/002/00.unity3d",
+      "sound/data/pcm/c005/000_01/003/00.unity3d",
+      "sound/data/pcm/c006/000_00/000/00.unity3d",
+      "sound/data/pcm/c006/000_01/000/00.unity3d",
+      "sound/data/pcm/c006/000_01/001/00.unity3d",
+      "sound/data/pcm/c006/000_01/002/00.unity3d",
+      "sound/data/pcm/c006/000_01/003/00.unity3d",
+      "sound/data/pcm/c007/000_00/000/00.unity3d",
+      "sound/data/pcm/c007/000_01/000/00.unity3d",
+      "sound/data/pcm/c007/000_01/001/00.unity3d",
+      "sound/data/pcm/c007/000_01/002/00.unity3d",
+      "sound/data/pcm/c007/000_01/003/00.unity3d",
+      "sound/data/pcm/c008/000_00/000/00.unity3d",
+      "sound/data/pcm/c008/000_01/000/00.unity3d",
+      "sound/data/pcm/c008/000_01/001/00.unity3d",
+      "sound/data/pcm/c008/000_01/002/00.unity3d",
+      "sound/data/pcm/c008/000_01/003/00.unity3d",
+      "sound/data/pcm/c009/000_00/000/00.unity3d",
+      "sound/data/pcm/c009/000_01/000/00.unity3d",
+      "sound/data/pcm/c009/000_01/001/00.unity3d",
+      "sound/data/pcm/c009/000_01/002/00.unity3d",
+      "sound/data/pcm/c009/000_01/003/00.unity3d",
+      "sound/data/pcm/c010/000_00/000/00.unity3d",
+      "sound/data/pcm/c010/000_01/000/00.unity3d",
+      "sound/data/pcm/c010/000_01/001/00.unity3d",
+      "sound/data/pcm/c010/000_01/002/00.unity3d",
+      "sound/data/pcm/c010/000_01/003/00.unity3d",
+      "sound/data/pcm/c011/000_00/000/00.unity3d",
+      "sound/data/pcm/c011/000_01/000/00.unity3d",
+      "sound/data/pcm/c011/000_01/001/00.unity3d",
+      "sound/data/pcm/c011/000_01/002/00.unity3d",
+      "sound/data/pcm/c011/000_01/003/00.unity3d",
+      "sound/data/pcm/c012/000_00/000/00.unity3d",
+      "sound/data/pcm/c012/000_01/000/00.unity3d",
+      "sound/data/pcm/c012/000_01/001/00.unity3d",
+      "sound/data/pcm/c012/000_01/002/00.unity3d",
+      "sound/data/pcm/c012/000_01/003/00.unity3d",
+      "sound/data/pcm/c013/000_00/000/00.unity3d",
+      "sound/data/pcm/c013/000_01/000/00.unity3d",
+      "sound/data/pcm/c013/000_01/001/00.unity3d",
+      "sound/data/pcm/c013/000_01/002/00.unity3d",
+      "sound/data/pcm/c013/000_01/003/00.unity3d",
+      "sound/data/pcm/c014/000_00/000/00.unity3d",
+      "sound/data/pcm/c014/000_01/000/00.unity3d",
+      "sound/data/pcm/c014/000_01/001/00.unity3d",
+      "sound/data/pcm/c014/000_01/002/00.unity3d",
+      "sound/data/pcm/c014/000_01/003/00.unity3d",
+      "sound/data/pcm/c015/000_00/000/00.unity3d",
+      "sound/data/pcm/c015/000_01/000/00.unity3d",
+      "sound/data/pcm/c015/000_01/001/00.unity3d",
+      "sound/data/pcm/c015/000_01/002/00.unity3d",
+      "sound/data/pcm/c015/000_01/003/00.unity3d",
+      "sound/data/pcm/homevoice/000_00.unity3d",
+      "sound/data/pcm/homevoice/020_00.unity3d",
+      "sound/data/pcm/titlecall/000_00.unity3d",
+      "sound/data/pcm/titlecall/020_00.unity3d",
+      "sound/data/systemse/se/000_00.unity3d",
+      "sound/data/systemse/voicesample/000_00.unity3d",
+      "sound/data/systemse/voicesample/020_00.unity3d",
+      "sound/data/systemse/voicesample_cc/000_00.unity3d",
+      "sound/data/systemse/voicesample_cc/020_00.unity3d"
+    ]
+  },
+  "notes": [
+    "BuildSettings 提供场景索引，Addressables 提供另一组场景路径。索引顺序不能直接当作运行时跳转顺序。",
+    "level 的 externals 来自序列化文件引用表。同编号的 sharedassets 未必在表内。",
+    "仅对登记场景匹配当前构建的 MonoScript 引用。game_scripts 限 Assembly-CSharp、Assembly-CSharp-firstpass、IL 三个程序集。",
+    "仅统计磁盘记录和声明依赖，不推断插件加载、运行时动态寻址、重复路径优先级、补丁版本或许可证状态。",
+    "部分 craft 清单头为 0.0.0，读包时以 BuildSettings 的 Unity 版本回退。manifest-index.json 中 id 仅在相应 manifest 中有效。",
+    "清单文件匹配仅按 abdata 相对路径检查存在性，未核验内容哈希。依赖仅来自各清单的 AssetBundleDependencies。"
+  ],
+  "parser": "UnityPy 1.25.4",
+  "schema": 1,
+  "shared_assets": [
+    {
+      "bytes": 11412,
+      "direct_level_references": [
+        "level0",
+        "level1",
+        "level2",
+        "level3",
+        "level5",
+        "level6",
+        "level7",
+        "level8",
+        "level9",
+        "level10"
+      ],
+      "externals": [
+        "Library/unity default resources",
+        "globalgamemanagers.assets"
+      ],
+      "file": "sharedassets0.assets",
+      "index": 0,
+      "object_count": 3,
+      "objects": {
+        "Material": 1,
+        "PreloadData": 1,
+        "Shader": 1
+      },
+      "platform_id": 19,
+      "resS_bytes": 0,
+      "unity_version": "2021.3.33f1"
+    },
+    {
+      "bytes": 4804,
+      "direct_level_references": [
+        "level1"
+      ],
+      "externals": [
+        "Library/unity default resources",
+        "globalgamemanagers.assets",
+        "sharedassets0.assets"
+      ],
+      "file": "sharedassets1.assets",
+      "index": 1,
+      "object_count": 3,
+      "objects": {
+        "PreloadData": 1,
+        "Sprite": 1,
+        "Texture2D": 1
+      },
+      "platform_id": 19,
+      "resS_bytes": 8294400,
+      "unity_version": "2021.3.33f1"
+    },
+    {
+      "bytes": 9184284,
+      "direct_level_references": [
+        "level2",
+        "level3",
+        "level4",
+        "level5",
+        "level6",
+        "level7",
+        "level8",
+        "level9",
+        "level10"
+      ],
+      "externals": [
+        "globalgamemanagers.assets",
+        "Library/unity default resources",
+        "sharedassets0.assets"
+      ],
+      "file": "sharedassets2.assets",
+      "index": 2,
+      "object_count": 399,
+      "objects": {
+        "AnimationClip": 3,
+        "AnimatorController": 3,
+        "Font": 1,
+        "Material": 9,
+        "MonoBehaviour": 8,
+        "PreloadData": 1,
+        "Sprite": 362,
+        "SpriteAtlas": 3,
+        "Texture2D": 9
+      },
+      "platform_id": 19,
+      "resS_bytes": 248512512,
+      "unity_version": "2021.3.33f1"
+    },
+    {
+      "bytes": 209208,
+      "direct_level_references": [
+        "level3",
+        "level4",
+        "level9"
+      ],
+      "externals": [
+        "globalgamemanagers.assets",
+        "Resources/unity_builtin_extra",
+        "Library/unity default resources",
+        "resources.assets",
+        "sharedassets0.assets",
+        "sharedassets2.assets"
+      ],
+      "file": "sharedassets3.assets",
+      "index": 3,
+      "object_count": 42,
+      "objects": {
+        "LightProbes": 1,
+        "Material": 23,
+        "Mesh": 7,
+        "MonoBehaviour": 2,
+        "PreloadData": 1,
+        "Shader": 1,
+        "Sprite": 3,
+        "SpriteAtlas": 1,
+        "Texture2D": 3
+      },
+      "platform_id": 19,
+      "resS_bytes": 33903968,
+      "unity_version": "2021.3.33f1"
+    },
+    {
+      "bytes": 135228,
+      "direct_level_references": [
+        "level4",
+        "level6",
+        "level8",
+        "level10"
+      ],
+      "externals": [
+        "globalgamemanagers.assets",
+        "Library/unity default resources",
+        "sharedassets2.assets",
+        "sharedassets3.assets"
+      ],
+      "file": "sharedassets4.assets",
+      "index": 4,
+      "object_count": 157,
+      "objects": {
+        "Material": 5,
+        "MonoBehaviour": 2,
+        "PreloadData": 1,
+        "Sprite": 144,
+        "SpriteAtlas": 2,
+        "Texture2D": 3
+      },
+      "platform_id": 19,
+      "resS_bytes": 34952544,
+      "unity_version": "2021.3.33f1"
+    },
+    {
+      "bytes": 6624,
+      "direct_level_references": [
+        "level5"
+      ],
+      "externals": [
+        "Library/unity default resources",
+        "globalgamemanagers.assets",
+        "sharedassets0.assets",
+        "sharedassets2.assets"
+      ],
+      "file": "sharedassets5.assets",
+      "index": 5,
+      "object_count": 7,
+      "objects": {
+        "PreloadData": 1,
+        "Sprite": 3,
+        "Texture2D": 3
+      },
+      "platform_id": 19,
+      "resS_bytes": 6241280,
+      "unity_version": "2021.3.33f1"
+    },
+    {
+      "bytes": 172132,
+      "direct_level_references": [
+        "level6",
+        "level7",
+        "level8",
+        "level9"
+      ],
+      "externals": [
+        "Library/unity default resources",
+        "globalgamemanagers.assets",
+        "sharedassets0.assets",
+        "sharedassets2.assets",
+        "sharedassets4.assets"
+      ],
+      "file": "sharedassets6.assets",
+      "index": 6,
+      "object_count": 224,
+      "objects": {
+        "Material": 4,
+        "PreloadData": 1,
+        "Sprite": 215,
+        "SpriteAtlas": 2,
+        "Texture2D": 2
+      },
+      "platform_id": 19,
+      "resS_bytes": 50331648,
+      "unity_version": "2021.3.33f1"
+    },
+    {
+      "bytes": 6905,
+      "direct_level_references": [
+        "level10"
+      ],
+      "externals": [
+        "Library/unity default resources",
+        "globalgamemanagers.assets",
+        "sharedassets0.assets",
+        "sharedassets2.assets",
+        "sharedassets6.assets"
+      ],
+      "file": "sharedassets7.assets",
+      "index": 7,
+      "object_count": 1,
+      "objects": {
+        "PreloadData": 1
+      },
+      "platform_id": 19,
+      "resS_bytes": 50331648,
+      "unity_version": "2021.3.33f1"
+    },
+    {
+      "bytes": 78632,
+      "direct_level_references": [
+        "level8"
+      ],
+      "externals": [
+        "Library/unity default resources",
+        "globalgamemanagers.assets",
+        "sharedassets0.assets",
+        "sharedassets2.assets",
+        "sharedassets4.assets",
+        "sharedassets6.assets"
+      ],
+      "file": "sharedassets8.assets",
+      "index": 8,
+      "object_count": 67,
+      "objects": {
+        "Material": 1,
+        "PreloadData": 1,
+        "Sprite": 61,
+        "SpriteAtlas": 2,
+        "Texture2D": 2
+      },
+      "platform_id": 19,
+      "resS_bytes": 25165824,
+      "unity_version": "2021.3.33f1"
+    },
+    {
+      "bytes": 15268,
+      "direct_level_references": [
+        "level9"
+      ],
+      "externals": [
+        "Library/unity default resources",
+        "globalgamemanagers.assets",
+        "resources.assets",
+        "sharedassets0.assets",
+        "sharedassets2.assets",
+        "sharedassets3.assets",
+        "sharedassets6.assets"
+      ],
+      "file": "sharedassets9.assets",
+      "index": 9,
+      "object_count": 5,
+      "objects": {
+        "Material": 2,
+        "PreloadData": 1,
+        "Texture2D": 2
+      },
+      "platform_id": 19,
+      "resS_bytes": 582912,
+      "unity_version": "2021.3.33f1"
+    },
+    {
+      "bytes": 15252,
+      "direct_level_references": [
+        "level10"
+      ],
+      "externals": [
+        "Library/unity default resources",
+        "globalgamemanagers.assets",
+        "resources.assets",
+        "sharedassets0.assets",
+        "sharedassets2.assets",
+        "sharedassets4.assets",
+        "sharedassets7.assets"
+      ],
+      "file": "sharedassets10.assets",
+      "index": 10,
+      "object_count": 5,
+      "objects": {
+        "Material": 2,
+        "PreloadData": 1,
+        "Texture2D": 2
+      },
+      "platform_id": 19,
+      "resS_bytes": 582912,
+      "unity_version": "2021.3.33f1"
+    }
+  ]
+}

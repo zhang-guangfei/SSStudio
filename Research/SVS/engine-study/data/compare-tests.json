@@ -1,0 +1,12 @@
+{
+ "files": 165,
+ "unchanged": 165,
+ "shapes": 3880,
+ "covers": 68,
+ "negativeKeys": 12,
+ "trailing": 36,
+ "flags": 165,
+ "rejected": 495,
+ "matchedMixedLengths": true,
+ "rejectedDifferentKinds": true
+}

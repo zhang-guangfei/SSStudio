@@ -1,0 +1,571 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SSStudio | 女性人物编辑器底层研究与 Web 迁移判断</title>
+<style>
+:root{--ink:#163745;--green:#007366;--line:#d9e3e3}
+*{box-sizing:border-box}html{scroll-padding-top:15px}body{margin:0;background:#f3f6f5;font:16px/1.86 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink)}
+a{text-decoration:none;color:var(--green)}a:hover{text-decoration:underline}header{background:#123545;color:white}header a{font-size:15px;color:#a0f2db}header div,main{width:94%;max-width:1340px;margin:auto;display:flex;align-items:flex-start;gap:3%;padding:22px 0}header div{justify-content:space-between;align-items:center;padding:15px 0}
+nav{flex:0 0 188px;position:sticky;top:15px;height:max-content;max-height:95vh;overflow:auto;font-size:14px}nav a,nav strong{display:block;padding:7px 13px;color:#435d68;border-radius:6px}nav strong{font-size:13px;color:var(--green);padding-top:0}
+nav a:hover,nav a.active{background:#dcefe9;color:#00695e;text-decoration:none}nav small{padding-right:14px;color:var(--green);font:13px Consolas,monospace}
+nav hr{border:0;border-top:1px solid #cfdddc}
+article{min-width:0;flex:1;background:white;border:1px solid var(--line);border-radius:16px;padding:38px 4.2%;overflow-wrap:anywhere}
+.label{font-size:13px;letter-spacing:1px;color:var(--green);font-weight:600}
+h1,h2,h3{line-height:1.43;margin:0;color:#143340;font-weight:680}
+h1{font-size:clamp(25px,2.65vw,35px);margin:9px 0 19px}h2{font-size:25px;border-top:1px solid var(--line);margin:44px 0 17px;padding-top:21px}h3{font-size:19px;color:#126456;margin:29px 0 10px}
+h2:target{border-color:var(--green)}p{margin:14px 0}h1+p{background:#e7f5f0;color:#174c45;border-left:4px solid var(--green);padding:14px 18px;border-radius:0 9px 9px 0}
+code{font:14px/1.65 Consolas,"Microsoft YaHei",monospace;color:#1c4961;padding:2px 5px;background:#eef4f6;border-radius:5px}pre{background:#eef4f6;padding:15px 18px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px}pre code{padding:0}
+img{display:block;width:100%;height:auto;border-radius:10px}.scroll{overflow-x:auto;max-width:100%;margin:16px 0 19px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;line-height:1.65}
+td,th{vertical-align:top;padding:10px;border-bottom:1px solid var(--line)}td:first-child{min-width:106px}th{color:#2c535c;background:#eef5f4}tr:nth-child(even) td{background:#fbfcfc}table code{font-size:13px}
+li{margin:10px 0}ol,ul{padding-left:24px}.end{display:flex;justify-content:space-between;border-top:1px solid var(--line);margin-top:27px;padding-top:15px;font-size:14px}
+@media(max-width:900px){body{font-size:15px}main{display:block;padding-top:12px}nav{position:static;width:100%;display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:12px}nav strong,nav hr,nav hr~a{display:none}nav a{padding:5px;font-size:13px}nav small{padding-right:6px}article{padding:24px 4%}h2{font-size:21px}table{min-width:560px}}
+@media(max-width:620px){.label{font-size:12px}nav{grid-template-columns:repeat(2,1fr)}header div{font-size:13px}header a{font-size:13px}h3{font-size:17px}article{padding:20px 15px}h2{margin-top:30px}pre{padding:10px}}
+@page{size:A4;margin:16mm 15mm}
+@media print{header,nav,.end{display:none}body{background:white;font-size:10.5pt;line-height:1.62}main{display:block;width:100%;padding:0}article{border:0;padding:0}h1{font-size:20pt}h2{font-size:16pt;margin:17px 0 10px;padding-top:9px}h3{font-size:13pt;margin-top:18px}h1,h2,h3{break-after:avoid}img,tr,li,pre{break-inside:avoid}img{max-width:100%;max-height:175mm}.scroll{overflow:visible}table{min-width:0;font-size:9pt}td,th{padding:5px}code,table code{font-size:9pt}a{color:inherit}p{orphans:2;widows:2}}
+</style></head><body id="top"><header><div><b>SSStudio　/　研究报告</b><a href="index.html">打开离线研究台　→</a></div></header>
+<main><nav><strong>本页目录</strong><a href="#summary"><small>01</small>工程决策</a><a href="#ui"><small>02</small>面板与输入</a><a href="#shape"><small>03</small>采样与变形</a><a href="#rig"><small>04</small>蒙皮与交集</a><a href="#outfit"><small>05</small>换装与材质</a><a href="#cards"><small>06</small>卡片与保存</a><a href="#proof"><small>07</small>证据核验</a><a href="#lab"><small>08</small>三维实验</a><a href="#plan"><small>09</small>实施与验收</a><a href="#verify"><small>10</small>复查方法</a><hr><a href="lab/index.html">三维关节实验 ↗</a><a href="compare/index.html">双卡检查 ↗</a><a href="README.md">Markdown 原文 ↗</a></nav><article><div class="label">技术研究　/　SamabakeScramble　·　2026.12.22</div><h1>女性人物编辑器底层研究与 Web 迁移判断</h1>
+<p><strong>可以启动兼容编辑器的数据层和原创三维预览原型。现有证据不足以承诺原画面一致，也不足以作为正式游戏写卡功能的验收。</strong> 本轮最重要的变化，是已经能从 40 个常规身体参数追到候选目标和主网格。下一阶段需要验证变化幅度、编辑顺序、渲染合成与游戏回读。</p>
+<p><a href="index.html">离线研究台</a>　·　<a href="engine-flow.svg">完整数据流图</a>　·　<a href="lab/index.html">三维关节实验</a>　·　<a href="compare/index.html">双卡差异检查</a>　·　<a href="data/parameters.csv">参数表</a>　·　<a href="data/acceptance.csv">后续验收清单</a></p>
+<p>研究对象为本机 <code>E:\ILLGAMES\SamabakeScramble</code>。2026 年 12 月 22 日，Windows x64，Unity 2021.3.33f1，IL2CPP。只读检查已存在的标准格式元数据缓存、原生文件、资源结构和 DefaultData 女性样本。未启动游戏、执行插件或读写个人存档内容。研究包提供结构证据、统计和独立实验，未包含游戏程序、角色卡、模型、贴图、原始动画采样或校正公式。</p>
+<h2 id="summary">1　对工程决策影响最大的五件事</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>发现</th>
+<th>证据范围</th>
+<th>对 SSStudio 的建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>整数百分比会改写未操作的形状</td>
+<td>40 张卡全部受影响，3,880 个值中有 2,272 个会改变</td>
+<td>分开保存原始数据、显示文本和修改记录。仅提交用户改过的字段</td>
+</tr>
+<tr>
+<td>身体不能按源与目标的顺序一一配对</td>
+<td>40 项连出 734 条候选分量路径，涉及 138 个目标</td>
+<td>将目标集合、层级和校正作为独立模块。先核对身高、头颈接缝、腰部共享节点</td>
+</tr>
+<tr>
+<td>只看主网格会漏掉眉毛和部分身体参数</td>
+<td>两套头模的眉毛均为单独网格。身体 5 项需要通过祖先才能关联主网格</td>
+<td>维护部件与骨架的关联，刷新时包括后代、附属网格和可能受影响的材质</td>
+</tr>
+<tr>
+<td>换装与基础编辑使用不同参数</td>
+<td>带表更新传 <code>saveShape=false</code>，无参搭配重载预设是 31</td>
+<td>分开基础值、当前穿搭覆盖、预览值。换装后核对脸、身体、服装、头发和饰物</td>
+</tr>
+<tr>
+<td>同编号、同名且层级相同的物品仍可能有差异</td>
+<td>样本使用的 9 组重复编号中有 4 组顶点流不同，涉及 45 套记录</td>
+<td>保留来源表、资源包及清单。先显式解决歧义，再做缓存与异步加载</td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="面板入口、形变、穿搭、材质与保存的数据流" src="engine-flow.svg" /></p>
+<p>图中实线可合并中间方法，虚线表示字段、命名或表间关联。不同横行描述不同观察范围。逐条直接引用见 <a href="data/lifecycle.csv">36 组观察路径</a>，全部正式索引见 <a href="data/verified-calls.csv">6,511 条方法关系</a>。</p>
+<h2 id="ui">2　面板、输入与撤销</h2>
+<h3>参数编号有两个维度</h3>
+<p>主键使用“区域 + 有符号编号”。例如面部 0 和身体 0 在不同数组中，面部 −1 和身体 −1 也有不同含义。97 个形状入口涵盖 51 个常规面部项、40 个常规身体项和 6 个独立值。颜色、发型、服装、饰物和角色资料还需要各自的字段体系。97 只代表本次追查的形状入口。</p>
+<p>四类 <code>TitleIndex</code> 构造重载共定位到 19 组编号。面部常规 9 组、身体常规 7 组、独立值 3 组。组内顺序来自构造时的编号，例如腿部分组是 28、29、31、30、32。面板标题和脚本字段来自此前的预制件对照。成员名按字段顺序推定，不能直接当作屏幕排列或全部显示条件。见 <a href="data/panels.csv">面板与分组</a>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>区域及编号</th>
+<th>已观察到的总面板设置分支</th>
+<th>保存位置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="index.html#call/14942">面部 0–50</a></td>
+<td><code>HumanFace.SetShapeFaceValue</code></td>
+<td><code>Custom[0].shapeValueFace[i]</code></td>
+</tr>
+<tr>
+<td><a href="index.html#call/13892">身体 0–39</a></td>
+<td><code>HumanBody.SetShapeBodyValueInBody</code>，其中一处再调用 <code>SetShapeBodyValue</code></td>
+<td><code>Custom[1].shapeValueBody[i]</code></td>
+</tr>
+<tr>
+<td><a href="index.html#param/face-1">面部 −1</a>、<a href="index.html#param/face-2">−2</a></td>
+<td><code>ChangeSettingEyebrowWidth</code>、<code>ChangeSettingEyebrowHeight</code></td>
+<td>脸段 <code>eyebrowWidth</code>、<code>eyebrowHeight</code></td>
+</tr>
+<tr>
+<td><a href="index.html#param/body-1">身体 −1</a>、<a href="index.html#param/body-2">−2</a></td>
+<td><code>ChangeBustSpring</code>、<code>ChangeBustSpring2</code></td>
+<td>身体段 <code>bustSoftness</code>、<code>bustSoftness2</code></td>
+</tr>
+<tr>
+<td><a href="index.html#param/body-3">身体 −3</a>、<a href="index.html#param/body-4">−4</a></td>
+<td><code>ChangeBustGravity</code>、<code>ChangeSettingAreolaSize</code></td>
+<td>身体段 <code>bustWeight</code>、<code>areolaSize</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>这些设置分支通过对总面板回调中依赖整数编号的判定做静态检查得到。独立字段还在相应取值方法的字段布局中找到，字段与编号的关联结合了名称和分支语义。40 张原厂卡的每项对应字段均能单独定位。按钮条件、委托绑定时机和写入返回值仍需实测。</p>
+<h3>控件创建与命令登记</h3>
+<p>面部和身体的分类回调都直接引用 <a href="index.html#call/12270">CategoryView.BaseDraw</a>。该方法引用 <a href="index.html#call/8328">InputSliderButton.Initialize</a>，初始化再引用 <code>HumanCustom.EntryUndo</code> 与 <code>Set</code>。带复位值的登记方法接到另一个重载，后者直接引用输入框、指针按下、松开和滚轮观察入口。撤销和重做的按钮回调分别进入 <a href="index.html#call/9247">Undo</a> 与 <a href="index.html#call/9248">Redo</a>，二者都引用 Pop，并留有间接调用。</p>
+<p>这说明需要分别检测拖动、滚动、输入确认、复位与批量编辑。每次拖动合并一条历史是下文实验的设计选择。静态记录中没有可用于确认游戏每次手势产生多少历史条目的时间线。</p>
+<h3>整数文本会损失精度</h3>
+<p><a href="index.html#call/9146">显示方法</a> 出现乘 100 和 Int32 格式化，<a href="index.html#call/9485">输入回调</a> 出现 Int32 解析与除 100，<a href="index.html#call/9484">滚轮信号</a> 出现 −0.01 系数。测量采用独立的假设方案，将值乘 100 取最近整数，恰为中点时取偶数，除以 100 后转回单精度。未模拟实际程序的截断、舍入、输入范围与插件行为。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>样本字段</th>
+<th style="text-align: right;">观察次数</th>
+<th style="text-align: right;">原始单精度字节改变</th>
+<th style="text-align: right;">绝对差大于 10⁻⁶</th>
+<th style="text-align: right;">涉及编号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>面部常规</td>
+<td style="text-align: right;">2,040</td>
+<td style="text-align: right;">1,100</td>
+<td style="text-align: right;">1,064</td>
+<td style="text-align: right;">40 / 51</td>
+</tr>
+<tr>
+<td>身体常规</td>
+<td style="text-align: right;">1,600</td>
+<td style="text-align: right;">1,032</td>
+<td style="text-align: right;">1,020</td>
+<td style="text-align: right;">38 / 40</td>
+</tr>
+<tr>
+<td>独立值</td>
+<td style="text-align: right;">240</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">140</td>
+<td style="text-align: right;">5 / 6</td>
+</tr>
+<tr>
+<td>总计</td>
+<td style="text-align: right;">3,880</td>
+<td style="text-align: right;">2,272</td>
+<td style="text-align: right;">2,224</td>
+<td style="text-align: right;">83 / 97</td>
+</tr>
+</tbody>
+</table></div>
+<p>即使没有任何数值超出 0–1，全部 40 张卡都会变化。身高为 24 / 40，腰上部宽度为 40 / 40。界面可用整数显示，保存时从原始记录和实际修改集合构建副本，避免从界面反向收集整张卡。逐项结果见 <a href="data/card-validation.json">字段试验</a>。</p>
+<h2 id="shape">3　一次形变如何抵达骨架</h2>
+<h3>分开看设置、采样与帧更新</h3>
+<ul>
+<li><a href="index.html#call/6720">面部设置</a>直接引用 <code>ShapeInfoBase.ChangeValue(category,value)</code>。编号 33 还有独立检查。</li>
+<li><a href="index.html#call/6249">身体总面板入口</a>引用 <code>CoverState.IsUseRegister</code> 和 <a href="index.html#call/6250">SetShapeBodyValue</a>。后者经 <code>ChangeValueEx</code> 引用相同的两参数 <code>ChangeValue</code>。这里可能受穿搭与上下文条件影响。</li>
+<li><a href="index.html#call/71594">两参数路径</a>直接引用按 rate 取样的 <code>GetInfo</code>，另一个 <a href="index.html#call/71595">四参数重载</a> 引用两次按 key 取样及 <code>Mathf.LerpAngle</code>。不能仅靠方法名把它们合成同一路径。</li>
+<li><a href="index.html#call/5933">Human.LateUpdate</a>直接引用面部值更新、面部形变、身体 LateUpdate 等方法。<a href="index.html#call/6194">身体 LateUpdate</a> 引用无参值更新、身体形变更新以及手部与物理相关方法。<a href="index.html#call/5696">女性身体 Update</a> 引用 <code>UpdateCorrect</code>。从每帧入口到具体更新类仍有间接调用和条件分支，无法把这些片段拼成必然运行的连续时间线。</li>
+</ul>
+<h3>为什么不能只保留首尾值</h3>
+<p>每条轨道有 25 个等序编号的参照点。按 rate 取样的实现中有 3 处经包装器与向下取整共用的目标，角度处理中还出现与 <code>Mathf.LerpAngle</code> 共用的辅助目标及 180、360。静态信号支持把 0–1 划成 24 段、相邻点插值、旋转走短弧作为测试假设。端点、越界输入、欧拉角顺序与校正后的运行输出尚未验证。</p>
+<p><a href="data/sampling.csv">抽稀试验</a> 对每个区域按“源名 + 分量”去重，均匀保留若干点，按线性或角度短弧插回原来的 25 个点。每个分量以最大绝对偏差除以自身变化范围，旋转先按最短角差展开。极差不超过 10⁻⁶ 的分量排除在分母之外。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th style="text-align: right;">均匀保留点数</th>
+<th style="text-align: right;">面部误差 &gt; 5% 的分量 / 116</th>
+<th style="text-align: right;">身体误差 &gt; 5% 的分量 / 397</th>
+<th style="text-align: right;">面部最大误差</th>
+<th style="text-align: right;">身体最大误差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">41</td>
+<td style="text-align: right;">308</td>
+<td style="text-align: right;">100%</td>
+<td style="text-align: right;">100%</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">11.13%</td>
+<td style="text-align: right;">27.34%</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">8.90%</td>
+<td style="text-align: right;">9.38%</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">6.68%</td>
+<td style="text-align: right;">5.56%</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">4.45%</td>
+<td style="text-align: right;">3.24%</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.51%</td>
+<td style="text-align: right;">1.74%</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>只取首尾会牵涉面部 25 个编号和身体 37 个编号。面部 2 个、身体 8 个分量首尾近似相同，中间却发生变化。另有面部 19 个、身体 20 个旋转分量出现相邻原值相差超过 180°。即使保留 13 点，身体仍有 39 个分量超过 1%。这类误差以各分量自身幅度为分母，不能解释成像素、顶点位移或肉眼可见比例。25 点自身复现为零是参照点自检，未测试采样点之间的游戏输出。</p>
+<h3>身体变形的三个数量口径</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>层次</th>
+<th>已核实</th>
+<th>尚未解释</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输入表</td>
+<td>40 项、186 行、150 个源名，启用位 451 个，去重后 447 个源分量</td>
+<td>第 34、47 行没有启用分量，仍保留</td>
+</tr>
+<tr>
+<td>校正入口</td>
+<td>查源 278 处，共 147 个不同源。取校正键 34 个，目标查找 140 个</td>
+<td>152 个源枚举有 5 个未在此处读到。37 个校正键缺 32、33、34，不能据此删除</td>
+</tr>
+<tr>
+<td>目标写入</td>
+<td>265 个设置器位置、563 个不同目标分量，78 个只追到字面常量</td>
+<td>观察到写入没有给出最终位移大小和校正公式</td>
+</tr>
+<tr>
+<td>连接结果</td>
+<td>447 个启用源分量有 433 个连到设置器。397 个有变化的分量中连通 389 个</td>
+<td>14 个缺口中有 8 个数值变化，集中在身体 3、5、10</td>
+</tr>
+<tr>
+<td>合并结果</td>
+<td>734 条带表行的候选路径，按参数与目标去重为 303 对。排除近恒定来源后 300 对</td>
+<td>40 项均能关联候选目标，不能由此证明每个分量都能在运行中生效</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="tools/flow.py">主分析</a> 从取值位置向前保留来源集合。<a href="tools/check_flow.py">独立检查</a> 使用另一套解码器，从受目标查找条件保护的设置器逆查来源。两者就 140 个窗口、265 个设置器位置、563 个目标分量和 890 个非字面来源标签达成一致。后者包括 770 个普通来源、97 个校正来源和 23 个上下文量。它们是去重后的依赖贡献，未保存运算系数、次序或公式。两条分析仍共享方法与字段的前置定位。</p>
+<p><a href="data/targets.csv">目标索引</a> 的更新掩码分为 ETC 位 4 的 105 项、BUST_L 位 1 的 17 项、BUST_R 位 2 的 18 项。分组来自静态条件窗口，不能直接折算成实际每帧的写入次数。目标枚举共有 141 项，本方法未直接找到 <code>cf_s_hiplegroot</code>。另有 <a href="index.html#target/17">左侧目标 17</a> 和 <a href="index.html#target/18">右侧目标 18</a> 虽有写入，但未连接到表内的启用分量。因此有 140 个写入目标、138 个可从表中追到的目标。完整路径见 <a href="data/influence.csv">influence.csv</a>。</p>
+<h3>面部查找证据的边界</h3>
+<p>头部 <a href="index.html#call/5723">Update</a> 内找到 31 处直接 Get，另有 24 对与 Get 内部共用目标的查找。后一类在来源表、目标表两处字段读取同一编号，55 个名称全部命中。该方法仍有 18 处间接转移，不能将同名关系解释为每一轴都已确定。两套脸部主网格各有 53 个表情通道，数量与 51 + 2 巧合。现有名称和查找证据不支持把全部形状参数直接接成 53 个表情权重。</p>
+<h2 id="rig">4　蒙皮关系与参数交集</h2>
+<p><a href="data/reach.csv">网格支持范围</a> 只按离散关联计数。身体以有变化的启用源分量能到达的目标为候选。面部按同号、同名的非平坦来源匹配节点。识别权重大于 10⁻⁶ 的已绑定顶点，分别统计直接集合及把后代绑定纳入的并集。单索引附属网格按绑定编号统计。没有应用实际变换，未计入动态挂接、遮挡、换装、权重重绑或光照。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>选定网格</th>
+<th style="text-align: right;">顶点</th>
+<th style="text-align: right;">有正权重的骨骼槽</th>
+<th style="text-align: right;">仅直接绑定可关联的参数</th>
+<th style="text-align: right;">计入祖先后</th>
+<th style="text-align: right;">参数范围扩大</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>身体 <code>body_00 / o_body</code></td>
+<td style="text-align: right;">10,597</td>
+<td style="text-align: right;">103 / 103</td>
+<td style="text-align: right;">35 / 40</td>
+<td style="text-align: right;">40 / 40</td>
+<td style="text-align: right;">14</td>
+</tr>
+<tr>
+<td>脸 <code>head_00 / cf_O_face</code></td>
+<td style="text-align: right;">3,446</td>
+<td style="text-align: right;">41 / 42</td>
+<td style="text-align: right;">37 / 51</td>
+<td style="text-align: right;">46 / 51</td>
+<td style="text-align: right;">19</td>
+</tr>
+<tr>
+<td>脸 <code>head_01 / cf_O_face</code></td>
+<td style="text-align: right;">3,264</td>
+<td style="text-align: right;">41 / 42</td>
+<td style="text-align: right;">37 / 51</td>
+<td style="text-align: right;">46 / 51</td>
+<td style="text-align: right;">16</td>
+</tr>
+</tbody>
+</table></div>
+<p>三个主网格的普通根与 low 根在本次比较的顶点支持集合、数量和骨骼槽统计上一致。该结论不含材质、渲染质量和实际模型外观。身体的 140 个写入目标中有 114 个能在身体主网格的层级中找到，85 个直接绑定、29 个为祖先。另有 1 个直接关联头部，其余 25 个仅在本次检查的骨架包命中。</p>
+<h3>五个适合复核的例子</h3>
+<ol>
+<li><strong><a href="index.html#param/body0">身高</a></strong>　关联 <code>cf_n_height</code> 和左右手辅助目标。在身体主网格中的直接计数为 0，沿祖先关联到 10,597 个顶点。身体编号 0、6、10、31、36 都有“只看直接绑定会遗漏”的情况。</li>
+<li><strong><a href="index.html#param/body1">头部大小</a>和<a href="index.html#param/body2">脖子宽度</a></strong>　共同关联 <code>cf_s_headlink</code> 与 <a href="index.html#target/3">cf_s_Faceneck</a>。后者能关联两套脸部主网格的 142 和 162 个顶点。头部与身体分别更新时，应监测接缝及重载后的状态。</li>
+<li><strong><a href="index.html#param/face19">眉毛上下</a></strong>　面部 19–23 在主脸网格没有路径。每套头模另有 12 个附属网格，其中 <code>cf_O_mayuge</code> 可补足这五项。编号 19 直接关联 598 个顶点，计入祖先后为 650 个。详见 <a href="data/auxiliary.csv">附属网格清单</a>。</li>
+<li><strong><a href="index.html#param/face30">眼睛上下</a>和<a href="index.html#param/face33">眼睛角度</a></strong>　在第一套头模中，前者可从直接的 456 个顶点扩至 1,233 个。后者经祖先关联 957 个顶点，且 <code>SetShapeFaceValue</code> 中编号 33 的条件分支引用 <code>ChangeSettingEyeTilt</code>，再引用 <code>EyeLookMaterialControll.ApplyRotation</code>。应联合核对眼部部件与材质。</li>
+<li><strong><a href="index.html#param/body39">手与手指</a></strong>　两行源记录关联 32 个目标，主网格中的候选集合为 1,800 个顶点。改动一项可能跨越两侧手部及多节手指，适合验证对称和父子层级。</li>
+</ol>
+<h3>哪些参数组合需要一起测试</h3>
+<p><a href="index.html#matrix/22-23">交集矩阵</a> 将 40 个身体参数组成 780 个无序对。89 对共用至少一个非平坦来源连接的目标，320 对的身体主网格候选顶点有交集，其中 231 对没有共用目标。其余 460 对在这项检查中没有交集。这些结果只表示可能同时触及的集合。相同目标或相同顶点也可能沿不同方向变化。</p>
+<p>身体 22 与 23 共用 8 个非平坦目标，二者候选集合都是同一批 852 个顶点。两行映射还共用来源的 Py 和 Sx。身体 24 与 25 共用 10 个目标，候选交集为 2,970 个顶点，其中一个共同启用的来源分量在原表近恒定。建议在相同初始值和终值下交换调整顺序，再做撤销、重做、保存和重载。对照组可选 <a href="index.html#matrix/31-36">膝盖与手肘</a>。所有组合见 <a href="data/overlap.csv">overlap.csv</a>。</p>
+<h2 id="outfit">5　换装、资源选择和渲染</h2>
+<h3>三个读写层次</h3>
+<p>人物基础值、搭配覆盖表、预览值需要分开观察。已在第三套搭配中发现 4 张卡有相同非空覆盖表，非负键中 5、7、8、9 与同卡基础值不同。还出现 −3、−2、−1 三个负键。独立服装卡另有两份表，只含 26、27。样本不能确定多个槽同时启用的优先级。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>观察点</th>
+<th>直接可见的实参或方法关系</th>
+<th>尚待实测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="index.html#call/13891">总面板身体取值</a></td>
+<td>调用 <code>GetShapeBodyValue</code> 时传 <code>original=false</code>、<code>useCover=false</code></td>
+<td>所得值与原卡、当前编辑副本是否相同</td>
+</tr>
+<tr>
+<td><a href="index.html#call/6249">总面板身体写入</a></td>
+<td>引用覆盖检查，内部某处调用通用设置方法时 <code>saveShape=true</code></td>
+<td>有覆盖时哪条分支生效</td>
+</tr>
+<tr>
+<td><a href="index.html#call/6247">无参值更新</a></td>
+<td>调用通用设置时 <code>saveShape=true</code>，另引用 <code>CoverState.OnUpdate</code></td>
+<td>同一帧的先后与回滚</td>
+</tr>
+<tr>
+<td><a href="index.html#call/6248">带表更新</a></td>
+<td>一处通用调用传 <code>saveShape=false</code>，−4 至 −1 分支与总面板的四个独立方法一致</td>
+<td>叠加次序、跨套换装的失效条件</td>
+</tr>
+<tr>
+<td><a href="index.html#call/5929">搭配重载</a></td>
+<td>无参调用使用 <code>ReloadParameter.Coordinate</code>，初始化值为 31</td>
+<td>特定入口实际请求了哪些刷新</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>ReloadFlags.Coorde=12</code> 仅含衣物位 4 与饰物位 8。带 flags 的 <a href="index.html#call/5923">ReloadCoordinate</a> 还有身体位 2、面部位 1 和头发位 16 的独立检查，分别关联 <code>OnUpdateCoordinate</code>、<code>LoadHair</code> 等入口。31 表示这五个位的并集，不代表每次穿搭切换必定执行五次更新。载入文件的 <code>Coorde</code> 位属于另一套枚举。</p>
+<h3>重复物品编号是否真的有差别</h3>
+<p>上一轮 1,188 条目录记录中发现 30 组重复的“分类 + ID”。本次从其中能在两个候选包中定位模型根的 25 组入手，检查了 19 个模型包。其余 5 组不在此比较范围。比较口径包含根下的遍历顺序、节点名与启用状态、组件类型、脚本类型、局部变换、网格描述、骨骼名顺序、顶点与索引数据流，以及材质槽名称与属性名。仅统计差异，原始数据流和临时比较摘要均未导出。</p>
+<p>全部 25 组的节点层级和组件类型相同，其中 7 组顶点流不同，5 组索引流不同，4 组局部变换不同。原厂搭配实际用到 9 组重复键，涉及 114 个槽和 102 套记录。其中以下 4 组有顶点流差异，共 45 个槽、45 套记录。将整套五段内容去重后，在 54 套中有 21 套用到重复键，9 套涉及已观察到的结构或数据流差异。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>分类 / ID</th>
+<th style="text-align: right;">命中槽</th>
+<th style="text-align: right;">候选 A 引用顶点数</th>
+<th style="text-align: right;">候选 B 引用顶点数</th>
+<th>观察</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>101 / 31</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">18,370</td>
+<td style="text-align: right;">19,587</td>
+<td>骨骼名顺序或内容、局部变换、网格描述和两种数据流有差异</td>
+</tr>
+<tr>
+<td>105 / 37</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">21,954</td>
+<td style="text-align: right;">21,954</td>
+<td>在比较项目中仅顶点流有差异，数量相同不足以判断等价</td>
+</tr>
+<tr>
+<td>108 / 14</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1,855</td>
+<td style="text-align: right;">1,913</td>
+<td>网格描述、顶点流与索引流有差异</td>
+</tr>
+<tr>
+<td>124 / 26</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1,152</td>
+<td style="text-align: right;">1,166</td>
+<td>骨骼名、局部变换、网格描述和两种数据流有差异</td>
+</tr>
+</tbody>
+</table></div>
+<p>顶点数量按网格绑定累加。数据流字节差异可能包括存储顺序或属性，无法由此推断画面差异大小。比较项相同也不保证脚本参数、图片、材质参数、依赖或实际画面相同。每组两条候选的来源见 <a href="data/catalog.csv">目录差异 CSV</a>。<a href="index.html#call/7676">GetFilePath</a> 和 <a href="index.html#call/7669">GetListInfo</a> 的依赖可追查，实际选择优先级仍未解答。前端应保留来源表与 Manifest，禁止悄悄按文件名大小选择。</p>
+<h3>纹理合成与动态装配</h3>
+<p><a href="index.html#call/6697">脸部</a>和<a href="index.html#call/6199">身体</a>的初始化方法均读取 <code>Human.hiPoly</code> 对应字段。沿各自一处宽、高实参可定位到高模脸部 1024 × 1024、身体 2048 × 2048，低模两者均 512 × 512。<code>CustomTextureCreate.Initialize</code> 引用 RenderTexture 的构造方法。这些数字仅覆盖指定初始化路径，不能代表所有纹理和实际显存分配。</p>
+<p><a href="index.html#call/6709">脸部</a>与<a href="index.html#call/6214">身体</a>的搭配更新分别引用纹理、颜色、参数、布局四类更新标志及纹理创建。脸、身体和衣物相关路径都能引用 <a href="index.html#call/5757">RebuildTextureAndSetMaterial</a>，其中观察到两处 <code>SetRenderTarget</code> 与一处 <code>Blit</code>。实际混合、透明、遮罩、着色器通道和色彩空间仍不确定。<code>Human.LoadCharaFbxData</code> 同时引用目录查找、姿态挂接、权重分配及物理组件相关方法。预览器宜对“颜色与布局修改”和“更换整个部件”采用不同的资源更新范围。</p>
+<p>若仅用 RGBA8、每个目标一张、没有 mipmap 和深度缓冲，脸加身体的理论颜色存储为高模 20 MiB、低模 2 MiB。此处只给出容量测算示例，不是实际游戏使用量。还需另计输入贴图、临时目标、每件装备、后处理及浏览器的额外开销。</p>
+<h2 id="cards">6　人物卡能安全做到哪一步</h2>
+<p>人物卡在 PNG 的 IEND 后保留前缀、MessagePack 块目录、总长度及 8 个载荷块。Custom 是两个带长度的分段，Coordinate 含三套搭配，每套五段。独立服装卡有单独前缀，直接进入五段载荷。<code>GameParameter_SV</code> 内另有预览 PNG。外层图和内层图的 CRC 检查只确认 PNG 容器，无法证明尾部数据完整。</p>
+<ul>
+<li><strong>样本多样性有限。</strong> 40 张人物卡只有 14 种不同 Custom，人物卡头部编号只有一种。面部列表有 36 张为 52 项，4 张为 51 项。额外索引 51 没有在常规枚举找到对应项。两种长度都要原样保留。身体均为 40 项。</li>
+<li><strong>本轮独立检查。</strong> <a href="tools/card_validation.py">自写游标</a>与 MessagePack 库逐段核对，定位 97 个互不重叠的单精度值。每次只替换一个值，在内存中用库重读完整自定义分段，再复原并比较整个文件字节。3,640 次常规、240 次独立测试通过。165 份外层卡片和 40 份内部预览 PNG 均检查了 CRC。</li>
+<li><strong>损坏输入。</strong> 对外层校验、版本、尾部缺失、截断、额外字节、块重叠、总长和块长、非有限浮点和内段长度等 13 类情况做 980 次故障注入，全部因预期条件被拒绝。另以合成样本验证未知整数键表保留和重复键拒绝。未覆盖所有可能的恶意或损坏布局。</li>
+<li><strong>此前的长度变化试验。</strong> 旧专题用同一套解析器对 165 个文件做无修改重编码，另外完成 1,225 次可变长字段内存复读。该部分没有用本轮独立游标重做，也没有验证临时物品 ID 的资源有效性。两种试验不要相加当作游戏验收。</li>
+</ul>
+<h3>在浏览器比较另存前后的两张卡</h3>
+<p><a href="compare/index.html">双卡差异检查</a> 只在浏览器内处理用户主动选择的两份同类型文件。建议先用同一张测试卡做无修改另存，了解游戏自身会更新哪些块。再只改一个参数，将这次结果与基线比较。人物卡比较外层 PNG、前缀、目录、八块、两个自定义分段、三套搭配各五段和内层预览，共 29 个有重叠的区域。一个参数改变同时命中 Custom 及其分段属于预期。</p>
+<p><a href="data/compare-tests.json">独立 JavaScript 读取器的自检</a> 跨 165 个文件确认同卡无差异。逐项识别 3,880 次形状变化、68 次覆盖键变化、165 次开关切换与 36 次额外面部元素变化，并拒绝 495 次异常输入。它与 Python 的单项测试使用相同的文件集合，不能合计成独立样本量。页面只列编号和变化区域，其他未细分字段无法从摘要判断是否等价。只支持本批结构，单文件上限 8 MiB。保存摘要不会导出人物、图像或原值。</p>
+<h3>读写标志可能不对称</h3>
+<p><code>LoadFileInfo.Flags.Default=495</code> 与 <code>Edit=511</code> 相差 Status 位 16。<a href="index.html#call/7451">LoadFile(br,flags)</a> 中的 <code>HumanDataStatus.Copy</code> 受该位保护。<a href="index.html#call/7433">SaveCharaFileBeforeAction</a> 调用流保存时传 511，保存器内可观察到 9 个单位位检查。若把一次部分读取的对象直接重建为完整卡，可能覆盖未读取的显示状态。</p>
+<p><a href="index.html#call/7448">LoadFromBytes</a> 还出现脸、身体、头发、服装、饰物、资料与目录检查。通过独立解析不等于游戏接受。面向用户的保存应以副本作为输出，保留未知段、版本、整数键、原始位宽与未改值。先做严格回读和版本检查，再检查游戏内的载入、另存和二次载入。本研究工具没有对外提供游戏卡写出。</p>
+<h2 id="proof">7　静态证据如何核验</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>数量和方法</th>
+<th>能说明的范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当前构建</td>
+<td>113 个登记模块全部按名称与表长对齐，19,665 类型、118,759 方法记录、81,492 个去重非空入口</td>
+<td>当前 x64 构建的登记关系</td>
+</tr>
+<tr>
+<td>角色相关范围</td>
+<td>从两个程序集按角色、编辑器、形变等命名空间选取 9,555 条方法记录</td>
+<td>全局 Unity 与通用库只作为指定引用的目标，不能当成全游戏调用图</td>
+</tr>
+<tr>
+<td>方法片段</td>
+<td>5,937 个候选片段分别经 Capstone 与 iced-x86 检查。5,905 个解码一致，32 个未完整比对</td>
+<td>核对指令边界和直接转移。仅保留展开边界或满足短叶约束的 5,904 个有效主调片段</td>
+</tr>
+<tr>
+<td>正式索引</td>
+<td>6,511 条关系，6,466 对不同方法，8,872 个静态位置，含 5,407 条 call 与 1,104 条 jmp</td>
+<td>每条按主调、目标和转移形式分组。jmp 为跨片段跳转候选，不保证是业务调用</td>
+</tr>
+<tr>
+<td>排除项</td>
+<td>初筛 6,812 条中再剔除 301 条，涉及 762 个位置。正式范围仍有 3,344 个间接位置与 1,401 个共享目标位置</td>
+<td>两端中任一出现双解码差异即排除。仅作目标的外部方法只核对唯一入口</td>
+</tr>
+<tr>
+<td>跨表证据</td>
+<td>15 个既有指纹、9 组枚举的 487 个值与当前数据对照。目录专题另核对 35 个文件</td>
+<td>仅保证本机版本和相应样本。更换安装、补丁或缓存后应重新建立基线</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>calls.json</code> 及 <code>calls.csv</code> 是初筛结果，仅用于边界复核。正式引用以 <a href="data/verified-calls.json">verified-calls.json</a>、<a href="data/verified-calls.csv">verified-calls.csv</a> 和 <a href="data/verification.json">verification.json</a> 为准。方法数字标签是元数据记录在本次构建中的序号，不是地址或跨版本稳定键。共 6,119 个可检索方法标签，其中有的只作为目标，有的没有范围内的关系。</p>
+<p>本机还安装了 BepInEx 和扩展组件。安装文件存在不能证明某插件在当前会话生效。默认读值、滑杆范围、翻译、物品选择和加载时机都可能受扩展影响。分析没有执行这些组件，也没有产生运行跟踪。未能从静态信息确认的部分，不能假定为原版行为。</p>
+<h2 id="lab">8　原创 Web 三维实验</h2>
+<p>打开 <a href="lab/index.html">三维关节实验</a>。它用 Three.js 构造一台带 18 个关节的巡检机器人，躯干有 364 个原创顶点，按三根骨骼的权重混合。通过 WebGL 2 或 CPU 深度缓冲显示同一份几何。实验没有读取任何游戏角色、模型或动画曲线。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>可观察结果</th>
+<th>验证范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>保持“巡检护甲”，改腰部宽度的基础值，再切到基础机体</td>
+<td>护甲预览保持覆盖值，移除装备后出现编辑结果</td>
+<td>基础值和覆盖值分开，顺序由本实验定义</td>
+</tr>
+<tr>
+<td>打开“显示骨架”，改整机高度并拖动视角</td>
+<td>头、手与天线随根节点变化，脚底仍贴近支撑面</td>
+<td>世界变换、层级继承与独立腰段蒙皮</td>
+</tr>
+<tr>
+<td>将头部侧倾调到 50，保留 2 点，切换角度策略</td>
+<td>短弧得到 0° 附近方向，直接插值产生约 180° 偏差</td>
+<td>合成的跨界用例，未复刻游戏曲线</td>
+</tr>
+<tr>
+<td>连续拖动一次后撤销、重做</td>
+<td>仅生成一条历史。撤销后执行新命令会清除重做分支</td>
+<td>本实验的手势与命令规则</td>
+</tr>
+<tr>
+<td>暂存两次，恢复或导出 JSON</td>
+<td>双槽保留上一次有效数据。未知版本拒绝打开</td>
+<td>浏览器本地存储可能被禁用或清理，长期保留应使用独立文件</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="data/lab-tests.json">13 组自动自检</a>包含 150 个控制点、64 组极限姿态、权重归一、绑定姿态、手部层级、转角、扩展字段、存储失败和快照半写。实验 JSON 只保存机体参数和装备状态。视角、骨架显示、插值模式、撤销链均属临时界面状态。此页不能加载或导出游戏角色卡。</p>
+<h2 id="plan">9　建议的 SSStudio 工程边界</h2>
+<p>建议先做本地 HTML 数据编辑器，可使用 SVS 的任何资源验证预览。从第一版起，前端命令层和预览接口独立，方便在需要时另行评估本地预览方案。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>应负责的事情</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件适配</td>
+<td>保存原始字节与字段来源，检查版本、段界限和类型。未知布局只读</td>
+<td>无操作时字节相同。修改后仅预期值和必要的长度信息变化</td>
+</tr>
+<tr>
+<td>编辑状态</td>
+<td>以区域和有符号编号寻址。独立维护人物基础、当前搭配、覆盖与显示状态</td>
+<td>撤销、重做、切换和复位可以回到同一状态，未编辑项保持原精度</td>
+</tr>
+<tr>
+<td>资源目录</td>
+<td>记录分类、ID、来源表、Manifest、包及挂点。保留所有候选</td>
+<td>对照 4 个实际使用且有差异的编号，未决时显示候选并避免错误缓存</td>
+</tr>
+<tr>
+<td>预览控制</td>
+<td>按人物、搭配、修订号标记异步请求。汇总受影响节点、子树和材质</td>
+<td>晚到的旧结果不能覆盖新状态，重复换装可释放旧资源</td>
+</tr>
+<tr>
+<td>原创三维预览</td>
+<td>独立实现自己的层级、蒙皮、素材、材质和曲线</td>
+<td>通过形变方向、端点、跨零、组合试验和固定镜头的多姿态检查</td>
+</tr>
+<tr>
+<td>游戏兼容验收</td>
+<td>在获准环境中使用独立测试副本，记录版本与插件状态</td>
+<td>游戏接受、另存和重载后确认基础字段、搭配、状态和预览一致</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>建议按风险排期。</strong> 先完成只读查看、精度保持和命令历史。第二阶段验证 97 项单字段、可变长字段与真实回读，再开放兼容副本写出。第三阶段按层级、材质和换装分批验收三维显示。如果目标是原画面级一致，形变数值、物理、实际加载顺序、插件及素材使用范围仍会决定成本。现有数据不足以精确缩短完整迁移的工期。</p>
+<p><a href="data/acceptance.csv">验收清单 CSV</a> 列出试验的输入、操作、观察点和停止条件。先核对精度与状态段，再比较面部 19 / 30 / 33、身体 0 / 1 / 2 / 22 / 23 / 39 和多个覆盖同时启用的情形。未运行的项目保持待测状态。</p>
+<h2 id="verify">10　复查与重建</h2>
+<p>直接阅读只需解压整个目录，打开 <a href="index.html">index.html</a>。页面、数据和实验均从本地加载，不需 HTTP 服务。报告也可用浏览器打印。脚本仅在希望复核或修改工具时使用。</p>
+<p>在专题目录运行 <code>python tools/verify_data.py</code> 可用 Python 标准库核对 14 张数据表、参数和目标的双方引用、交集计数与四个入口页的静态链接。此项不需要游戏文件。浏览器交互和布局另有 <a href="data/browser-tests.json">离线测试结果</a>。</p>
+<h3>在独立目录复算</h3>
+<p>以下命令从 <code>engine-study</code> 目录运行。需要 Python 3.10 或更新版本及 uv。各脚本通过内联依赖声明固定版本。当前包使用此前结构研究的三份摘录 <code>data/inputs.json</code>、<code>data/panels.json</code> 和 <code>data/catalog-inputs.json</code>。前者含源表、枚举与指纹，中间一份是预制件字段关联，最后一份是重复目录项和 35 个文件指纹。复核会复用这些摘录，不会重新推导全部上游界面绑定和清单分类。</p>
+<pre><code class="language-powershell">python tools/recheck.py &quot;E:\ILLGAMES\SamabakeScramble&quot; --offline
+</code></pre>
+<p>默认在专题目录旁新建独立复核文件夹，逐项比较 9 个脚本生成的 23 个结果文件。首次准备依赖可以去掉 <code>--offline</code>。脚本只读取已存在的标准元数据缓存和构建文件，更换构建、缺少该缓存或记录布局变化时不能直接适用。安装目录只作为输入，输出必须另选位置。单独运行时顺序为 <code>native.py</code>、<code>flow.py</code>、<code>check_flow.py</code>、<code>contracts.py</code>、<code>lifecycle.py</code>、<code>sampling.py</code>、<code>card_validation.py</code>、<code>reach.py</code> 和 <code>catalog_check.py</code>，均支持 <code>--out</code>。</p>
+<h3>重建离线页面和实验</h3>
+<pre><code class="language-powershell">python tools/diagram.py
+python tools/build.py
+uv run --script tools/report.py
+npm ci --prefix lab --no-audit --no-fund
+npm test --prefix lab
+npm run build --prefix lab
+node tools/test_compare.cjs &quot;E:\ILLGAMES\SamabakeScramble&quot;
+</code></pre>
+<p>三维页已附打包好的 <code>lab/app.js</code>，只读时不必安装 npm 依赖。重建使用 Three.js 0.180.0、esbuild 0.25.12 和附带的锁文件。Three.js 许可见 <a href="lab/THREE-LICENSE.txt">THREE-LICENSE</a>。双卡页读取器不依赖第三方库。</p>
+<p>自动浏览器复查使用 Node.js 22、Playwright 1.62.1 和已安装的 Chrome。保证可在 <code>tools</code> 中解析 <code>playwright</code> 后，分别运行 <code>node tools/render_diagram.cjs</code>、<code>node tools/test_atlas.cjs</code>、<code>node tools/test_lab.cjs</code>、<code>node tools/test_compare_ui.cjs</code>。最后一个脚本可接游戏根目录参数，仅从 DefaultData 的第 0 组各读一份文件进行内存对照。各浏览器测试使用独立离线上下文。测试分辨率来自模拟视口，实际移动设备的兼容性与性能仍未测量。</p><div class="end"><a href="#top">↑ 返回页首</a><a href="index.html#evidence">查阅数据文件 →</a></div></article></main>
+<script>const links=[...document.querySelectorAll('nav a[href^="#"]')];function mark(){let n=0;links.forEach((a,i)=>{if(document.querySelector(a.hash).getBoundingClientRect().top<145)n=i});links.forEach((a,i)=>a.classList.toggle('active',i===n))}addEventListener('scroll',mark,{passive:true});mark()</script></body></html>

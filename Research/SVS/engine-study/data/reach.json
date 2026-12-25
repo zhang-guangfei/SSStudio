@@ -1,0 +1,7957 @@
+{
+ "summary": {
+  "weightThreshold": 1e-06,
+  "meshes": {
+   "body_00": {
+    "root": "p_cf_sv_body_00",
+    "lowSupportSetsAgree": true,
+    "mesh": "o_body",
+    "vertices": 10597,
+    "renderer": "o_body",
+    "supportMode": "weights",
+    "boneSlots": 103,
+    "positiveSlots": 103,
+    "vertexInfluences": {
+     "1": 1011,
+     "2": 2720,
+     "3": 3769,
+     "4": 3097
+    },
+    "nodes": {
+     "face": {
+      "found": 0,
+      "directSlots": 0,
+      "directWithSupport": 0,
+      "anyWithSupport": 0,
+      "directUnion": 0,
+      "ancestorUnion": 0,
+      "paramsDirect": 0,
+      "paramsAny": 0,
+      "paramsExpand": 0,
+      "missingIDs": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50
+      ]
+     },
+     "body": {
+      "found": 114,
+      "directSlots": 85,
+      "directWithSupport": 85,
+      "anyWithSupport": 114,
+      "directUnion": 9661,
+      "ancestorUnion": 10597,
+      "paramsDirect": 35,
+      "paramsAny": 40,
+      "paramsExpand": 14,
+      "missingIDs": []
+     }
+    }
+   },
+   "head_00": {
+    "root": "p_cf_sv_head_00",
+    "lowSupportSetsAgree": true,
+    "mesh": "cf_O_face",
+    "vertices": 3446,
+    "renderer": "cf_O_face",
+    "supportMode": "weights",
+    "boneSlots": 42,
+    "positiveSlots": 41,
+    "vertexInfluences": {
+     "1": 984,
+     "2": 939,
+     "3": 1111,
+     "4": 412
+    },
+    "nodes": {
+     "face": {
+      "found": 55,
+      "directSlots": 37,
+      "directWithSupport": 37,
+      "anyWithSupport": 48,
+      "directUnion": 3243,
+      "ancestorUnion": 3372,
+      "paramsDirect": 37,
+      "paramsAny": 46,
+      "paramsExpand": 19,
+      "missingIDs": [
+       19,
+       20,
+       21,
+       22,
+       23
+      ],
+      "remainingWithAux": []
+     },
+     "body": {
+      "found": 1,
+      "directSlots": 1,
+      "directWithSupport": 1,
+      "anyWithSupport": 1,
+      "directUnion": 142,
+      "ancestorUnion": 142,
+      "paramsDirect": 2,
+      "paramsAny": 2,
+      "paramsExpand": 0,
+      "missingIDs": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39
+      ],
+      "remainingWithAux": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39
+      ]
+     }
+    }
+   },
+   "head_01": {
+    "root": "p_cf_sv_head_01",
+    "lowSupportSetsAgree": true,
+    "mesh": "cf_O_face",
+    "vertices": 3264,
+    "renderer": "cf_O_face",
+    "supportMode": "weights",
+    "boneSlots": 42,
+    "positiveSlots": 41,
+    "vertexInfluences": {
+     "1": 826,
+     "2": 815,
+     "3": 1027,
+     "4": 596
+    },
+    "nodes": {
+     "face": {
+      "found": 55,
+      "directSlots": 37,
+      "directWithSupport": 37,
+      "anyWithSupport": 48,
+      "directUnion": 3076,
+      "ancestorUnion": 3190,
+      "paramsDirect": 37,
+      "paramsAny": 46,
+      "paramsExpand": 16,
+      "missingIDs": [
+       19,
+       20,
+       21,
+       22,
+       23
+      ],
+      "remainingWithAux": []
+     },
+     "body": {
+      "found": 1,
+      "directSlots": 1,
+      "directWithSupport": 1,
+      "anyWithSupport": 1,
+      "directUnion": 162,
+      "ancestorUnion": 162,
+      "paramsDirect": 2,
+      "paramsAny": 2,
+      "paramsExpand": 0,
+      "missingIDs": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39
+      ],
+      "remainingWithAux": [
+       0,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39
+      ]
+     }
+    }
+   }
+  },
+  "bodyPairs": {
+   "total": 780,
+   "withCommonTarget": 89,
+   "withBodyOverlap": 320,
+   "overlapWithoutCommonTarget": 231
+  }
+ },
+ "params": [
+  {
+   "domain": "face",
+   "id": 0,
+   "label": "脸整体的宽度",
+   "name": "FaceBaseW",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 3372,
+     "viaParentsOnly": 3372
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 3190,
+     "viaParentsOnly": 3190
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 1,
+   "label": "脸上部前后",
+   "name": "FaceUpZ",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 454,
+     "any": 1153,
+     "viaParentsOnly": 699
+    },
+    "head_01": {
+     "direct": 430,
+     "any": 1038,
+     "viaParentsOnly": 608
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 2,
+   "label": "脸上部上下",
+   "name": "FaceUpY",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 1184,
+     "any": 2249,
+     "viaParentsOnly": 1065
+    },
+    "head_01": {
+     "direct": 1189,
+     "any": 2158,
+     "viaParentsOnly": 969
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 3,
+   "label": "脸上部大小",
+   "name": "FaceUpSize",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 1184,
+     "any": 2249,
+     "viaParentsOnly": 1065
+    },
+    "head_01": {
+     "direct": 1189,
+     "any": 2158,
+     "viaParentsOnly": 969
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 4,
+   "label": "脸下部前后",
+   "name": "FaceLowZ",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 1318,
+     "viaParentsOnly": 1318
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 1255,
+     "viaParentsOnly": 1255
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 5,
+   "label": "脸下部宽度",
+   "name": "FaceLowW",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 170,
+     "any": 836,
+     "viaParentsOnly": 666
+    },
+    "head_01": {
+     "direct": 152,
+     "any": 912,
+     "viaParentsOnly": 760
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 6,
+   "label": "下巴下部上下",
+   "name": "ChinLowY",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 158,
+     "any": 158,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 158,
+     "any": 158,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 7,
+   "label": "下巴下部深度",
+   "name": "ChinLowZ",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 150,
+     "any": 150,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 168,
+     "any": 168,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 8,
+   "label": "下巴上下",
+   "name": "ChinY",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 236,
+     "any": 244,
+     "viaParentsOnly": 8
+    },
+    "head_01": {
+     "direct": 256,
+     "any": 256,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 9,
+   "label": "下巴宽度",
+   "name": "ChinW",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 236,
+     "any": 244,
+     "viaParentsOnly": 8
+    },
+    "head_01": {
+     "direct": 256,
+     "any": 256,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 10,
+   "label": "下巴前后",
+   "name": "ChinZ",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 236,
+     "any": 244,
+     "viaParentsOnly": 8
+    },
+    "head_01": {
+     "direct": 256,
+     "any": 256,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 11,
+   "label": "下巴尖上下",
+   "name": "ChinTipY",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 106,
+     "any": 106,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 114,
+     "any": 114,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 12,
+   "label": "下巴尖前后",
+   "name": "ChinTipZ",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 106,
+     "any": 106,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 114,
+     "any": 114,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 13,
+   "label": "下巴尖宽度",
+   "name": "ChinTipW",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 106,
+     "any": 106,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 114,
+     "any": 114,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 14,
+   "label": "颚骨宽度",
+   "name": "CheekBoneW",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 170,
+     "any": 170,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 152,
+     "any": 152,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 15,
+   "label": "颚骨前后",
+   "name": "CheekBoneZ",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 170,
+     "any": 170,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 152,
+     "any": 152,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 16,
+   "label": "脸颊宽度",
+   "name": "CheekW",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 456,
+     "any": 456,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 536,
+     "any": 536,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 17,
+   "label": "脸颊前后",
+   "name": "CheekZ",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 456,
+     "any": 456,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 536,
+     "any": 536,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 18,
+   "label": "脸颊上下",
+   "name": "CheekY",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 456,
+     "viaParentsOnly": 456
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 536,
+     "viaParentsOnly": 536
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 19,
+   "label": "眉毛上下",
+   "name": "EyebrowY",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 20,
+   "label": "眉毛横向位置",
+   "name": "EyebrowX",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 21,
+   "label": "眉毛角度",
+   "name": "EyebrowRotZ",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 22,
+   "label": "眉毛内侧形状",
+   "name": "EyebrowInForm",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 23,
+   "label": "眉毛外侧形状",
+   "name": "EyebrowOutForm",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 24,
+   "label": "上眼睑形状1",
+   "name": "EyelidsUpForm1",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 132,
+     "any": 132,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 148,
+     "any": 148,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 25,
+   "label": "上眼睑形状2",
+   "name": "EyelidsUpForm2",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 176,
+     "any": 176,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 192,
+     "any": 192,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 26,
+   "label": "上眼睑形状3",
+   "name": "EyelidsUpForm3",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 124,
+     "any": 124,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 152,
+     "any": 152,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 27,
+   "label": "下眼睑形状1",
+   "name": "EyelidsLowForm1",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 90,
+     "any": 90,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 92,
+     "any": 92,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 28,
+   "label": "下眼睑形状2",
+   "name": "EyelidsLowForm2",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 152,
+     "any": 152,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 156,
+     "any": 156,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 29,
+   "label": "下眼睑形状3",
+   "name": "EyelidsLowForm3",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 92,
+     "any": 92,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 90,
+     "any": 90,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 30,
+   "label": "眼睛上下",
+   "name": "EyeY",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 456,
+     "any": 1233,
+     "viaParentsOnly": 777
+    },
+    "head_01": {
+     "direct": 536,
+     "any": 1205,
+     "viaParentsOnly": 669
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 31,
+   "label": "眼睛横向位置",
+   "name": "EyeX",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 873,
+     "any": 957,
+     "viaParentsOnly": 84
+    },
+    "head_01": {
+     "direct": 789,
+     "any": 861,
+     "viaParentsOnly": 72
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 32,
+   "label": "眼睛前后",
+   "name": "EyeZ",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 957,
+     "viaParentsOnly": 957
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 861,
+     "viaParentsOnly": 861
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 33,
+   "label": "眼睛角度",
+   "name": "EyeTilt",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 957,
+     "viaParentsOnly": 957
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 861,
+     "viaParentsOnly": 861
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 34,
+   "label": "眼睛纵向宽度",
+   "name": "EyeH",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 957,
+     "viaParentsOnly": 957
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 861,
+     "viaParentsOnly": 861
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 35,
+   "label": "眼睛横向宽度",
+   "name": "EyeW",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 873,
+     "any": 957,
+     "viaParentsOnly": 84
+    },
+    "head_01": {
+     "direct": 789,
+     "any": 861,
+     "viaParentsOnly": 72
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 36,
+   "label": "鼻尖高度",
+   "name": "NoseTipH",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 114,
+     "any": 114,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 141,
+     "any": 141,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 37,
+   "label": "鼻子上下",
+   "name": "NoseY",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 114,
+     "viaParentsOnly": 114
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 141,
+     "viaParentsOnly": 141
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 38,
+   "label": "鼻梁高度",
+   "name": "NoseBridgeH",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 66,
+     "any": 66,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 100,
+     "any": 100,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 39,
+   "label": "嘴上下",
+   "name": "MouthY",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 770,
+     "viaParentsOnly": 770
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 719,
+     "viaParentsOnly": 719
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 40,
+   "label": "嘴宽度",
+   "name": "MouthW",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 424,
+     "any": 424,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 354,
+     "any": 354,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 41,
+   "label": "嘴前后",
+   "name": "MouthZ",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 770,
+     "viaParentsOnly": 770
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 719,
+     "viaParentsOnly": 719
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 42,
+   "label": "嘴的形状上",
+   "name": "MouthUpForm",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 112,
+     "any": 112,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 69,
+     "any": 69,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 43,
+   "label": "嘴的形状下",
+   "name": "MouthLowForm",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 94,
+     "any": 94,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 72,
+     "any": 72,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 44,
+   "label": "嘴角角度",
+   "name": "MouthCornerFormRot",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 424,
+     "any": 424,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 354,
+     "any": 354,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 45,
+   "label": "嘴角上下",
+   "name": "MouthCornerFormY",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 424,
+     "any": 424,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 354,
+     "any": 354,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 46,
+   "label": "耳朵大小",
+   "name": "EarSize",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 640,
+     "any": 640,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 663,
+     "any": 663,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 47,
+   "label": "耳朵角度Y轴",
+   "name": "EarRotY",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 640,
+     "any": 640,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 663,
+     "any": 663,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 48,
+   "label": "耳朵角度Z轴",
+   "name": "EarRotZ",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 640,
+     "any": 640,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 663,
+     "any": 663,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 49,
+   "label": "耳朵上部形状",
+   "name": "EarUpForm",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 138,
+     "any": 138,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 138,
+     "any": 138,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "face",
+   "id": 50,
+   "label": "耳朵下部形状",
+   "name": "EarLowForm",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 144,
+     "any": 144,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 146,
+     "any": 146,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 0,
+   "label": "身高",
+   "name": "Height",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 10597,
+     "viaParentsOnly": 10597
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 1,
+   "label": "头部大小",
+   "name": "HeadSize",
+   "meshes": {
+    "body_00": {
+     "direct": 157,
+     "any": 157,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 142,
+     "any": 142,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 162,
+     "any": 162,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 2,
+   "label": "脖子宽度",
+   "name": "NeckSize",
+   "meshes": {
+    "body_00": {
+     "direct": 261,
+     "any": 261,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 142,
+     "any": 142,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 162,
+     "any": 162,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 3,
+   "label": "胸部",
+   "name": "BustSize",
+   "meshes": {
+    "body_00": {
+     "direct": 1120,
+     "any": 1372,
+     "viaParentsOnly": 252
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 4,
+   "label": "胸部上下位置",
+   "name": "BustY",
+   "meshes": {
+    "body_00": {
+     "direct": 146,
+     "any": 1372,
+     "viaParentsOnly": 1226
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 5,
+   "label": "胸部左右开度",
+   "name": "BustRotX",
+   "meshes": {
+    "body_00": {
+     "direct": 146,
+     "any": 1372,
+     "viaParentsOnly": 1226
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 6,
+   "label": "胸部左右位置",
+   "name": "BustX",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 1339,
+     "viaParentsOnly": 1339
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 7,
+   "label": "胸部上下角度",
+   "name": "BustRotY",
+   "meshes": {
+    "body_00": {
+     "direct": 146,
+     "any": 1372,
+     "viaParentsOnly": 1226
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 8,
+   "label": "胸部尖度",
+   "name": "BustSharp",
+   "meshes": {
+    "body_00": {
+     "direct": 1087,
+     "any": 1339,
+     "viaParentsOnly": 252
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 9,
+   "label": "胸部形状",
+   "name": "BustForm1",
+   "meshes": {
+    "body_00": {
+     "direct": 1120,
+     "any": 1120,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 10,
+   "label": "胸部基部角度",
+   "name": "BustForm2",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 1339,
+     "viaParentsOnly": 1339
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 11,
+   "label": "乳晕鼓起",
+   "name": "AreolaBulge",
+   "meshes": {
+    "body_00": {
+     "direct": 350,
+     "any": 652,
+     "viaParentsOnly": 302
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 12,
+   "label": "乳头粗细",
+   "name": "NipWeight",
+   "meshes": {
+    "body_00": {
+     "direct": 450,
+     "any": 552,
+     "viaParentsOnly": 102
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 13,
+   "label": "乳头突出",
+   "name": "NipStand",
+   "meshes": {
+    "body_00": {
+     "direct": 402,
+     "any": 402,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 14,
+   "label": "肩宽度",
+   "name": "BodyShoulderW",
+   "meshes": {
+    "body_00": {
+     "direct": 1916,
+     "any": 1916,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 15,
+   "label": "肩厚度",
+   "name": "BodyShoulderZ",
+   "meshes": {
+    "body_00": {
+     "direct": 1928,
+     "any": 2780,
+     "viaParentsOnly": 852
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 16,
+   "label": "躯体上部宽度",
+   "name": "BodyUpW",
+   "meshes": {
+    "body_00": {
+     "direct": 658,
+     "any": 658,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 17,
+   "label": "躯体上部厚度",
+   "name": "BodyUpZ",
+   "meshes": {
+    "body_00": {
+     "direct": 658,
+     "any": 1941,
+     "viaParentsOnly": 1283
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 18,
+   "label": "躯体下部宽度",
+   "name": "BodyLowW",
+   "meshes": {
+    "body_00": {
+     "direct": 695,
+     "any": 695,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 19,
+   "label": "躯体下部厚度",
+   "name": "BodyLowZ",
+   "meshes": {
+    "body_00": {
+     "direct": 695,
+     "any": 695,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 20,
+   "label": "腰部位置",
+   "name": "WaistY",
+   "meshes": {
+    "body_00": {
+     "direct": 695,
+     "any": 695,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 21,
+   "label": "腹部",
+   "name": "Belly",
+   "meshes": {
+    "body_00": {
+     "direct": 1161,
+     "any": 1161,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 22,
+   "label": "腰上部宽度",
+   "name": "WaistUpW",
+   "meshes": {
+    "body_00": {
+     "direct": 852,
+     "any": 852,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 23,
+   "label": "腰上部厚度",
+   "name": "WaistUpZ",
+   "meshes": {
+    "body_00": {
+     "direct": 852,
+     "any": 852,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 24,
+   "label": "腰下部宽度",
+   "name": "WaistLowW",
+   "meshes": {
+    "body_00": {
+     "direct": 2970,
+     "any": 2970,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 25,
+   "label": "腰下部厚度",
+   "name": "WaistLowZ",
+   "meshes": {
+    "body_00": {
+     "direct": 2970,
+     "any": 2970,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 26,
+   "label": "腰下部大小",
+   "name": "HipSize",
+   "meshes": {
+    "body_00": {
+     "direct": 801,
+     "any": 801,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 27,
+   "label": "臀部角度",
+   "name": "HipRotX",
+   "meshes": {
+    "body_00": {
+     "direct": 801,
+     "any": 801,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 28,
+   "label": "大腿上部宽度",
+   "name": "ThighUpSize",
+   "meshes": {
+    "body_00": {
+     "direct": 2059,
+     "any": 2059,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 29,
+   "label": "大腿下部宽度",
+   "name": "ThighLowSize",
+   "meshes": {
+    "body_00": {
+     "direct": 1316,
+     "any": 1316,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 30,
+   "label": "小腿",
+   "name": "Calf",
+   "meshes": {
+    "body_00": {
+     "direct": 1310,
+     "any": 1310,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 31,
+   "label": "膝盖宽度",
+   "name": "KneeSize",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 570,
+     "viaParentsOnly": 570
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 32,
+   "label": "脚踝宽度",
+   "name": "AnkleSize",
+   "meshes": {
+    "body_00": {
+     "direct": 956,
+     "any": 956,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 33,
+   "label": "肩宽",
+   "name": "ShoulderW",
+   "meshes": {
+    "body_00": {
+     "direct": 888,
+     "any": 888,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 34,
+   "label": "肩部宽度",
+   "name": "ShoulderZ",
+   "meshes": {
+    "body_00": {
+     "direct": 804,
+     "any": 804,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 35,
+   "label": "上臂宽度",
+   "name": "ArmUpSize",
+   "meshes": {
+    "body_00": {
+     "direct": 576,
+     "any": 576,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 36,
+   "label": "手肘宽度",
+   "name": "ElbowSize",
+   "meshes": {
+    "body_00": {
+     "direct": 0,
+     "any": 312,
+     "viaParentsOnly": 312
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 37,
+   "label": "小臂",
+   "name": "ArmFront",
+   "meshes": {
+    "body_00": {
+     "direct": 676,
+     "any": 676,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 38,
+   "label": "手腕宽度",
+   "name": "WristSize",
+   "meshes": {
+    "body_00": {
+     "direct": 476,
+     "any": 476,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  },
+  {
+   "domain": "body",
+   "id": 39,
+   "label": "手和手指的粗细",
+   "name": "HandW",
+   "meshes": {
+    "body_00": {
+     "direct": 1800,
+     "any": 1800,
+     "viaParentsOnly": 0
+    },
+    "head_00": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    },
+    "head_01": {
+     "direct": 0,
+     "any": 0,
+     "viaParentsOnly": 0
+    }
+   }
+  }
+ ],
+ "nodes": {
+  "cf_J_CheekLow_s_L": {
+   "head_00": {
+    "direct": 75,
+    "any": 75,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 84,
+    "any": 84,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_CheekLow_s_R": {
+   "head_00": {
+    "direct": 75,
+    "any": 75,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 84,
+    "any": 84,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_CheekUp2_L": {
+   "head_00": {
+    "direct": 85,
+    "any": 85,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 76,
+    "any": 76,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_CheekUp2_R": {
+   "head_00": {
+    "direct": 85,
+    "any": 85,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 76,
+    "any": 76,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_CheekUpBase": {
+   "head_00": {
+    "direct": 0,
+    "any": 456,
+    "bound": false,
+    "parent": true
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 536,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_J_CheekUp_s_L": {
+   "head_00": {
+    "direct": 228,
+    "any": 228,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 268,
+    "any": 268,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_CheekUp_s_R": {
+   "head_00": {
+    "direct": 228,
+    "any": 228,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 268,
+    "any": 268,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_ChinLow": {
+   "head_00": {
+    "direct": 158,
+    "any": 158,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 158,
+    "any": 158,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_ChinTip_Base": {
+   "head_00": {
+    "direct": 106,
+    "any": 106,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 114,
+    "any": 114,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Chin_s": {
+   "head_00": {
+    "direct": 236,
+    "any": 244,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 256,
+    "any": 256,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_EarBase_ry_L": {
+   "head_00": {
+    "direct": 320,
+    "any": 320,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 331,
+    "any": 331,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_EarBase_ry_R": {
+   "head_00": {
+    "direct": 320,
+    "any": 320,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 332,
+    "any": 332,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_EarLow_L": {
+   "head_00": {
+    "direct": 72,
+    "any": 72,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 73,
+    "any": 73,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_EarLow_R": {
+   "head_00": {
+    "direct": 72,
+    "any": 72,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 73,
+    "any": 73,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_EarUp_L": {
+   "head_00": {
+    "direct": 69,
+    "any": 69,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 69,
+    "any": 69,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_EarUp_R": {
+   "head_00": {
+    "direct": 69,
+    "any": 69,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 69,
+    "any": 69,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye01_s_L": {
+   "head_00": {
+    "direct": 66,
+    "any": 66,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 74,
+    "any": 74,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye01_s_R": {
+   "head_00": {
+    "direct": 66,
+    "any": 66,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 74,
+    "any": 74,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye02_s_L": {
+   "head_00": {
+    "direct": 88,
+    "any": 88,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 96,
+    "any": 96,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye02_s_R": {
+   "head_00": {
+    "direct": 88,
+    "any": 88,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 96,
+    "any": 96,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye03_s_L": {
+   "head_00": {
+    "direct": 62,
+    "any": 62,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 76,
+    "any": 76,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye03_s_R": {
+   "head_00": {
+    "direct": 62,
+    "any": 62,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 76,
+    "any": 76,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye04_s_L": {
+   "head_00": {
+    "direct": 46,
+    "any": 46,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 45,
+    "any": 45,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye04_s_R": {
+   "head_00": {
+    "direct": 46,
+    "any": 46,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 45,
+    "any": 45,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye05_s_L": {
+   "head_00": {
+    "direct": 76,
+    "any": 76,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 78,
+    "any": 78,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye05_s_R": {
+   "head_00": {
+    "direct": 76,
+    "any": 76,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 78,
+    "any": 78,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye06_s_L": {
+   "head_00": {
+    "direct": 45,
+    "any": 45,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 46,
+    "any": 46,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye06_s_R": {
+   "head_00": {
+    "direct": 45,
+    "any": 45,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 46,
+    "any": 46,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye_rz_L": {
+   "head_00": {
+    "direct": 440,
+    "any": 482,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 401,
+    "any": 437,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye_rz_R": {
+   "head_00": {
+    "direct": 433,
+    "any": 475,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 388,
+    "any": 424,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Eye_tx_L": {
+   "head_00": {
+    "direct": 0,
+    "any": 482,
+    "bound": false,
+    "parent": true
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 437,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_J_Eye_tx_R": {
+   "head_00": {
+    "direct": 0,
+    "any": 475,
+    "bound": false,
+    "parent": true
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 424,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_J_Eye_tz": {
+   "head_00": {
+    "direct": 0,
+    "any": 957,
+    "bound": false,
+    "parent": true
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 861,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_J_FaceBase": {
+   "head_00": {
+    "direct": 0,
+    "any": 3372,
+    "bound": false,
+    "parent": true
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 3190,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_J_FaceLow_sx": {
+   "head_00": {
+    "direct": 0,
+    "any": 716,
+    "bound": false,
+    "parent": true
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 810,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_J_FaceLow_tz": {
+   "head_00": {
+    "direct": 0,
+    "any": 1318,
+    "bound": false,
+    "parent": true
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 1255,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_J_FaceUp_ty": {
+   "head_00": {
+    "direct": 1184,
+    "any": 2249,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 1189,
+    "any": 2158,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_FaceUp_tz": {
+   "head_00": {
+    "direct": 454,
+    "any": 1127,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 430,
+    "any": 1011,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_MayuMid_s_L": {
+   "head_00": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   }
+  },
+  "cf_J_MayuMid_s_R": {
+   "head_00": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   }
+  },
+  "cf_J_MayuTip_s_L": {
+   "head_00": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   }
+  },
+  "cf_J_MayuTip_s_R": {
+   "head_00": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   }
+  },
+  "cf_J_Mayu_L": {
+   "head_00": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   }
+  },
+  "cf_J_Mayu_R": {
+   "head_00": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   }
+  },
+  "cf_J_MouthBase_rx": {
+   "head_00": {
+    "direct": 0,
+    "any": 770,
+    "bound": false,
+    "parent": true
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 719,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_J_MouthBase_ty": {
+   "head_00": {
+    "direct": 0,
+    "any": 770,
+    "bound": false,
+    "parent": true
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 719,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_J_MouthLow": {
+   "head_00": {
+    "direct": 94,
+    "any": 94,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 72,
+    "any": 72,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Mouth_L": {
+   "head_00": {
+    "direct": 212,
+    "any": 212,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 177,
+    "any": 177,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Mouth_R": {
+   "head_00": {
+    "direct": 212,
+    "any": 212,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 177,
+    "any": 177,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_Mouthup": {
+   "head_00": {
+    "direct": 112,
+    "any": 112,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 69,
+    "any": 69,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_NoseBase_rx": {
+   "head_00": {
+    "direct": 0,
+    "any": 114,
+    "bound": false,
+    "parent": true
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 141,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_J_NoseBridge_rx": {
+   "head_00": {
+    "direct": 66,
+    "any": 66,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 100,
+    "any": 100,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_NoseBridge_ty": {
+   "head_00": {
+    "direct": 0,
+    "any": 66,
+    "bound": false,
+    "parent": true
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 100,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_J_Nose_tip": {
+   "head_00": {
+    "direct": 114,
+    "any": 114,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 141,
+    "any": 141,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_J_megane_rx_ear": {
+   "head_00": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 0,
+    "any": 0,
+    "bound": false,
+    "parent": false
+   }
+  },
+  "cf_hit_arm_L": {},
+  "cf_hit_arm_R": {},
+  "cf_hit_berry": {},
+  "cf_hit_bust02_L": {},
+  "cf_hit_bust02_R": {},
+  "cf_hit_neck": {},
+  "cf_hit_shoulder_L": {},
+  "cf_hit_shoulder_R": {},
+  "cf_hit_siri_L": {},
+  "cf_hit_siri_R": {},
+  "cf_hit_spine01": {},
+  "cf_hit_spine02": {},
+  "cf_hit_waist01": {},
+  "cf_hit_waist02": {},
+  "cf_hit_wrist_L": {},
+  "cf_hit_wrist_R": {},
+  "cf_n_height": {
+   "body_00": {
+    "direct": 0,
+    "any": 10597,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_Faceneck": {
+   "head_00": {
+    "direct": 142,
+    "any": 142,
+    "bound": true,
+    "parent": false
+   },
+   "head_01": {
+    "direct": 162,
+    "any": 162,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_arm01_L": {
+   "body_00": {
+    "direct": 315,
+    "any": 315,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_arm01_R": {
+   "body_00": {
+    "direct": 315,
+    "any": 315,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_arm02_L": {
+   "body_00": {
+    "direct": 175,
+    "any": 175,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_arm02_R": {
+   "body_00": {
+    "direct": 175,
+    "any": 175,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_arm03_L": {
+   "body_00": {
+    "direct": 208,
+    "any": 208,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_arm03_R": {
+   "body_00": {
+    "direct": 208,
+    "any": 208,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bnip01_L": {
+   "body_00": {
+    "direct": 175,
+    "any": 175,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bnip01_R": {
+   "body_00": {
+    "direct": 175,
+    "any": 175,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bnip01_bustsize_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 175,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bnip01_bustsize_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 175,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bnip02_root_L": {
+   "body_00": {
+    "direct": 225,
+    "any": 225,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bnip02_root_R": {
+   "body_00": {
+    "direct": 225,
+    "any": 225,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bnip02_root_bustsize_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 225,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bnip02_root_bustsize_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 225,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bnip02_root_nipblow_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 225,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bnip02_root_nipblow_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 225,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bnip02_tip_L": {
+   "body_00": {
+    "direct": 201,
+    "any": 201,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bnip02_tip_R": {
+   "body_00": {
+    "direct": 201,
+    "any": 201,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bnip02_tip_bustsize_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 201,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bnip02_tip_bustsize_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 201,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bnip02_tip_nipblow_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 201,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bnip02_tip_nipblow_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 201,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bnip02_tip_nipsize_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 201,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bnip02_tip_nipsize_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 201,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bust00_C": {
+   "body_00": {
+    "direct": 146,
+    "any": 146,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bust00_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 670,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bust00_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 669,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_bust01_L": {
+   "body_00": {
+    "direct": 394,
+    "any": 394,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bust01_R": {
+   "body_00": {
+    "direct": 393,
+    "any": 393,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bust02_L": {
+   "body_00": {
+    "direct": 404,
+    "any": 404,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bust02_R": {
+   "body_00": {
+    "direct": 404,
+    "any": 404,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bust03_L": {
+   "body_00": {
+    "direct": 354,
+    "any": 354,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_bust03_R": {
+   "body_00": {
+    "direct": 354,
+    "any": 354,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_elbo_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 156,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_elbo_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 156,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_forearm01_L": {
+   "body_00": {
+    "direct": 221,
+    "any": 221,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_forearm01_R": {
+   "body_00": {
+    "direct": 221,
+    "any": 221,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_forearm02_L": {
+   "body_00": {
+    "direct": 129,
+    "any": 129,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_forearm02_R": {
+   "body_00": {
+    "direct": 129,
+    "any": 129,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_forearm03_L": {
+   "body_00": {
+    "direct": 175,
+    "any": 175,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_forearm03_R": {
+   "body_00": {
+    "direct": 175,
+    "any": 175,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_hand_L": {
+   "body_00": {
+    "direct": 360,
+    "any": 360,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_hand_R": {
+   "body_00": {
+    "direct": 360,
+    "any": 360,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_hand_sub_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 900,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_hand_sub_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 900,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_head": {
+   "body_00": {
+    "direct": 0,
+    "any": 157,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_headlink": {
+   "body_00": {
+    "direct": 157,
+    "any": 157,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_hipleg1_L": {
+   "body_00": {
+    "direct": 282,
+    "any": 282,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_hipleg1_R": {
+   "body_00": {
+    "direct": 282,
+    "any": 282,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_index01_L": {
+   "body_00": {
+    "direct": 98,
+    "any": 98,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_index01_R": {
+   "body_00": {
+    "direct": 98,
+    "any": 98,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_index02_L": {
+   "body_00": {
+    "direct": 75,
+    "any": 75,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_index02_R": {
+   "body_00": {
+    "direct": 75,
+    "any": 75,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_index03_L": {
+   "body_00": {
+    "direct": 87,
+    "any": 87,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_index03_R": {
+   "body_00": {
+    "direct": 87,
+    "any": 87,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_knee_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 285,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_knee_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 285,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_kokan": {
+   "body_00": {
+    "direct": 0,
+    "any": 897,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_s_leg01_L": {
+   "body_00": {
+    "direct": 494,
+    "any": 494,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_leg01_R": {
+   "body_00": {
+    "direct": 494,
+    "any": 494,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_leg02_L": {
+   "body_00": {
+    "direct": 369,
+    "any": 369,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_leg02_R": {
+   "body_00": {
+    "direct": 369,
+    "any": 369,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_leg03_L": {
+   "body_00": {
+    "direct": 379,
+    "any": 379,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_leg03_R": {
+   "body_00": {
+    "direct": 379,
+    "any": 379,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_little01_L": {
+   "body_00": {
+    "direct": 101,
+    "any": 101,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_little01_R": {
+   "body_00": {
+    "direct": 101,
+    "any": 101,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_little02_L": {
+   "body_00": {
+    "direct": 78,
+    "any": 78,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_little02_R": {
+   "body_00": {
+    "direct": 78,
+    "any": 78,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_little03_L": {
+   "body_00": {
+    "direct": 86,
+    "any": 86,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_little03_R": {
+   "body_00": {
+    "direct": 86,
+    "any": 86,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_middle01_L": {
+   "body_00": {
+    "direct": 100,
+    "any": 100,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_middle01_R": {
+   "body_00": {
+    "direct": 100,
+    "any": 100,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_middle02_L": {
+   "body_00": {
+    "direct": 76,
+    "any": 76,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_middle02_R": {
+   "body_00": {
+    "direct": 76,
+    "any": 76,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_middle03_L": {
+   "body_00": {
+    "direct": 86,
+    "any": 86,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_middle03_R": {
+   "body_00": {
+    "direct": 86,
+    "any": 86,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_neck": {
+   "body_00": {
+    "direct": 235,
+    "any": 235,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_ring01_L": {
+   "body_00": {
+    "direct": 96,
+    "any": 96,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_ring01_R": {
+   "body_00": {
+    "direct": 96,
+    "any": 96,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_ring02_L": {
+   "body_00": {
+    "direct": 79,
+    "any": 79,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_ring02_R": {
+   "body_00": {
+    "direct": 79,
+    "any": 79,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_ring03_L": {
+   "body_00": {
+    "direct": 87,
+    "any": 87,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_ring03_R": {
+   "body_00": {
+    "direct": 87,
+    "any": 87,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_shoulder01_L": {
+   "body_00": {
+    "direct": 404,
+    "any": 404,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_shoulder01_R": {
+   "body_00": {
+    "direct": 404,
+    "any": 404,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_shoulder02_L": {
+   "body_00": {
+    "direct": 370,
+    "any": 370,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_shoulder02_R": {
+   "body_00": {
+    "direct": 370,
+    "any": 370,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_siri_C": {
+   "body_00": {
+    "direct": 333,
+    "any": 333,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_siri_L": {
+   "body_00": {
+    "direct": 350,
+    "any": 350,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_siri_R": {
+   "body_00": {
+    "direct": 352,
+    "any": 352,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_sk_00_00": {},
+  "cf_s_sk_01_00": {},
+  "cf_s_sk_02_00": {},
+  "cf_s_sk_03_00": {},
+  "cf_s_sk_04_00": {},
+  "cf_s_sk_05_00": {},
+  "cf_s_sk_06_00": {},
+  "cf_s_sk_07_00": {},
+  "cf_s_spine01": {
+   "body_00": {
+    "direct": 695,
+    "any": 695,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_spine02": {
+   "body_00": {
+    "direct": 658,
+    "any": 658,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_spine03": {
+   "body_00": {
+    "direct": 1538,
+    "any": 1538,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_spinesk_00": {},
+  "cf_s_thigh01_L": {
+   "body_00": {
+    "direct": 793,
+    "any": 793,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_thigh01_R": {
+   "body_00": {
+    "direct": 793,
+    "any": 793,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_thigh02_L": {
+   "body_00": {
+    "direct": 507,
+    "any": 507,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_thigh02_R": {
+   "body_00": {
+    "direct": 507,
+    "any": 507,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_thigh03_L": {
+   "body_00": {
+    "direct": 555,
+    "any": 555,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_thigh03_R": {
+   "body_00": {
+    "direct": 555,
+    "any": 555,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_thumb01_L": {
+   "body_00": {
+    "direct": 131,
+    "any": 131,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_thumb01_R": {
+   "body_00": {
+    "direct": 131,
+    "any": 131,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_thumb02_L": {
+   "body_00": {
+    "direct": 96,
+    "any": 96,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_thumb02_R": {
+   "body_00": {
+    "direct": 96,
+    "any": 96,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_thumb03_L": {
+   "body_00": {
+    "direct": 90,
+    "any": 90,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_thumb03_R": {
+   "body_00": {
+    "direct": 90,
+    "any": 90,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_waist01": {
+   "body_00": {
+    "direct": 852,
+    "any": 852,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_s_waist02": {
+   "body_00": {
+    "direct": 2262,
+    "any": 2262,
+    "bound": true,
+    "parent": false
+   }
+  },
+  "cf_t_bust01_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 670,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_t_bust01_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 669,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_t_bust02_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 630,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_t_bust02_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 630,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_t_bust03_L": {
+   "body_00": {
+    "direct": 0,
+    "any": 480,
+    "bound": false,
+    "parent": true
+   }
+  },
+  "cf_t_bust03_R": {
+   "body_00": {
+    "direct": 0,
+    "any": 480,
+    "bound": false,
+    "parent": true
+   }
+  }
+ },
+ "pairs": [
+  {
+   "a": 0,
+   "b": 1,
+   "commonTargets": [],
+   "commonVertices": 157
+  },
+  {
+   "a": 0,
+   "b": 2,
+   "commonTargets": [],
+   "commonVertices": 261
+  },
+  {
+   "a": 0,
+   "b": 3,
+   "commonTargets": [],
+   "commonVertices": 1372
+  },
+  {
+   "a": 0,
+   "b": 4,
+   "commonTargets": [],
+   "commonVertices": 1372
+  },
+  {
+   "a": 0,
+   "b": 5,
+   "commonTargets": [],
+   "commonVertices": 1372
+  },
+  {
+   "a": 0,
+   "b": 6,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 0,
+   "b": 7,
+   "commonTargets": [],
+   "commonVertices": 1372
+  },
+  {
+   "a": 0,
+   "b": 8,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 0,
+   "b": 9,
+   "commonTargets": [],
+   "commonVertices": 1120
+  },
+  {
+   "a": 0,
+   "b": 10,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 0,
+   "b": 11,
+   "commonTargets": [],
+   "commonVertices": 652
+  },
+  {
+   "a": 0,
+   "b": 12,
+   "commonTargets": [],
+   "commonVertices": 552
+  },
+  {
+   "a": 0,
+   "b": 13,
+   "commonTargets": [],
+   "commonVertices": 402
+  },
+  {
+   "a": 0,
+   "b": 14,
+   "commonTargets": [],
+   "commonVertices": 1916
+  },
+  {
+   "a": 0,
+   "b": 15,
+   "commonTargets": [],
+   "commonVertices": 2780
+  },
+  {
+   "a": 0,
+   "b": 16,
+   "commonTargets": [],
+   "commonVertices": 658
+  },
+  {
+   "a": 0,
+   "b": 17,
+   "commonTargets": [],
+   "commonVertices": 1941
+  },
+  {
+   "a": 0,
+   "b": 18,
+   "commonTargets": [],
+   "commonVertices": 695
+  },
+  {
+   "a": 0,
+   "b": 19,
+   "commonTargets": [],
+   "commonVertices": 695
+  },
+  {
+   "a": 0,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 695
+  },
+  {
+   "a": 0,
+   "b": 21,
+   "commonTargets": [],
+   "commonVertices": 1161
+  },
+  {
+   "a": 0,
+   "b": 22,
+   "commonTargets": [],
+   "commonVertices": 852
+  },
+  {
+   "a": 0,
+   "b": 23,
+   "commonTargets": [],
+   "commonVertices": 852
+  },
+  {
+   "a": 0,
+   "b": 24,
+   "commonTargets": [],
+   "commonVertices": 2970
+  },
+  {
+   "a": 0,
+   "b": 25,
+   "commonTargets": [],
+   "commonVertices": 2970
+  },
+  {
+   "a": 0,
+   "b": 26,
+   "commonTargets": [],
+   "commonVertices": 801
+  },
+  {
+   "a": 0,
+   "b": 27,
+   "commonTargets": [],
+   "commonVertices": 801
+  },
+  {
+   "a": 0,
+   "b": 28,
+   "commonTargets": [],
+   "commonVertices": 2059
+  },
+  {
+   "a": 0,
+   "b": 29,
+   "commonTargets": [],
+   "commonVertices": 1316
+  },
+  {
+   "a": 0,
+   "b": 30,
+   "commonTargets": [],
+   "commonVertices": 1310
+  },
+  {
+   "a": 0,
+   "b": 31,
+   "commonTargets": [],
+   "commonVertices": 570
+  },
+  {
+   "a": 0,
+   "b": 32,
+   "commonTargets": [],
+   "commonVertices": 956
+  },
+  {
+   "a": 0,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 888
+  },
+  {
+   "a": 0,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 804
+  },
+  {
+   "a": 0,
+   "b": 35,
+   "commonTargets": [],
+   "commonVertices": 576
+  },
+  {
+   "a": 0,
+   "b": 36,
+   "commonTargets": [],
+   "commonVertices": 312
+  },
+  {
+   "a": 0,
+   "b": 37,
+   "commonTargets": [],
+   "commonVertices": 676
+  },
+  {
+   "a": 0,
+   "b": 38,
+   "commonTargets": [],
+   "commonVertices": 476
+  },
+  {
+   "a": 0,
+   "b": 39,
+   "commonTargets": [],
+   "commonVertices": 1800
+  },
+  {
+   "a": 1,
+   "b": 2,
+   "commonTargets": [
+    2,
+    3
+   ],
+   "commonVertices": 157
+  },
+  {
+   "a": 1,
+   "b": 14,
+   "commonTargets": [],
+   "commonVertices": 109
+  },
+  {
+   "a": 1,
+   "b": 15,
+   "commonTargets": [],
+   "commonVertices": 109
+  },
+  {
+   "a": 1,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 16
+  },
+  {
+   "a": 2,
+   "b": 14,
+   "commonTargets": [],
+   "commonVertices": 213
+  },
+  {
+   "a": 2,
+   "b": 15,
+   "commonTargets": [],
+   "commonVertices": 213
+  },
+  {
+   "a": 2,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 102
+  },
+  {
+   "a": 2,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 64
+  },
+  {
+   "a": 3,
+   "b": 4,
+   "commonTargets": [
+    7,
+    93
+   ],
+   "commonVertices": 1372
+  },
+  {
+   "a": 3,
+   "b": 5,
+   "commonTargets": [
+    93,
+    121,
+    124
+   ],
+   "commonVertices": 1372
+  },
+  {
+   "a": 3,
+   "b": 6,
+   "commonTargets": [
+    121,
+    124
+   ],
+   "commonVertices": 1339
+  },
+  {
+   "a": 3,
+   "b": 7,
+   "commonTargets": [
+    7,
+    93
+   ],
+   "commonVertices": 1372
+  },
+  {
+   "a": 3,
+   "b": 8,
+   "commonTargets": [
+    83,
+    84,
+    85,
+    86,
+    90,
+    91,
+    92,
+    94,
+    122,
+    123,
+    125,
+    126
+   ],
+   "commonVertices": 1339
+  },
+  {
+   "a": 3,
+   "b": 9,
+   "commonTargets": [
+    83,
+    84,
+    85,
+    86,
+    90,
+    91,
+    92,
+    93,
+    94
+   ],
+   "commonVertices": 1120
+  },
+  {
+   "a": 3,
+   "b": 10,
+   "commonTargets": [
+    86,
+    94,
+    121,
+    124
+   ],
+   "commonVertices": 1339
+  },
+  {
+   "a": 3,
+   "b": 11,
+   "commonTargets": [],
+   "commonVertices": 652
+  },
+  {
+   "a": 3,
+   "b": 12,
+   "commonTargets": [],
+   "commonVertices": 552
+  },
+  {
+   "a": 3,
+   "b": 13,
+   "commonTargets": [],
+   "commonVertices": 402
+  },
+  {
+   "a": 3,
+   "b": 14,
+   "commonTargets": [],
+   "commonVertices": 508
+  },
+  {
+   "a": 3,
+   "b": 15,
+   "commonTargets": [
+    93
+   ],
+   "commonVertices": 1372
+  },
+  {
+   "a": 3,
+   "b": 16,
+   "commonTargets": [],
+   "commonVertices": 76
+  },
+  {
+   "a": 3,
+   "b": 17,
+   "commonTargets": [],
+   "commonVertices": 1359
+  },
+  {
+   "a": 3,
+   "b": 18,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 3,
+   "b": 19,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 3,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 3,
+   "b": 21,
+   "commonTargets": [],
+   "commonVertices": 76
+  },
+  {
+   "a": 3,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 70
+  },
+  {
+   "a": 3,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 20
+  },
+  {
+   "a": 4,
+   "b": 5,
+   "commonTargets": [
+    14,
+    15,
+    93
+   ],
+   "commonVertices": 1372
+  },
+  {
+   "a": 4,
+   "b": 6,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 4,
+   "b": 7,
+   "commonTargets": [
+    7,
+    14,
+    15,
+    93
+   ],
+   "commonVertices": 1372
+  },
+  {
+   "a": 4,
+   "b": 8,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 4,
+   "b": 9,
+   "commonTargets": [
+    93
+   ],
+   "commonVertices": 1120
+  },
+  {
+   "a": 4,
+   "b": 10,
+   "commonTargets": [
+    14,
+    15
+   ],
+   "commonVertices": 1339
+  },
+  {
+   "a": 4,
+   "b": 11,
+   "commonTargets": [],
+   "commonVertices": 652
+  },
+  {
+   "a": 4,
+   "b": 12,
+   "commonTargets": [],
+   "commonVertices": 552
+  },
+  {
+   "a": 4,
+   "b": 13,
+   "commonTargets": [],
+   "commonVertices": 402
+  },
+  {
+   "a": 4,
+   "b": 14,
+   "commonTargets": [],
+   "commonVertices": 508
+  },
+  {
+   "a": 4,
+   "b": 15,
+   "commonTargets": [
+    14,
+    15,
+    93
+   ],
+   "commonVertices": 1372
+  },
+  {
+   "a": 4,
+   "b": 16,
+   "commonTargets": [],
+   "commonVertices": 76
+  },
+  {
+   "a": 4,
+   "b": 17,
+   "commonTargets": [
+    14,
+    15
+   ],
+   "commonVertices": 1359
+  },
+  {
+   "a": 4,
+   "b": 18,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 4,
+   "b": 19,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 4,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 4,
+   "b": 21,
+   "commonTargets": [],
+   "commonVertices": 76
+  },
+  {
+   "a": 4,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 70
+  },
+  {
+   "a": 4,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 20
+  },
+  {
+   "a": 5,
+   "b": 6,
+   "commonTargets": [
+    121,
+    124
+   ],
+   "commonVertices": 1339
+  },
+  {
+   "a": 5,
+   "b": 7,
+   "commonTargets": [
+    14,
+    15,
+    93
+   ],
+   "commonVertices": 1372
+  },
+  {
+   "a": 5,
+   "b": 8,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 5,
+   "b": 9,
+   "commonTargets": [
+    93
+   ],
+   "commonVertices": 1120
+  },
+  {
+   "a": 5,
+   "b": 10,
+   "commonTargets": [
+    14,
+    15,
+    121,
+    124
+   ],
+   "commonVertices": 1339
+  },
+  {
+   "a": 5,
+   "b": 11,
+   "commonTargets": [],
+   "commonVertices": 652
+  },
+  {
+   "a": 5,
+   "b": 12,
+   "commonTargets": [],
+   "commonVertices": 552
+  },
+  {
+   "a": 5,
+   "b": 13,
+   "commonTargets": [],
+   "commonVertices": 402
+  },
+  {
+   "a": 5,
+   "b": 14,
+   "commonTargets": [],
+   "commonVertices": 508
+  },
+  {
+   "a": 5,
+   "b": 15,
+   "commonTargets": [
+    14,
+    15,
+    93
+   ],
+   "commonVertices": 1372
+  },
+  {
+   "a": 5,
+   "b": 16,
+   "commonTargets": [],
+   "commonVertices": 76
+  },
+  {
+   "a": 5,
+   "b": 17,
+   "commonTargets": [
+    14,
+    15
+   ],
+   "commonVertices": 1359
+  },
+  {
+   "a": 5,
+   "b": 18,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 5,
+   "b": 19,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 5,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 5,
+   "b": 21,
+   "commonTargets": [],
+   "commonVertices": 76
+  },
+  {
+   "a": 5,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 70
+  },
+  {
+   "a": 5,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 20
+  },
+  {
+   "a": 6,
+   "b": 7,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 6,
+   "b": 8,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 6,
+   "b": 9,
+   "commonTargets": [],
+   "commonVertices": 1087
+  },
+  {
+   "a": 6,
+   "b": 10,
+   "commonTargets": [
+    121,
+    124
+   ],
+   "commonVertices": 1339
+  },
+  {
+   "a": 6,
+   "b": 11,
+   "commonTargets": [],
+   "commonVertices": 652
+  },
+  {
+   "a": 6,
+   "b": 12,
+   "commonTargets": [],
+   "commonVertices": 552
+  },
+  {
+   "a": 6,
+   "b": 13,
+   "commonTargets": [],
+   "commonVertices": 402
+  },
+  {
+   "a": 6,
+   "b": 14,
+   "commonTargets": [],
+   "commonVertices": 479
+  },
+  {
+   "a": 6,
+   "b": 15,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 6,
+   "b": 16,
+   "commonTargets": [],
+   "commonVertices": 56
+  },
+  {
+   "a": 6,
+   "b": 17,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 6,
+   "b": 18,
+   "commonTargets": [],
+   "commonVertices": 2
+  },
+  {
+   "a": 6,
+   "b": 19,
+   "commonTargets": [],
+   "commonVertices": 2
+  },
+  {
+   "a": 6,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 2
+  },
+  {
+   "a": 6,
+   "b": 21,
+   "commonTargets": [],
+   "commonVertices": 56
+  },
+  {
+   "a": 6,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 70
+  },
+  {
+   "a": 6,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 20
+  },
+  {
+   "a": 7,
+   "b": 8,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 7,
+   "b": 9,
+   "commonTargets": [
+    93
+   ],
+   "commonVertices": 1120
+  },
+  {
+   "a": 7,
+   "b": 10,
+   "commonTargets": [
+    14,
+    15
+   ],
+   "commonVertices": 1339
+  },
+  {
+   "a": 7,
+   "b": 11,
+   "commonTargets": [],
+   "commonVertices": 652
+  },
+  {
+   "a": 7,
+   "b": 12,
+   "commonTargets": [],
+   "commonVertices": 552
+  },
+  {
+   "a": 7,
+   "b": 13,
+   "commonTargets": [],
+   "commonVertices": 402
+  },
+  {
+   "a": 7,
+   "b": 14,
+   "commonTargets": [],
+   "commonVertices": 508
+  },
+  {
+   "a": 7,
+   "b": 15,
+   "commonTargets": [
+    14,
+    15,
+    93
+   ],
+   "commonVertices": 1372
+  },
+  {
+   "a": 7,
+   "b": 16,
+   "commonTargets": [],
+   "commonVertices": 76
+  },
+  {
+   "a": 7,
+   "b": 17,
+   "commonTargets": [
+    14,
+    15
+   ],
+   "commonVertices": 1359
+  },
+  {
+   "a": 7,
+   "b": 18,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 7,
+   "b": 19,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 7,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 7,
+   "b": 21,
+   "commonTargets": [],
+   "commonVertices": 76
+  },
+  {
+   "a": 7,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 70
+  },
+  {
+   "a": 7,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 20
+  },
+  {
+   "a": 8,
+   "b": 9,
+   "commonTargets": [
+    83,
+    84,
+    85,
+    86,
+    90,
+    91,
+    92,
+    94
+   ],
+   "commonVertices": 1087
+  },
+  {
+   "a": 8,
+   "b": 10,
+   "commonTargets": [
+    86,
+    94
+   ],
+   "commonVertices": 1339
+  },
+  {
+   "a": 8,
+   "b": 11,
+   "commonTargets": [],
+   "commonVertices": 652
+  },
+  {
+   "a": 8,
+   "b": 12,
+   "commonTargets": [],
+   "commonVertices": 552
+  },
+  {
+   "a": 8,
+   "b": 13,
+   "commonTargets": [],
+   "commonVertices": 402
+  },
+  {
+   "a": 8,
+   "b": 14,
+   "commonTargets": [],
+   "commonVertices": 479
+  },
+  {
+   "a": 8,
+   "b": 15,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 8,
+   "b": 16,
+   "commonTargets": [],
+   "commonVertices": 56
+  },
+  {
+   "a": 8,
+   "b": 17,
+   "commonTargets": [],
+   "commonVertices": 1339
+  },
+  {
+   "a": 8,
+   "b": 18,
+   "commonTargets": [],
+   "commonVertices": 2
+  },
+  {
+   "a": 8,
+   "b": 19,
+   "commonTargets": [],
+   "commonVertices": 2
+  },
+  {
+   "a": 8,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 2
+  },
+  {
+   "a": 8,
+   "b": 21,
+   "commonTargets": [],
+   "commonVertices": 56
+  },
+  {
+   "a": 8,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 70
+  },
+  {
+   "a": 8,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 20
+  },
+  {
+   "a": 9,
+   "b": 10,
+   "commonTargets": [
+    86,
+    94
+   ],
+   "commonVertices": 1087
+  },
+  {
+   "a": 9,
+   "b": 11,
+   "commonTargets": [],
+   "commonVertices": 400
+  },
+  {
+   "a": 9,
+   "b": 12,
+   "commonTargets": [],
+   "commonVertices": 300
+  },
+  {
+   "a": 9,
+   "b": 13,
+   "commonTargets": [],
+   "commonVertices": 150
+  },
+  {
+   "a": 9,
+   "b": 14,
+   "commonTargets": [],
+   "commonVertices": 508
+  },
+  {
+   "a": 9,
+   "b": 15,
+   "commonTargets": [
+    93
+   ],
+   "commonVertices": 1120
+  },
+  {
+   "a": 9,
+   "b": 16,
+   "commonTargets": [],
+   "commonVertices": 76
+  },
+  {
+   "a": 9,
+   "b": 17,
+   "commonTargets": [],
+   "commonVertices": 1107
+  },
+  {
+   "a": 9,
+   "b": 18,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 9,
+   "b": 19,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 9,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 17
+  },
+  {
+   "a": 9,
+   "b": 21,
+   "commonTargets": [],
+   "commonVertices": 76
+  },
+  {
+   "a": 9,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 70
+  },
+  {
+   "a": 9,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 20
+  },
+  {
+   "a": 10,
+   "b": 11,
+   "commonTargets": [],
+   "commonVertices": 652
+  },
+  {
+   "a": 10,
+   "b": 12,
+   "commonTargets": [],
+   "commonVertices": 552
+  },
+  {
+   "a": 10,
+   "b": 13,
+   "commonTargets": [],
+   "commonVertices": 402
+  },
+  {
+   "a": 10,
+   "b": 14,
+   "commonTargets": [],
+   "commonVertices": 479
+  },
+  {
+   "a": 10,
+   "b": 15,
+   "commonTargets": [
+    14,
+    15
+   ],
+   "commonVertices": 1339
+  },
+  {
+   "a": 10,
+   "b": 16,
+   "commonTargets": [],
+   "commonVertices": 56
+  },
+  {
+   "a": 10,
+   "b": 17,
+   "commonTargets": [
+    14,
+    15
+   ],
+   "commonVertices": 1339
+  },
+  {
+   "a": 10,
+   "b": 18,
+   "commonTargets": [],
+   "commonVertices": 2
+  },
+  {
+   "a": 10,
+   "b": 19,
+   "commonTargets": [],
+   "commonVertices": 2
+  },
+  {
+   "a": 10,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 2
+  },
+  {
+   "a": 10,
+   "b": 21,
+   "commonTargets": [],
+   "commonVertices": 56
+  },
+  {
+   "a": 10,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 70
+  },
+  {
+   "a": 10,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 20
+  },
+  {
+   "a": 11,
+   "b": 12,
+   "commonTargets": [],
+   "commonVertices": 552
+  },
+  {
+   "a": 11,
+   "b": 13,
+   "commonTargets": [],
+   "commonVertices": 402
+  },
+  {
+   "a": 11,
+   "b": 15,
+   "commonTargets": [],
+   "commonVertices": 652
+  },
+  {
+   "a": 11,
+   "b": 17,
+   "commonTargets": [],
+   "commonVertices": 652
+  },
+  {
+   "a": 12,
+   "b": 13,
+   "commonTargets": [],
+   "commonVertices": 402
+  },
+  {
+   "a": 12,
+   "b": 15,
+   "commonTargets": [],
+   "commonVertices": 552
+  },
+  {
+   "a": 12,
+   "b": 17,
+   "commonTargets": [],
+   "commonVertices": 552
+  },
+  {
+   "a": 13,
+   "b": 15,
+   "commonTargets": [],
+   "commonVertices": 402
+  },
+  {
+   "a": 13,
+   "b": 17,
+   "commonTargets": [],
+   "commonVertices": 402
+  },
+  {
+   "a": 14,
+   "b": 15,
+   "commonTargets": [
+    6,
+    9,
+    11,
+    12,
+    13,
+    106,
+    107
+   ],
+   "commonVertices": 1916
+  },
+  {
+   "a": 14,
+   "b": 16,
+   "commonTargets": [],
+   "commonVertices": 518
+  },
+  {
+   "a": 14,
+   "b": 17,
+   "commonTargets": [],
+   "commonVertices": 941
+  },
+  {
+   "a": 14,
+   "b": 18,
+   "commonTargets": [],
+   "commonVertices": 345
+  },
+  {
+   "a": 14,
+   "b": 19,
+   "commonTargets": [],
+   "commonVertices": 345
+  },
+  {
+   "a": 14,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 345
+  },
+  {
+   "a": 14,
+   "b": 21,
+   "commonTargets": [],
+   "commonVertices": 518
+  },
+  {
+   "a": 14,
+   "b": 22,
+   "commonTargets": [],
+   "commonVertices": 209
+  },
+  {
+   "a": 14,
+   "b": 23,
+   "commonTargets": [],
+   "commonVertices": 209
+  },
+  {
+   "a": 14,
+   "b": 33,
+   "commonTargets": [
+    9,
+    11,
+    106,
+    107
+   ],
+   "commonVertices": 888
+  },
+  {
+   "a": 14,
+   "b": 34,
+   "commonTargets": [
+    9,
+    11,
+    12,
+    13,
+    106,
+    107
+   ],
+   "commonVertices": 804
+  },
+  {
+   "a": 14,
+   "b": 35,
+   "commonTargets": [],
+   "commonVertices": 284
+  },
+  {
+   "a": 14,
+   "b": 37,
+   "commonTargets": [],
+   "commonVertices": 124
+  },
+  {
+   "a": 15,
+   "b": 16,
+   "commonTargets": [],
+   "commonVertices": 518
+  },
+  {
+   "a": 15,
+   "b": 17,
+   "commonTargets": [
+    14,
+    15
+   ],
+   "commonVertices": 1801
+  },
+  {
+   "a": 15,
+   "b": 18,
+   "commonTargets": [],
+   "commonVertices": 345
+  },
+  {
+   "a": 15,
+   "b": 19,
+   "commonTargets": [],
+   "commonVertices": 345
+  },
+  {
+   "a": 15,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 345
+  },
+  {
+   "a": 15,
+   "b": 21,
+   "commonTargets": [],
+   "commonVertices": 518
+  },
+  {
+   "a": 15,
+   "b": 22,
+   "commonTargets": [],
+   "commonVertices": 209
+  },
+  {
+   "a": 15,
+   "b": 23,
+   "commonTargets": [],
+   "commonVertices": 209
+  },
+  {
+   "a": 15,
+   "b": 33,
+   "commonTargets": [
+    9,
+    11,
+    106,
+    107
+   ],
+   "commonVertices": 888
+  },
+  {
+   "a": 15,
+   "b": 34,
+   "commonTargets": [
+    9,
+    11,
+    12,
+    13,
+    106,
+    107
+   ],
+   "commonVertices": 804
+  },
+  {
+   "a": 15,
+   "b": 35,
+   "commonTargets": [],
+   "commonVertices": 284
+  },
+  {
+   "a": 15,
+   "b": 37,
+   "commonTargets": [],
+   "commonVertices": 124
+  },
+  {
+   "a": 16,
+   "b": 17,
+   "commonTargets": [
+    64,
+    110,
+    111
+   ],
+   "commonVertices": 658
+  },
+  {
+   "a": 16,
+   "b": 18,
+   "commonTargets": [
+    110
+   ],
+   "commonVertices": 485
+  },
+  {
+   "a": 16,
+   "b": 19,
+   "commonTargets": [
+    110
+   ],
+   "commonVertices": 485
+  },
+  {
+   "a": 16,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 485
+  },
+  {
+   "a": 16,
+   "b": 21,
+   "commonTargets": [
+    64,
+    110,
+    111
+   ],
+   "commonVertices": 658
+  },
+  {
+   "a": 16,
+   "b": 22,
+   "commonTargets": [],
+   "commonVertices": 349
+  },
+  {
+   "a": 16,
+   "b": 23,
+   "commonTargets": [],
+   "commonVertices": 349
+  },
+  {
+   "a": 16,
+   "b": 24,
+   "commonTargets": [],
+   "commonVertices": 50
+  },
+  {
+   "a": 16,
+   "b": 25,
+   "commonTargets": [],
+   "commonVertices": 50
+  },
+  {
+   "a": 16,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 56
+  },
+  {
+   "a": 16,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 28
+  },
+  {
+   "a": 17,
+   "b": 18,
+   "commonTargets": [
+    110
+   ],
+   "commonVertices": 485
+  },
+  {
+   "a": 17,
+   "b": 19,
+   "commonTargets": [
+    110
+   ],
+   "commonVertices": 485
+  },
+  {
+   "a": 17,
+   "b": 20,
+   "commonTargets": [],
+   "commonVertices": 485
+  },
+  {
+   "a": 17,
+   "b": 21,
+   "commonTargets": [
+    64,
+    110,
+    111
+   ],
+   "commonVertices": 658
+  },
+  {
+   "a": 17,
+   "b": 22,
+   "commonTargets": [],
+   "commonVertices": 349
+  },
+  {
+   "a": 17,
+   "b": 23,
+   "commonTargets": [],
+   "commonVertices": 349
+  },
+  {
+   "a": 17,
+   "b": 24,
+   "commonTargets": [],
+   "commonVertices": 50
+  },
+  {
+   "a": 17,
+   "b": 25,
+   "commonTargets": [],
+   "commonVertices": 50
+  },
+  {
+   "a": 17,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 126
+  },
+  {
+   "a": 17,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 48
+  },
+  {
+   "a": 18,
+   "b": 19,
+   "commonTargets": [
+    65,
+    110,
+    114
+   ],
+   "commonVertices": 695
+  },
+  {
+   "a": 18,
+   "b": 20,
+   "commonTargets": [
+    65,
+    112,
+    114
+   ],
+   "commonVertices": 695
+  },
+  {
+   "a": 18,
+   "b": 21,
+   "commonTargets": [
+    65,
+    110,
+    112,
+    114
+   ],
+   "commonVertices": 695
+  },
+  {
+   "a": 18,
+   "b": 22,
+   "commonTargets": [
+    112
+   ],
+   "commonVertices": 559
+  },
+  {
+   "a": 18,
+   "b": 23,
+   "commonTargets": [
+    112,
+    114
+   ],
+   "commonVertices": 559
+  },
+  {
+   "a": 18,
+   "b": 24,
+   "commonTargets": [],
+   "commonVertices": 249
+  },
+  {
+   "a": 18,
+   "b": 25,
+   "commonTargets": [],
+   "commonVertices": 249
+  },
+  {
+   "a": 18,
+   "b": 26,
+   "commonTargets": [],
+   "commonVertices": 38
+  },
+  {
+   "a": 18,
+   "b": 27,
+   "commonTargets": [],
+   "commonVertices": 38
+  },
+  {
+   "a": 18,
+   "b": 28,
+   "commonTargets": [],
+   "commonVertices": 38
+  },
+  {
+   "a": 19,
+   "b": 20,
+   "commonTargets": [
+    65,
+    114
+   ],
+   "commonVertices": 695
+  },
+  {
+   "a": 19,
+   "b": 21,
+   "commonTargets": [
+    65,
+    110,
+    114
+   ],
+   "commonVertices": 695
+  },
+  {
+   "a": 19,
+   "b": 22,
+   "commonTargets": [],
+   "commonVertices": 559
+  },
+  {
+   "a": 19,
+   "b": 23,
+   "commonTargets": [
+    114
+   ],
+   "commonVertices": 559
+  },
+  {
+   "a": 19,
+   "b": 24,
+   "commonTargets": [],
+   "commonVertices": 249
+  },
+  {
+   "a": 19,
+   "b": 25,
+   "commonTargets": [],
+   "commonVertices": 249
+  },
+  {
+   "a": 19,
+   "b": 26,
+   "commonTargets": [],
+   "commonVertices": 38
+  },
+  {
+   "a": 19,
+   "b": 27,
+   "commonTargets": [],
+   "commonVertices": 38
+  },
+  {
+   "a": 19,
+   "b": 28,
+   "commonTargets": [],
+   "commonVertices": 38
+  },
+  {
+   "a": 20,
+   "b": 21,
+   "commonTargets": [
+    65,
+    112,
+    114
+   ],
+   "commonVertices": 695
+  },
+  {
+   "a": 20,
+   "b": 22,
+   "commonTargets": [
+    112
+   ],
+   "commonVertices": 559
+  },
+  {
+   "a": 20,
+   "b": 23,
+   "commonTargets": [
+    112,
+    114
+   ],
+   "commonVertices": 559
+  },
+  {
+   "a": 20,
+   "b": 24,
+   "commonTargets": [],
+   "commonVertices": 249
+  },
+  {
+   "a": 20,
+   "b": 25,
+   "commonTargets": [],
+   "commonVertices": 249
+  },
+  {
+   "a": 20,
+   "b": 26,
+   "commonTargets": [],
+   "commonVertices": 38
+  },
+  {
+   "a": 20,
+   "b": 27,
+   "commonTargets": [],
+   "commonVertices": 38
+  },
+  {
+   "a": 20,
+   "b": 28,
+   "commonTargets": [],
+   "commonVertices": 38
+  },
+  {
+   "a": 21,
+   "b": 22,
+   "commonTargets": [
+    66,
+    112,
+    134,
+    135,
+    139,
+    140
+   ],
+   "commonVertices": 852
+  },
+  {
+   "a": 21,
+   "b": 23,
+   "commonTargets": [
+    66,
+    112,
+    114,
+    133,
+    134,
+    140
+   ],
+   "commonVertices": 852
+  },
+  {
+   "a": 21,
+   "b": 24,
+   "commonTargets": [
+    134,
+    135,
+    139,
+    140
+   ],
+   "commonVertices": 542
+  },
+  {
+   "a": 21,
+   "b": 25,
+   "commonTargets": [
+    133,
+    134,
+    140
+   ],
+   "commonVertices": 542
+  },
+  {
+   "a": 21,
+   "b": 26,
+   "commonTargets": [
+    135,
+    139
+   ],
+   "commonVertices": 154
+  },
+  {
+   "a": 21,
+   "b": 27,
+   "commonTargets": [],
+   "commonVertices": 154
+  },
+  {
+   "a": 21,
+   "b": 28,
+   "commonTargets": [
+    133,
+    134,
+    135,
+    139,
+    140
+   ],
+   "commonVertices": 252
+  },
+  {
+   "a": 21,
+   "b": 33,
+   "commonTargets": [],
+   "commonVertices": 56
+  },
+  {
+   "a": 21,
+   "b": 34,
+   "commonTargets": [],
+   "commonVertices": 28
+  },
+  {
+   "a": 22,
+   "b": 23,
+   "commonTargets": [
+    66,
+    104,
+    105,
+    112,
+    134,
+    136,
+    138,
+    140
+   ],
+   "commonVertices": 852
+  },
+  {
+   "a": 22,
+   "b": 24,
+   "commonTargets": [
+    104,
+    105,
+    134,
+    135,
+    136,
+    138,
+    139,
+    140
+   ],
+   "commonVertices": 542
+  },
+  {
+   "a": 22,
+   "b": 25,
+   "commonTargets": [
+    104,
+    105,
+    134,
+    136,
+    138,
+    140
+   ],
+   "commonVertices": 542
+  },
+  {
+   "a": 22,
+   "b": 26,
+   "commonTargets": [
+    104,
+    105,
+    135,
+    136,
+    138,
+    139
+   ],
+   "commonVertices": 154
+  },
+  {
+   "a": 22,
+   "b": 27,
+   "commonTargets": [
+    104,
+    105,
+    136,
+    138
+   ],
+   "commonVertices": 154
+  },
+  {
+   "a": 22,
+   "b": 28,
+   "commonTargets": [
+    104,
+    105,
+    134,
+    135,
+    136,
+    138,
+    139,
+    140
+   ],
+   "commonVertices": 252
+  },
+  {
+   "a": 23,
+   "b": 24,
+   "commonTargets": [
+    104,
+    105,
+    113,
+    134,
+    136,
+    138,
+    140
+   ],
+   "commonVertices": 542
+  },
+  {
+   "a": 23,
+   "b": 25,
+   "commonTargets": [
+    104,
+    105,
+    113,
+    133,
+    134,
+    136,
+    137,
+    138,
+    140
+   ],
+   "commonVertices": 542
+  },
+  {
+   "a": 23,
+   "b": 26,
+   "commonTargets": [
+    104,
+    105,
+    136,
+    137,
+    138
+   ],
+   "commonVertices": 154
+  },
+  {
+   "a": 23,
+   "b": 27,
+   "commonTargets": [
+    104,
+    105,
+    136,
+    137,
+    138
+   ],
+   "commonVertices": 154
+  },
+  {
+   "a": 23,
+   "b": 28,
+   "commonTargets": [
+    104,
+    105,
+    133,
+    134,
+    136,
+    137,
+    138,
+    140
+   ],
+   "commonVertices": 252
+  },
+  {
+   "a": 24,
+   "b": 25,
+   "commonTargets": [
+    67,
+    71,
+    72,
+    104,
+    105,
+    113,
+    134,
+    136,
+    138,
+    140
+   ],
+   "commonVertices": 2970
+  },
+  {
+   "a": 24,
+   "b": 26,
+   "commonTargets": [
+    104,
+    105,
+    135,
+    136,
+    138,
+    139
+   ],
+   "commonVertices": 801
+  },
+  {
+   "a": 24,
+   "b": 27,
+   "commonTargets": [
+    104,
+    105,
+    136,
+    138
+   ],
+   "commonVertices": 801
+  },
+  {
+   "a": 24,
+   "b": 28,
+   "commonTargets": [
+    71,
+    72,
+    104,
+    105,
+    134,
+    135,
+    136,
+    138,
+    139,
+    140
+   ],
+   "commonVertices": 1993
+  },
+  {
+   "a": 24,
+   "b": 29,
+   "commonTargets": [],
+   "commonVertices": 948
+  },
+  {
+   "a": 24,
+   "b": 30,
+   "commonTargets": [],
+   "commonVertices": 70
+  },
+  {
+   "a": 24,
+   "b": 31,
+   "commonTargets": [],
+   "commonVertices": 88
+  },
+  {
+   "a": 25,
+   "b": 26,
+   "commonTargets": [
+    68,
+    69,
+    70,
+    104,
+    105,
+    136,
+    137,
+    138
+   ],
+   "commonVertices": 801
+  },
+  {
+   "a": 25,
+   "b": 27,
+   "commonTargets": [
+    68,
+    69,
+    70,
+    104,
+    105,
+    136,
+    137,
+    138
+   ],
+   "commonVertices": 801
+  },
+  {
+   "a": 25,
+   "b": 28,
+   "commonTargets": [
+    68,
+    69,
+    70,
+    71,
+    72,
+    104,
+    105,
+    133,
+    134,
+    136,
+    137,
+    138,
+    140
+   ],
+   "commonVertices": 1993
+  },
+  {
+   "a": 25,
+   "b": 29,
+   "commonTargets": [],
+   "commonVertices": 948
+  },
+  {
+   "a": 25,
+   "b": 30,
+   "commonTargets": [],
+   "commonVertices": 70
+  },
+  {
+   "a": 25,
+   "b": 31,
+   "commonTargets": [],
+   "commonVertices": 88
+  },
+  {
+   "a": 26,
+   "b": 27,
+   "commonTargets": [
+    68,
+    69,
+    70,
+    104,
+    105,
+    136,
+    137,
+    138
+   ],
+   "commonVertices": 801
+  },
+  {
+   "a": 26,
+   "b": 28,
+   "commonTargets": [
+    68,
+    69,
+    70,
+    104,
+    105,
+    135,
+    136,
+    137,
+    138,
+    139
+   ],
+   "commonVertices": 801
+  },
+  {
+   "a": 26,
+   "b": 29,
+   "commonTargets": [],
+   "commonVertices": 28
+  },
+  {
+   "a": 27,
+   "b": 28,
+   "commonTargets": [
+    68,
+    69,
+    70,
+    104,
+    105,
+    136,
+    137,
+    138
+   ],
+   "commonVertices": 801
+  },
+  {
+   "a": 27,
+   "b": 29,
+   "commonTargets": [],
+   "commonVertices": 28
+  },
+  {
+   "a": 28,
+   "b": 29,
+   "commonTargets": [
+    73,
+    74
+   ],
+   "commonVertices": 1014
+  },
+  {
+   "a": 28,
+   "b": 30,
+   "commonTargets": [],
+   "commonVertices": 128
+  },
+  {
+   "a": 28,
+   "b": 31,
+   "commonTargets": [],
+   "commonVertices": 154
+  },
+  {
+   "a": 29,
+   "b": 30,
+   "commonTargets": [],
+   "commonVertices": 430
+  },
+  {
+   "a": 29,
+   "b": 31,
+   "commonTargets": [],
+   "commonVertices": 456
+  },
+  {
+   "a": 30,
+   "b": 31,
+   "commonTargets": [],
+   "commonVertices": 474
+  },
+  {
+   "a": 30,
+   "b": 32,
+   "commonTargets": [
+    79,
+    80
+   ],
+   "commonVertices": 738
+  },
+  {
+   "a": 31,
+   "b": 32,
+   "commonTargets": [],
+   "commonVertices": 16
+  },
+  {
+   "a": 33,
+   "b": 34,
+   "commonTargets": [
+    9,
+    11,
+    106,
+    107
+   ],
+   "commonVertices": 740
+  },
+  {
+   "a": 33,
+   "b": 35,
+   "commonTargets": [],
+   "commonVertices": 220
+  },
+  {
+   "a": 33,
+   "b": 37,
+   "commonTargets": [],
+   "commonVertices": 60
+  },
+  {
+   "a": 34,
+   "b": 35,
+   "commonTargets": [
+    108,
+    109
+   ],
+   "commonVertices": 284
+  },
+  {
+   "a": 34,
+   "b": 37,
+   "commonTargets": [],
+   "commonVertices": 124
+  },
+  {
+   "a": 35,
+   "b": 36,
+   "commonTargets": [],
+   "commonVertices": 288
+  },
+  {
+   "a": 35,
+   "b": 37,
+   "commonTargets": [
+    56,
+    57
+   ],
+   "commonVertices": 416
+  },
+  {
+   "a": 35,
+   "b": 38,
+   "commonTargets": [],
+   "commonVertices": 22
+  },
+  {
+   "a": 36,
+   "b": 37,
+   "commonTargets": [],
+   "commonVertices": 312
+  },
+  {
+   "a": 36,
+   "b": 38,
+   "commonTargets": [],
+   "commonVertices": 26
+  },
+  {
+   "a": 37,
+   "b": 38,
+   "commonTargets": [
+    60,
+    61,
+    117,
+    118
+   ],
+   "commonVertices": 266
+  },
+  {
+   "a": 37,
+   "b": 39,
+   "commonTargets": [],
+   "commonVertices": 56
+  },
+  {
+   "a": 38,
+   "b": 39,
+   "commonTargets": [],
+   "commonVertices": 266
+  }
+ ],
+ "auxiliary": {
+  "head_00": {
+   "cf_O_namida_S": {
+    "mesh": "cf_O_namida_S",
+    "vertices": 304,
+    "renderer": "cf_O_namida_S",
+    "supportMode": "weights",
+    "boneSlots": 42,
+    "positiveSlots": 10,
+    "vertexInfluences": {
+     "1": 4,
+     "2": 4,
+     "3": 154,
+     "4": 142
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 304
+     },
+     "face1": {
+      "direct": 0,
+      "any": 304
+     },
+     "face2": {
+      "direct": 0,
+      "any": 304
+     },
+     "face3": {
+      "direct": 0,
+      "any": 304
+     },
+     "face26": {
+      "direct": 140,
+      "any": 140
+     },
+     "face27": {
+      "direct": 2,
+      "any": 2
+     },
+     "face28": {
+      "direct": 296,
+      "any": 296
+     },
+     "face29": {
+      "direct": 300,
+      "any": 300
+     },
+     "face30": {
+      "direct": 0,
+      "any": 304
+     },
+     "face31": {
+      "direct": 304,
+      "any": 304
+     },
+     "face32": {
+      "direct": 0,
+      "any": 304
+     },
+     "face33": {
+      "direct": 0,
+      "any": 304
+     },
+     "face34": {
+      "direct": 0,
+      "any": 304
+     },
+     "face35": {
+      "direct": 304,
+      "any": 304
+     }
+    }
+   },
+   "cf_O_gag_eye_00": {
+    "mesh": "cf_O_gag_eye_00",
+    "vertices": 248,
+    "renderer": "cf_O_gag_eye_00",
+    "supportMode": "singleIndex",
+    "boneSlots": 2,
+    "positiveSlots": 2,
+    "vertexInfluences": {
+     "1": 248
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 248
+     },
+     "face1": {
+      "direct": 0,
+      "any": 248
+     },
+     "face2": {
+      "direct": 0,
+      "any": 248
+     },
+     "face3": {
+      "direct": 0,
+      "any": 248
+     },
+     "face30": {
+      "direct": 0,
+      "any": 248
+     },
+     "face31": {
+      "direct": 248,
+      "any": 248
+     },
+     "face32": {
+      "direct": 0,
+      "any": 248
+     },
+     "face33": {
+      "direct": 0,
+      "any": 248
+     },
+     "face34": {
+      "direct": 0,
+      "any": 248
+     },
+     "face35": {
+      "direct": 248,
+      "any": 248
+     }
+    }
+   },
+   "o_tango": {
+    "mesh": "o_tango",
+    "vertices": 910,
+    "renderer": "o_tango",
+    "supportMode": "singleIndex",
+    "boneSlots": 1,
+    "positiveSlots": 1,
+    "vertexInfluences": {
+     "1": 910
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 910
+     },
+     "face4": {
+      "direct": 0,
+      "any": 910
+     },
+     "face39": {
+      "direct": 0,
+      "any": 910
+     },
+     "face41": {
+      "direct": 0,
+      "any": 910
+     }
+    }
+   },
+   "cf_O_eyelash_up": {
+    "mesh": "cf_O_eyelash_up",
+    "vertices": 358,
+    "renderer": "cf_O_eyelash_up",
+    "supportMode": "weights",
+    "boneSlots": 42,
+    "positiveSlots": 18,
+    "vertexInfluences": {
+     "2": 16,
+     "3": 196,
+     "4": 146
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 358
+     },
+     "face1": {
+      "direct": 94,
+      "any": 358
+     },
+     "face2": {
+      "direct": 0,
+      "any": 358
+     },
+     "face3": {
+      "direct": 0,
+      "any": 358
+     },
+     "face5": {
+      "direct": 54,
+      "any": 54
+     },
+     "face14": {
+      "direct": 54,
+      "any": 54
+     },
+     "face15": {
+      "direct": 54,
+      "any": 54
+     },
+     "face24": {
+      "direct": 118,
+      "any": 118
+     },
+     "face25": {
+      "direct": 148,
+      "any": 148
+     },
+     "face26": {
+      "direct": 154,
+      "any": 154
+     },
+     "face27": {
+      "direct": 80,
+      "any": 80
+     },
+     "face28": {
+      "direct": 102,
+      "any": 102
+     },
+     "face29": {
+      "direct": 84,
+      "any": 84
+     },
+     "face30": {
+      "direct": 0,
+      "any": 358
+     },
+     "face31": {
+      "direct": 358,
+      "any": 358
+     },
+     "face32": {
+      "direct": 0,
+      "any": 358
+     },
+     "face33": {
+      "direct": 0,
+      "any": 358
+     },
+     "face34": {
+      "direct": 0,
+      "any": 358
+     },
+     "face35": {
+      "direct": 358,
+      "any": 358
+     }
+    }
+   },
+   "cf_O_canine": {
+    "mesh": "cf_O_canine",
+    "vertices": 42,
+    "renderer": "cf_O_canine",
+    "supportMode": "singleIndex",
+    "boneSlots": 1,
+    "positiveSlots": 1,
+    "vertexInfluences": {
+     "1": 42
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 42
+     },
+     "face4": {
+      "direct": 0,
+      "any": 42
+     },
+     "face39": {
+      "direct": 0,
+      "any": 42
+     },
+     "face41": {
+      "direct": 0,
+      "any": 42
+     }
+    }
+   },
+   "cf_O_namida_L": {
+    "mesh": "cf_O_namida_L",
+    "vertices": 494,
+    "renderer": "cf_O_namida_L",
+    "supportMode": "weights",
+    "boneSlots": 42,
+    "positiveSlots": 12,
+    "vertexInfluences": {
+     "1": 44,
+     "2": 14,
+     "3": 242,
+     "4": 194
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 494
+     },
+     "face1": {
+      "direct": 0,
+      "any": 494
+     },
+     "face2": {
+      "direct": 0,
+      "any": 494
+     },
+     "face3": {
+      "direct": 0,
+      "any": 494
+     },
+     "face4": {
+      "direct": 0,
+      "any": 26
+     },
+     "face5": {
+      "direct": 0,
+      "any": 26
+     },
+     "face16": {
+      "direct": 26,
+      "any": 26
+     },
+     "face17": {
+      "direct": 26,
+      "any": 26
+     },
+     "face18": {
+      "direct": 0,
+      "any": 26
+     },
+     "face26": {
+      "direct": 126,
+      "any": 126
+     },
+     "face27": {
+      "direct": 172,
+      "any": 172
+     },
+     "face28": {
+      "direct": 446,
+      "any": 446
+     },
+     "face29": {
+      "direct": 310,
+      "any": 310
+     },
+     "face30": {
+      "direct": 26,
+      "any": 494
+     },
+     "face31": {
+      "direct": 494,
+      "any": 494
+     },
+     "face32": {
+      "direct": 0,
+      "any": 494
+     },
+     "face33": {
+      "direct": 0,
+      "any": 494
+     },
+     "face34": {
+      "direct": 0,
+      "any": 494
+     },
+     "face35": {
+      "direct": 494,
+      "any": 494
+     }
+    }
+   },
+   "cf_O_hitomi_L": {
+    "mesh": "cf_O_hitomi_L",
+    "vertices": 211,
+    "renderer": "cf_O_hitomi_L",
+    "supportMode": "singleIndex",
+    "boneSlots": 1,
+    "positiveSlots": 1,
+    "vertexInfluences": {
+     "1": 211
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 211
+     },
+     "face1": {
+      "direct": 0,
+      "any": 211
+     },
+     "face2": {
+      "direct": 0,
+      "any": 211
+     },
+     "face3": {
+      "direct": 0,
+      "any": 211
+     },
+     "face30": {
+      "direct": 0,
+      "any": 211
+     },
+     "face31": {
+      "direct": 211,
+      "any": 211
+     },
+     "face32": {
+      "direct": 0,
+      "any": 211
+     },
+     "face33": {
+      "direct": 0,
+      "any": 211
+     },
+     "face34": {
+      "direct": 0,
+      "any": 211
+     },
+     "face35": {
+      "direct": 211,
+      "any": 211
+     }
+    }
+   },
+   "cf_O_eyelid": {
+    "mesh": "cf_O_eyelid",
+    "vertices": 152,
+    "renderer": "cf_O_eyelid",
+    "supportMode": "weights",
+    "boneSlots": 42,
+    "positiveSlots": 15,
+    "vertexInfluences": {
+     "3": 108,
+     "4": 44
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 152
+     },
+     "face1": {
+      "direct": 118,
+      "any": 152
+     },
+     "face2": {
+      "direct": 42,
+      "any": 152
+     },
+     "face3": {
+      "direct": 42,
+      "any": 152
+     },
+     "face5": {
+      "direct": 6,
+      "any": 6
+     },
+     "face14": {
+      "direct": 6,
+      "any": 6
+     },
+     "face15": {
+      "direct": 6,
+      "any": 6
+     },
+     "face24": {
+      "direct": 48,
+      "any": 48
+     },
+     "face25": {
+      "direct": 106,
+      "any": 106
+     },
+     "face26": {
+      "direct": 20,
+      "any": 20
+     },
+     "face27": {
+      "direct": 4,
+      "any": 4
+     },
+     "face30": {
+      "direct": 0,
+      "any": 152
+     },
+     "face31": {
+      "direct": 152,
+      "any": 152
+     },
+     "face32": {
+      "direct": 0,
+      "any": 152
+     },
+     "face33": {
+      "direct": 0,
+      "any": 152
+     },
+     "face34": {
+      "direct": 0,
+      "any": 152
+     },
+     "face35": {
+      "direct": 152,
+      "any": 152
+     }
+    }
+   },
+   "cf_O_tooth": {
+    "mesh": "cf_O_tooth",
+    "vertices": 242,
+    "renderer": "cf_O_tooth",
+    "supportMode": "singleIndex",
+    "boneSlots": 1,
+    "positiveSlots": 1,
+    "vertexInfluences": {
+     "1": 242
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 242
+     },
+     "face4": {
+      "direct": 0,
+      "any": 242
+     },
+     "face39": {
+      "direct": 0,
+      "any": 242
+     },
+     "face41": {
+      "direct": 0,
+      "any": 242
+     }
+    }
+   },
+   "cf_O_mayuge": {
+    "mesh": "cf_O_mayuge",
+    "vertices": 650,
+    "renderer": "cf_O_mayuge",
+    "supportMode": "weights",
+    "boneSlots": 6,
+    "positiveSlots": 6,
+    "vertexInfluences": {
+     "1": 52,
+     "2": 152,
+     "3": 446
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 650
+     },
+     "face1": {
+      "direct": 0,
+      "any": 650
+     },
+     "face2": {
+      "direct": 0,
+      "any": 650
+     },
+     "face3": {
+      "direct": 0,
+      "any": 650
+     },
+     "face19": {
+      "direct": 598,
+      "any": 650
+     },
+     "face20": {
+      "direct": 598,
+      "any": 650
+     },
+     "face21": {
+      "direct": 598,
+      "any": 650
+     },
+     "face22": {
+      "direct": 550,
+      "any": 550
+     },
+     "face23": {
+      "direct": 546,
+      "any": 546
+     }
+    }
+   },
+   "cf_O_namida_M": {
+    "mesh": "cf_O_namida_M",
+    "vertices": 364,
+    "renderer": "cf_O_namida_M",
+    "supportMode": "weights",
+    "boneSlots": 42,
+    "positiveSlots": 12,
+    "vertexInfluences": {
+     "1": 98,
+     "3": 126,
+     "4": 140
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 364
+     },
+     "face1": {
+      "direct": 0,
+      "any": 364
+     },
+     "face2": {
+      "direct": 0,
+      "any": 364
+     },
+     "face3": {
+      "direct": 0,
+      "any": 364
+     },
+     "face4": {
+      "direct": 0,
+      "any": 12
+     },
+     "face5": {
+      "direct": 0,
+      "any": 12
+     },
+     "face16": {
+      "direct": 12,
+      "any": 12
+     },
+     "face17": {
+      "direct": 12,
+      "any": 12
+     },
+     "face18": {
+      "direct": 0,
+      "any": 12
+     },
+     "face26": {
+      "direct": 96,
+      "any": 96
+     },
+     "face27": {
+      "direct": 50,
+      "any": 50
+     },
+     "face28": {
+      "direct": 266,
+      "any": 266
+     },
+     "face29": {
+      "direct": 248,
+      "any": 248
+     },
+     "face30": {
+      "direct": 12,
+      "any": 364
+     },
+     "face31": {
+      "direct": 364,
+      "any": 364
+     },
+     "face32": {
+      "direct": 0,
+      "any": 364
+     },
+     "face33": {
+      "direct": 0,
+      "any": 364
+     },
+     "face34": {
+      "direct": 0,
+      "any": 364
+     },
+     "face35": {
+      "direct": 364,
+      "any": 364
+     }
+    }
+   },
+   "cf_O_hitomi_R": {
+    "mesh": "cf_O_hitomi_R",
+    "vertices": 211,
+    "renderer": "cf_O_hitomi_R",
+    "supportMode": "singleIndex",
+    "boneSlots": 1,
+    "positiveSlots": 1,
+    "vertexInfluences": {
+     "1": 211
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 211
+     },
+     "face1": {
+      "direct": 0,
+      "any": 211
+     },
+     "face2": {
+      "direct": 0,
+      "any": 211
+     },
+     "face3": {
+      "direct": 0,
+      "any": 211
+     },
+     "face30": {
+      "direct": 0,
+      "any": 211
+     },
+     "face31": {
+      "direct": 211,
+      "any": 211
+     },
+     "face32": {
+      "direct": 0,
+      "any": 211
+     },
+     "face33": {
+      "direct": 0,
+      "any": 211
+     },
+     "face34": {
+      "direct": 0,
+      "any": 211
+     },
+     "face35": {
+      "direct": 211,
+      "any": 211
+     }
+    }
+   }
+  },
+  "head_01": {
+   "cf_O_canine": {
+    "mesh": "cf_O_canine",
+    "vertices": 42,
+    "renderer": "cf_O_canine",
+    "supportMode": "singleIndex",
+    "boneSlots": 1,
+    "positiveSlots": 1,
+    "vertexInfluences": {
+     "1": 42
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 42
+     },
+     "face4": {
+      "direct": 0,
+      "any": 42
+     },
+     "face39": {
+      "direct": 0,
+      "any": 42
+     },
+     "face41": {
+      "direct": 0,
+      "any": 42
+     }
+    }
+   },
+   "cf_O_namida_M": {
+    "mesh": "cf_O_namida_M",
+    "vertices": 494,
+    "renderer": "cf_O_namida_M",
+    "supportMode": "weights",
+    "boneSlots": 42,
+    "positiveSlots": 10,
+    "vertexInfluences": {
+     "3": 310,
+     "4": 184
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 494
+     },
+     "face1": {
+      "direct": 0,
+      "any": 494
+     },
+     "face2": {
+      "direct": 0,
+      "any": 494
+     },
+     "face3": {
+      "direct": 0,
+      "any": 494
+     },
+     "face26": {
+      "direct": 176,
+      "any": 176
+     },
+     "face27": {
+      "direct": 168,
+      "any": 168
+     },
+     "face28": {
+      "direct": 494,
+      "any": 494
+     },
+     "face29": {
+      "direct": 334,
+      "any": 334
+     },
+     "face30": {
+      "direct": 0,
+      "any": 494
+     },
+     "face31": {
+      "direct": 494,
+      "any": 494
+     },
+     "face32": {
+      "direct": 0,
+      "any": 494
+     },
+     "face33": {
+      "direct": 0,
+      "any": 494
+     },
+     "face34": {
+      "direct": 0,
+      "any": 494
+     },
+     "face35": {
+      "direct": 494,
+      "any": 494
+     }
+    }
+   },
+   "cf_O_tooth": {
+    "mesh": "cf_O_tooth",
+    "vertices": 242,
+    "renderer": "cf_O_tooth",
+    "supportMode": "singleIndex",
+    "boneSlots": 1,
+    "positiveSlots": 1,
+    "vertexInfluences": {
+     "1": 242
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 242
+     },
+     "face4": {
+      "direct": 0,
+      "any": 242
+     },
+     "face39": {
+      "direct": 0,
+      "any": 242
+     },
+     "face41": {
+      "direct": 0,
+      "any": 242
+     }
+    }
+   },
+   "cf_O_mayuge": {
+    "mesh": "cf_O_mayuge",
+    "vertices": 650,
+    "renderer": "cf_O_mayuge",
+    "supportMode": "weights",
+    "boneSlots": 6,
+    "positiveSlots": 6,
+    "vertexInfluences": {
+     "1": 52,
+     "2": 152,
+     "3": 446
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 650
+     },
+     "face1": {
+      "direct": 0,
+      "any": 650
+     },
+     "face2": {
+      "direct": 0,
+      "any": 650
+     },
+     "face3": {
+      "direct": 0,
+      "any": 650
+     },
+     "face19": {
+      "direct": 598,
+      "any": 650
+     },
+     "face20": {
+      "direct": 598,
+      "any": 650
+     },
+     "face21": {
+      "direct": 598,
+      "any": 650
+     },
+     "face22": {
+      "direct": 550,
+      "any": 550
+     },
+     "face23": {
+      "direct": 546,
+      "any": 546
+     }
+    }
+   },
+   "cf_O_eyelid": {
+    "mesh": "cf_O_eyelid",
+    "vertices": 152,
+    "renderer": "cf_O_eyelid",
+    "supportMode": "weights",
+    "boneSlots": 42,
+    "positiveSlots": 13,
+    "vertexInfluences": {
+     "3": 74,
+     "4": 78
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 152
+     },
+     "face1": {
+      "direct": 94,
+      "any": 152
+     },
+     "face2": {
+      "direct": 38,
+      "any": 152
+     },
+     "face3": {
+      "direct": 38,
+      "any": 152
+     },
+     "face24": {
+      "direct": 72,
+      "any": 72
+     },
+     "face25": {
+      "direct": 132,
+      "any": 132
+     },
+     "face26": {
+      "direct": 38,
+      "any": 38
+     },
+     "face27": {
+      "direct": 4,
+      "any": 4
+     },
+     "face30": {
+      "direct": 0,
+      "any": 152
+     },
+     "face31": {
+      "direct": 152,
+      "any": 152
+     },
+     "face32": {
+      "direct": 0,
+      "any": 152
+     },
+     "face33": {
+      "direct": 0,
+      "any": 152
+     },
+     "face34": {
+      "direct": 0,
+      "any": 152
+     },
+     "face35": {
+      "direct": 152,
+      "any": 152
+     }
+    }
+   },
+   "cf_O_eyelash_up": {
+    "mesh": "cf_O_eyelash_up",
+    "vertices": 364,
+    "renderer": "cf_O_eyelash_up",
+    "supportMode": "weights",
+    "boneSlots": 42,
+    "positiveSlots": 19,
+    "vertexInfluences": {
+     "2": 20,
+     "3": 222,
+     "4": 122
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 364
+     },
+     "face1": {
+      "direct": 66,
+      "any": 364
+     },
+     "face2": {
+      "direct": 40,
+      "any": 364
+     },
+     "face3": {
+      "direct": 40,
+      "any": 364
+     },
+     "face4": {
+      "direct": 0,
+      "any": 6
+     },
+     "face5": {
+      "direct": 0,
+      "any": 6
+     },
+     "face16": {
+      "direct": 6,
+      "any": 6
+     },
+     "face17": {
+      "direct": 6,
+      "any": 6
+     },
+     "face18": {
+      "direct": 0,
+      "any": 6
+     },
+     "face24": {
+      "direct": 126,
+      "any": 126
+     },
+     "face25": {
+      "direct": 154,
+      "any": 154
+     },
+     "face26": {
+      "direct": 166,
+      "any": 166
+     },
+     "face27": {
+      "direct": 78,
+      "any": 78
+     },
+     "face28": {
+      "direct": 104,
+      "any": 104
+     },
+     "face29": {
+      "direct": 80,
+      "any": 80
+     },
+     "face30": {
+      "direct": 6,
+      "any": 364
+     },
+     "face31": {
+      "direct": 364,
+      "any": 364
+     },
+     "face32": {
+      "direct": 0,
+      "any": 364
+     },
+     "face33": {
+      "direct": 0,
+      "any": 364
+     },
+     "face34": {
+      "direct": 0,
+      "any": 364
+     },
+     "face35": {
+      "direct": 364,
+      "any": 364
+     }
+    }
+   },
+   "cf_O_gag_eye_00": {
+    "mesh": "cf_O_gag_eye_00",
+    "vertices": 248,
+    "renderer": "cf_O_gag_eye_00",
+    "supportMode": "singleIndex",
+    "boneSlots": 2,
+    "positiveSlots": 2,
+    "vertexInfluences": {
+     "1": 248
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 248
+     },
+     "face1": {
+      "direct": 0,
+      "any": 248
+     },
+     "face2": {
+      "direct": 0,
+      "any": 248
+     },
+     "face3": {
+      "direct": 0,
+      "any": 248
+     },
+     "face30": {
+      "direct": 0,
+      "any": 248
+     },
+     "face31": {
+      "direct": 248,
+      "any": 248
+     },
+     "face32": {
+      "direct": 0,
+      "any": 248
+     },
+     "face33": {
+      "direct": 0,
+      "any": 248
+     },
+     "face34": {
+      "direct": 0,
+      "any": 248
+     },
+     "face35": {
+      "direct": 248,
+      "any": 248
+     }
+    }
+   },
+   "cf_O_namida_L": {
+    "mesh": "cf_O_namida_L",
+    "vertices": 494,
+    "renderer": "cf_O_namida_L",
+    "supportMode": "weights",
+    "boneSlots": 42,
+    "positiveSlots": 10,
+    "vertexInfluences": {
+     "3": 326,
+     "4": 168
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 494
+     },
+     "face1": {
+      "direct": 0,
+      "any": 494
+     },
+     "face2": {
+      "direct": 0,
+      "any": 494
+     },
+     "face3": {
+      "direct": 0,
+      "any": 494
+     },
+     "face26": {
+      "direct": 162,
+      "any": 162
+     },
+     "face27": {
+      "direct": 208,
+      "any": 208
+     },
+     "face28": {
+      "direct": 494,
+      "any": 494
+     },
+     "face29": {
+      "direct": 292,
+      "any": 292
+     },
+     "face30": {
+      "direct": 0,
+      "any": 494
+     },
+     "face31": {
+      "direct": 494,
+      "any": 494
+     },
+     "face32": {
+      "direct": 0,
+      "any": 494
+     },
+     "face33": {
+      "direct": 0,
+      "any": 494
+     },
+     "face34": {
+      "direct": 0,
+      "any": 494
+     },
+     "face35": {
+      "direct": 494,
+      "any": 494
+     }
+    }
+   },
+   "o_tango": {
+    "mesh": "o_tango",
+    "vertices": 910,
+    "renderer": "o_tango",
+    "supportMode": "singleIndex",
+    "boneSlots": 1,
+    "positiveSlots": 1,
+    "vertexInfluences": {
+     "1": 910
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 910
+     },
+     "face4": {
+      "direct": 0,
+      "any": 910
+     },
+     "face39": {
+      "direct": 0,
+      "any": 910
+     },
+     "face41": {
+      "direct": 0,
+      "any": 910
+     }
+    }
+   },
+   "cf_O_hitomi_L": {
+    "mesh": "cf_O_hitomi_L",
+    "vertices": 121,
+    "renderer": "cf_O_hitomi_L",
+    "supportMode": "singleIndex",
+    "boneSlots": 1,
+    "positiveSlots": 1,
+    "vertexInfluences": {
+     "1": 121
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 121
+     },
+     "face1": {
+      "direct": 0,
+      "any": 121
+     },
+     "face2": {
+      "direct": 0,
+      "any": 121
+     },
+     "face3": {
+      "direct": 0,
+      "any": 121
+     },
+     "face30": {
+      "direct": 0,
+      "any": 121
+     },
+     "face31": {
+      "direct": 121,
+      "any": 121
+     },
+     "face32": {
+      "direct": 0,
+      "any": 121
+     },
+     "face33": {
+      "direct": 0,
+      "any": 121
+     },
+     "face34": {
+      "direct": 0,
+      "any": 121
+     },
+     "face35": {
+      "direct": 121,
+      "any": 121
+     }
+    }
+   },
+   "cf_O_hitomi_R": {
+    "mesh": "cf_O_hitomi_R",
+    "vertices": 121,
+    "renderer": "cf_O_hitomi_R",
+    "supportMode": "singleIndex",
+    "boneSlots": 1,
+    "positiveSlots": 1,
+    "vertexInfluences": {
+     "1": 121
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 121
+     },
+     "face1": {
+      "direct": 0,
+      "any": 121
+     },
+     "face2": {
+      "direct": 0,
+      "any": 121
+     },
+     "face3": {
+      "direct": 0,
+      "any": 121
+     },
+     "face30": {
+      "direct": 0,
+      "any": 121
+     },
+     "face31": {
+      "direct": 121,
+      "any": 121
+     },
+     "face32": {
+      "direct": 0,
+      "any": 121
+     },
+     "face33": {
+      "direct": 0,
+      "any": 121
+     },
+     "face34": {
+      "direct": 0,
+      "any": 121
+     },
+     "face35": {
+      "direct": 121,
+      "any": 121
+     }
+    }
+   },
+   "cf_O_namida_S": {
+    "mesh": "cf_O_namida_S",
+    "vertices": 304,
+    "renderer": "cf_O_namida_S",
+    "supportMode": "weights",
+    "boneSlots": 42,
+    "positiveSlots": 8,
+    "vertexInfluences": {
+     "3": 130,
+     "4": 174
+    },
+    "params": {
+     "face0": {
+      "direct": 0,
+      "any": 304
+     },
+     "face1": {
+      "direct": 0,
+      "any": 304
+     },
+     "face2": {
+      "direct": 0,
+      "any": 304
+     },
+     "face3": {
+      "direct": 0,
+      "any": 304
+     },
+     "face26": {
+      "direct": 180,
+      "any": 180
+     },
+     "face28": {
+      "direct": 298,
+      "any": 298
+     },
+     "face29": {
+      "direct": 304,
+      "any": 304
+     },
+     "face30": {
+      "direct": 0,
+      "any": 304
+     },
+     "face31": {
+      "direct": 304,
+      "any": 304
+     },
+     "face32": {
+      "direct": 0,
+      "any": 304
+     },
+     "face33": {
+      "direct": 0,
+      "any": 304
+     },
+     "face34": {
+      "direct": 0,
+      "any": 304
+     },
+     "face35": {
+      "direct": 304,
+      "any": 304
+     }
+    }
+   }
+  }
+ }
+}

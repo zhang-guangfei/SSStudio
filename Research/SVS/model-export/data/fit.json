@@ -1,0 +1,231 @@
+{
+  "scope": "本机 abdata 目录、普通根与 DefaultData/[0-3]/chara 原厂卡。静态基础姿势，未套用人物卡形变。",
+  "cards": {
+    "female": [
+      {
+        "parameterSex": 1,
+        "headId": 0,
+        "count": 40,
+        "headPrefab": "p_cf_sv_head_00"
+      }
+    ],
+    "male": [
+      {
+        "parameterSex": 0,
+        "headId": 1,
+        "count": 8,
+        "headPrefab": "p_cf_sv_head_01"
+      }
+    ]
+  },
+  "catalog": [
+    {
+      "category": 99,
+      "id": 0,
+      "label": "体(男)",
+      "table": "list/characustom/000_00.unity3d",
+      "group": 0,
+      "catalogSex": 2,
+      "manifest": "abdata",
+      "bundle": "chara/body/body_00.unity3d",
+      "prefab": "p_cm_sv_body_00",
+      "shapeBundle": "list/customshape.unity3d",
+      "shapeAsset": "cf_anmShapeBody",
+      "textureBundle": "chara/body/bo_body_000_00.unity3d",
+      "texture": "cf_body_00_t",
+      "mask": null,
+      "rootPathId": "6998456996273352242",
+      "rendererPath": "p_cm_sv_body_00/cf_01/cf_o_root/n_body/o_body",
+      "mesh": "o_body_cm",
+      "meshPathId": "2412951489273375930",
+      "materials": [
+        "cm_m_body_00"
+      ],
+      "vertices": 7889,
+      "triangles": 14226,
+      "boneSlots": 103,
+      "bindPoses": 103,
+      "blendShapeChannels": 0,
+      "localSizeXYZ": [
+        1.3156870603561401,
+        1.4588669259101152,
+        0.23062990605831146
+      ],
+      "unityVersion": "2021.3.33f1"
+    },
+    {
+      "category": 99,
+      "id": 1,
+      "label": "体(女)",
+      "table": "list/characustom/000_00.unity3d",
+      "group": 0,
+      "catalogSex": 3,
+      "manifest": "abdata",
+      "bundle": "chara/body/body_00.unity3d",
+      "prefab": "p_cf_sv_body_00",
+      "shapeBundle": "list/customshape.unity3d",
+      "shapeAsset": "cf_anmShapeBody",
+      "textureBundle": "chara/body/bo_body_000_00.unity3d",
+      "texture": "cf_body_00_t",
+      "mask": null,
+      "rootPathId": "3257217077843857591",
+      "rendererPath": "p_cf_sv_body_00/cf_01/cf_o_root/n_body/o_body",
+      "mesh": "o_body",
+      "meshPathId": "4548367445248332386",
+      "materials": [
+        "cf_m_body_00"
+      ],
+      "vertices": 10597,
+      "triangles": 19382,
+      "boneSlots": 103,
+      "bindPoses": 103,
+      "blendShapeChannels": 0,
+      "localSizeXYZ": [
+        1.315686583518982,
+        1.4586582742631435,
+        0.24065135419368744
+      ],
+      "unityVersion": "2021.3.33f1",
+      "inputTextureSizeWH": {
+        "cf_body_00_t": [
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "category": 100,
+      "id": 0,
+      "label": "タイプ１",
+      "table": "list/characustom/000_00.unity3d",
+      "group": 0,
+      "catalogSex": null,
+      "manifest": "abdata",
+      "bundle": "chara/head/head_00.unity3d",
+      "prefab": "p_cf_sv_head_00",
+      "shapeBundle": "list/customshape.unity3d",
+      "shapeAsset": "cf_anmShapeHead_00",
+      "textureBundle": "chara/bo_head_000_00.unity3d",
+      "texture": "cf_face_00_t",
+      "mask": "cf_face_00_mc",
+      "rootPathId": "-6360876247564633949",
+      "rendererPath": "p_cf_sv_head_00/N_tonn_face/N_cf_haed/cf_O_face",
+      "mesh": "cf_O_face",
+      "meshPathId": "4142113955834925688",
+      "materials": [
+        "cf_m_head_00"
+      ],
+      "vertices": 3446,
+      "triangles": 6174,
+      "boneSlots": 42,
+      "bindPoses": 42,
+      "blendShapeChannels": 53,
+      "localSizeXYZ": [
+        0.2078801542520523,
+        0.24467269331216812,
+        0.20340359210968018
+      ],
+      "unityVersion": "2021.3.33f1",
+      "inputTextureSizeWH": {
+        "cf_face_00_t": [
+          1024,
+          1024
+        ],
+        "cf_face_00_mc": [
+          2048,
+          2048
+        ]
+      }
+    },
+    {
+      "category": 100,
+      "id": 1,
+      "label": "タイプ２",
+      "table": "list/characustom/000_00.unity3d",
+      "group": 0,
+      "catalogSex": null,
+      "manifest": "abdata",
+      "bundle": "chara/head/head_01.unity3d",
+      "prefab": "p_cf_sv_head_01",
+      "shapeBundle": "list/customshape.unity3d",
+      "shapeAsset": "cf_anmShapeHead_00",
+      "textureBundle": "chara/bo_head_000_00.unity3d",
+      "texture": "cf_face_00_t",
+      "mask": "cf_face_00_mc",
+      "rootPathId": "-9059998776648639965",
+      "rendererPath": "p_cf_sv_head_01/N_tonn_face/N_cf_haed/cf_O_face",
+      "mesh": "cf_O_face",
+      "meshPathId": "-5387906456583229698",
+      "materials": [
+        "cm_m_head_00"
+      ],
+      "vertices": 3264,
+      "triangles": 5926,
+      "boneSlots": 42,
+      "bindPoses": 42,
+      "blendShapeChannels": 53,
+      "localSizeXYZ": [
+        0.2078801542520523,
+        0.24785953015089035,
+        0.2048627808690071
+      ],
+      "unityVersion": "2021.3.33f1"
+    }
+  ],
+  "mapping": "身体由目录 99 的日文标签识别。头由卡片 Custom[0].headId 查询目录 100。Parameter.sex 与目录 Sex 编码不同。样本对应关系不能证明游戏限制。",
+  "mount": {
+    "path": "p_cf_sv_body_00/cf_01/cf_j_root/cf_n_height/cf_j_hips/cf_j_spine01/cf_j_spine02/cf_j_spine03/cf_j_neck/cf_j_head/cf_s_head/cf_s_headlink",
+    "unityMatrixRows": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        -1.0975138405644458e-05
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        1.4659457206726074
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        -0.045855030533857644
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "coincidentInRestPose": [
+      "cf_j_head",
+      "cf_s_head"
+    ],
+    "definition": "以列向量、Unity 原始坐标表达。女头预制件根保留局部变换，作为此节点的子级。同矩阵节点在静止姿势无法区分，未验证引擎实际挂点。"
+  },
+  "neck": {
+    "bodyVertices": 26,
+    "headVertices": 26,
+    "bodyDistinct": 24,
+    "headDistinct": 24,
+    "reciprocalNearest": true,
+    "bodyToHead": {
+      "max": 2.9804356393609226e-05,
+      "mean": 1.5825132803477815e-05,
+      "rms": 1.6875813757128895e-05
+    },
+    "headToBody": {
+      "max": 2.9804356393609226e-05,
+      "mean": 1.5124988640930692e-05,
+      "rms": 1.6215817886357226e-05
+    },
+    "maxGapUnity": 2.9804356393609226e-05,
+    "maxGapMmIfMeter": 0.029804356393609226,
+    "boundary": "按网格局部 XYZ 四舍五入到小数点后五位合并位置，取只被一个三角形引用的边，取闭环中身体平均 Y 最高、头部平均 Y 最低的环。",
+    "distance": "将未舍入的全部边界顶点变换到同一空间，逐点求到另一环顶点的最近欧氏距离。maxGapUnity 取双向最大值。去重位置另查最近邻是否双向一一对应。此值不衡量法线、贴图接缝或动画。毫米数按一单位等于一米换算。"
+  }
+}

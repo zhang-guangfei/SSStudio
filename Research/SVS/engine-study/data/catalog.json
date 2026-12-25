@@ -1,0 +1,946 @@
+{
+ "summary": {
+  "inputs": 35,
+  "files": 19,
+  "pairs": 25,
+  "used": 9,
+  "usedSlots": 114,
+  "allComparedEqual": 18,
+  "usedAllComparedEqual": 5,
+  "metrics": {
+   "boneNames": {
+    "compared": 24,
+    "different": 3,
+    "usedDifferent": 2
+   },
+   "components": {
+    "compared": 25,
+    "different": 0,
+    "usedDifferent": 0
+   },
+   "hierarchy": {
+    "compared": 25,
+    "different": 0,
+    "usedDifferent": 0
+   },
+   "indexBuffers": {
+    "compared": 25,
+    "different": 5,
+    "usedDifferent": 3
+   },
+   "localPose": {
+    "compared": 25,
+    "different": 4,
+    "usedDifferent": 2
+   },
+   "materialSlots": {
+    "compared": 25,
+    "different": 0,
+    "usedDifferent": 0
+   },
+   "meshes": {
+    "compared": 25,
+    "different": 6,
+    "usedDifferent": 3
+   },
+   "scripts": {
+    "compared": 25,
+    "different": 0,
+    "usedDifferent": 0
+   },
+   "vertexBuffers": {
+    "compared": 25,
+    "different": 7,
+    "usedDifferent": 4
+   }
+  },
+  "usage": {
+   "records": {
+    "slots": 7840,
+    "differentSlots": 45,
+    "outfits": 245,
+    "duplicate": 102,
+    "different": 45
+   },
+   "unique": {
+    "outfits": 54,
+    "duplicate": 21,
+    "different": 9
+   }
+  }
+ },
+ "pairs": [
+  {
+   "category": 101,
+   "id": 31,
+   "slots": 20,
+   "outfits": 20,
+   "same": {
+    "boneNames": false,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": false,
+    "localPose": false,
+    "materialSlots": true,
+    "meshes": false,
+    "scripts": true,
+    "vertexBuffers": false
+   },
+   "countsA": {
+    "nodes": 40,
+    "components": 48,
+    "scripts": 6,
+    "meshBindings": 2,
+    "vertices": 18370,
+    "skinSlots": 30,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 40,
+    "components": 48,
+    "scripts": 6,
+    "meshBindings": 2,
+    "vertices": 19587,
+    "skinSlots": 30,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 101,
+   "id": 35,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": false,
+    "localPose": false,
+    "materialSlots": true,
+    "meshes": false,
+    "scripts": true,
+    "vertexBuffers": false
+   },
+   "countsA": {
+    "nodes": 27,
+    "components": 32,
+    "scripts": 2,
+    "meshBindings": 3,
+    "vertices": 19298,
+    "skinSlots": 39,
+    "localMaterials": 3
+   },
+   "countsB": {
+    "nodes": 27,
+    "components": 32,
+    "scripts": 2,
+    "meshBindings": 3,
+    "vertices": 19298,
+    "skinSlots": 39,
+    "localMaterials": 3
+   }
+  },
+  {
+   "category": 101,
+   "id": 36,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": false,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": false,
+    "scripts": true,
+    "vertexBuffers": false
+   },
+   "countsA": {
+    "nodes": 27,
+    "components": 32,
+    "scripts": 2,
+    "meshBindings": 3,
+    "vertices": 19298,
+    "skinSlots": 39,
+    "localMaterials": 3
+   },
+   "countsB": {
+    "nodes": 27,
+    "components": 32,
+    "scripts": 2,
+    "meshBindings": 3,
+    "vertices": 19298,
+    "skinSlots": 39,
+    "localMaterials": 3
+   }
+  },
+  {
+   "category": 102,
+   "id": 40,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 36,
+    "components": 45,
+    "scripts": 7,
+    "meshBindings": 2,
+    "vertices": 10359,
+    "skinSlots": 38,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 36,
+    "components": 45,
+    "scripts": 7,
+    "meshBindings": 2,
+    "vertices": 10359,
+    "skinSlots": 38,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 1,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 667,
+    "skinSlots": 6,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 667,
+    "skinSlots": 6,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 2,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 16,
+    "components": 21,
+    "scripts": 3,
+    "meshBindings": 2,
+    "vertices": 2869,
+    "skinSlots": 13,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 16,
+    "components": 21,
+    "scripts": 3,
+    "meshBindings": 2,
+    "vertices": 2869,
+    "skinSlots": 13,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 3,
+   "slots": 32,
+   "outfits": 32,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 696,
+    "skinSlots": 6,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 696,
+    "skinSlots": 6,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 4,
+   "slots": 20,
+   "outfits": 20,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 609,
+    "skinSlots": 7,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 609,
+    "skinSlots": 7,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 5,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 754,
+    "skinSlots": 6,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 754,
+    "skinSlots": 6,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 6,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 848,
+    "skinSlots": 6,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 848,
+    "skinSlots": 6,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 7,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 696,
+    "skinSlots": 6,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 696,
+    "skinSlots": 6,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 8,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 14,
+    "components": 18,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 912,
+    "skinSlots": 12,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 14,
+    "components": 18,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 912,
+    "skinSlots": 12,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 9,
+   "slots": 5,
+   "outfits": 5,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 616,
+    "skinSlots": 6,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 616,
+    "skinSlots": 6,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 10,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 10,
+    "components": 14,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 1072,
+    "skinSlots": 2,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 10,
+    "components": 14,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 1072,
+    "skinSlots": 2,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 11,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 14,
+    "components": 19,
+    "scripts": 3,
+    "meshBindings": 2,
+    "vertices": 2512,
+    "skinSlots": 8,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 14,
+    "components": 19,
+    "scripts": 3,
+    "meshBindings": 2,
+    "vertices": 2512,
+    "skinSlots": 8,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 12,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 1288,
+    "skinSlots": 6,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 1288,
+    "skinSlots": 6,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 13,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 938,
+    "skinSlots": 6,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 938,
+    "skinSlots": 6,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 14,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 1499,
+    "skinSlots": 6,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 1499,
+    "skinSlots": 6,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 104,
+   "id": 15,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 1154,
+    "skinSlots": 6,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 11,
+    "components": 15,
+    "scripts": 2,
+    "meshBindings": 2,
+    "vertices": 1154,
+    "skinSlots": 6,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 105,
+   "id": 37,
+   "slots": 16,
+   "outfits": 16,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": false
+   },
+   "countsA": {
+    "nodes": 679,
+    "components": 692,
+    "scripts": 9,
+    "meshBindings": 4,
+    "vertices": 21954,
+    "skinSlots": 112,
+    "localMaterials": 4
+   },
+   "countsB": {
+    "nodes": 679,
+    "components": 692,
+    "scripts": 9,
+    "meshBindings": 4,
+    "vertices": 21954,
+    "skinSlots": 112,
+    "localMaterials": 4
+   }
+  },
+  {
+   "category": 108,
+   "id": 14,
+   "slots": 5,
+   "outfits": 5,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": false,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": false,
+    "scripts": true,
+    "vertexBuffers": false
+   },
+   "countsA": {
+    "nodes": 669,
+    "components": 672,
+    "scripts": 1,
+    "meshBindings": 2,
+    "vertices": 1855,
+    "skinSlots": 24,
+    "localMaterials": 2
+   },
+   "countsB": {
+    "nodes": 669,
+    "components": 672,
+    "scripts": 1,
+    "meshBindings": 2,
+    "vertices": 1913,
+    "skinSlots": 24,
+    "localMaterials": 2
+   }
+  },
+  {
+   "category": 110,
+   "id": 2,
+   "slots": 4,
+   "outfits": 4,
+   "same": {
+    "boneNames": true,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 253,
+    "components": 255,
+    "scripts": 1,
+    "meshBindings": 1,
+    "vertices": 3130,
+    "skinSlots": 25,
+    "localMaterials": 1
+   },
+   "countsB": {
+    "nodes": 253,
+    "components": 255,
+    "scripts": 1,
+    "meshBindings": 1,
+    "vertices": 3130,
+    "skinSlots": 25,
+    "localMaterials": 1
+   }
+  },
+  {
+   "category": 112,
+   "id": 18,
+   "slots": 0,
+   "outfits": 0,
+   "same": {
+    "boneNames": false,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": false,
+    "materialSlots": true,
+    "meshes": false,
+    "scripts": true,
+    "vertexBuffers": false
+   },
+   "countsA": {
+    "nodes": 666,
+    "components": 668,
+    "scripts": 1,
+    "meshBindings": 1,
+    "vertices": 4508,
+    "skinSlots": 8,
+    "localMaterials": 1
+   },
+   "countsB": {
+    "nodes": 666,
+    "components": 668,
+    "scripts": 1,
+    "meshBindings": 1,
+    "vertices": 4508,
+    "skinSlots": 6,
+    "localMaterials": 1
+   }
+  },
+  {
+   "category": 124,
+   "id": 26,
+   "slots": 4,
+   "outfits": 4,
+   "same": {
+    "boneNames": false,
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": false,
+    "localPose": false,
+    "materialSlots": true,
+    "meshes": false,
+    "scripts": true,
+    "vertexBuffers": false
+   },
+   "countsA": {
+    "nodes": 17,
+    "components": 20,
+    "scripts": 2,
+    "meshBindings": 1,
+    "vertices": 1152,
+    "skinSlots": 11,
+    "localMaterials": 1
+   },
+   "countsB": {
+    "nodes": 17,
+    "components": 20,
+    "scripts": 2,
+    "meshBindings": 1,
+    "vertices": 1166,
+    "skinSlots": 11,
+    "localMaterials": 1
+   }
+  },
+  {
+   "category": 125,
+   "id": 9,
+   "slots": 8,
+   "outfits": 4,
+   "same": {
+    "components": true,
+    "hierarchy": true,
+    "indexBuffers": true,
+    "localPose": true,
+    "materialSlots": true,
+    "meshes": true,
+    "scripts": true,
+    "vertexBuffers": true
+   },
+   "countsA": {
+    "nodes": 4,
+    "components": 7,
+    "scripts": 1,
+    "meshBindings": 1,
+    "vertices": 232,
+    "localMaterials": 1
+   },
+   "countsB": {
+    "nodes": 4,
+    "components": 7,
+    "scripts": 1,
+    "meshBindings": 1,
+    "vertices": 232,
+    "localMaterials": 1
+   }
+  }
+ ]
+}

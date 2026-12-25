@@ -1,0 +1,195 @@
+[
+  {
+    "selection": 0,
+    "name": "无"
+  },
+  {
+    "selection": 1,
+    "name": "条带Ⅰ",
+    "id": "8b550372adc76de69741f50aef4ce54c789b5d81a3a72ced6f3c257b9eacae34.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_00_00__1520713211703044326.png",
+    "pathId": "1520713211703044326"
+  },
+  {
+    "selection": 2,
+    "name": "条带Ⅱ",
+    "id": "dfde90d204d9c50817d76e09a30af7e8b882151803668ccf3da96b73d0efd642.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_01_00__-4993017096683284326.png",
+    "pathId": "-4993017096683284326"
+  },
+  {
+    "selection": 3,
+    "name": "电弧条带",
+    "id": "c31f2cd65da7a2f65ec0ffddf514cce67d3a99e3b6b07d595f285e617dfab4bb.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_23_00__4824891240786604200.png",
+    "pathId": "4824891240786604200"
+  },
+  {
+    "selection": 4,
+    "name": "闪电Ⅰ",
+    "id": "b07d34ccefb25ad552e45563e54f9605807c9a70928192bcef2753145388977c.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_02_00__-5323237956085014044.png",
+    "pathId": "-5323237956085014044"
+  },
+  {
+    "selection": 5,
+    "name": "闪电Ⅱ",
+    "id": "c71cf437372b60845f0d6a3fb528fe0eeba6658d14e1ed99f32adcbf6643e98f.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_03_00__2514811376606230389.png",
+    "pathId": "2514811376606230389"
+  },
+  {
+    "selection": 6,
+    "name": "圆点",
+    "id": "0d23389ebb91923df58583d2898f0a8b949e07ab71117f281e1be21930466906.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_22_00__903997072037272790.png",
+    "pathId": "903997072037272790"
+  },
+  {
+    "selection": 7,
+    "name": "锯齿",
+    "id": "ac3ed12d1dae1692bb67c3f1aabee69e256f35bf472afbb3cc827bd737da931e.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_20_00__-1915032403909655797.png",
+    "pathId": "-1915032403909655797"
+  },
+  {
+    "selection": 8,
+    "name": "细线",
+    "id": "af35eb47087831919dced34c71cb7efdec610230703945f209dcdb75642bc763.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_04_00__-8624532119415845577.png",
+    "pathId": "-8624532119415845577"
+  },
+  {
+    "selection": 9,
+    "name": "长线",
+    "id": "b5d2f732a6e234d85debbc30da11bb2c77bf69df147cde9df50a44250753f435.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_05_00__-6630920937164966493.png",
+    "pathId": "-6630920937164966493"
+  },
+  {
+    "selection": 10,
+    "name": "叠线",
+    "id": "aa821ddea9f80718cd964bc305fc66e6564727be014dee720e12c1c0c2e2e1f2.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_06_00__-14845528416580183.png",
+    "pathId": "-14845528416580183"
+  },
+  {
+    "selection": 11,
+    "name": "断线",
+    "id": "cc4296e24038b6320b7af24a9105088ac6e165178ddc65476a56cb17761321c2.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_07_00__6857932177464911373.png",
+    "pathId": "6857932177464911373"
+  },
+  {
+    "selection": 12,
+    "name": "波纹",
+    "id": "c7e2ebcb1f2704d9167bf36192c5298b93644375916d273f355e1ad4c541d385.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_21_00__8564205201506974452.png",
+    "pathId": "8564205201506974452"
+  },
+  {
+    "selection": 13,
+    "name": "方块",
+    "id": "186d8180fd822dd2a0047e53feda1e067bf5dc517597f21920be45e0ca5a87ac.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_12_00__2671796239624550834.png",
+    "pathId": "2671796239624550834"
+  },
+  {
+    "selection": 14,
+    "name": "小方块",
+    "id": "008ad97c8194bd702bd3db3d0953fa848024018c68556021ac2c1715c0fbb658.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_13_00__8544896781448659232.png",
+    "pathId": "8544896781448659232"
+  },
+  {
+    "selection": 15,
+    "name": "拱形",
+    "id": "ccc11ccfca980c4a8041cf219c06200b96d0baa4757dae886dffe3789c6bc1ff.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_14_00__-158906236260556588.png",
+    "pathId": "-158906236260556588"
+  },
+  {
+    "selection": 16,
+    "name": "水滴",
+    "id": "6be65935d8d0b738ce0e5d2ca3497061238c38669cb1f55252af37180075ba30.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_15_00__7309725889365256387.png",
+    "pathId": "7309725889365256387"
+  },
+  {
+    "selection": 17,
+    "name": "渐变线",
+    "id": "ca4a126f18047c6e2d691758b1a58782cd7e69dc5f4065ecb539ef8527429bf1.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_25_00__4059756445758581730.png",
+    "pathId": "4059756445758581730"
+  },
+  {
+    "selection": 18,
+    "name": "双向渐变",
+    "id": "bc0cccd34eb156b2b51b5e7c985f5cbd66ca3b7aefb1592cc9596355d27c728e.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_10_00__5021252774065318253.png",
+    "pathId": "5021252774065318253"
+  },
+  {
+    "selection": 19,
+    "name": "下渐变",
+    "id": "beadaf57e5e57b5308a3259e457e13bc574d9b7212ba58ce40cfd0adac92f897.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_11_00__-727246134821235763.png",
+    "pathId": "-727246134821235763"
+  },
+  {
+    "selection": 20,
+    "name": "厚涂",
+    "id": "b6ac6aa44e854894a5e90c6597e532c61decb4c82eadbb44fa8a2145c46fd5ef.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_27_00__5544835508793865230.png",
+    "pathId": "5544835508793865230"
+  },
+  {
+    "selection": 21,
+    "name": "双层厚涂",
+    "id": "32ddcbabc568c89c6de73b3b9621a30d36b6ccfeddb2b2accf20a2299112d15e.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_24_00__2760720028855305391.png",
+    "pathId": "2760720028855305391"
+  },
+  {
+    "selection": 22,
+    "name": "边缘光",
+    "id": "2075cd63b3ae0beb5378a8d8e9fbcfa8132ca5b55d4d7a26af05b21ef538cff5.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_26_00__851254415118692088.png",
+    "pathId": "851254415118692088"
+  },
+  {
+    "selection": 23,
+    "name": "圆形",
+    "id": "08c4d7ecb79ca619ad6e6bbf43322ed1894c988303bb45ee4821e7e6855421fb.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_08_00__-2431587174280790259.png",
+    "pathId": "-2431587174280790259"
+  },
+  {
+    "selection": 24,
+    "name": "三角",
+    "id": "d618e65083196c098b861a4daf4db85bb503ee06aa56cc3d98e3c0cfda391ccc.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_19_00__6929227825578530212.png",
+    "pathId": "6929227825578530212"
+  },
+  {
+    "selection": 25,
+    "name": "闪耀",
+    "id": "3f178ea18d331fb779a3677c040641c88dea744de3c9f65043072696323a46cc.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_18_00__5732125737085684770.png",
+    "pathId": "5732125737085684770"
+  },
+  {
+    "selection": 26,
+    "name": "六角",
+    "id": "009fd6e5a49165761c4c32dc0078b09155f8e63bf090a4cbfeca7cb166c748e9.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_16_00__-4955155305103992616.png",
+    "pathId": "-4955155305103992616"
+  },
+  {
+    "selection": 27,
+    "name": "星星",
+    "id": "c09c90a76d6615a2f5dda0ad7fb7655be7e5aa6e84aa29d9de8d388c92064ba3.png",
+    "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_17_00__5641062161695058767.png",
+    "pathId": "5641062161695058767"
+  }
+]

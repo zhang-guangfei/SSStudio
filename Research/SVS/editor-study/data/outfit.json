@@ -1,0 +1,1943 @@
+{
+  "summary": {
+    "rows": 1188,
+    "distinct": 1158,
+    "tables": 174,
+    "conflicts": 30,
+    "usedConflicts": 9,
+    "paths": 337,
+    "rootBundles": 133,
+    "pairsChecked": 632,
+    "rootsMatched": 632,
+    "accessoryNodes": 28,
+    "anchorComparison": {
+      "matchAfterTrim": 480,
+      "unknown": 0,
+      "match": 476,
+      "different": 93
+    },
+    "knownAnchors": 54,
+    "namedDefaultMissing": [
+      "a_n_mouth "
+    ],
+    "outfits": 245,
+    "slots": 7840,
+    "multiSlots": 114,
+    "multiOutfits": 102
+  },
+  "whitespace": [
+    {
+      "cat": 123,
+      "id": 2,
+      "raw": "a_n_mouth ",
+      "slots": 0
+    },
+    {
+      "cat": 123,
+      "id": 3,
+      "raw": "a_n_mouth ",
+      "slots": 0
+    },
+    {
+      "cat": 123,
+      "id": 20,
+      "raw": "a_n_mouth ",
+      "slots": 4
+    }
+  ],
+  "models": [
+    {
+      "category": 99,
+      "id": 0,
+      "name": "bo_body",
+      "asset": "p_cm_sv_body_00",
+      "bundle": "chara/body/body_00.unity3d",
+      "shape": "cf_anmShapeBody",
+      "shapeBundle": "list/customshape.unity3d",
+      "rootMatch": true
+    },
+    {
+      "category": 99,
+      "id": 1,
+      "name": "bo_body",
+      "asset": "p_cf_sv_body_00",
+      "bundle": "chara/body/body_00.unity3d",
+      "shape": "cf_anmShapeBody",
+      "shapeBundle": "list/customshape.unity3d",
+      "rootMatch": true
+    },
+    {
+      "category": 100,
+      "id": 0,
+      "name": "bo_head",
+      "asset": "p_cf_sv_head_00",
+      "bundle": "chara/head/head_00.unity3d",
+      "shape": "cf_anmShapeHead_00",
+      "shapeBundle": "list/customshape.unity3d",
+      "rootMatch": true
+    },
+    {
+      "category": 100,
+      "id": 1,
+      "name": "bo_head",
+      "asset": "p_cf_sv_head_01",
+      "bundle": "chara/head/head_01.unity3d",
+      "shape": "cf_anmShapeHead_00",
+      "shapeBundle": "list/customshape.unity3d",
+      "rootMatch": true
+    }
+  ],
+  "conflicts": [
+    {
+      "category": 0,
+      "kind": "cha_sample_f",
+      "id": 0,
+      "different": [
+        "MainAB"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "custom/presets_f_00.unity3d",
+          "asset": "ill_Default_Female",
+          "manifest": "abdata",
+          "rootMatch": null
+        },
+        {
+          "table": "000_02",
+          "group": 0,
+          "bundle": "custom/presets_f_00_02.unity3d",
+          "asset": "ill_Default_Female",
+          "manifest": "abdata",
+          "rootMatch": null
+        }
+      ]
+    },
+    {
+      "category": 101,
+      "kind": "bo_hair_b",
+      "id": 31,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 20,
+      "outfits": 20,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_b_000_00.unity3d",
+          "asset": "p_cf_hair_b_28_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "013_00",
+          "group": 13,
+          "bundle": "chara/bo_hair_b_013_00.unity3d",
+          "asset": "p_cf_hair_b_28_00",
+          "manifest": "add013_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 101,
+      "kind": "bo_hair_b",
+      "id": 35,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_b_000_00.unity3d",
+          "asset": "p_cf_hair_b_15_01_none",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "010_00",
+          "group": 10,
+          "bundle": "chara/bo_hair_b_010_00.unity3d",
+          "asset": "p_cf_hair_b_15_01_none",
+          "manifest": "add010_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 101,
+      "kind": "bo_hair_b",
+      "id": 36,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_b_000_00.unity3d",
+          "asset": "p_cf_hair_b_15_00_none",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "010_00",
+          "group": 10,
+          "bundle": "chara/bo_hair_b_010_00.unity3d",
+          "asset": "p_cf_hair_b_15_00_none",
+          "manifest": "add010_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 102,
+      "kind": "bo_hair_f",
+      "id": 40,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_f_000_00.unity3d",
+          "asset": "p_cf_hair_f_29_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "023_00",
+          "group": 23,
+          "bundle": "chara/bo_hair_f_023_00.unity3d",
+          "asset": "p_cf_hair_f_29_00",
+          "manifest": "add023_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 1,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_01_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_01_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 2,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_02_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_02_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 3,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 32,
+      "outfits": 32,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_03_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_03_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 4,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 20,
+      "outfits": 20,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_04_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_04_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 5,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_05_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_05_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 6,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_06_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_06_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 7,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_07_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_07_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 8,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_08_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_08_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 9,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 5,
+      "outfits": 5,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_09_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_09_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 10,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_10_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_10_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 11,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_11_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_11_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 12,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_12_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_12_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 13,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_13_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_13_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 14,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_14_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_14_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 104,
+      "kind": "bo_hair_o",
+      "id": 15,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/bo_hair_o_000_00.unity3d",
+          "asset": "p_cf_hair_o_15_00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "036_00",
+          "group": 36,
+          "bundle": "chara/bo_hair_o_036_00.unity3d",
+          "asset": "p_cf_hair_o_15_00",
+          "manifest": "add036_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 105,
+      "kind": "co_top",
+      "id": 37,
+      "different": [
+        "ColorMaskAB",
+        "MainAB",
+        "MainManifest",
+        "MainTexAB",
+        "OverTopMaskAB"
+      ],
+      "slots": 16,
+      "outfits": 16,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/co_top_000_00.unity3d",
+          "asset": "p_cf_top_cafeclerk00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "011_00",
+          "group": 11,
+          "bundle": "chara/co_top_011_00.unity3d",
+          "asset": "p_cf_top_cafeclerk00",
+          "manifest": "add011_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 108,
+      "kind": "co_shorts",
+      "id": 14,
+      "different": [
+        "ColorMaskAB",
+        "MainAB",
+        "MainManifest",
+        "MainTexAB"
+      ],
+      "slots": 5,
+      "outfits": 5,
+      "sources": [
+        {
+          "table": "000_02",
+          "group": 0,
+          "bundle": "chara/co_shorts_000_02.unity3d",
+          "asset": "p_cf_shorts_bondage1",
+          "manifest": "abdata_02",
+          "rootMatch": true
+        },
+        {
+          "table": "008_02",
+          "group": 8,
+          "bundle": "chara/co_shorts_008_02.unity3d",
+          "asset": "p_cf_shorts_bondage1",
+          "manifest": "add008_02",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 110,
+      "kind": "co_panst",
+      "id": 2,
+      "different": [
+        "ColorMaskAB",
+        "MainAB",
+        "MainManifest",
+        "MainTexAB"
+      ],
+      "slots": 4,
+      "outfits": 4,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/co_panst_000_00.unity3d",
+          "asset": "p_cf_panst_heroine00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "008_00",
+          "group": 8,
+          "bundle": "chara/co_panst_008_00.unity3d",
+          "asset": "p_cf_panst_heroine00",
+          "manifest": "add008_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 112,
+      "kind": "co_shoes",
+      "id": 18,
+      "different": [
+        "ColorMaskAB",
+        "MainAB",
+        "MainManifest",
+        "MainTexAB"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/co_shoes_000_00.unity3d",
+          "asset": "p_cf_shoes_nurse1",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "013_00",
+          "group": 13,
+          "bundle": "chara/co_shoes_013_00.unity3d",
+          "asset": "p_cf_shoes_nurse1",
+          "manifest": "add013_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 124,
+      "kind": "ao_neck",
+      "id": 26,
+      "different": [
+        "MainAB",
+        "MainManifest"
+      ],
+      "slots": 4,
+      "outfits": 4,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/ao_neck_000_00.unity3d",
+          "asset": "p_acs_neck_kunoichi",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "010_00",
+          "group": 10,
+          "bundle": "chara/ao_neck_010_00.unity3d",
+          "asset": "p_acs_neck_kunoichi",
+          "manifest": "add010_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 125,
+      "kind": "ao_body",
+      "id": 9,
+      "different": [
+        "MainAB",
+        "MainManifest",
+        "Name",
+        "ThumbAB"
+      ],
+      "slots": 8,
+      "outfits": 4,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/ao_body_000_00.unity3d",
+          "asset": "p_acs_body_cowg00",
+          "manifest": "abdata",
+          "rootMatch": true
+        },
+        {
+          "table": "011_00",
+          "group": 11,
+          "bundle": "chara/ao_body_011_00.unity3d",
+          "asset": "p_acs_body_cowg00",
+          "manifest": "add011_00",
+          "rootMatch": true
+        }
+      ]
+    },
+    {
+      "category": 405,
+      "kind": "mt_face_paint",
+      "id": 45,
+      "different": [
+        "MainAB",
+        "ThumbAB"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/mt_face_paint_000_00.unity3d",
+          "asset": null,
+          "manifest": null,
+          "rootMatch": null
+        },
+        {
+          "table": "010_00",
+          "group": 10,
+          "bundle": "chara/mt_face_paint_010_00.unity3d",
+          "asset": null,
+          "manifest": null,
+          "rootMatch": null
+        }
+      ]
+    },
+    {
+      "category": 405,
+      "kind": "mt_face_paint",
+      "id": 59,
+      "different": [
+        "MainAB",
+        "ThumbAB"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/mt_face_paint_000_00.unity3d",
+          "asset": null,
+          "manifest": null,
+          "rootMatch": null
+        },
+        {
+          "table": "010_00",
+          "group": 10,
+          "bundle": "chara/mt_face_paint_010_00.unity3d",
+          "asset": null,
+          "manifest": null,
+          "rootMatch": null
+        }
+      ]
+    },
+    {
+      "category": 421,
+      "kind": "mt_body_paint",
+      "id": 45,
+      "different": [
+        "MainAB",
+        "ThumbAB"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/mt_body_paint_000_00.unity3d",
+          "asset": null,
+          "manifest": null,
+          "rootMatch": null
+        },
+        {
+          "table": "010_00",
+          "group": 10,
+          "bundle": "chara/mt_body_paint_010_00.unity3d",
+          "asset": null,
+          "manifest": null,
+          "rootMatch": null
+        }
+      ]
+    },
+    {
+      "category": 421,
+      "kind": "mt_body_paint",
+      "id": 59,
+      "different": [
+        "MainAB",
+        "ThumbAB"
+      ],
+      "slots": 0,
+      "outfits": 0,
+      "sources": [
+        {
+          "table": "000_00",
+          "group": 0,
+          "bundle": "chara/mt_body_paint_000_00.unity3d",
+          "asset": null,
+          "manifest": null,
+          "rootMatch": null
+        },
+        {
+          "table": "010_00",
+          "group": 10,
+          "bundle": "chara/mt_body_paint_010_00.unity3d",
+          "asset": null,
+          "manifest": null,
+          "rootMatch": null
+        }
+      ]
+    }
+  ],
+  "anchors": [
+    {
+      "id": 0,
+      "name": "none",
+      "head": false,
+      "body": false,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 1,
+      "name": "RootBone",
+      "head": false,
+      "body": false,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 2,
+      "name": "a_n_hair_pony",
+      "head": true,
+      "body": false,
+      "observed": 12,
+      "catalog": 6
+    },
+    {
+      "id": 3,
+      "name": "a_n_hair_twin_L",
+      "head": true,
+      "body": false,
+      "observed": 40,
+      "catalog": 13
+    },
+    {
+      "id": 4,
+      "name": "a_n_hair_twin_R",
+      "head": true,
+      "body": false,
+      "observed": 40,
+      "catalog": 10
+    },
+    {
+      "id": 5,
+      "name": "a_n_hair_pin",
+      "head": true,
+      "body": false,
+      "observed": 25,
+      "catalog": 14
+    },
+    {
+      "id": 6,
+      "name": "a_n_hair_pin_R",
+      "head": true,
+      "body": false,
+      "observed": 4,
+      "catalog": 1
+    },
+    {
+      "id": 7,
+      "name": "a_n_headtop",
+      "head": true,
+      "body": false,
+      "observed": 55,
+      "catalog": 48
+    },
+    {
+      "id": 8,
+      "name": "a_n_head",
+      "head": true,
+      "body": false,
+      "observed": 4,
+      "catalog": 12
+    },
+    {
+      "id": 9,
+      "name": "a_n_headflont",
+      "head": true,
+      "body": false,
+      "observed": 24,
+      "catalog": 2
+    },
+    {
+      "id": 10,
+      "name": "a_n_headside",
+      "head": true,
+      "body": false,
+      "observed": 52,
+      "catalog": 8
+    },
+    {
+      "id": 11,
+      "name": "a_n_earrings_L",
+      "head": true,
+      "body": false,
+      "observed": 0,
+      "catalog": 6
+    },
+    {
+      "id": 12,
+      "name": "a_n_earrings_R",
+      "head": true,
+      "body": false,
+      "observed": 0,
+      "catalog": 2
+    },
+    {
+      "id": 13,
+      "name": "a_n_megane",
+      "head": true,
+      "body": false,
+      "observed": 5,
+      "catalog": 11
+    },
+    {
+      "id": 14,
+      "name": "a_n_nose",
+      "head": true,
+      "body": false,
+      "observed": 0,
+      "catalog": 2
+    },
+    {
+      "id": 15,
+      "name": "a_n_mouth",
+      "head": true,
+      "body": false,
+      "observed": 4,
+      "catalog": 0
+    },
+    {
+      "id": 16,
+      "name": "a_n_neck",
+      "head": false,
+      "body": true,
+      "observed": 55,
+      "catalog": 9
+    },
+    {
+      "id": 17,
+      "name": "a_n_bust_f",
+      "head": false,
+      "body": true,
+      "observed": 16,
+      "catalog": 6
+    },
+    {
+      "id": 18,
+      "name": "a_n_bust",
+      "head": false,
+      "body": true,
+      "observed": 55,
+      "catalog": 20
+    },
+    {
+      "id": 19,
+      "name": "a_n_nip_L",
+      "head": false,
+      "body": true,
+      "observed": 4,
+      "catalog": 2
+    },
+    {
+      "id": 20,
+      "name": "a_n_nip_R",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 21,
+      "name": "a_n_back",
+      "head": false,
+      "body": true,
+      "observed": 17,
+      "catalog": 10
+    },
+    {
+      "id": 22,
+      "name": "a_n_back_L",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 23,
+      "name": "a_n_back_R",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 24,
+      "name": "a_n_waist",
+      "head": false,
+      "body": true,
+      "observed": 9,
+      "catalog": 5
+    },
+    {
+      "id": 25,
+      "name": "a_n_waist_f",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 26,
+      "name": "a_n_waist_b",
+      "head": false,
+      "body": true,
+      "observed": 24,
+      "catalog": 8
+    },
+    {
+      "id": 27,
+      "name": "a_n_waist_L",
+      "head": false,
+      "body": true,
+      "observed": 5,
+      "catalog": 0
+    },
+    {
+      "id": 28,
+      "name": "a_n_waist_R",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 29,
+      "name": "a_n_leg_L",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 2
+    },
+    {
+      "id": 30,
+      "name": "a_n_knee_L",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 31,
+      "name": "a_n_ankle_L",
+      "head": false,
+      "body": true,
+      "observed": 16,
+      "catalog": 4
+    },
+    {
+      "id": 32,
+      "name": "a_n_heel_L",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 33,
+      "name": "a_n_leg_R",
+      "head": false,
+      "body": true,
+      "observed": 5,
+      "catalog": 2
+    },
+    {
+      "id": 34,
+      "name": "a_n_knee_R",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 35,
+      "name": "a_n_ankle_R",
+      "head": false,
+      "body": true,
+      "observed": 8,
+      "catalog": 1
+    },
+    {
+      "id": 36,
+      "name": "a_n_heel_R",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 37,
+      "name": "a_n_shoulder_L",
+      "head": false,
+      "body": true,
+      "observed": 5,
+      "catalog": 2
+    },
+    {
+      "id": 38,
+      "name": "a_n_arm_L",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 39,
+      "name": "a_n_elbo_L",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 40,
+      "name": "a_n_wrist_L",
+      "head": false,
+      "body": true,
+      "observed": 56,
+      "catalog": 13
+    },
+    {
+      "id": 41,
+      "name": "a_n_shoulder_R",
+      "head": false,
+      "body": true,
+      "observed": 5,
+      "catalog": 1
+    },
+    {
+      "id": 42,
+      "name": "a_n_arm_R",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 43,
+      "name": "a_n_elbo_R",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 44,
+      "name": "a_n_wrist_R",
+      "head": false,
+      "body": true,
+      "observed": 4,
+      "catalog": 2
+    },
+    {
+      "id": 45,
+      "name": "a_n_hand_L",
+      "head": false,
+      "body": true,
+      "observed": 5,
+      "catalog": 1
+    },
+    {
+      "id": 46,
+      "name": "a_n_ind_L",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 3
+    },
+    {
+      "id": 47,
+      "name": "a_n_mid_L",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 48,
+      "name": "a_n_ring_L",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 49,
+      "name": "a_n_hand_R",
+      "head": false,
+      "body": true,
+      "observed": 15,
+      "catalog": 19
+    },
+    {
+      "id": 50,
+      "name": "a_n_ind_R",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 51,
+      "name": "a_n_mid_R",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 52,
+      "name": "a_n_ring_R",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 53,
+      "name": "a_n_dan",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 0
+    },
+    {
+      "id": 54,
+      "name": "a_n_kokan",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 1
+    },
+    {
+      "id": 55,
+      "name": "a_n_ana",
+      "head": false,
+      "body": true,
+      "observed": 0,
+      "catalog": 1
+    }
+  ],
+  "columns": {
+    "ColorMask02AB": {
+      "occurrences": 9,
+      "bundles": 5
+    },
+    "ColorMaskAB": {
+      "occurrences": 253,
+      "bundles": 59
+    },
+    "DentTexAB": {
+      "occurrences": 6,
+      "bundles": 4
+    },
+    "MainAB": {
+      "occurrences": 1010,
+      "bundles": 165
+    },
+    "MainTex02AB": {
+      "occurrences": 9,
+      "bundles": 5
+    },
+    "MainTexAB": {
+      "occurrences": 345,
+      "bundles": 65
+    },
+    "OverBotMaskAB": {
+      "occurrences": 16,
+      "bundles": 2
+    },
+    "OverTopMaskAB": {
+      "occurrences": 58,
+      "bundles": 10
+    },
+    "ShapeAnimeAB": {
+      "occurrences": 4,
+      "bundles": 1
+    },
+    "Texture2AB": {
+      "occurrences": 13,
+      "bundles": 1
+    },
+    "ThumbAB": {
+      "occurrences": 1158,
+      "bundles": 160
+    }
+  },
+  "unconfirmedRoots": [],
+  "categories": [
+    {
+      "id": 0,
+      "kind": "cha_sample_f",
+      "tables": 2,
+      "rows": 2,
+      "unique": 1,
+      "slots": 0
+    },
+    {
+      "id": 1,
+      "kind": "cha_sample_m",
+      "tables": 1,
+      "rows": 1,
+      "unique": 1,
+      "slots": 0
+    },
+    {
+      "id": 2,
+      "kind": "cha_eyeset",
+      "tables": 1,
+      "rows": 25,
+      "unique": 25,
+      "slots": 0
+    },
+    {
+      "id": 3,
+      "kind": "bodypaint_layout",
+      "tables": 1,
+      "rows": 18,
+      "unique": 18,
+      "slots": 0
+    },
+    {
+      "id": 7,
+      "kind": "facepaint_layout",
+      "tables": 1,
+      "rows": 6,
+      "unique": 6,
+      "slots": 0
+    },
+    {
+      "id": 8,
+      "kind": "mole_layout",
+      "tables": 1,
+      "rows": 8,
+      "unique": 8,
+      "slots": 0
+    },
+    {
+      "id": 99,
+      "kind": "bo_body",
+      "tables": 1,
+      "rows": 2,
+      "unique": 2,
+      "slots": 0
+    },
+    {
+      "id": 100,
+      "kind": "bo_head",
+      "tables": 1,
+      "rows": 2,
+      "unique": 2,
+      "slots": 0
+    },
+    {
+      "id": 101,
+      "kind": "bo_hair_b",
+      "tables": 7,
+      "rows": 47,
+      "unique": 44,
+      "slots": 245
+    },
+    {
+      "id": 102,
+      "kind": "bo_hair_f",
+      "tables": 5,
+      "rows": 47,
+      "unique": 46,
+      "slots": 245
+    },
+    {
+      "id": 103,
+      "kind": "bo_hair_s",
+      "tables": 1,
+      "rows": 12,
+      "unique": 12,
+      "slots": 245
+    },
+    {
+      "id": 104,
+      "kind": "bo_hair_o",
+      "tables": 2,
+      "rows": 31,
+      "unique": 16,
+      "slots": 245
+    },
+    {
+      "id": 105,
+      "kind": "co_top",
+      "tables": 11,
+      "rows": 65,
+      "unique": 64,
+      "slots": 245
+    },
+    {
+      "id": 106,
+      "kind": "co_bot",
+      "tables": 5,
+      "rows": 47,
+      "unique": 47,
+      "slots": 245
+    },
+    {
+      "id": 107,
+      "kind": "co_bra",
+      "tables": 5,
+      "rows": 33,
+      "unique": 33,
+      "slots": 245
+    },
+    {
+      "id": 108,
+      "kind": "co_shorts",
+      "tables": 7,
+      "rows": 29,
+      "unique": 28,
+      "slots": 245
+    },
+    {
+      "id": 109,
+      "kind": "co_gloves",
+      "tables": 7,
+      "rows": 16,
+      "unique": 16,
+      "slots": 245
+    },
+    {
+      "id": 110,
+      "kind": "co_panst",
+      "tables": 4,
+      "rows": 12,
+      "unique": 11,
+      "slots": 245
+    },
+    {
+      "id": 111,
+      "kind": "co_socks",
+      "tables": 8,
+      "rows": 19,
+      "unique": 19,
+      "slots": 245
+    },
+    {
+      "id": 112,
+      "kind": "co_shoes",
+      "tables": 8,
+      "rows": 32,
+      "unique": 31,
+      "slots": 245
+    },
+    {
+      "id": 120,
+      "kind": "ao_none",
+      "tables": 1,
+      "rows": 1,
+      "unique": 1,
+      "slots": 4331
+    },
+    {
+      "id": 121,
+      "kind": "ao_hair",
+      "tables": 4,
+      "rows": 47,
+      "unique": 47,
+      "slots": 87
+    },
+    {
+      "id": 122,
+      "kind": "ao_head",
+      "tables": 10,
+      "rows": 70,
+      "unique": 70,
+      "slots": 159
+    },
+    {
+      "id": 123,
+      "kind": "ao_face",
+      "tables": 4,
+      "rows": 21,
+      "unique": 21,
+      "slots": 21
+    },
+    {
+      "id": 124,
+      "kind": "ao_neck",
+      "tables": 8,
+      "rows": 33,
+      "unique": 32,
+      "slots": 116
+    },
+    {
+      "id": 125,
+      "kind": "ao_body",
+      "tables": 8,
+      "rows": 15,
+      "unique": 14,
+      "slots": 31
+    },
+    {
+      "id": 126,
+      "kind": "ao_waist",
+      "tables": 7,
+      "rows": 13,
+      "unique": 13,
+      "slots": 33
+    },
+    {
+      "id": 127,
+      "kind": "ao_leg",
+      "tables": 2,
+      "rows": 9,
+      "unique": 9,
+      "slots": 16
+    },
+    {
+      "id": 128,
+      "kind": "ao_arm",
+      "tables": 4,
+      "rows": 15,
+      "unique": 15,
+      "slots": 86
+    },
+    {
+      "id": 129,
+      "kind": "ao_hand",
+      "tables": 9,
+      "rows": 25,
+      "unique": 25,
+      "slots": 20
+    },
+    {
+      "id": 130,
+      "kind": "ao_kokan",
+      "tables": 1,
+      "rows": 2,
+      "unique": 2,
+      "slots": 0
+    },
+    {
+      "id": 400,
+      "kind": "mt_face_detail",
+      "tables": 1,
+      "rows": 2,
+      "unique": 2,
+      "slots": 0
+    },
+    {
+      "id": 401,
+      "kind": "mt_eyeshadow",
+      "tables": 1,
+      "rows": 9,
+      "unique": 9,
+      "slots": 0
+    },
+    {
+      "id": 402,
+      "kind": "mt_cheek",
+      "tables": 1,
+      "rows": 7,
+      "unique": 7,
+      "slots": 0
+    },
+    {
+      "id": 403,
+      "kind": "mt_lip",
+      "tables": 1,
+      "rows": 9,
+      "unique": 9,
+      "slots": 0
+    },
+    {
+      "id": 404,
+      "kind": "mt_lipline",
+      "tables": 1,
+      "rows": 5,
+      "unique": 5,
+      "slots": 0
+    },
+    {
+      "id": 405,
+      "kind": "mt_face_paint",
+      "tables": 4,
+      "rows": 73,
+      "unique": 71,
+      "slots": 0
+    },
+    {
+      "id": 406,
+      "kind": "mt_eyebrow",
+      "tables": 1,
+      "rows": 22,
+      "unique": 22,
+      "slots": 0
+    },
+    {
+      "id": 407,
+      "kind": "mt_eye_white",
+      "tables": 1,
+      "rows": 7,
+      "unique": 7,
+      "slots": 0
+    },
+    {
+      "id": 408,
+      "kind": "mt_eye",
+      "tables": 1,
+      "rows": 15,
+      "unique": 15,
+      "slots": 0
+    },
+    {
+      "id": 409,
+      "kind": "mt_eye_gradation",
+      "tables": 1,
+      "rows": 7,
+      "unique": 7,
+      "slots": 0
+    },
+    {
+      "id": 410,
+      "kind": "mt_eye_hi_up",
+      "tables": 1,
+      "rows": 20,
+      "unique": 20,
+      "slots": 0
+    },
+    {
+      "id": 412,
+      "kind": "mt_eyeline_up",
+      "tables": 1,
+      "rows": 27,
+      "unique": 27,
+      "slots": 0
+    },
+    {
+      "id": 413,
+      "kind": "mt_eyeline_down",
+      "tables": 1,
+      "rows": 26,
+      "unique": 26,
+      "slots": 0
+    },
+    {
+      "id": 414,
+      "kind": "mt_nose",
+      "tables": 1,
+      "rows": 10,
+      "unique": 10,
+      "slots": 0
+    },
+    {
+      "id": 415,
+      "kind": "mt_mole",
+      "tables": 1,
+      "rows": 3,
+      "unique": 3,
+      "slots": 0
+    },
+    {
+      "id": 417,
+      "kind": "mt_eyepipil",
+      "tables": 1,
+      "rows": 16,
+      "unique": 16,
+      "slots": 0
+    },
+    {
+      "id": 418,
+      "kind": "mt_eyelid",
+      "tables": 1,
+      "rows": 9,
+      "unique": 9,
+      "slots": 0
+    },
+    {
+      "id": 420,
+      "kind": "mt_body_detail",
+      "tables": 1,
+      "rows": 9,
+      "unique": 9,
+      "slots": 0
+    },
+    {
+      "id": 421,
+      "kind": "mt_body_paint",
+      "tables": 4,
+      "rows": 73,
+      "unique": 71,
+      "slots": 0
+    },
+    {
+      "id": 422,
+      "kind": "mt_sunburn",
+      "tables": 1,
+      "rows": 6,
+      "unique": 6,
+      "slots": 0
+    },
+    {
+      "id": 423,
+      "kind": "mt_nip",
+      "tables": 1,
+      "rows": 7,
+      "unique": 7,
+      "slots": 0
+    },
+    {
+      "id": 424,
+      "kind": "mt_underhair",
+      "tables": 1,
+      "rows": 14,
+      "unique": 14,
+      "slots": 0
+    },
+    {
+      "id": 425,
+      "kind": "bo_nail",
+      "tables": 1,
+      "rows": 4,
+      "unique": 4,
+      "slots": 0
+    },
+    {
+      "id": 426,
+      "kind": "bo_nail_leg",
+      "tables": 1,
+      "rows": 1,
+      "unique": 1,
+      "slots": 0
+    },
+    {
+      "id": 430,
+      "kind": "mt_pattern",
+      "tables": 4,
+      "rows": 57,
+      "unique": 57,
+      "slots": 0
+    },
+    {
+      "id": 432,
+      "kind": "mt_ramp",
+      "tables": 1,
+      "rows": 4,
+      "unique": 4,
+      "slots": 0
+    },
+    {
+      "id": 433,
+      "kind": "mt_hairgloss",
+      "tables": 1,
+      "rows": 28,
+      "unique": 28,
+      "slots": 0
+    },
+    {
+      "id": 600,
+      "kind": "preset_eyepipil",
+      "tables": 1,
+      "rows": 13,
+      "unique": 13,
+      "slots": 0
+    }
+  ]
+}

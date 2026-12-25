@@ -1,0 +1,71 @@
+{
+ "test_atlas": {
+  "browser": "159.0.8154.113",
+  "param": 97,
+  "target": 140,
+  "call": 6119,
+  "validatedDetailLinks": 4288,
+  "bounds": {
+   "cells": 1560,
+   "ok": true
+  },
+  "widths": [
+   1440,
+   1000,
+   820,
+   390,
+   320
+  ],
+  "pagesPerWidth": 7,
+  "report": true,
+  "files": 88,
+  "errors": []
+ },
+ "test_lab": {
+  "browser": "159.0.8154.113",
+  "result": [
+   {
+    "width": 1440,
+    "height": 1000,
+    "mode": "WebGL 2",
+    "dragTest": true,
+    "ok": true
+   },
+   {
+    "width": 1280,
+    "height": 960,
+    "mode": "CPU 3D",
+    "dragTest": true,
+    "ok": true
+   },
+   {
+    "width": 390,
+    "height": 844,
+    "mode": "CPU 3D",
+    "dragTest": false,
+    "ok": true
+   },
+   {
+    "width": 320,
+    "height": 667,
+    "mode": "CPU 3D",
+    "dragTest": false,
+    "ok": true
+   }
+  ],
+  "errors": []
+ },
+ "test_compare_ui": {
+  "browser": "159.0.8154.113",
+  "widths": [
+   1366,
+   390,
+   320
+  ],
+  "labeledSingleChange": true,
+  "rejectedMixed": true,
+  "rejectedBadCRC": true,
+  "exportChecked": true,
+  "errors": []
+ }
+}

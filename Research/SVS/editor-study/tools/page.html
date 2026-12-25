@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>女性人物制作器研究  ·  SSStudio</title>
+<style>
+*{box-sizing:border-box}html{--ink:#152e42;--sub:#516a7d;--line:#dce5ec;--blue:#1256bc;--green:#006961;--warm:#904413;--bg:#f3f6f9;--soft:#edf4ff;--mono:Consolas,"SFMono-Regular",monospace;font:15px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--ink);background:var(--bg)}
+body,h1,h2,h3,p{margin:0}a{color:var(--blue);text-decoration:none}button,input,select{font:inherit;color:inherit}button,a,select{cursor:pointer}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #eda243;outline-offset:2px}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-.6px;line-height:1.35}h2{font-size:22px;line-height:1.45}h3{font-size:16px;margin:22px 0 8px}p{margin:9px 0}.muted,small,.hint{color:var(--sub)}small,.hint{font-size:13px}.hint{margin:10px 0}.wrap{max-width:1370px;margin:auto;padding:0 4%}header{color:white;background:#112d42;padding:19px 0 22px}header .bar,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font:600 15px var(--mono);color:#a3f3dc;display:flex;align-items:center;gap:12px;letter-spacing:.5px}.logo:before{content:"";background:repeating-linear-gradient(110deg,#51e0bd 0 5px,transparent 5px 8px);width:26px;height:16px}.by{font:14px var(--mono);color:#b5cbd9}.edition{font-size:13px;font-weight:500;border:1px solid #4a6a79;padding:3px 10px;border-radius:22px;color:#c6ebe4}header h1{margin-top:18px}header a{color:#bdf4eb;font-size:14px}header .flex{align-items:end}
+nav{background:white;border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:26px;overflow:auto;scrollbar-width:thin}nav a{white-space:nowrap;padding:15px 2px 12px;color:var(--sub);border-bottom:3px solid transparent;font-weight:600}nav a.active{color:var(--blue);border-color:var(--blue)}nav a:hover{text-decoration:none;color:var(--blue)}
+main.wrap{padding-top:24px;padding-bottom:30px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.panel,.card,.metric{background:white;border:1px solid var(--line);border-radius:12px;padding:22px;overflow-wrap:anywhere;min-width:0}.metric{display:block;padding:18px 20px;color:var(--ink);border-top:3px solid var(--blue)}.metric:nth-child(2){border-top-color:#008477}.metric:nth-child(3){border-top-color:#cb782e}.metric:hover,.card:hover{text-decoration:none;border-color:#88abda;box-shadow:0 5px 16px #1647740c}.metric strong{font:650 31px/1.2 "Segoe UI",sans-serif;color:var(--ink);margin-right:8px}.metric b{font-size:17px}.metric p{color:var(--sub);margin:7px 0 0;font-size:14px}.lead{font-size:16px;line-height:1.85;max-width:1000px;margin:9px 0 21px}.overview{display:grid;grid-template-columns:1fr 316px;gap:16px;margin:18px 0}.diagram{padding:12px}.diagram svg{width:100%;height:auto;display:block}.diagram .flex{padding:7px 9px 2px;font-size:14px}.examples h3{margin:0 0 10px}.jump,.item{display:block;color:var(--ink);padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.jump small,.item small{display:block}.jump b{font-size:15px}.jump:hover,.item:hover{color:var(--blue);text-decoration:none}.jump span{float:right;color:var(--blue)}.foot{border-top:1px solid var(--line);padding:20px 0 36px}.foot a{display:inline-block;margin:2px 13px 2px 0;font-size:14px}
+.filters{display:flex;gap:10px;align-items:center;margin:0 0 14px;flex-wrap:wrap}input,select{border:1px solid #c7d6e4;padding:9px 12px;border-radius:8px;background:white;min-width:0}input{flex:1;min-width:230px}select{max-width:100%}button,.chip{border:1px solid #cfdfef;border-radius:7px;padding:7px 12px;background:#fff;color:var(--blue);display:inline-block;font-size:14px}button:hover,.chip:hover{text-decoration:none;background:var(--soft)}.shortcuts{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 15px}.pair{display:grid;grid-template-columns:minmax(300px,33%) minmax(0,1fr);gap:17px;align-items:start}.list{max-height:max(420px,calc(100vh - 388px));overflow:auto;padding:0;scrollbar-width:thin}.item{padding:12px 15px;line-height:1.45;font-size:14px;border-left:4px solid transparent}.item:first-child{border-top:0}.item.active{background:var(--soft);border-left-color:var(--blue);color:var(--blue)}.item:hover{background:#f3f7fd}.item small{margin-top:4px;line-height:1.48}.item b,.mono,code,.sig{font-family:var(--mono),"Microsoft YaHei UI";font-weight:500}.sig{font-size:14px;white-space:normal;overflow-wrap:anywhere}code{color:#154c8e;background:#eff4fb;border-radius:5px;padding:2px 5px;font-size:.94em}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px}td,th{padding:10px 12px;vertical-align:top;border-bottom:1px solid #e6edf2;overflow-wrap:anywhere}th{background:#f0f5f8;color:#456077;font-weight:600}td:first-child{color:#2f536b}.kv td:first-child{width:28%}.badge{padding:3px 8px;font-size:12px;border-radius:5px;display:inline-block;background:#eaf2ff;color:var(--blue);font-weight:600;vertical-align:middle}.green{background:#e1f5ef;color:var(--green)}.amber{background:#ffefdf;color:var(--warm)}.note{background:#fff6eb;border-left:3px solid #dc903d;padding:12px 15px;margin-top:18px;color:#723e14;font-size:14px}.note.good{background:#eaf7f4;color:#16584f;border-color:#20a494}.block{padding:10px 0;border-bottom:1px solid var(--line)}.detail h2{margin:10px 0}.detail{min-height:280px}.detail .muted{font-size:14px}.empty{padding:24px;color:var(--sub)}.num{font-variant-numeric:tabular-nums}.st{font-size:14px}.tips{margin:14px 0}.checks td:first-child{width:21%;font-weight:600}.checks td:nth-child(2){width:39%}.btnrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+@media(max-width:1040px){.overview{grid-template-columns:1fr}.jump{display:inline-block;width:50%;vertical-align:top;padding-right:12px}.wrap{padding-inline:2.4%}.grid{gap:10px}.metric{padding:15px}.metric b{display:block;margin-top:5px}}
+@media(max-width:720px){html{font-size:14px}.wrap{padding-inline:4%}nav .wrap{gap:0 13px;flex-wrap:wrap}nav a{padding:7px 0 5px;font-size:13px}.grid,.pair{grid-template-columns:1fr}.list{max-height:224px}header{padding:15px 0}.by{display:none}.panel{padding:15px}.panel.list{padding:0}.diagram{padding:5px}.jump{width:100%}.metric strong{font-size:25px}.metric b{display:inline;font-size:15px}.edition{font-size:12px}th,td{padding:7px 5px;font-size:13px}.lead{font-size:15px}input{width:100%;flex-basis:100%}.shortcuts .chip{padding:5px 8px;font-size:13px}h2{font-size:20px}.item{padding:10px 12px}header h1{font-size:23px}}
+@media print{nav,header .bar,.foot,.filters,.shortcuts,.list,.examples{display:none}.wrap{max-width:unset;padding:0}header{color:#122e44;background:white}.overview,.pair{display:block}.panel{break-inside:avoid}body{background:#fff}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="bar"><div class="logo">SSStudio <span class="by"> / SamabakeScramble</span></div><div class="edition">离线研究 · 2026.12.22</div></div><div class="flex"><h1>女性人物制作器研究</h1><a href="report.html">阅读完整技术报告 ↗</a></div></div></header>
+<nav><div id="nav" class="wrap"></div></nav>
+<main class="wrap" id="main"></main>
+<footer class="wrap"><div class="foot"><div><a href="character-chain.svg">结构图 SVG</a><a href="data/parameters.csv">参数表 CSV</a><a href="data/mappings.csv">变形映射 CSV</a><a href="data/destinations.csv">目标骨架 CSV</a><a href="data/cards.csv">卡片路径 CSV</a><a href="data/conflicts.csv">资源冲突 CSV</a><a href="report.html#scene">场景笔记</a><a href="report.html#api">接口笔记</a><a href="report.html#cards">卡片笔记</a></div><p class="hint">依据本机 Unity 2021.3.33f1 发行版、互操作缓存和原厂女性卡。页面已内嵌数据，附件使用相对路径。所有调用时序、插件影响和游戏内保存结果均待实测。</p></div></footer>
+<template id="home">
+<h2>数据可以离线编辑，体形预览还缺少转换规则</h2>
+<p class="lead">40 张女性人物卡和 125 张服装卡均通过内存复读。独立 3D 预览的首要难点在身体形变。变形表中的 150 个源名称与身体骨架没有直接同名项，程序另有 141 个目标名及校正接口。</p>
+<div class="grid">
+<a class="metric" href="#ui/07_FaceShapeAll"><strong>62 → 33</strong><b>菜单绑定与面板</b><p>4 个发型分区、8 个衣物槽和 20 个饰物槽分别复用各自的面板。</p></a>
+<a class="metric" href="#shape/face30"><strong>91 + 6</strong><b>形状参数</b><p>91 个常规索引对应 272 行变形映射。另有 6 个负编号，需按独立字段核实。</p></a>
+<a class="metric" href="#resources/104.3"><strong>102 / 245</strong><b>搭配命中重复编号</b><p>9 组冲突涉及样本。每组两个候选资源包均存在对应的同名根对象。</p></a>
+</div>
+<div class="overview"><section class="panel diagram">%%SVG%%<div class="flex"><small>图中连线表示引用与关联，调用顺序待测。</small><a href="character-chain.svg" target="_blank" rel="noopener">放大结构图 ↗</a></div></section>
+<section class="panel examples"><h3>从一个具体问题开始</h3>
+<a class="jump" href="#shape/face30"><span>→</span><b>眼睛上下关联哪些节点？</b><small>Face 30 · 五行映射与骨骼层级</small></a>
+<a class="jump" href="#shape/body22"><span>→</span><b>腰宽和厚度共用哪些分量？</b><small>Body 22 / 23 · 多参数组合</small></a>
+<a class="jump" href="#fields/Coordinate%5B*%5D%5B0%5D.coverInfos%5B*%5D.infoTable"><span>→</span><b>换装后体形值存在哪里？</b><small>coverInfos · 六份非空表</small></a>
+<a class="jump" href="#api/Character.HumanData.LoadFileInfo.Flags"><span>→</span><b>默认读卡能否保留状态？</b><small>Default 与 Edit 相差 Status 位</small></a>
+<a class="jump" href="#ui/ParameterWindow"><span>→</span><b>滑杆控件从哪里来？</b><small>模板、控件池与绑定委托</small></a>
+</section></div>
+<section class="panel"><h2>后续验证顺序</h2><p class="muted">这些实验用于区分仍然可能成立的解释。本次 4,865 次修改都由文件解析器在内存中自检。</p>
+<table class="checks"><thead><tr><th>优先验证</th><th>对照操作</th><th>需要观察的证据</th></tr></thead><tbody>
+<tr><td>01　滑杆与撤销</td><td>在同一张测试卡上分别修改 <a href="#shape/face0">脸部 0</a>、<a href="#shape/body0">身体 0</a>、<a href="#shape/face-1">眉毛 −1</a>，撤销并重做。</td><td>核对显示数值、基础字段、可见变化和撤销条数，确认负编号没有修改数组末项。</td></tr>
+<tr><td>02　变形组合</td><td>对调 <a href="#shape/body22">腰部 22、23</a> 的编辑顺序，分别恢复基线，再测试 24、25。</td><td>对比最终源分量、目标节点和显示结果，区分顺序依赖与统一重算。</td></tr>
+<tr><td>03　服装覆盖</td><td>切入第三套搭配再切回，比较 <a href="#api/Character.HumanBody">GetShapeBodyValue</a> 的四种读取组合。</td><td>比较索引 5、7、8、9 与对照 3，核对基础数组、衣物表与换装结果。</td></tr>
+<tr><td>04　保存与恢复</td><td>使用测试副本另存并复读，分别比较 51 与 52 项的脸部数组、不同读入标志。</td><td>核对八个数据块、未知尾项、两处预览图及状态字段，记录当前插件配置。</td></tr>
+</tbody></table></section>
+</template>
+<script id="snapshot" type="application/json">%%DATA%%</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('snapshot').textContent),$=id=>document.getElementById(id),S=D.shape,C=D.cards,U=D.scene,O=D.outfit,A=D.api.types,types=new Map(A.map(t=>[t.name,t]));
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;"),code=s=>'<code>'+esc(s)+'</code>',badge=(s,c='')=>'<span class="badge '+c+'">'+esc(s)+'</span>',note=(s,c='')=>'<div class="note '+c+'">'+s+'</div>',link=(k,id,text,cl='')=>'<a class="'+cl+'" href="#'+k+'/'+encodeURIComponent(id)+'">'+esc(text)+'</a>',jump=(k,id,t)=>link(k,id,t,'chip'),api=n=>types.has(n)?link('api',n,n):esc(n),part=d=>d==='face'?'脸部':'身体',key=p=>p.domain+p.id,one=(s,f)=>s.map(f).join(''),count=s=>s.length,uniq=x=>[...new Set(x)];
+function table(headers,rows,cl=''){return '<table class="'+cl+'">'+(headers.length?'<thead><tr>'+one(headers,x=>'<th>'+x+'</th>')+'</tr></thead>':'')+'<tbody>'+one(rows,r=>'<tr>'+one(r,x=>'<td>'+x+'</td>')+'</tr>')+'</tbody></table>'}
+const kv=rows=>table([],rows,'kv'),sub=s=>'<h3>'+s+'</h3>',title=s=>'<h2>'+esc(s)+'</h2>',tip=s=>'<p class="hint">'+s+'</p>',row=(id,label,hint,group,raw,extra='')=>({id,label,hint,group,raw,search:(label+' '+hint+' '+group+' '+extra).toLowerCase()});
+const mapping=p=>S.mappings.filter(x=>x.domain===p.domain&&x.index===p.id), obs=(v)=>Number(v.toFixed(7)).toString();
+const match={source:'仅源名',direct:'蒙皮直引',parent:'蒙皮祖先',transform:'同名层级'};
+const tabs={home:'链路总览',shape:'形状参数',ui:'场景与面板',fields:'卡片字段',api:'接口与类型',rig:'目标骨架',resources:'物品与挂点'};
+const groupType=n=>n.startsWith('CharacterCreation.')?'制作界面':n.startsWith('Character.HumanData')?'角色数据':n.startsWith('Character.')?'角色运行对象':n.startsWith('ILLGames.')?'变形基类':'定义与枚举';
+const lists={
+shape:S.params.map(p=>row(key(p),part(p.domain)+' '+p.id+'　'+p.label,p.name+' · '+(p.id<0?'独立字段':p.refs.length+' 行映射'),p.id<0?'负编号':part(p.domain),p,[p.api,p.path,p.alternative,key(p),...mapping(p).map(x=>x.node)].join(' '))),
+ui:[...U.prefabs.map(p=>row(p.name,p.group+' / '+p.title,p.name+' · '+p.binders.length+' 个菜单绑定',p.group,p,JSON.stringify([p.script,p.file,p.fields,p.binders]))),...U.sceneNodes.map(p=>row('scene'+p.id,p.name+'　#'+p.id,p.path,'level3 对象',p,JSON.stringify(p.scripts)))],
+fields:C.fields.map(f=>row(f.path,f.path,f.group+' · '+f.type+' · '+f.count+' 次',f.group,f,f.note)),
+api:A.map(t=>row(t.name,t.name,t.properties.length+' 属性 · '+t.methods.length+' 方法 · '+t.fields.length+' 字段',groupType(t.name),t,JSON.stringify(t))),
+rig:S.targets.map(t=>row('dst'+t.id,t.id+'　'+t.name,(t.direct.length?'直接引用':t.parents.length?'祖先节点':'其他层级')+' · '+t.roots.length+' 个根',t.direct.length?'直接引用':t.parents.length?'祖先节点':'其他层级',t,t.roots.join(' '))),
+resources:[...O.conflicts.map(t=>row(t.category+'.'+t.id,t.kind+' / '+t.id,'类别 '+t.category+' · '+t.slots+' 次槽位命中',t.slots?'样本命中冲突':'其他冲突',t,JSON.stringify(t))),...O.anchors.map(t=>row('anchor'+t.id,t.id+'　'+t.name,t.observed+' 次非空饰物槽命中','饰物挂点',t)),...O.models.map(t=>row('model'+t.category+'-'+t.id,t.asset,t.kind||t.shape,'头身模型',t,JSON.stringify(t))),...S.materials.map(t=>row(t.name,t.name,t.textureSlots.length+' 个纹理属性','合成材质',t,JSON.stringify(t)))]
+};
+function param(p){
+ const partName=p.domain==='face'?'Face':'Body',negative=p.id<0,entries=mapping(p),sum=S.summary[p.domain],panel=p.domain==='face'?'07_FaceShapeAll':'09_BodyShapeAll';
+ const arr=p.path.replace(/\[\d+\]$/,'');
+ let h=badge(part(p.domain)+' · '+p.id)+ ' '+badge(p.confidence,negative?'amber':'green')+title(p.label+'　'+p.name);
+ if(p.alternative.length)h+=tip('100_01 另有文字 '+esc(p.alternative.join(' / '))+'。实际生效顺序待测。');
+ h+=kv([['卡片位置',code(p.path)],['属性',link('api','Character.HumanData'+partName+'~'+p.property.split('.')[1],p.property)],['候选入口',link('api','Character.Human'+partName+'~'+p.api.split('.')[1],p.api)],['样本范围',obs(p.min)+' – '+obs(p.max)+'　·　'+p.distinct+' 种值 / '+p.count+' 张卡'],['UI 线索',link('ui',panel,panel)+'　→　'+api('CharacterCreation.UI.View.'+partName+'.ShapeAllEdit')]]);
+ h+=tip('面板是同域的调查入口，未从序列化字段确认该控件绑定。样本极值不代表运行上限或默认值。');
+ if(negative)return h+note('该 ID 属于 DummyDefine.ID，常规变形表中没有对应行。上列字段及入口按语义匹配，需做单项修改确认。禁止用负数访问形状数组。'+(p.domain==='body'&&p.id>=-3?' 人物卡衣物表另有同号负键，语义待核实。':''))+'<div class="btnrow">'+jump('fields',p.path,'查独立字段')+jump('api','ChaFileDefine.'+partName+'ShapeDummyDefine.ID','查负编号枚举')+'</div>';
+ h+=sub('变形表关联 · '+entries.length+' 行')+tip(code(sum.mapping)+'　↔　'+code(sum.animation)+'　每条轨道 25 个样本')+table(['行号','源名与枚举值','推定分量','参考模型'],entries.map(r=>[r.row,code(r.node)+'<br><small>枚举 '+r.srcId+'</small>',esc(r.axes.join(' ')||'无启用位'),match[r.match]]));
+ const shared=entries.flatMap(r=>Object.entries(r.shared).map(([a,ids])=>code(r.node)+' 的 '+a+' 同时关联 '+ids.map(i=>link('shape',p.domain+i,part(p.domain)+' '+i)).join('、')));
+ if(shared.length)h+=note(shared.join('<br>')+'。两个参数的应用顺序和组合方式待测。');
+ let n=entries.reduce((n,x)=>n+x.flat.length,0);
+ h+=tip('P、R、S 按字段顺序暂释为位移、旋转、缩放，轴向与单位待测。'+(n?n+' 个启用位的采样极差不超过 10⁻⁶。':''));
+ h+=note(p.domain==='body'?'这些名字属于 SrcName。身体目标骨架另用 DstName，缺少逐项转换证据。请勿按枚举位置配对。':'参考 head_00 的 cf_O_face。直接引用和祖先关系按蒙皮骨骼及其父链核对。不能由名称推断顶点权重或位移量。','good');
+ if(p.domain==='body'&&C.coverTables.some(r=>r.keys.includes(p.id)))h+=note('样本衣物表出现此键。'+([5,7,8,9].includes(p.id)?'4 张人物卡中，该值均与基础体形不同。':'需对比基础值和切换搭配后的读取值。')+link('fields','Coordinate[*][0].coverInfos[*].infoTable',' 查覆盖表'));
+ return h+'<div class="btnrow">'+jump('fields',arr,'检查数组长度')+jump('api','Character.Shape'+(p.domain==='face'?'Head':'Body')+'InfoFemale','查看变形类型')+'</div>';
+}
+function panel(p){
+ if(p.scripts){
+  const children=U.sceneNodes.filter(n=>n.parent===p.id);
+  return badge('level3 · #'+p.id)+title(p.name)+tip(esc(p.path))+kv([['自身激活',p.activeSelf?'是':'否'],['父对象',p.parent?link('ui','scene'+p.parent,'#'+p.parent):'根对象'],['直属子对象',children.length]])+sub('挂载脚本')+(p.scripts.length?table(['组件','脚本类型','脚本 ID'],p.scripts.map(s=>[s.id,api(s.script),s.scriptId])):tip('没有挂载的 MonoBehaviour'))+(p.id==='108'?sub('HumanCustom 中的名称对')+table(['偏移','键名','匹配预制件'],U.human.pairs.map(s=>[s.offset,code(s.key),link('ui',s.target,s.target)]))+tip('偏移基于组件序列化数据起点。名称相同不保证实际加载顺序。'):'')+'<div class="btnrow">'+one(children,x=>jump('ui','scene'+x.id,x.name))+'</div>';
+ }
+ let h=badge(p.group,'green')+' '+badge('UI 预制件')+title(p.title+' · '+p.name)+tip(esc(p.file))+kv([['根对象 ID',code(p.rootId)],['根脚本',api(p.script)],['数量',p.objects+' 个对象 / '+p.behaviours+' 个组件 / '+p.sliders+' 个静态滑杆'],['入口证据',esc(p.source)],['本地化分类',esc(p.categories.join(' / ')||'—')]]);
+ let fields=p.fields.map(f=>[code(f),api(types.get(p.script)?.properties.find(t=>t.name===f)?.type||'—')]);
+ h+=sub('根脚本字段')+table(['序列化成员','同名属性声明类型'],fields);
+ if(p.binders.length)h+=sub('菜单绑定 · '+p.binders.length)+table(['组件 ID','路径','本地化'],p.binders.map(b=>[esc(b.id),esc(b.path),esc(b.labels.map(x=>x.join(' ')).join(' / '))]));
+ if(p.name==='ParameterWindow')h+=sub('参数窗的滑杆原型')+tip(esc(U.pool.template.path))+table(['字段','指向类型','对象 ID'],Object.entries(U.pool.targets).map(([k,t])=>[code(k),api(t.script),esc(t.id)]))+note('原型范围 0 至 1，非整数，持久回调数 0。运行时可以重新设置范围、复位值和监听器。');
+ const all=U.shapePanels.find(s=>s.script===p.script);
+ if(all)h+=sub('变形入口的引用')+kv(Object.entries(all.refs).map(([k,t])=>[code(k),esc(t.path)]))+note('预制件中只有分类、容器和操作按钮的引用。逐项编号待运行验证。')+'<div class="btnrow">'+jump('shape',p.group==='面部'?'face30':'body22','查示例映射')+jump('ui','ParameterWindow','查滑杆原型')+'</div>';
+ return h;
+}
+function field(f){
+ let h=badge(f.group,'green')+' '+badge(f.type)+title(f.path)+kv([['人物卡命中',f.chara+' / 40'],['服装卡命中',f.coordinate+' / 125'],['出现次数',f.count],['长度或键数',esc(f.lengths||'—')],['观察范围',esc(f.range||'—')],['不同值',f.distinct??'—']]);
+ if(f.note)h+=note(esc(f.note));
+ if(f.path.includes('coverInfos'))h+=sub('6 份非空表 · 2 种字节模式')+table(['来源','套 / 槽','原始整数键','异于基础'],C.coverTables.map(t=>[(t.kind==='chara'?'人物卡':'服装卡')+' × '+t.count,t.outfit+' / '+t.slot,t.keys.map(i=>link('shape','body'+i,i)).join('　'),t.differingBodyIndices?.join('、')||'无基础值']))+note('点击编号查同号候选参数。独立数值表不能直接回写到基础体形，负键语义与覆盖规则仍待确认。');
+ if(f.path.includes('fkInfo'))h+=note('4,900 个饰物槽的 fkInfo.use 均为 false，其中 47 槽仍保存 520 个三分量向量。切换开关时要保留原数据。');
+ if(f.path.includes('shapeValueFace'))h+=note('36 张人物卡有第 52 个值，样本中都为 0。其余 4 张仅有 51 项。脸部版本相同，按实长读取并保留。');
+ const params=S.params.filter(p=>p.path===f.path||p.path.replace(/\[\d+\]$/,'')===f.path.replace('[*]',''));
+ if(params.length)h+=sub('相关参数')+'<div class="btnrow">'+one(params,p=>jump('shape',key(p),p.id+' '+p.label))+'</div>';
+ let rel=C.fields.filter(a=>a.path!==f.path&&(a.path.startsWith(f.path+'.')||a.path.startsWith(f.path+'[')||a.path.startsWith(f.path+'{')));
+ if(rel.length)h+=sub('下级路径 · '+rel.length)+one(rel.slice(0,18),t=>'<div class="block">'+link('fields',t.path,t.path)+'</div>')+(rel.length>18?tip('仅显示前 18 项，可在上方搜索完整路径。'):'');
+ return h+tip('[*] 指数组元素，{*} 指映射中的值。长度和范围仅描述此次样本。');
+}
+function signature(t){
+ const method=m=>(m.static?'static ':'')+m.name+'('+m.parameters.map(p=>(p.out?'out ':'')+p.name+' · '+p.type+('default' in p?' = '+p.default:'')).join(', ')+') → '+m.returnType;
+ const words=($('q')?.value||'').toLowerCase().split(/\s+/).filter(x=>x&&!t.name.toLowerCase().includes(x));
+ const order=arr=>arr.slice().sort((a,b)=>rank(b)-rank(a));
+ const rank=v=>(words.includes(v.name.toLowerCase())?10:0)+words.filter(x=>JSON.stringify(v).toLowerCase().includes(x)).length;
+ let h=badge(t.file)+title(t.name)+tip('基类　'+api(t.base||'—')+'　 ·　'+t.properties.length+' 个属性　'+t.methods.length+' 个方法　'+t.fields.length+' 个字段');
+ if(words.length)h+=tip('匹配搜索词的成员已在各组内前置。');
+ if(words.length && t.properties.some(p=>rank(p)>=10))h+=sub('目标属性')+kv(t.properties.filter(p=>rank(p)>=10).map(p=>[code(p.name),api(p.type)]));
+ if(t.methods.length)h+=sub('方法签名')+one(order(t.methods),m=>'<div class="block"><div class="sig">'+esc(method(m))+'</div><small>Token '+esc(m.token)+'</small></div>');
+ if(t.properties.length)h+=sub('属性')+table(['名称','类型','访问'],order(t.properties).map(p=>[code(p.name),api(p.type),esc(p.access)]));
+ if(t.fields.length)h+=sub('字段与常量')+table(['名称','类型','常量值'],order(t.fields).map(f=>[code(f.name),api(f.type),'value' in f?esc(f.value):'—']));
+ return h+tip('Token 与当前代理程序集及其指纹配合使用。签名不能确认方法体逻辑与调用顺序。');
+}
+function rig(t){return badge('DstName · '+t.id)+title(t.name)+kv([['校正枚举同名项',t.correct??'未找到'],['同名 Transform',one(t.roots,x=>'<div>'+code(x)+'</div>')],['直接引用',esc(t.direct.join(' / ')||'无')],['祖先关系',esc(t.parents.join(' / ')||'无')]])+note(t.name==='cf_s_Faceneck'?'此身体目标名在头部骨架中找到。测试头部大小与颈部时需检查头身衔接。':'此处是目标名与模型层级的同名检查。源枚举与目标枚举的顺序不同，不能据此建立源到目标的转换。')+sub('核查位置')+one(t.roots,x=>'<div class="block">'+code(x)+'<br>'+esc(S.rigs[x].file)+'</div>')+'<div class="btnrow">'+jump('api','Character.ShapeBodyInfoFemale','查身体形变类型')+jump('api','Character.ShapeBodyInfoFemale.SrcName','查来源枚举')+'</div>'}
+function resource(t){
+ if(t.sources)return badge('物品编号 · '+t.category+' / '+t.id)+title(t.kind+'　#'+t.id)+kv([['样本命中',t.slots+' 个槽位 / '+t.outfits+' 套搭配'],['差异列',esc(t.different.join(' · '))]])+one(t.sources,x=>sub('来源 '+x.table+' · 组 '+x.group)+kv([['MainAB',code(x.bundle)],['MainData',code(x.asset??'—')],['MainManifest',code(x.manifest??'—')],['根对象同名',x.rootMatch==null?'未检查':x.rootMatch?'是':'未命中']]))+note('保留来源表与候选包，先核实运行时解析结果。样本命中数只统计衣物、发型和饰物主槽。')+'<div class="btnrow">'+jump('api','Character.ChaListControl','查物品表接口')+'</div>';
+ if(t.textureSlots)return badge('合成材质')+title(t.name)+tip(esc(t.file))+kv([['纹理属性',t.textureSlots.length],['浮点属性',t.scalarCount],['颜色属性',t.colorCount]])+sub('纹理属性名')+one(t.textureSlots,s=>'<div class="block">'+code(s)+'</div>')+note('属性表含引擎预留槽位，不能从属性数量推断混合顺序、采样次数或色彩空间。');
+ if(t.shape)return badge('模型 · '+t.category+' / '+t.id)+title(t.asset)+kv([['主资源包',code(t.bundle)],['同名根对象',t.rootMatch?'是':'未匹配'],['变形资源包',code(t.shapeBundle)],['轨道',code(t.shape)]])+(S.rigs[t.asset]?sub('该根下的抽样网格')+kv(Object.entries(S.rigs[t.asset].mesh).map(([k,v])=>[k,esc(typeof v==='object'?JSON.stringify(v):v)])):tip('本专题未检查该根的蒙皮。'));
+ return badge('挂点 · '+t.id)+title(t.name)+kv([['头部骨架',t.head?'同名':'—'],['身体骨架',t.body?'同名':'—'],['样本非空槽',t.observed],['目录 Parent 原文同名',t.catalog]])+note('569 个非空饰物槽中，476 个挂点与候选物品的 Parent 原文一致，去除首尾空白后为 480 个。应保留卡片选择，单独展示目录建议。')+'<div class="btnrow">'+jump('fields','Coordinate[*][1].parts[*].parentKeyType','查卡片字段')+jump('api','ChaAccessoryDefine.AccessoryParentKey','查挂点枚举')+'</div>';
+}
+const specs={
+shape:['按中文名、编号、枚举或源节点查找，单击参数可追到字段和接口。',param,[['face30','眼睛上下'],['body22','腰部共用分量'],['face-1','眉毛宽度'],['body0','身高']]],
+ui:['46 个 UI 预制件和 364 个 level3 场景对象。对象 ID 仅在各自的序列化文件内有效。',panel,[['scene108','场景根对象'],['ParameterWindow','滑杆模板'],['07_FaceShapeAll','面部变形'],['00_AcsSlot','饰物槽']]],
+fields:['424 条规范路径，含容器与数组元素。一个文件的多个槽位可以命中同一路径。',field,[['Custom[0].shapeValueFace','脸部数组'],['Coordinate[*][0].coverInfos[*].infoTable','衣物覆盖'],['Coordinate[*][1].parts[*].fkInfo.bones','饰物骨骼']]],
+api:['752 个类型，支持按成员名、方法参数及 Token 检索。结果来自两份互操作缓存。',signature,[['CharacterCreation.HumanCustom','主控'],['CharacterCreation.InputSliderButton','滑杆'],['ILLGames.Unity.ShapeInfoBase','变形基类'],['Character.HumanCloth.CoverState','衣物覆盖'],['Character.HumanData.LoadFileInfo.Flags','读卡标志']]],
+rig:['141 个身体目标名。位于身体骨架的有 140 个，另一个可在头部骨架中找到。',rig,[['dst0','高度'],['dst3','头身连接']]],
+resources:['30 组物品键冲突、56 个挂点枚举、4 个头身模型登记、3 份合成材质。',resource,[['104.3','发型冲突'],['105.37','上装冲突'],['anchor15','嘴部挂点'],['model100-1','头部 01'],['cf_m_clothes_create_00','衣物材质']]]
+};
+let current='',chosen='',visible=[];
+function select(r){
+ chosen=r?.id||'';
+ document.querySelectorAll('.item').forEach(el=>el.classList.toggle('active',el.dataset.key===chosen));
+ $('detail').innerHTML=r?specs[current][1](r.raw):'<div class="empty">没有匹配项。试试减少一个搜索词，或重置筛选。</div>';
+}
+function show(id,reset=false){
+ const words=$('q').value.toLowerCase().trim().split(/\s+/).filter(Boolean),g=$('group').value;
+ visible=lists[current].filter(r=>(!g||g===r.group)&&words.every(w=>r.search.includes(w)));
+ if(id&&reset&&!visible.find(r=>r.id===id)){$('q').value='';$('group').value='';return show(id)}
+ $('total').textContent=visible.length+' / '+lists[current].length;
+ $('items').innerHTML=one(visible,r=>'<a class="item" data-key="'+esc(r.id)+'" href="#'+current+'/'+encodeURIComponent(r.id)+'"><strong>'+esc(r.label)+'</strong><small>'+esc(r.hint)+'</small></a>')||'<div class="empty">没有匹配项</div>';
+ select(visible.find(r=>r.id===id)||visible[0]);
+ const el=$('items').querySelector('.active');
+ $('items').scrollTop=el?Math.max(0,el.offsetTop-$('items').offsetTop-58):0;
+}
+function render(){
+ let [sec,raw]=location.hash.slice(1).split('/'),id='';try{id=decodeURIComponent(raw||'')}catch{}
+ if(!Object.hasOwn(tabs,sec))sec='home';
+ let member='';if(sec==='api'&&id.includes('~'))[id,member]=id.split('~');const same=sec===current;current=sec;
+ $('nav').innerHTML=one(Object.entries(tabs),([k,v])=>'<a class="'+(k===sec?'active':'')+'" href="#'+k+'">'+v+'</a>');
+ const nav=$('nav').querySelector('.active');nav.parentNode.scrollLeft=nav.offsetLeft<110?0:Math.max(0,nav.offsetLeft-60);
+ if(sec==='home'){$('main').innerHTML=$('home').innerHTML;window.scrollTo(0,0);return}
+ if(!same||!id){
+ const groups=uniq(lists[sec].map(x=>x.group));
+ $('main').innerHTML='<div class="flex"><h2>'+tabs[sec]+'</h2><small class="num" id="total"></small></div><p class="muted st">'+specs[sec][0]+'</p><div class="shortcuts">'+one(specs[sec][2],x=>jump(sec,x[0],x[1]))+'</div><div class="filters"><input type="search" id="q" placeholder="搜索名称、编号、路径或成员，可用空格分词" aria-label="搜索本页"><select id="group" aria-label="类别"><option value="">全部分组</option>'+one(groups,g=>'<option>'+esc(g)+'</option>')+'</select><button id="reset">重置</button></div><div class="pair"><div id="items" class="panel list"></div><article id="detail" class="panel detail"></article></div>';
+ $('q').oninput=$('group').onchange=()=>show('');
+ $('reset').onclick=()=>{$('q').value='';$('group').value='';show('');$('q').focus()};
+ }
+ if(member){$('q').value=member;$('group').value=''}show(id,true);window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);
+document.addEventListener('click',e=>{let a=e.target.closest('a');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();render()}});
+render();
+</script></body></html>
+

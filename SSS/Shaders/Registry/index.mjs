@@ -1,0 +1,11 @@
+import {svs} from '../SVS/index.mjs';
+import {mtoon} from '../MToon/index.mjs';
+import {renderStyles,normalizeRenderStyle} from './styles.mjs';
+
+const implementations=new Map([svs,mtoon].map(shader=>[shader.id,shader]));
+for(const id of Object.keys(renderStyles)){
+ if(!implementations.has(id))throw Error('Missing shader implementation: '+id)
+}
+// Unstyled imported meshes use their original Three.js material.
+const standard=Object.freeze({portrait:false,clothZones:false});
+export const shaderFor=style=>implementations.get(normalizeRenderStyle(style))??standard;

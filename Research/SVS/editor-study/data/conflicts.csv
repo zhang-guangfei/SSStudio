@@ -1,0 +1,61 @@
+﻿分类,类名,条目ID,差异列,槽位命中,搭配命中,来源表,分组,MainAB,MainData,MainManifest,根同名
+0,cha_sample_f,0,MainAB,0,0,000_00,0,custom/presets_f_00.unity3d,ill_Default_Female,abdata,
+0,cha_sample_f,0,MainAB,0,0,000_02,0,custom/presets_f_00_02.unity3d,ill_Default_Female,abdata,
+101,bo_hair_b,31,MainAB MainManifest,20,20,000_00,0,chara/bo_hair_b_000_00.unity3d,p_cf_hair_b_28_00,abdata,True
+101,bo_hair_b,31,MainAB MainManifest,20,20,013_00,13,chara/bo_hair_b_013_00.unity3d,p_cf_hair_b_28_00,add013_00,True
+101,bo_hair_b,35,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_b_000_00.unity3d,p_cf_hair_b_15_01_none,abdata,True
+101,bo_hair_b,35,MainAB MainManifest,0,0,010_00,10,chara/bo_hair_b_010_00.unity3d,p_cf_hair_b_15_01_none,add010_00,True
+101,bo_hair_b,36,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_b_000_00.unity3d,p_cf_hair_b_15_00_none,abdata,True
+101,bo_hair_b,36,MainAB MainManifest,0,0,010_00,10,chara/bo_hair_b_010_00.unity3d,p_cf_hair_b_15_00_none,add010_00,True
+102,bo_hair_f,40,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_f_000_00.unity3d,p_cf_hair_f_29_00,abdata,True
+102,bo_hair_f,40,MainAB MainManifest,0,0,023_00,23,chara/bo_hair_f_023_00.unity3d,p_cf_hair_f_29_00,add023_00,True
+104,bo_hair_o,1,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_01_00,abdata,True
+104,bo_hair_o,1,MainAB MainManifest,0,0,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_01_00,add036_00,True
+104,bo_hair_o,2,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_02_00,abdata,True
+104,bo_hair_o,2,MainAB MainManifest,0,0,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_02_00,add036_00,True
+104,bo_hair_o,3,MainAB MainManifest,32,32,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_03_00,abdata,True
+104,bo_hair_o,3,MainAB MainManifest,32,32,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_03_00,add036_00,True
+104,bo_hair_o,4,MainAB MainManifest,20,20,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_04_00,abdata,True
+104,bo_hair_o,4,MainAB MainManifest,20,20,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_04_00,add036_00,True
+104,bo_hair_o,5,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_05_00,abdata,True
+104,bo_hair_o,5,MainAB MainManifest,0,0,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_05_00,add036_00,True
+104,bo_hair_o,6,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_06_00,abdata,True
+104,bo_hair_o,6,MainAB MainManifest,0,0,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_06_00,add036_00,True
+104,bo_hair_o,7,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_07_00,abdata,True
+104,bo_hair_o,7,MainAB MainManifest,0,0,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_07_00,add036_00,True
+104,bo_hair_o,8,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_08_00,abdata,True
+104,bo_hair_o,8,MainAB MainManifest,0,0,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_08_00,add036_00,True
+104,bo_hair_o,9,MainAB MainManifest,5,5,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_09_00,abdata,True
+104,bo_hair_o,9,MainAB MainManifest,5,5,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_09_00,add036_00,True
+104,bo_hair_o,10,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_10_00,abdata,True
+104,bo_hair_o,10,MainAB MainManifest,0,0,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_10_00,add036_00,True
+104,bo_hair_o,11,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_11_00,abdata,True
+104,bo_hair_o,11,MainAB MainManifest,0,0,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_11_00,add036_00,True
+104,bo_hair_o,12,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_12_00,abdata,True
+104,bo_hair_o,12,MainAB MainManifest,0,0,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_12_00,add036_00,True
+104,bo_hair_o,13,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_13_00,abdata,True
+104,bo_hair_o,13,MainAB MainManifest,0,0,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_13_00,add036_00,True
+104,bo_hair_o,14,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_14_00,abdata,True
+104,bo_hair_o,14,MainAB MainManifest,0,0,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_14_00,add036_00,True
+104,bo_hair_o,15,MainAB MainManifest,0,0,000_00,0,chara/bo_hair_o_000_00.unity3d,p_cf_hair_o_15_00,abdata,True
+104,bo_hair_o,15,MainAB MainManifest,0,0,036_00,36,chara/bo_hair_o_036_00.unity3d,p_cf_hair_o_15_00,add036_00,True
+105,co_top,37,ColorMaskAB MainAB MainManifest MainTexAB OverTopMaskAB,16,16,000_00,0,chara/co_top_000_00.unity3d,p_cf_top_cafeclerk00,abdata,True
+105,co_top,37,ColorMaskAB MainAB MainManifest MainTexAB OverTopMaskAB,16,16,011_00,11,chara/co_top_011_00.unity3d,p_cf_top_cafeclerk00,add011_00,True
+108,co_shorts,14,ColorMaskAB MainAB MainManifest MainTexAB,5,5,000_02,0,chara/co_shorts_000_02.unity3d,p_cf_shorts_bondage1,abdata_02,True
+108,co_shorts,14,ColorMaskAB MainAB MainManifest MainTexAB,5,5,008_02,8,chara/co_shorts_008_02.unity3d,p_cf_shorts_bondage1,add008_02,True
+110,co_panst,2,ColorMaskAB MainAB MainManifest MainTexAB,4,4,000_00,0,chara/co_panst_000_00.unity3d,p_cf_panst_heroine00,abdata,True
+110,co_panst,2,ColorMaskAB MainAB MainManifest MainTexAB,4,4,008_00,8,chara/co_panst_008_00.unity3d,p_cf_panst_heroine00,add008_00,True
+112,co_shoes,18,ColorMaskAB MainAB MainManifest MainTexAB,0,0,000_00,0,chara/co_shoes_000_00.unity3d,p_cf_shoes_nurse1,abdata,True
+112,co_shoes,18,ColorMaskAB MainAB MainManifest MainTexAB,0,0,013_00,13,chara/co_shoes_013_00.unity3d,p_cf_shoes_nurse1,add013_00,True
+124,ao_neck,26,MainAB MainManifest,4,4,000_00,0,chara/ao_neck_000_00.unity3d,p_acs_neck_kunoichi,abdata,True
+124,ao_neck,26,MainAB MainManifest,4,4,010_00,10,chara/ao_neck_010_00.unity3d,p_acs_neck_kunoichi,add010_00,True
+125,ao_body,9,MainAB MainManifest Name ThumbAB,8,4,000_00,0,chara/ao_body_000_00.unity3d,p_acs_body_cowg00,abdata,True
+125,ao_body,9,MainAB MainManifest Name ThumbAB,8,4,011_00,11,chara/ao_body_011_00.unity3d,p_acs_body_cowg00,add011_00,True
+405,mt_face_paint,45,MainAB ThumbAB,0,0,000_00,0,chara/mt_face_paint_000_00.unity3d,,,
+405,mt_face_paint,45,MainAB ThumbAB,0,0,010_00,10,chara/mt_face_paint_010_00.unity3d,,,
+405,mt_face_paint,59,MainAB ThumbAB,0,0,000_00,0,chara/mt_face_paint_000_00.unity3d,,,
+405,mt_face_paint,59,MainAB ThumbAB,0,0,010_00,10,chara/mt_face_paint_010_00.unity3d,,,
+421,mt_body_paint,45,MainAB ThumbAB,0,0,000_00,0,chara/mt_body_paint_000_00.unity3d,,,
+421,mt_body_paint,45,MainAB ThumbAB,0,0,010_00,10,chara/mt_body_paint_010_00.unity3d,,,
+421,mt_body_paint,59,MainAB ThumbAB,0,0,000_00,0,chara/mt_body_paint_000_00.unity3d,,,
+421,mt_body_paint,59,MainAB ThumbAB,0,0,010_00,10,chara/mt_body_paint_010_00.unity3d,,,

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1030" viewBox="0 0 1600 1030" role="img" aria-labelledby="title desc">
+<title id="title">SSStudio 女性人物编辑器静态数据流</title><desc id="desc">参数入口、面部和身体形变、穿搭与保存的分层证据。行内箭头展示直接引用或跨表匹配，行间不表示执行时间。</desc>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#152f3c}.mono{font-family:Consolas,"Microsoft YaHei",monospace}.sub{fill:#486574}.bright{fill:white}.mint{fill:#007567}.accent{fill:#a0471d}.top{fill:#a0efdb}</style>
+<defs><marker id="d" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5 0 7Z" fill="#007567"/></marker><marker id="h" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3.5"><path d="M0 0L7 3.5 0 7Z" fill="#a5774c"/></marker></defs>
+<rect width="1600" height="1030" fill="#f2f6f5"/><rect width="1600" height="137" fill="#122f3b"/>
+<text x="54" y="43" font-size="19" font-weight="650" class="mono top">SSStudio     /     ENGINE STUDY      ·      01</text>
+<text x="51" y="98" font-size="40" font-weight="700" class="bright">人物编辑器的参数与运行时依赖</text>
+<text x="1152" y="57" font-size="21" font-weight="400" class="mono bright">SamabakeScramble  /  Win x64</text>
+<text x="1152" y="95" font-size="19" font-weight="400" class="mono top">Unity 2021.3.33f1  ·  IL2CPP</text>
+<rect x="50" y="168" width="132" height="146" rx="14" fill="#1b4450"/>
+<text x="70" y="211" font-size="21" font-weight="600" class="mono top">01</text>
+<text x="70" y="257" font-size="23" font-weight="700" class="bright">编辑入口</text>
+<rect x="208" y="169" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="226" y="209" font-size="23" font-weight="700" class="mint">原厂人物卡</text>
+<text x="226" y="251" font-size="18" font-weight="400" class="sub">Custom 里的两个分段</text>
+<text x="226" y="282" font-size="18" font-weight="400" class="sub">40 张卡 · 14 份不同基础</text>
+<path d="M517 241h29" stroke="#a5774c" stroke-width="2.8" fill="none" stroke-dasharray="6 5" marker-end="url(#h)"/>
+<rect x="554" y="169" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="572" y="209" font-size="23" font-weight="700" class="mint">面板分组</text>
+<text x="572" y="251" font-size="18" font-weight="400" class="sub">91 项数组值 · 6 项独立值</text>
+<text x="572" y="282" font-size="18" font-weight="400" class="sub">共 19 组构造记录</text>
+<path d="M863 241h29" stroke="#a5774c" stroke-width="2.8" fill="none" stroke-dasharray="6 5" marker-end="url(#h)"/>
+<rect x="900" y="169" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="918" y="209" font-size="23" font-weight="700" class="mint">总面板回调</text>
+<text x="918" y="251" font-size="18" font-weight="400" class="sub">面部走 SetShapeFaceValue</text>
+<text x="918" y="282" font-size="18" font-weight="400" class="sub">身体先走 InBody 分支</text>
+<path d="M1209 241h29" stroke="#007567" stroke-width="2.8" fill="none" stroke-dasharray="none" marker-end="url(#d)"/>
+<rect x="1246" y="169" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="1264" y="209" font-size="23" font-weight="700" class="accent">普通参数采样</text>
+<text x="1264" y="251" font-size="18" font-weight="400" class="sub">ChangeValue 与 GetInfo</text>
+<text x="1264" y="282" font-size="18" font-weight="400" class="sub">每轨 25 点 · 24 段候选</text>
+<rect x="50" y="340" width="132" height="146" rx="14" fill="#1b4450"/>
+<text x="70" y="383" font-size="21" font-weight="600" class="mono top">02</text>
+<text x="70" y="429" font-size="23" font-weight="700" class="bright">面部</text>
+<rect x="208" y="341" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="226" y="381" font-size="23" font-weight="700" class="mint">51 个常规参数</text>
+<text x="226" y="423" font-size="18" font-weight="400" class="sub">86 行映射 · 55 个名称</text>
+<text x="226" y="454" font-size="18" font-weight="400" class="sub">117 个启用分量</text>
+<path d="M517 413h29" stroke="#a5774c" stroke-width="2.8" fill="none" stroke-dasharray="6 5" marker-end="url(#h)"/>
+<rect x="554" y="341" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="572" y="381" font-size="23" font-weight="700" class="mint">头部更新</text>
+<text x="572" y="423" font-size="18" font-weight="400" class="sub">31 处 Get · 24 对查找</text>
+<text x="572" y="454" font-size="18" font-weight="400" class="sub">18 个间接调用尚未归属</text>
+<path d="M863 413h29" stroke="#a5774c" stroke-width="2.8" fill="none" stroke-dasharray="6 5" marker-end="url(#h)"/>
+<rect x="900" y="341" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="918" y="381" font-size="23" font-weight="700" class="mint">两套头部主网格</text>
+<text x="918" y="423" font-size="18" font-weight="400" class="sub">每套可关联 46 项参数</text>
+<text x="918" y="454" font-size="18" font-weight="400" class="sub">37 个源名直接绑定</text>
+<path d="M1209 413h29" stroke="#a5774c" stroke-width="2.8" fill="none" stroke-dasharray="6 5" marker-end="url(#h)"/>
+<rect x="1246" y="341" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="1264" y="381" font-size="23" font-weight="700" class="accent">12 个附属网格 / 套</text>
+<text x="1264" y="423" font-size="18" font-weight="400" class="sub">单独眉毛网格补足 5 项</text>
+<text x="1264" y="454" font-size="18" font-weight="400" class="sub">角度另有材质旋转分支</text>
+<rect x="50" y="512" width="132" height="146" rx="14" fill="#1b4450"/>
+<text x="70" y="555" font-size="21" font-weight="600" class="mono top">03</text>
+<text x="70" y="601" font-size="23" font-weight="700" class="bright">身体</text>
+<rect x="208" y="513" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="226" y="553" font-size="23" font-weight="700" class="mint">40 个常规参数</text>
+<text x="226" y="595" font-size="18" font-weight="400" class="sub">186 行映射 · 150 个源名</text>
+<text x="226" y="626" font-size="18" font-weight="400" class="sub">447 个去重启用分量</text>
+<path d="M517 585h29" stroke="#a5774c" stroke-width="2.8" fill="none" stroke-dasharray="6 5" marker-end="url(#h)"/>
+<rect x="554" y="513" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="572" y="553" font-size="23" font-weight="700" class="mint">UpdateCorrect</text>
+<text x="572" y="595" font-size="18" font-weight="400" class="sub">147 个取值源 · 34 个校正键</text>
+<text x="572" y="626" font-size="18" font-weight="400" class="sub">563 个目标分量</text>
+<path d="M863 585h29" stroke="#007567" stroke-width="2.8" fill="none" stroke-dasharray="none" marker-end="url(#d)"/>
+<rect x="900" y="513" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="918" y="553" font-size="23" font-weight="700" class="mint">140 个写入目标</text>
+<text x="918" y="595" font-size="18" font-weight="400" class="sub">265 个设置器位置</text>
+<text x="918" y="626" font-size="18" font-weight="400" class="sub">734 条候选路径至 138 目标</text>
+<path d="M1209 585h29" stroke="#a5774c" stroke-width="2.8" fill="none" stroke-dasharray="6 5" marker-end="url(#h)"/>
+<rect x="1246" y="513" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="1264" y="553" font-size="23" font-weight="700" class="accent">身体主网格</text>
+<text x="1264" y="595" font-size="18" font-weight="400" class="sub">35 项可经直接绑定关联</text>
+<text x="1264" y="626" font-size="18" font-weight="400" class="sub">计入祖先后覆盖 40 项</text>
+<rect x="50" y="684" width="132" height="146" rx="14" fill="#1b4450"/>
+<text x="70" y="727" font-size="21" font-weight="600" class="mono top">04</text>
+<text x="70" y="773" font-size="23" font-weight="700" class="bright">换装预览</text>
+<rect x="208" y="685" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="226" y="725" font-size="23" font-weight="700" class="mint">读取与覆盖</text>
+<text x="226" y="767" font-size="18" font-weight="400" class="sub">编辑面板读值传两个 false</text>
+<text x="226" y="798" font-size="18" font-weight="400" class="sub">覆盖表包含独立的负键</text>
+<path d="M517 757h29" stroke="#a5774c" stroke-width="2.8" fill="none" stroke-dasharray="6 5" marker-end="url(#h)"/>
+<rect x="554" y="685" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="572" y="725" font-size="23" font-weight="700" class="mint">覆盖表更新</text>
+<text x="572" y="767" font-size="18" font-weight="400" class="sub">OnUpdate 引用带表更新</text>
+<text x="572" y="798" font-size="18" font-weight="400" class="sub">写入参数 saveShape=false</text>
+<path d="M863 757h29" stroke="#a5774c" stroke-width="2.8" fill="none" stroke-dasharray="6 5" marker-end="url(#h)"/>
+<rect x="900" y="685" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="918" y="725" font-size="23" font-weight="700" class="mint">搭配重载</text>
+<text x="918" y="767" font-size="18" font-weight="400" class="sub">无参预设位值为 31</text>
+<text x="918" y="798" font-size="18" font-weight="400" class="sub">可检查 5 类刷新标志</text>
+<path d="M1209 757h29" stroke="#007567" stroke-width="2.8" fill="none" stroke-dasharray="none" marker-end="url(#d)"/>
+<rect x="1246" y="685" width="304" height="144" rx="14" fill="white" stroke="#cbdcda" stroke-width="1.5"/>
+<text x="1264" y="725" font-size="23" font-weight="700" class="accent">材质合成</text>
+<text x="1264" y="767" font-size="18" font-weight="400" class="sub">脸、身、衣物引用重建</text>
+<text x="1264" y="798" font-size="18" font-weight="400" class="sub">含 Blit 和渲染目标切换</text>
+<path d="M55 886h44" stroke="#007567" stroke-width="2.8" fill="none" stroke-dasharray="none" marker-end="url(#d)"/>
+<text x="114" y="893" font-size="19" font-weight="400" class="sub">方法直接引用，可压缩中间调用</text>
+<path d="M500 886h44" stroke="#a5774c" stroke-width="2.8" fill="none" stroke-dasharray="6 5" marker-end="url(#h)"/>
+<text x="560" y="893" font-size="19" font-weight="400" class="sub">字段、命名或表间关联</text>
+<text x="1012" y="893" font-size="19" font-weight="600" class="accent">按行阅读 · 箭头不表示运行顺序或必达性</text>
+<path d="M52 923H1548" stroke="#c9dcdb"/>
+<text x="52" y="965" font-size="22" font-weight="700" class="mint">保存边界</text>
+<text x="188" y="965" font-size="21" font-weight="400" class="sub">默认读 495　/　编辑读 511　/　观察到的保存入口 511　·　状态段复制受位 16 控制。</text>
+<text x="52" y="1005" font-size="18" font-weight="400" class="sub">本图汇总静态观察与跨表推定。实际顺序、形变量、插件影响和游戏回读仍需运行对照。</text>
+</svg>

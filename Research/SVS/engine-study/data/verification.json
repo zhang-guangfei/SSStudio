@@ -1,0 +1,69 @@
+{
+ "backward": {
+  "targetGuards": 140,
+  "setterSites": 265,
+  "componentSetsMatched": 563,
+  "tagsMatched": 890,
+  "maskGroups": 3,
+  "disagreements": 0
+ },
+ "decoders": {
+  "examined": 5937,
+  "agreed": 5905,
+  "directSitesBeforeFilter": 71615,
+  "notComparable": [
+   875,
+   878,
+   885,
+   892,
+   6387,
+   6400,
+   6753,
+   6758,
+   7049,
+   7210,
+   7212,
+   7967,
+   8124,
+   8242,
+   9142,
+   9578,
+   10691,
+   11005,
+   11103,
+   11139,
+   11670,
+   11683,
+   11928,
+   11937,
+   13012,
+   13004,
+   13056,
+   13059,
+   13038,
+   13039,
+   13209,
+   13519
+  ]
+ },
+ "published": {
+  "decodableSources": 5904,
+  "sourcesWithEdges": 3128,
+  "targetNames": 1870,
+  "signatures": 6119,
+  "edges": 6511,
+  "uniquePairs": 6466,
+  "sites": 8872,
+  "excludedRelations": 301,
+  "excludedSites": 762,
+  "byKind": {
+   "jmp": 1104,
+   "call": 5407
+  },
+  "otherSites": {
+   "sharedDest": 1401,
+   "indirect": 3344,
+   "unnamed": 55142
+  }
+ }
+}

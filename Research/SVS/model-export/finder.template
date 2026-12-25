@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>角色模型索引 · SamabakeScramble</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f5f6;color:#162833;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;--ink:#12343e;--faint:#60717d;--accent:#00695f;--line:#dae2e6;--mono:Consolas,monospace}
+header{background:#112e39;color:#f6f9fa}
+header div,main{width:min(1450px,94%);margin:auto}
+header div{display:flex;align-items:center;flex-wrap:wrap;gap:20px;padding:15px 0}
+header b{display:flex;align-items:center;gap:11px;letter-spacing:.03em;font-size:16px}
+svg{vertical-align:middle}
+small,th,.sub{font-size:12px;color:var(--faint);font-weight:400}
+header small{color:#b8ced5;flex-grow:1}
+header a{color:#eff9fa;text-decoration:none}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{text-decoration:underline}
+main{padding:22px 0}
+h1{margin:0 0 3px;font-size:clamp(22px,2vw,30px);letter-spacing:.02em}
+p{margin:5px 0;color:var(--faint)}
+.toolbar,.split,.row{display:flex;align-items:center;gap:12px}
+.toolbar{margin:18px 0 13px;flex-wrap:wrap;gap:10px}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #c9d4da;border-radius:6px;padding:8px 13px}
+button,select{cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #1a998d;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.on,.primary{background:var(--accent);color:white;border-color:var(--accent)}
+input{min-width:225px;flex:1}
+#categories{display:flex;gap:3px}
+#categories button{background:transparent;border:1px solid transparent;padding:7px 12px}
+#categories button.on{background:var(--ink);color:white}
+#categories button:hover{border-color:var(--ink)}
+.split{align-items:stretch;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(340px,1fr);gap:18px}
+section,aside{background:white;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+section{display:flex;flex-direction:column;min-height:370px}
+section .row{padding:10px 16px;margin-top:auto;border-top:1px solid var(--line)}
+table{border-collapse:collapse;text-align:right;width:100%;font-variant-numeric:tabular-nums}
+th{padding:10px 13px;background:#e8eef0}
+td{border-top:1px solid #e6ecee;padding:8px 13px;font:14px var(--mono)}
+th:first-child,td:first-child{text-align:left}
+td:first-child{overflow-wrap:anywhere;min-width:145px}
+td small{display:block;font:12px/1.5 var(--mono);margin-top:3px}
+td button{padding:0;font:600 14px/1.35 var(--mono);border:0;text-align:left;background:none;color:var(--ink);word-break:break-all}
+tr[data-i]{cursor:pointer}
+tr[data-i]:hover{background:#f1f8f9}
+tr[aria-selected=true]{background:#e3f5ef;box-shadow:inset 4px 0 var(--accent)}
+.row{justify-content:space-between}
+.row button{padding:6px 11px}
+#count{flex:1}
+.flag{font:12px "Segoe UI","Microsoft YaHei",sans-serif;color:#006253;margin-left:7px}
+aside{padding:19px 20px;overflow-wrap:anywhere;align-self:start}
+h2{margin:3px 0 14px;font:600 21px/1.4 var(--mono)}
+h3{font-size:14px;margin:17px 0 6px}
+dl{display:grid;grid-template-columns:65px 1fr;gap:9px;margin:12px 0;font-size:13px}
+dd{margin:0;font-family:var(--mono)}
+dt{color:var(--faint)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);row-gap:10px;margin:16px 0;padding:14px 0;border-block:1px solid var(--line)}
+.stats b{display:block;font:600 18px/1.4 var(--mono)}
+.sample{background:#edf6f4;padding:12px;border-radius:6px;font-size:13px}
+.sample a,.sample b{color:#075d54}
+.sample p{color:#365d5b}
+pre{white-space:pre-wrap;word-break:break-word;margin:7px 0 12px;font:13px/1.55 var(--mono);background:#112e39;color:#e0f5f2;padding:13px;border-radius:6px}
+.hint{color:#94510e;background:#fff4e0;padding:8px;font-size:13px}
+.empty{padding:25px;text-align:center;color:var(--faint)}
+#action{padding:6px 8px}
+#commands{flex-wrap:wrap}
+footer{padding:12px 0;color:var(--faint);font-size:12px}
+@media(max-width:1060px){.split{grid-template-columns:minmax(0,1.5fr) minmax(315px,1fr)}.hide{display:none}td,th{padding:8px 9px}}
+@media(max-width:810px){.split{display:flex;flex-direction:column}aside{width:100%}header small{display:none}header div{gap:12px}header b{flex:1}#categories{width:100%}#categories button{padding:6px 10px}input{min-width:140px}main{padding:16px 0}th,td{font-size:12px;padding:7px}td button{font-size:13px}td:first-child{min-width:0}td small{font-size:11px}section .row{flex-wrap:wrap}#count{min-width:135px}.mobile-hide{display:none}}
+</style>
+<header><div><b><svg width="27" height="29" viewBox="0 0 28 30" fill="none" stroke="#75ddc6" stroke-width="1.6"><path d="M14 2 26 8.5V22L14 28 2 22V8.5ZM2 8.5 14 15 26 8.5M14 15V28M2 22 14 2 26 22"/></svg>SSStudio</b>
+<small>SamabakeScramble　 /　Unity 2021.3.33f1</small><a href="README.md">分析报告</a><a href="data/roots.csv" download>下载 CSV ↓</a></div></header>
+<main>
+<h1>角色模型索引</h1>
+<p id="intro"></p>
+<div class="toolbar">
+<div id="categories"></div>
+<input type="search" id="find" placeholder="搜索根名、包路径或完整 ID" aria-label="搜索根名、包路径或完整 ID">
+<select id="quality" aria-label="名称后缀"><option value="">所有版本</option><option value="0">排除 _low</option><option value="1">仅 _low</option></select>
+<select id="coverage" aria-label="整根试算"><option value="">全部试算结果</option><option value="pass">整根通过</option><option value="offset">有绑定偏移</option><option value="failed">整根未通过</option><option value="skipped">跳过</option></select>
+<button id="reset">重置</button>
+</div>
+<div class="split">
+<section aria-label="模型清单">
+<table><thead><tr><th>预制体根 / 资源包</th><th class="hide">网格引用</th><th>顶点</th><th>三角形</th><th class="mobile-hide">形态键</th></tr></thead><tbody id="list"></tbody></table>
+<div class="row"><small id="count" aria-live="polite"></small><button id="prev">上一页</button><button id="next">下一页</button></div>
+</section>
+<aside id="detail" aria-label="所选根与导出命令"></aside>
+</div>
+<footer>数值按根下可解析的网格引用累计，含隐藏组件和替换部件。_low 仅按名称后缀识别。页面离线运行，复制命令不会执行导出。</footer>
+</main>
+<script>
+const rows=/*ROOTS*/;
+const el=id=>document.getElementById(id), num=n=>n.toLocaleString('en-US');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+let cat='全部',start=0,filtered=[],selected=null;
+const per=10, groups=['全部','头身','头发','服装','饰品'];
+el('intro').textContent='在 '+new Set(rows.map(r=>r[2])).size+' 个含网格的资源包中找到 '+num(rows.length)+' 个根，包含男女及共用部件。前四项提供 Blender 回读样本。';
+function show(){
+  el('categories').innerHTML=groups.map(g=>'<button class="'+(cat===g?'on':'')+'" aria-pressed="'+(cat===g)+'">'+g+'</button>').join('');
+  const q=el('find').value.toLowerCase().replaceAll('\\','/').trim().split(/\s+/), low=el('quality').value;
+  const test=el('coverage').value;
+  filtered=rows.filter(r=>(cat==='全部'||r[0]===cat)&&(low===''||r[5]===Number(low))&&
+    (!test||r[17]===test||(test==='pass'&&['ok','offset'].includes(r[17])))&&q.every(w=>r.slice(0,5).join(' ').toLowerCase().includes(w)));
+  const page=filtered.slice(start,start+per);
+  if(!page.includes(selected))selected=page[0];
+  el('list').innerHTML=page.map((r,i)=>'<tr data-i="'+i+'" aria-selected="'+(r===selected)+'"><td><button>'+esc(r[1])+'</button>'+(r[15]?'<span class="flag">有样本</span>':'')+'<small>'+esc(r[2].slice(6))+'</small></td><td class="hide">'+r[9]+'</td><td>'+num(r[10])+'</td><td>'+num(r[11])+'</td><td class="mobile-hide">'+r[12]+'</td></tr>').join('')||'<tr><td class="empty" colspan="5">没有匹配的根，请更换关键词或重置筛选。</td></tr>';
+  el('count').textContent=filtered.length?(start+1)+' – '+num(start+page.length)+' / '+num(filtered.length)+' 项':'0 项';
+  el('prev').disabled=!start;el('next').disabled=start+per>=filtered.length;
+  detail();
+}
+function detail(){
+  const box=el('detail');
+  if(!selected){box.innerHTML='<p>选择一个预制体根查看来源和检查命令。</p>';return}
+  const [group,name,path,id,asset,low,nodes,smr,mf,refs,vert,tri,keys,dup,ext,sample,stats,status,reason]=selected;
+  let flags=dup?'<p class="hint">同包中有同名根。请核对容器路径和完整 ID。</p>':'';
+  if(ext||!refs)flags+='<p class="hint">含外部引用或缺少本地网格，仅提供列举命令。</p>';
+  if(status==='failed')flags+='<p class="hint">整根试算未通过。'+(reason==='Bind pose count'?'骨骼与绑定矩阵数量不同。':'有效骨骼的静置矩阵不一致。'+esc(reason.split(':')[0])+'。')+(sample?'下方预设部件已单独通过。':'可在列举后单独指定渲染器。')+'</p>';
+  if(status==='offset')flags+='<p class="hint">整根试算通过。部分渲染器带有绑定偏移，已保留原始矩阵，使用前请复核姿势。</p>';
+  if(status==='ok')flags+='<small class="flag">整根内存试算通过</small>';
+  const metrics=[['节点',nodes],['蒙皮组件',smr],['静态组件',mf],['顶点',vert],['三角形',tri],['形态键',keys]];
+  box.innerHTML='<div class="sub">'+group+'　/　'+(low?'_low':'无 _low 后缀')+'</div><h2>'+esc(name)+'</h2>'+flags+
+    '<dl><dt>资源包</dt><dd>'+esc(path)+'</dd><dt>根 ID</dt><dd>'+id+'</dd><dt>容器</dt><dd>'+esc(asset)+'</dd></dl>'+
+    '<div class="stats">'+metrics.map(([k,v])=>'<div><small>'+k+'</small><b>'+num(v)+'</b></div>').join('')+'</div>'+
+    (sample?'<div class="sample"><b>已验证的部件样本</b><p>从此根选取 '+stats.meshes+' 个网格，保留 '+num(stats.vertices)+' 个顶点、'+num(stats.triangles)+' 个三角形、'+stats.morphs+' 个形态键。'+(sample==='top'?'仅嵌入主底图。':'采用无贴图材质。')+'</p><a download href="samples/'+sample+'.glb">保存 GLB ↓</a>　　 <a href="samples/'+sample+'.json">网格与材质记录 ↗</a></div>':'')+
+    '<h3>本地命令</h3><small>在 SSStudio 工作区根目录用 PowerShell 运行。需安装 uv。</small><pre id="cmd"></pre>'+
+    '<div class="row" id="commands"><select id="action" aria-label="命令类型"><option value="list">列出网格</option>'+(sample?'<option value="sample">导出已测部件</option>':'')+(!ext&&refs?'<option value="test">整根试算</option>'+(status!=='failed'?'<option value="root">导出整根</option>':''):'')+'</select><button class="primary" id="copy">复制命令</button></div><p id="note" class="sub" aria-live="polite"></p>';
+  function command(){
+    const a=el('action').value,stem='uv run --script .\\model-export\\export_glb.py ';
+    const tag=path.split('/').at(-1).split('.')[0].replace(/[^a-zA-Z0-9_-]/g,'_');
+    let line=stem+"--bundle '"+path.replaceAll("'","''")+"' --root-id "+id;
+    if(a==='list')line+=' --list';
+    if(a==='sample')line=stem+'--preset '+sample+(sample==='top'?' --base-texture':'')+' --out .\\model-export\\out\\'+sample+'.glb';
+    if(a==='root')line+=' --out .\\model-export\\out\\'+tag+'_'+id+'.glb';
+    el('cmd').textContent=line;
+    el('copy').textContent='复制命令';
+    el('note').textContent={list:'先看渲染器名称。检查时不会写出文件。',sample:'预设只导出选定部件，保留蒙皮和表情。若文件已存在请换名。',test:'在内存中转换全部网格。遇到不支持的数据会停止。',root:'包含备用、隐藏和重叠部件。可追加 --renderer 指定单个名称，已有文件不会被覆盖。'}[a];
+  }
+  el('action').onchange=command;command();
+  el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('cmd').textContent);el('copy').textContent='已复制'}catch{getSelection().selectAllChildren(el('cmd'));el('note').textContent='已选中命令，按 Ctrl+C 复制。'}};
+}
+function refresh(){start=0;selected=null;show()}
+el('categories').onclick=e=>{if(e.target.tagName==='BUTTON'){cat=e.target.textContent;refresh()}};
+el('list').onclick=e=>{const tr=e.target.closest('[data-i]');if(tr){selected=filtered[start+Number(tr.dataset.i)];for(const r of el('list').children)r.setAttribute('aria-selected',r===tr);detail();if(innerWidth<=810)el('detail').scrollIntoView()}};
+el('find').oninput=el('quality').onchange=el('coverage').onchange=refresh;
+el('reset').onclick=()=>{cat='全部';el('find').value=el('quality').value=el('coverage').value='';refresh()};
+el('prev').onclick=()=>{start-=per;show()};el('next').onclick=()=>{start+=per;show()};
+show();
+</script></html>

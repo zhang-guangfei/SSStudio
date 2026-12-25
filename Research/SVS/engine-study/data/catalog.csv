@@ -1,0 +1,26 @@
+﻿分类,条目,槽位命中,搭配命中,A 表,B 表,A 清单,B 清单,A 包,B 包,A 节点,B 节点,A 网格绑定,B 网格绑定,A 引用顶点,B 引用顶点,boneNames 相同,components 相同,hierarchy 相同,indexBuffers 相同,localPose 相同,materialSlots 相同,meshes 相同,scripts 相同,vertexBuffers 相同
+101,31,20,20,000_00,013_00,abdata,add013_00,chara/bo_hair_b_000_00.unity3d,chara/bo_hair_b_013_00.unity3d,40,40,2,2,18370,19587,False,True,True,False,False,True,False,True,False
+101,35,0,0,000_00,010_00,abdata,add010_00,chara/bo_hair_b_000_00.unity3d,chara/bo_hair_b_010_00.unity3d,27,27,3,3,19298,19298,True,True,True,False,False,True,False,True,False
+101,36,0,0,000_00,010_00,abdata,add010_00,chara/bo_hair_b_000_00.unity3d,chara/bo_hair_b_010_00.unity3d,27,27,3,3,19298,19298,True,True,True,False,True,True,False,True,False
+102,40,0,0,000_00,023_00,abdata,add023_00,chara/bo_hair_f_000_00.unity3d,chara/bo_hair_f_023_00.unity3d,36,36,2,2,10359,10359,True,True,True,True,True,True,True,True,True
+104,1,0,0,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,11,11,2,2,667,667,True,True,True,True,True,True,True,True,True
+104,2,0,0,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,16,16,2,2,2869,2869,True,True,True,True,True,True,True,True,True
+104,3,32,32,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,11,11,2,2,696,696,True,True,True,True,True,True,True,True,True
+104,4,20,20,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,11,11,2,2,609,609,True,True,True,True,True,True,True,True,True
+104,5,0,0,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,11,11,2,2,754,754,True,True,True,True,True,True,True,True,True
+104,6,0,0,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,11,11,2,2,848,848,True,True,True,True,True,True,True,True,True
+104,7,0,0,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,11,11,2,2,696,696,True,True,True,True,True,True,True,True,True
+104,8,0,0,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,14,14,2,2,912,912,True,True,True,True,True,True,True,True,True
+104,9,5,5,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,11,11,2,2,616,616,True,True,True,True,True,True,True,True,True
+104,10,0,0,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,10,10,2,2,1072,1072,True,True,True,True,True,True,True,True,True
+104,11,0,0,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,14,14,2,2,2512,2512,True,True,True,True,True,True,True,True,True
+104,12,0,0,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,11,11,2,2,1288,1288,True,True,True,True,True,True,True,True,True
+104,13,0,0,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,11,11,2,2,938,938,True,True,True,True,True,True,True,True,True
+104,14,0,0,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,11,11,2,2,1499,1499,True,True,True,True,True,True,True,True,True
+104,15,0,0,000_00,036_00,abdata,add036_00,chara/bo_hair_o_000_00.unity3d,chara/bo_hair_o_036_00.unity3d,11,11,2,2,1154,1154,True,True,True,True,True,True,True,True,True
+105,37,16,16,000_00,011_00,abdata,add011_00,chara/co_top_000_00.unity3d,chara/co_top_011_00.unity3d,679,679,4,4,21954,21954,True,True,True,True,True,True,True,True,False
+108,14,5,5,000_02,008_02,abdata_02,add008_02,chara/co_shorts_000_02.unity3d,chara/co_shorts_008_02.unity3d,669,669,2,2,1855,1913,True,True,True,False,True,True,False,True,False
+110,2,4,4,000_00,008_00,abdata,add008_00,chara/co_panst_000_00.unity3d,chara/co_panst_008_00.unity3d,253,253,1,1,3130,3130,True,True,True,True,True,True,True,True,True
+112,18,0,0,000_00,013_00,abdata,add013_00,chara/co_shoes_000_00.unity3d,chara/co_shoes_013_00.unity3d,666,666,1,1,4508,4508,False,True,True,True,False,True,False,True,False
+124,26,4,4,000_00,010_00,abdata,add010_00,chara/ao_neck_000_00.unity3d,chara/ao_neck_010_00.unity3d,17,17,1,1,1152,1166,False,True,True,False,False,True,False,True,False
+125,9,8,4,000_00,011_00,abdata,add011_00,chara/ao_body_000_00.unity3d,chara/ao_body_011_00.unity3d,4,4,1,1,232,232,,True,True,True,True,True,True,True,True

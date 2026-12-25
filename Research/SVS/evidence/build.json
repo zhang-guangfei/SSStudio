@@ -1,0 +1,27 @@
+[
+  {
+    "file": "GameAssembly.dll",
+    "bytes": 75238912,
+    "sha256": "36F5199F115867B188D3E439C2209BCAA42023A032845386E79780F390964116"
+  },
+  {
+    "file": "UnityPlayer.dll",
+    "bytes": 29444120,
+    "sha256": "C35BD5931C223ADCD6B43A4C35C8D17B1ED58295F7913CB8263AC87298B98E88"
+  },
+  {
+    "file": "BepInEx\\SamabakeScramble\\interop\\Assembly-CSharp.dll",
+    "bytes": 16365568,
+    "sha256": "544FFA387D448541EFA9B64AF3AECE00B51A3B00E0587F93D553075A602BE28B"
+  },
+  {
+    "file": "BepInEx\\SamabakeScramble\\interop\\IL.dll",
+    "bytes": 2277376,
+    "sha256": "A6C0A8840E4651B3AC417DD84F34DB48C444B9D924C94B5566BE025D34F8DF3F"
+  },
+  {
+    "file": "abdata\\list\\customshape.unity3d",
+    "bytes": 294448,
+    "sha256": "1E6DFC0293B68003C64CD2BEE15880B66C91F3C42FE2EDFE0BAC8C72BC4E6DC1"
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "revision": "默认人物",
+  "shading": "svs",
+  "modes": ["svs", "mtoon"],
+  "menus": ["面部", "身体", "发型", "服装", "饰物"]
+}

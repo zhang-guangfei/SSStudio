@@ -1,0 +1,93 @@
+{
+  "format": "charaAuto.SkinSource",
+  "version": 1,
+  "catalog": "mt_body_detail[000_00]",
+  "category": 420,
+  "textures": {
+    "cf_t_body00md": {
+      "pathId": "-8925805813580411578",
+      "bundle": "abdata/chara/body/body_00.unity3d",
+      "file": "50facd0152cc373286e8caa97ccdb018dc360c26b7bdb8dc78635a86825f0823.png"
+    },
+    "t_jm_body_line_exp_01": {
+      "pathId": "-6058326659488663906",
+      "bundle": "abdata/chara/body/body_00.unity3d",
+      "file": "cb3eca93ad21875926d7877a440ac4acd58033062e6cc64f067cac6c1f37f1d8.png"
+    },
+    "cf_t_body00nm": {
+      "pathId": "-3599307214000409738",
+      "bundle": "abdata/chara/mt_body_detail_000_00.unity3d",
+      "file": "794b1f70e3eeec30ebc9ae540faab8cbfc7a2c065fa39c624d6b8d7bb0eb4d10.png"
+    },
+    "cf_t_body00md2": {
+      "pathId": "-8577160187321900102",
+      "bundle": "abdata/chara/mt_body_detail_000_00.unity3d",
+      "file": "71e31591e43c60d93fca591d847a795467b2a458be1f719e650ab3c3cd1f22df.png"
+    },
+    "cf_t_body01nm": {
+      "pathId": "-5683880403079300871",
+      "bundle": "abdata/chara/mt_body_detail_000_00.unity3d",
+      "file": "2dc7f69934e66ed61be78606f50350a2da90e1c3d15a8c6297ab50b2fbed007a.png"
+    },
+    "cf_t_body01md2": {
+      "pathId": "-5960085706931568457",
+      "bundle": "abdata/chara/mt_body_detail_000_00.unity3d",
+      "file": "cc8654889fd81b5882463f0f57b569ba3eb9b1649bcedafa16b56215c3d00c9f.png"
+    },
+    "cf_t_body02nm": {
+      "pathId": "2069393525049559503",
+      "bundle": "abdata/chara/mt_body_detail_000_00.unity3d",
+      "file": "50e95972e478c02e77a6cf7fc307a45027511702a8649af95034029af6c8b4df.png"
+    },
+    "cf_t_body02md2": {
+      "pathId": "7374447372344673636",
+      "bundle": "abdata/chara/mt_body_detail_000_00.unity3d",
+      "file": "76cf9c42b9c5d69217c05f6211e49dc36d56558618d4da0f0a3b6870ea9da7aa.png"
+    },
+    "cf_t_body03nm": {
+      "pathId": "2786927842004210880",
+      "bundle": "abdata/chara/mt_body_detail_000_00.unity3d",
+      "file": "f1b883acd0d397e37a1e3f4cc448baa6ff8404c50b62ba908c4cbf0da356d9f1.png"
+    },
+    "cf_t_body03md2": {
+      "pathId": "-5485847628676093723",
+      "bundle": "abdata/chara/mt_body_detail_000_00.unity3d",
+      "file": "d914c2cac9bb8d8f01e3d2c49f93705c620c2b38f9f4ca5b1c83fa550d9a88e4.png"
+    }
+  },
+  "styles": [
+    {
+      "id": 0,
+      "name": "无"
+    },
+    {
+      "id": 1,
+      "name": "普通",
+      "normal": "4c483becae5382fe82f9de883af3535bf2d3d2c28b7eca0c84e2d6e30947c9fe.png",
+      "mask": "7365df4e8b4dd382430f1efed52a6d9d10266df4b3e2e91abcbb84d7e1f33cac.deflate",
+      "source": "cf_t_body00"
+    },
+    {
+      "id": 2,
+      "name": "丰满",
+      "normal": "ec023d6ffca143c268be3078eab17eeb3db5f71e29d96a71e61d3d289bdbb34b.png",
+      "mask": "c726e1bbbdd2fc08c1427e00fa62a5b9c0b7c540aacff370ae06fdf9d896bbdc.deflate",
+      "source": "cf_t_body01"
+    },
+    {
+      "id": 3,
+      "name": "纤细",
+      "normal": "7f7f3c9234452062925a19bded6262f44ece56511e55ef3df1292950f1916b34.png",
+      "mask": "d696e3fec907ee71a644f99a4060472c77f32200fcce2e671862d3a191bcb8f7.deflate",
+      "source": "cf_t_body02"
+    },
+    {
+      "id": 4,
+      "name": "肌肉",
+      "normal": "15521b2949b048441f5f056d4fd13a75b912d129e18778795c72405a27a9419a.png",
+      "mask": "5fb86afca5988168d9e526679f05edf1e5871f21b5457a373137d970041d9cad.deflate",
+      "source": "cf_t_body03"
+    }
+  ],
+  "layers": "24e8152b881a12eed70684e4d00102169765d766d97d74469305b4dc234b1051.deflate"
+}

@@ -1,0 +1,8611 @@
+{
+  "summary": {
+    "face": {
+      "mapping": "cf_customhead",
+      "animation": "cf_anmShapeHead_00",
+      "entries": 86,
+      "nodes": 55,
+      "enumName": "Character.ShapeHeadInfoFemale.BoneName",
+      "srcCount": 55,
+      "unusedSource": [],
+      "srcNoTrack": [],
+      "tracks": 92,
+      "trackOnly": 37,
+      "samplesPerTrack": 25,
+      "sharedNodes": 17,
+      "enabled": 117,
+      "flat": 1,
+      "zeroRows": [],
+      "collisions": [],
+      "matches": {
+        "direct": 37,
+        "parent": 11,
+        "transform": 7
+      }
+    },
+    "body": {
+      "mapping": "cf_custombody",
+      "animation": "cf_anmShapeBody",
+      "entries": 186,
+      "nodes": 150,
+      "enumName": "Character.ShapeBodyInfoFemale.SrcName",
+      "srcCount": 152,
+      "unusedSource": [
+        "cf_a_bnip02",
+        "cf_a_hit_spinety_shape"
+      ],
+      "srcNoTrack": [
+        "cf_a_hit_spinety_shape"
+      ],
+      "tracks": 170,
+      "trackOnly": 20,
+      "samplesPerTrack": 25,
+      "sharedNodes": 34,
+      "enabled": 451,
+      "flat": 51,
+      "zeroRows": [
+        34,
+        47
+      ],
+      "collisions": [
+        {
+          "node": "cf_a_hit_waist1_kosi1_s",
+          "axis": "Py",
+          "ids": [
+            22,
+            23
+          ]
+        },
+        {
+          "node": "cf_a_hit_waist1_kosi1_s",
+          "axis": "Sx",
+          "ids": [
+            22,
+            23
+          ]
+        },
+        {
+          "node": "cf_a_hit_waist2_kosi2_s",
+          "axis": "Sx",
+          "ids": [
+            24,
+            25
+          ]
+        },
+        {
+          "node": "cf_a_hit_waist2_kosi2_s",
+          "axis": "Sy",
+          "ids": [
+            24,
+            25
+          ]
+        }
+      ],
+      "matches": {
+        "source": 150
+      }
+    }
+  },
+  "params": [
+    {
+      "domain": "face",
+      "id": 0,
+      "name": "FaceBaseW",
+      "label": "脸整体的宽度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[0]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.33309540152549744,
+      "max": 0.5,
+      "refs": [
+        1
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 1,
+      "name": "FaceUpZ",
+      "label": "脸上部前后",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[1]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.06597450375556946,
+      "max": 0.5017877817153931,
+      "refs": [
+        2,
+        3
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 2,
+      "name": "FaceUpY",
+      "label": "脸上部上下",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[2]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.35391566157341003,
+      "max": 0.5062277317047119,
+      "refs": [
+        4
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 3,
+      "name": "FaceUpSize",
+      "label": "脸上部大小",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[3]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.26484745740890503,
+      "max": 0.6585169434547424,
+      "refs": [
+        5
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 4,
+      "name": "FaceLowZ",
+      "label": "脸下部前后",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[4]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.27222201228141785,
+      "max": 0.505832850933075,
+      "refs": [
+        6
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 5,
+      "name": "FaceLowW",
+      "label": "脸下部宽度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[5]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.29126495122909546,
+      "max": 0.5360000729560852,
+      "refs": [
+        7,
+        8,
+        9
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 6,
+      "name": "ChinLowY",
+      "label": "下巴下部上下",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[6]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "refs": [
+        10
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 7,
+      "name": "ChinLowZ",
+      "label": "下巴下部深度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[7]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.5036329030990601,
+      "max": 0.5036329030990601,
+      "refs": [
+        11,
+        12
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 8,
+      "name": "ChinY",
+      "label": "下巴上下",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[8]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.2520764172077179,
+      "max": 0.5727545022964478,
+      "refs": [
+        13
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 9,
+      "name": "ChinW",
+      "label": "下巴宽度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[9]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.3520364463329315,
+      "max": 0.5098603963851929,
+      "refs": [
+        14
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 10,
+      "name": "ChinZ",
+      "label": "下巴前后",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[10]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.5,
+      "max": 0.5,
+      "refs": [
+        15
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 11,
+      "name": "ChinTipY",
+      "label": "下巴尖上下",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[11]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.3979998826980591,
+      "max": 0.5411352515220642,
+      "refs": [
+        16
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 12,
+      "name": "ChinTipZ",
+      "label": "下巴尖前后",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[12]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.5,
+      "max": 0.5,
+      "refs": [
+        17
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 13,
+      "name": "ChinTipW",
+      "label": "下巴尖宽度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[13]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.3910464346408844,
+      "max": 0.5,
+      "refs": [
+        18
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 14,
+      "name": "CheekBoneW",
+      "label": "颚骨宽度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[14]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.4491559565067291,
+      "max": 0.5036329030990601,
+      "refs": [
+        19,
+        20
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 15,
+      "name": "CheekBoneZ",
+      "label": "颚骨前后",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[15]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.45353859663009644,
+      "max": 0.5080152153968811,
+      "refs": [
+        21,
+        22
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 16,
+      "name": "CheekW",
+      "label": "脸颊宽度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[16]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.3652368187904358,
+      "max": 0.6000000238418579,
+      "refs": [
+        23,
+        24
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 17,
+      "name": "CheekZ",
+      "label": "脸颊前后",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[17]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.302522212266922,
+      "max": 0.5000002384185791,
+      "refs": [
+        25,
+        26
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 18,
+      "name": "CheekY",
+      "label": "脸颊上下",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[18]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.5,
+      "max": 0.6566205024719238,
+      "refs": [
+        27
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 19,
+      "name": "EyebrowY",
+      "label": "眉毛上下",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[19]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 6,
+      "min": 0.23191231489181519,
+      "max": 0.7526693940162659,
+      "refs": [
+        28,
+        29
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 20,
+      "name": "EyebrowX",
+      "label": "眉毛横向位置",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[20]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.5049794316291809,
+      "max": 0.6009795069694519,
+      "refs": [
+        30,
+        31
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 21,
+      "name": "EyebrowRotZ",
+      "label": "眉毛角度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[21]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 5,
+      "min": 0.482847660779953,
+      "max": 0.655576229095459,
+      "refs": [
+        32,
+        33
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 22,
+      "name": "EyebrowInForm",
+      "label": "眉毛内侧形状",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[22]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.44527000188827515,
+      "max": 0.5024910569190979,
+      "refs": [
+        34,
+        35
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 23,
+      "name": "EyebrowOutForm",
+      "label": "眉毛外侧形状",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[23]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.4059521555900574,
+      "max": 0.5,
+      "refs": [
+        36,
+        37
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 24,
+      "name": "EyelidsUpForm1",
+      "label": "上眼睑形状1",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[24]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.0,
+      "max": 0.35515716671943665,
+      "refs": [
+        38,
+        39
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 25,
+      "name": "EyelidsUpForm2",
+      "label": "上眼睑形状2",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[25]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "refs": [
+        40,
+        41
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 26,
+      "name": "EyelidsUpForm3",
+      "label": "上眼睑形状3",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[26]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.20611225068569183,
+      "max": 0.607528567314148,
+      "refs": [
+        42,
+        43
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 27,
+      "name": "EyelidsLowForm1",
+      "label": "下眼睑形状1",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[27]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.0,
+      "max": 0.0058569335378706455,
+      "refs": [
+        44,
+        45
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 28,
+      "name": "EyelidsLowForm2",
+      "label": "下眼睑形状2",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[28]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.0,
+      "max": 0.21793732047080994,
+      "refs": [
+        46,
+        47
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 29,
+      "name": "EyelidsLowForm3",
+      "label": "下眼睑形状3",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[29]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.0,
+      "max": 0.5004482865333557,
+      "refs": [
+        48,
+        49
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 30,
+      "name": "EyeY",
+      "label": "眼睛上下",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[30]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 6,
+      "min": 0.5057152509689331,
+      "max": 0.6404144167900085,
+      "refs": [
+        50,
+        51,
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 31,
+      "name": "EyeX",
+      "label": "眼睛横向位置",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[31]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 7,
+      "min": 0.4294402003288269,
+      "max": 0.5158809423446655,
+      "refs": [
+        55,
+        56
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 32,
+      "name": "EyeZ",
+      "label": "眼睛前后",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[32]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.48943987488746643,
+      "max": 0.5044398903846741,
+      "refs": [
+        57
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 33,
+      "name": "EyeTilt",
+      "label": "眼睛角度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[33]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.16270488500595093,
+      "max": 0.504705011844635,
+      "refs": [
+        58,
+        59
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 34,
+      "name": "EyeH",
+      "label": "眼睛纵向宽度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[34]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 8,
+      "min": 0.3338116407394409,
+      "max": 0.6556687951087952,
+      "refs": [
+        60,
+        61
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 35,
+      "name": "EyeW",
+      "label": "眼睛横向宽度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[35]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 6,
+      "min": 0.39400237798690796,
+      "max": 0.5073614716529846,
+      "refs": [
+        62,
+        63
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 36,
+      "name": "NoseTipH",
+      "label": "鼻尖高度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[36]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.5,
+      "max": 0.5,
+      "refs": [
+        64
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 37,
+      "name": "NoseY",
+      "label": "鼻子上下",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[37]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.34399962425231934,
+      "max": 0.5,
+      "refs": [
+        65
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 38,
+      "name": "NoseBridgeH",
+      "label": "鼻梁高度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[38]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.5,
+      "max": 0.5,
+      "refs": [
+        66
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 39,
+      "name": "MouthY",
+      "label": "嘴上下",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[39]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.5,
+      "max": 0.744000256061554,
+      "refs": [
+        67
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 40,
+      "name": "MouthW",
+      "label": "嘴宽度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[40]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 5,
+      "min": 0.5,
+      "max": 0.887503981590271,
+      "refs": [
+        68,
+        69
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 41,
+      "name": "MouthZ",
+      "label": "嘴前后",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[41]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.41828492283821106,
+      "max": 0.7090359330177307,
+      "refs": [
+        70
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 42,
+      "name": "MouthUpForm",
+      "label": "嘴的形状上",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[42]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.5,
+      "max": 0.6021438837051392,
+      "refs": [
+        71
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 43,
+      "name": "MouthLowForm",
+      "label": "嘴的形状下",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[43]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.4036894738674164,
+      "max": 0.5865503549575806,
+      "refs": [
+        72
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 44,
+      "name": "MouthCornerFormRot",
+      "label": "嘴角角度",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[44]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.5,
+      "max": 0.7507027983665466,
+      "refs": [
+        73,
+        74
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 45,
+      "name": "MouthCornerFormY",
+      "label": "嘴角上下",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[45]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.504440188407898,
+      "max": 0.7088655233383179,
+      "refs": [
+        75,
+        76
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 46,
+      "name": "EarSize",
+      "label": "耳朵大小",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[46]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "refs": [
+        77,
+        78
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 47,
+      "name": "EarRotY",
+      "label": "耳朵角度Y轴",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[47]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.5,
+      "max": 0.5,
+      "refs": [
+        79,
+        80
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 48,
+      "name": "EarRotZ",
+      "label": "耳朵角度Z轴",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[48]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.5,
+      "max": 0.5,
+      "refs": [
+        81,
+        82
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 49,
+      "name": "EarUpForm",
+      "label": "耳朵上部形状",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[49]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "refs": [
+        83,
+        84
+      ]
+    },
+    {
+      "domain": "face",
+      "id": 50,
+      "name": "EarLowForm",
+      "label": "耳朵下部形状",
+      "alternative": [],
+      "path": "Custom[0].shapeValueFace[50]",
+      "property": "HumanDataFace.shapeValueFace",
+      "api": "HumanFace.SetShapeFaceValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "refs": [
+        85,
+        86
+      ]
+    },
+    {
+      "domain": "face",
+      "id": -1,
+      "name": "EyebrowWidth",
+      "label": "眉毛横向宽度",
+      "alternative": [],
+      "path": "Custom[0].eyebrowWidth",
+      "property": "HumanDataFace.eyebrowWidth",
+      "api": "HumanFace.ChangeSettingEyebrowWidth",
+      "confidence": "独立字段候选",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.3919998109340668,
+      "max": 0.636191725730896,
+      "refs": []
+    },
+    {
+      "domain": "face",
+      "id": -2,
+      "name": "EyebrowHeight",
+      "label": "眉毛纵向宽度",
+      "alternative": [],
+      "path": "Custom[0].eyebrowHeight",
+      "property": "HumanDataFace.eyebrowHeight",
+      "api": "HumanFace.ChangeSettingEyebrowHeight",
+      "confidence": "独立字段候选",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.24200011789798737,
+      "max": 0.8119997978210449,
+      "refs": []
+    },
+    {
+      "domain": "body",
+      "id": 0,
+      "name": "Height",
+      "label": "身高",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[0]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 6,
+      "min": 0.2944747805595398,
+      "max": 0.6049328446388245,
+      "refs": [
+        1,
+        2
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 1,
+      "name": "HeadSize",
+      "label": "头部大小",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[1]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 5,
+      "min": 0.259687602519989,
+      "max": 0.45666664838790894,
+      "refs": [
+        3,
+        4
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 2,
+      "name": "NeckSize",
+      "label": "脖子宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[2]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.27000001072883606,
+      "max": 0.558910071849823,
+      "refs": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 3,
+      "name": "BustSize",
+      "label": "胸部",
+      "alternative": [
+        "胸部大小"
+      ],
+      "path": "Custom[1].shapeValueBody[3]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 9,
+      "min": 0.21832671761512756,
+      "max": 0.7089047431945801,
+      "refs": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 4,
+      "name": "BustY",
+      "label": "胸部上下位置",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[4]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.4307705760002136,
+      "max": 0.6391317844390869,
+      "refs": [
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 5,
+      "name": "BustRotX",
+      "label": "胸部左右开度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[5]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 6,
+      "min": 0.35752224922180176,
+      "max": 0.621606707572937,
+      "refs": [
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 6,
+      "name": "BustX",
+      "label": "胸部左右位置",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[6]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.1876855492591858,
+      "max": 0.5024838447570801,
+      "refs": [
+        28,
+        29
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 7,
+      "name": "BustRotY",
+      "label": "胸部上下角度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[7]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.5087112784385681,
+      "max": 0.7589355707168579,
+      "refs": [
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 8,
+      "name": "BustSharp",
+      "label": "胸部尖度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[8]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.5073413252830505,
+      "max": 0.5095562934875488,
+      "refs": [
+        33,
+        34,
+        35
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 9,
+      "name": "BustForm1",
+      "label": "胸部形状",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[9]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.45693638920783997,
+      "max": 0.5,
+      "refs": [
+        36,
+        37,
+        38,
+        39,
+        40
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 10,
+      "name": "BustForm2",
+      "label": "胸部基部角度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[10]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.5,
+      "max": 0.5,
+      "refs": [
+        41,
+        42,
+        43,
+        44,
+        45
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 11,
+      "name": "AreolaBulge",
+      "label": "乳晕鼓起",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[11]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.0,
+      "max": 0.22600890696048737,
+      "refs": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 12,
+      "name": "NipWeight",
+      "label": "乳头粗细",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[12]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.5018182396888733,
+      "max": 0.5018182396888733,
+      "refs": [
+        52,
+        53,
+        54
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 13,
+      "name": "NipStand",
+      "label": "乳头突出",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[13]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.0,
+      "max": 0.0,
+      "refs": [
+        55
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 14,
+      "name": "BodyShoulderW",
+      "label": "肩宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[14]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.4501969516277313,
+      "max": 0.5606754422187805,
+      "refs": [
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 15,
+      "name": "BodyShoulderZ",
+      "label": "肩厚度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[15]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.39200010895729065,
+      "max": 0.5565024018287659,
+      "refs": [
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 16,
+      "name": "BodyUpW",
+      "label": "躯体上部宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[16]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.4501909911632538,
+      "max": 0.560669481754303,
+      "refs": [
+        72,
+        73,
+        74
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 17,
+      "name": "BodyUpZ",
+      "label": "躯体上部厚度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[17]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.39200010895729065,
+      "max": 0.5565024018287659,
+      "refs": [
+        75,
+        76,
+        77,
+        78
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 18,
+      "name": "BodyLowW",
+      "label": "躯体下部宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[18]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.4460000693798065,
+      "max": 0.5660000443458557,
+      "refs": [
+        79,
+        80,
+        81,
+        82
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 19,
+      "name": "BodyLowZ",
+      "label": "躯体下部厚度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[19]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.39200010895729065,
+      "max": 0.5565024018287659,
+      "refs": [
+        83,
+        84,
+        85,
+        86
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 20,
+      "name": "WaistY",
+      "label": "腰部位置",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[20]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.39800018072128296,
+      "max": 0.5,
+      "refs": [
+        87,
+        88
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 21,
+      "name": "Belly",
+      "label": "腹部",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[21]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.39200010895729065,
+      "max": 0.5659997463226318,
+      "refs": [
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 22,
+      "name": "WaistUpW",
+      "label": "腰上部宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[22]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 4,
+      "min": 0.28410664200782776,
+      "max": 0.5645305514335632,
+      "refs": [
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 23,
+      "name": "WaistUpZ",
+      "label": "腰上部厚度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[23]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.29750001430511475,
+      "max": 0.5,
+      "refs": [
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 24,
+      "name": "WaistLowW",
+      "label": "腰下部宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[24]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 5,
+      "min": 0.24150241911411285,
+      "max": 0.5565024018287659,
+      "refs": [
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 25,
+      "name": "WaistLowZ",
+      "label": "腰下部厚度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[25]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.33500000834465027,
+      "max": 0.5,
+      "refs": [
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 26,
+      "name": "HipSize",
+      "label": "腰下部大小",
+      "alternative": [
+        "臀部大小"
+      ],
+      "path": "Custom[1].shapeValueBody[26]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 5,
+      "min": 0.26422637701034546,
+      "max": 0.8067263960838318,
+      "refs": [
+        141,
+        142,
+        143
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 27,
+      "name": "HipRotX",
+      "label": "臀部角度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[27]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.1592266708612442,
+      "max": 0.8067266941070557,
+      "refs": [
+        144,
+        145,
+        146
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 28,
+      "name": "ThighUpSize",
+      "label": "大腿上部宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[28]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 8,
+      "min": 0.29010921716690063,
+      "max": 0.6291639804840088,
+      "refs": [
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 29,
+      "name": "ThighLowSize",
+      "label": "大腿下部宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[29]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 8,
+      "min": 0.41400212049484253,
+      "max": 0.556502103805542,
+      "refs": [
+        155,
+        156,
+        157,
+        158
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 30,
+      "name": "Calf",
+      "label": "小腿",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[30]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 6,
+      "min": 0.29279112815856934,
+      "max": 0.6452911496162415,
+      "refs": [
+        159,
+        160,
+        161,
+        162
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 31,
+      "name": "KneeSize",
+      "label": "膝盖宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[31]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 6,
+      "min": 0.38000062108039856,
+      "max": 0.5000000596046448,
+      "refs": [
+        163,
+        164
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 32,
+      "name": "AnkleSize",
+      "label": "脚踝宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[32]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 6,
+      "min": 0.299602210521698,
+      "max": 0.4073116183280945,
+      "refs": [
+        165,
+        166,
+        167
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 33,
+      "name": "ShoulderW",
+      "label": "肩宽",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[33]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.320365309715271,
+      "max": 0.5191239714622498,
+      "refs": [
+        168,
+        169
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 34,
+      "name": "ShoulderZ",
+      "label": "肩部宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[34]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.4226268231868744,
+      "max": 0.6538611054420471,
+      "refs": [
+        170,
+        171,
+        172,
+        173
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 35,
+      "name": "ArmUpSize",
+      "label": "上臂宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[35]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.4166773557662964,
+      "max": 0.48708462715148926,
+      "refs": [
+        174,
+        175,
+        176
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 36,
+      "name": "ElbowSize",
+      "label": "手肘宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[36]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.49994757771492004,
+      "max": 0.5618420243263245,
+      "refs": [
+        177
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 37,
+      "name": "ArmFront",
+      "label": "小臂",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[37]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.4939999282360077,
+      "max": 0.5565024018287659,
+      "refs": [
+        178,
+        179,
+        180,
+        181
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 38,
+      "name": "WristSize",
+      "label": "手腕宽度",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[38]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.4939999282360077,
+      "max": 0.5565024018287659,
+      "refs": [
+        182,
+        183,
+        184
+      ]
+    },
+    {
+      "domain": "body",
+      "id": 39,
+      "name": "HandW",
+      "label": "手和手指的粗细",
+      "alternative": [],
+      "path": "Custom[1].shapeValueBody[39]",
+      "property": "HumanDataBody.shapeValueBody",
+      "api": "HumanBody.SetShapeBodyValue",
+      "confidence": "按编号关联",
+      "count": 40,
+      "distinct": 3,
+      "min": 0.4939999282360077,
+      "max": 0.5565024018287659,
+      "refs": [
+        185,
+        186
+      ]
+    },
+    {
+      "domain": "body",
+      "id": -1,
+      "name": "BustSoftness1",
+      "label": "胸部基部柔软度",
+      "alternative": [],
+      "path": "Custom[1].bustSoftness",
+      "property": "HumanDataBody.bustSoftness",
+      "api": "HumanBody.ChangeBustSpring",
+      "confidence": "独立字段候选",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.5077501535415649,
+      "max": 0.5077501535415649,
+      "refs": []
+    },
+    {
+      "domain": "body",
+      "id": -2,
+      "name": "BustSoftness2",
+      "label": "胸部前段柔软度",
+      "alternative": [],
+      "path": "Custom[1].bustSoftness2",
+      "property": "HumanDataBody.bustSoftness2",
+      "api": "HumanBody.ChangeBustSpring2",
+      "confidence": "独立字段候选",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.509410560131073,
+      "max": 0.509410560131073,
+      "refs": []
+    },
+    {
+      "domain": "body",
+      "id": -3,
+      "name": "BustWeight",
+      "label": "胸部重量",
+      "alternative": [],
+      "path": "Custom[1].bustWeight",
+      "property": "HumanDataBody.bustWeight",
+      "api": "HumanBody.ChangeBustGravity",
+      "confidence": "独立字段候选",
+      "count": 40,
+      "distinct": 1,
+      "min": 0.5,
+      "max": 0.5,
+      "refs": []
+    },
+    {
+      "domain": "body",
+      "id": -4,
+      "name": "AreolaSize",
+      "label": "乳晕大小",
+      "alternative": [],
+      "path": "Custom[1].areolaSize",
+      "property": "HumanDataBody.areolaSize",
+      "api": "HumanBody.ChangeSettingAreolaSize",
+      "confidence": "独立字段候选",
+      "count": 40,
+      "distinct": 2,
+      "min": 0.516918957233429,
+      "max": 0.799430251121521,
+      "refs": []
+    }
+  ],
+  "mappings": [
+    {
+      "row": 1,
+      "index": 0,
+      "node": "cf_J_FaceBase",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "face",
+      "srcId": 0,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 2,
+      "index": 1,
+      "node": "cf_J_FaceUp_tz",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 1,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 3,
+      "index": 1,
+      "node": "cf_J_NoseBridge_ty",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 2,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 4,
+      "index": 2,
+      "node": "cf_J_FaceUp_ty",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 3,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 5,
+      "index": 3,
+      "node": "cf_J_FaceUp_ty",
+      "axes": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "face",
+      "srcId": 3,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 6,
+      "index": 4,
+      "node": "cf_J_FaceLow_tz",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 4,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 7,
+      "index": 5,
+      "node": "cf_J_FaceLow_sx",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "face",
+      "srcId": 5,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 8,
+      "index": 5,
+      "node": "cf_J_CheekUp2_L",
+      "axes": [
+        "Px"
+      ],
+      "domain": "face",
+      "srcId": 6,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 9,
+      "index": 5,
+      "node": "cf_J_CheekUp2_R",
+      "axes": [
+        "Px"
+      ],
+      "domain": "face",
+      "srcId": 7,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 10,
+      "index": 6,
+      "node": "cf_J_ChinLow",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 12,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 11,
+      "index": 7,
+      "node": "cf_J_CheekLow_s_L",
+      "axes": [
+        "Px",
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 8,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 12,
+      "index": 7,
+      "node": "cf_J_CheekLow_s_R",
+      "axes": [
+        "Px",
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 9,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 13,
+      "index": 8,
+      "node": "cf_J_Chin_s",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 11,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 14,
+      "index": 9,
+      "node": "cf_J_Chin_s",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "face",
+      "srcId": 11,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 15,
+      "index": 10,
+      "node": "cf_J_Chin_s",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 11,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 16,
+      "index": 11,
+      "node": "cf_J_ChinTip_Base",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 10,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 17,
+      "index": 12,
+      "node": "cf_J_ChinTip_Base",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 10,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 18,
+      "index": 13,
+      "node": "cf_J_ChinTip_Base",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "face",
+      "srcId": 10,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 19,
+      "index": 14,
+      "node": "cf_J_CheekUp2_L",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "face",
+      "srcId": 6,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 20,
+      "index": 14,
+      "node": "cf_J_CheekUp2_R",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "face",
+      "srcId": 7,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 21,
+      "index": 15,
+      "node": "cf_J_CheekUp2_L",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 6,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 22,
+      "index": 15,
+      "node": "cf_J_CheekUp2_R",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 7,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 23,
+      "index": 16,
+      "node": "cf_J_CheekUp_s_L",
+      "axes": [
+        "Px"
+      ],
+      "domain": "face",
+      "srcId": 13,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 24,
+      "index": 16,
+      "node": "cf_J_CheekUp_s_R",
+      "axes": [
+        "Px"
+      ],
+      "domain": "face",
+      "srcId": 14,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 25,
+      "index": 17,
+      "node": "cf_J_CheekUp_s_L",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 13,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 26,
+      "index": 17,
+      "node": "cf_J_CheekUp_s_R",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 14,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 27,
+      "index": 18,
+      "node": "cf_J_CheekUpBase",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 15,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 28,
+      "index": 19,
+      "node": "cf_J_Mayu_L",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 16,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "transform"
+    },
+    {
+      "row": 29,
+      "index": 19,
+      "node": "cf_J_Mayu_R",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 17,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "transform"
+    },
+    {
+      "row": 30,
+      "index": 20,
+      "node": "cf_J_Mayu_L",
+      "axes": [
+        "Px",
+        "Pz",
+        "Ry"
+      ],
+      "domain": "face",
+      "srcId": 16,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "transform"
+    },
+    {
+      "row": 31,
+      "index": 20,
+      "node": "cf_J_Mayu_R",
+      "axes": [
+        "Px",
+        "Pz",
+        "Ry"
+      ],
+      "domain": "face",
+      "srcId": 17,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "transform"
+    },
+    {
+      "row": 32,
+      "index": 21,
+      "node": "cf_J_Mayu_L",
+      "axes": [
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 16,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "transform"
+    },
+    {
+      "row": 33,
+      "index": 21,
+      "node": "cf_J_Mayu_R",
+      "axes": [
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 17,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "transform"
+    },
+    {
+      "row": 34,
+      "index": 22,
+      "node": "cf_J_MayuMid_s_L",
+      "axes": [
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 18,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "transform"
+    },
+    {
+      "row": 35,
+      "index": 22,
+      "node": "cf_J_MayuMid_s_R",
+      "axes": [
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 19,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "transform"
+    },
+    {
+      "row": 36,
+      "index": 23,
+      "node": "cf_J_MayuTip_s_L",
+      "axes": [
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 20,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "transform"
+    },
+    {
+      "row": 37,
+      "index": 23,
+      "node": "cf_J_MayuTip_s_R",
+      "axes": [
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 21,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "transform"
+    },
+    {
+      "row": 38,
+      "index": 24,
+      "node": "cf_J_Eye01_s_L",
+      "axes": [
+        "Py",
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 22,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 39,
+      "index": 24,
+      "node": "cf_J_Eye01_s_R",
+      "axes": [
+        "Py",
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 23,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 40,
+      "index": 25,
+      "node": "cf_J_Eye02_s_L",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 24,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 41,
+      "index": 25,
+      "node": "cf_J_Eye02_s_R",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 25,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 42,
+      "index": 26,
+      "node": "cf_J_Eye03_s_L",
+      "axes": [
+        "Py",
+        "Pz",
+        "Rx",
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 26,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 43,
+      "index": 26,
+      "node": "cf_J_Eye03_s_R",
+      "axes": [
+        "Py",
+        "Pz",
+        "Rx",
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 27,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 44,
+      "index": 27,
+      "node": "cf_J_Eye06_s_L",
+      "axes": [
+        "Px"
+      ],
+      "domain": "face",
+      "srcId": 28,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 45,
+      "index": 27,
+      "node": "cf_J_Eye06_s_R",
+      "axes": [
+        "Px"
+      ],
+      "domain": "face",
+      "srcId": 29,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 46,
+      "index": 28,
+      "node": "cf_J_Eye05_s_L",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 30,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 47,
+      "index": 28,
+      "node": "cf_J_Eye05_s_R",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 31,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 48,
+      "index": 29,
+      "node": "cf_J_Eye04_s_L",
+      "axes": [
+        "Px"
+      ],
+      "domain": "face",
+      "srcId": 32,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 49,
+      "index": 29,
+      "node": "cf_J_Eye04_s_R",
+      "axes": [
+        "Px"
+      ],
+      "domain": "face",
+      "srcId": 33,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 50,
+      "index": 30,
+      "node": "cf_J_Eye_tx_L",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 34,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 51,
+      "index": 30,
+      "node": "cf_J_Eye_tx_R",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 35,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 52,
+      "index": 30,
+      "node": "cf_J_CheekUp_s_L",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 13,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 53,
+      "index": 30,
+      "node": "cf_J_CheekUp_s_R",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 14,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 54,
+      "index": 30,
+      "node": "cf_J_megane_rx_ear",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 36,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "transform"
+    },
+    {
+      "row": 55,
+      "index": 31,
+      "node": "cf_J_Eye_rz_L",
+      "axes": [
+        "Px"
+      ],
+      "domain": "face",
+      "srcId": 37,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 56,
+      "index": 31,
+      "node": "cf_J_Eye_rz_R",
+      "axes": [
+        "Px"
+      ],
+      "domain": "face",
+      "srcId": 38,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 57,
+      "index": 32,
+      "node": "cf_J_Eye_tz",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 39,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 58,
+      "index": 33,
+      "node": "cf_J_Eye_tx_L",
+      "axes": [
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 34,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 59,
+      "index": 33,
+      "node": "cf_J_Eye_tx_R",
+      "axes": [
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 35,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 60,
+      "index": 34,
+      "node": "cf_J_Eye_tx_L",
+      "axes": [
+        "Sy"
+      ],
+      "domain": "face",
+      "srcId": 34,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 61,
+      "index": 34,
+      "node": "cf_J_Eye_tx_R",
+      "axes": [
+        "Sy"
+      ],
+      "domain": "face",
+      "srcId": 35,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 62,
+      "index": 35,
+      "node": "cf_J_Eye_rz_L",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "face",
+      "srcId": 37,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 63,
+      "index": 35,
+      "node": "cf_J_Eye_rz_R",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "face",
+      "srcId": 38,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 64,
+      "index": 36,
+      "node": "cf_J_Nose_tip",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 40,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 65,
+      "index": 37,
+      "node": "cf_J_NoseBase_rx",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 41,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 66,
+      "index": 38,
+      "node": "cf_J_NoseBridge_rx",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 42,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 67,
+      "index": 39,
+      "node": "cf_J_MouthBase_ty",
+      "axes": [
+        "Py",
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 43,
+      "samples": 25,
+      "flat": [
+        "Pz"
+      ],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 68,
+      "index": 40,
+      "node": "cf_J_Mouth_L",
+      "axes": [
+        "Px",
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 44,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 69,
+      "index": 40,
+      "node": "cf_J_Mouth_R",
+      "axes": [
+        "Px",
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 45,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 70,
+      "index": 41,
+      "node": "cf_J_MouthBase_rx",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 46,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "parent"
+    },
+    {
+      "row": 71,
+      "index": 42,
+      "node": "cf_J_Mouthup",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 47,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 72,
+      "index": 43,
+      "node": "cf_J_MouthLow",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "face",
+      "srcId": 48,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 73,
+      "index": 44,
+      "node": "cf_J_Mouth_L",
+      "axes": [
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 44,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 74,
+      "index": 44,
+      "node": "cf_J_Mouth_R",
+      "axes": [
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 45,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 75,
+      "index": 45,
+      "node": "cf_J_Mouth_L",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 44,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 76,
+      "index": 45,
+      "node": "cf_J_Mouth_R",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 45,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 77,
+      "index": 46,
+      "node": "cf_J_EarBase_ry_L",
+      "axes": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "face",
+      "srcId": 49,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 78,
+      "index": 46,
+      "node": "cf_J_EarBase_ry_R",
+      "axes": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "face",
+      "srcId": 50,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 79,
+      "index": 47,
+      "node": "cf_J_EarBase_ry_L",
+      "axes": [
+        "Ry"
+      ],
+      "domain": "face",
+      "srcId": 49,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 80,
+      "index": 47,
+      "node": "cf_J_EarBase_ry_R",
+      "axes": [
+        "Ry"
+      ],
+      "domain": "face",
+      "srcId": 50,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 81,
+      "index": 48,
+      "node": "cf_J_EarBase_ry_L",
+      "axes": [
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 49,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 82,
+      "index": 48,
+      "node": "cf_J_EarBase_ry_R",
+      "axes": [
+        "Rz"
+      ],
+      "domain": "face",
+      "srcId": 50,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 83,
+      "index": 49,
+      "node": "cf_J_EarUp_L",
+      "axes": [
+        "Px",
+        "Py",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "face",
+      "srcId": 51,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 84,
+      "index": 49,
+      "node": "cf_J_EarUp_R",
+      "axes": [
+        "Px",
+        "Py",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "face",
+      "srcId": 52,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 85,
+      "index": 50,
+      "node": "cf_J_EarLow_L",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 53,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 86,
+      "index": 50,
+      "node": "cf_J_EarLow_R",
+      "axes": [
+        "Py"
+      ],
+      "domain": "face",
+      "srcId": 54,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "direct"
+    },
+    {
+      "row": 1,
+      "index": 0,
+      "node": "cf_a_height",
+      "axes": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 0,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 2,
+      "index": 0,
+      "node": "cf_a_height_aid",
+      "axes": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 1,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 3,
+      "index": 1,
+      "node": "cf_a_head",
+      "axes": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 2,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 4,
+      "index": 1,
+      "node": "cf_a_headlink01",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 3,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 5,
+      "index": 2,
+      "node": "cf_a_neck",
+      "axes": [
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 5,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 6,
+      "index": 2,
+      "node": "cf_a_headlink02",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 4,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 7,
+      "index": 2,
+      "node": "cf_a_hit_neck",
+      "axes": [
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 6,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 8,
+      "index": 3,
+      "node": "cf_a_bust01_size",
+      "axes": [
+        "Py",
+        "Pz",
+        "Rx",
+        "Ry",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 46,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 9,
+      "index": 3,
+      "node": "cf_a_bust02_size",
+      "axes": [
+        "Py",
+        "Pz",
+        "Rx",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 48,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 10,
+      "index": 3,
+      "node": "cf_a_bust03_size",
+      "axes": [
+        "Py",
+        "Pz",
+        "Rx",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 51,
+      "samples": 25,
+      "flat": [
+        "Sz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 11,
+      "index": 3,
+      "node": "cf_a_bust00_C_size",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 58,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 12,
+      "index": 3,
+      "node": "cf_a_bnip01_bustsize_R",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 68,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 13,
+      "index": 3,
+      "node": "cf_a_bnip01_bustsize_L",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 69,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 14,
+      "index": 3,
+      "node": "cf_a_bnip02_root_bustsize_R",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 70,
+      "samples": 25,
+      "flat": [
+        "Sz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 15,
+      "index": 3,
+      "node": "cf_a_bnip02_root_bustsize_L",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 71,
+      "samples": 25,
+      "flat": [
+        "Sz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 16,
+      "index": 3,
+      "node": "cf_a_bnip02_tip_bustsize_R",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 72,
+      "samples": 25,
+      "flat": [
+        "Sz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 17,
+      "index": 3,
+      "node": "cf_a_bnip02_tip_bustsize_L",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 73,
+      "samples": 25,
+      "flat": [
+        "Sz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 18,
+      "index": 3,
+      "node": "cf_a_bust_tz_size",
+      "axes": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 50,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 19,
+      "index": 3,
+      "node": "cf_a_hit_bust_size1",
+      "axes": [
+        "Px",
+        "Py",
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 140,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 20,
+      "index": 3,
+      "node": "cf_a_hit_bust_size2",
+      "axes": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 141,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 21,
+      "index": 3,
+      "node": "cf_a_spine_sk_00_bustsize",
+      "axes": [
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 149,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 22,
+      "index": 4,
+      "node": "cf_a_bust_ty",
+      "axes": [
+        "Py",
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 41,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 23,
+      "index": 4,
+      "node": "cf_a_bust00_C_ty",
+      "axes": [
+        "Py",
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 59,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 24,
+      "index": 4,
+      "node": "cf_a_spine_sk_00_bustty",
+      "axes": [
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 150,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 25,
+      "index": 5,
+      "node": "cf_a_bust_L_ry",
+      "axes": [
+        "Pz",
+        "Ry"
+      ],
+      "domain": "body",
+      "srcId": 44,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 26,
+      "index": 5,
+      "node": "cf_a_bust_R_ry",
+      "axes": [
+        "Pz",
+        "Ry"
+      ],
+      "domain": "body",
+      "srcId": 80,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 27,
+      "index": 5,
+      "node": "cf_a_bust00_C_ry",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 61,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 28,
+      "index": 6,
+      "node": "cf_a_bust_L_tx",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 47,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 29,
+      "index": 6,
+      "node": "cf_a_bust_R_tx",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 81,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 30,
+      "index": 7,
+      "node": "cf_a_bust_rx",
+      "axes": [
+        "Py",
+        "Pz",
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 45,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 31,
+      "index": 7,
+      "node": "cf_a_bust00_C_rx",
+      "axes": [
+        "Py",
+        "Pz",
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 60,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 32,
+      "index": 7,
+      "node": "cf_a_spine_sk_00_bustrx",
+      "axes": [
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 151,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 33,
+      "index": 8,
+      "node": "cf_a_bust_tz",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 49,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 34,
+      "index": 8,
+      "node": "cf_a_bust_tz_size",
+      "axes": [],
+      "domain": "body",
+      "srcId": 50,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 35,
+      "index": 8,
+      "node": "cf_a_hit_bust_shape_tz",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 146,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 36,
+      "index": 9,
+      "node": "cf_a_bust01_shape1",
+      "axes": [
+        "Px",
+        "Py",
+        "Pz",
+        "Rx",
+        "Ry",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 52,
+      "samples": 25,
+      "flat": [
+        "Px",
+        "Py",
+        "Sz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 37,
+      "index": 9,
+      "node": "cf_a_bust02_shape1",
+      "axes": [
+        "Px",
+        "Py",
+        "Pz",
+        "Rx",
+        "Ry",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 53,
+      "samples": 25,
+      "flat": [
+        "Px",
+        "Py",
+        "Rx"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 38,
+      "index": 9,
+      "node": "cf_a_bust03_shape1",
+      "axes": [
+        "Py",
+        "Pz",
+        "Rx",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 54,
+      "samples": 25,
+      "flat": [
+        "Py"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 39,
+      "index": 9,
+      "node": "cf_a_bust00_C_shape1",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 62,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 40,
+      "index": 9,
+      "node": "cf_a_hit_bust_shape1",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 55,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 41,
+      "index": 10,
+      "node": "cf_a_bust01_shape2",
+      "axes": [
+        "Py",
+        "Pz",
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 142,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 42,
+      "index": 10,
+      "node": "cf_a_bust01_shape3",
+      "axes": [
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 143,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 43,
+      "index": 10,
+      "node": "cf_a_bust01_shape4",
+      "axes": [
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 144,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 44,
+      "index": 10,
+      "node": "cf_a_bust01_shape5",
+      "axes": [
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 145,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 45,
+      "index": 10,
+      "node": "cf_a_hit_bust_shape2",
+      "axes": [
+        "Py"
+      ],
+      "domain": "body",
+      "srcId": 56,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 46,
+      "index": 11,
+      "node": "cf_a_bnip01",
+      "axes": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 64,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 47,
+      "index": 11,
+      "node": "cf_a_bnip01_root",
+      "axes": [],
+      "domain": "body",
+      "srcId": 63,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 48,
+      "index": 11,
+      "node": "cf_a_bnip02_root_nipblow_R",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 74,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 49,
+      "index": 11,
+      "node": "cf_a_bnip02_root_nipblow_L",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 75,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 50,
+      "index": 11,
+      "node": "cf_a_bnip02_tip_nipblow_R",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 76,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 51,
+      "index": 11,
+      "node": "cf_a_bnip02_tip_nipblow_L",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 77,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 52,
+      "index": 12,
+      "node": "cf_a_bnip02_01_size",
+      "axes": [
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 66,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 53,
+      "index": 12,
+      "node": "cf_a_bnip02_tip_nipsize_R",
+      "axes": [
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 78,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 54,
+      "index": 12,
+      "node": "cf_a_bnip02_tip_nipsize_L",
+      "axes": [
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 79,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 55,
+      "index": 13,
+      "node": "cf_a_bnip02_size",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 65,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 56,
+      "index": 14,
+      "node": "cf_a_spine03",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "body",
+      "srcId": 7,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 57,
+      "index": 14,
+      "node": "cf_a_arm_L_aid03",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 11,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 58,
+      "index": 14,
+      "node": "cf_a_arm_R_aid03",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 12,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 59,
+      "index": 14,
+      "node": "cf_a_shoulder_L_aid03",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 9,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 60,
+      "index": 14,
+      "node": "cf_a_shoulder_R_aid03",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 10,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 61,
+      "index": 14,
+      "node": "cf_a_bust00_aid03",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "body",
+      "srcId": 43,
+      "samples": 25,
+      "flat": [
+        "Sx"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 62,
+      "index": 14,
+      "node": "cf_a_hit_shoulder_spine3sx",
+      "axes": [
+        "Px",
+        "Py",
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 103,
+      "samples": 25,
+      "flat": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 63,
+      "index": 15,
+      "node": "cf_a_spine03",
+      "axes": [
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 7,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 64,
+      "index": 15,
+      "node": "cf_a_bust00_aid03",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 43,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 65,
+      "index": 15,
+      "node": "cf_a_arm_L_aid03",
+      "axes": [
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 11,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 66,
+      "index": 15,
+      "node": "cf_a_arm_R_aid03",
+      "axes": [
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 12,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 67,
+      "index": 15,
+      "node": "cf_a_shoulder_L_aid03",
+      "axes": [
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 9,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 68,
+      "index": 15,
+      "node": "cf_a_shoulder_R_aid03",
+      "axes": [
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 10,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 69,
+      "index": 15,
+      "node": "cf_a_bust00_aid03",
+      "axes": [
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 43,
+      "samples": 25,
+      "flat": [
+        "Sz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 70,
+      "index": 15,
+      "node": "cf_a_bust00_C_aid03",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 57,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 71,
+      "index": 15,
+      "node": "cf_a_hit_shoulder_spine3sz",
+      "axes": [
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 104,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 72,
+      "index": 16,
+      "node": "cf_a_spine02",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "body",
+      "srcId": 20,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 73,
+      "index": 16,
+      "node": "cf_a_hit_spine02_spine2_s",
+      "axes": [
+        "Py",
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 109,
+      "samples": 25,
+      "flat": [
+        "Sy"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 74,
+      "index": 16,
+      "node": "cf_a_hit_spine01_spine2_s",
+      "axes": [
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 110,
+      "samples": 25,
+      "flat": [
+        "Sy"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 75,
+      "index": 17,
+      "node": "cf_a_spine02",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 20,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 76,
+      "index": 17,
+      "node": "cf_a_bust00_aid02",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 42,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 77,
+      "index": 17,
+      "node": "cf_a_hit_spine02_spine2_s",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 109,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 78,
+      "index": 17,
+      "node": "cf_a_hit_spine01_spine2_s",
+      "axes": [
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 110,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 79,
+      "index": 18,
+      "node": "cf_a_spine01",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "body",
+      "srcId": 22,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 80,
+      "index": 18,
+      "node": "cf_a_hit_spine01_spine1_s",
+      "axes": [
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 111,
+      "samples": 25,
+      "flat": [
+        "Sy"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 81,
+      "index": 18,
+      "node": "cf_a_hit_berry_spine1_s",
+      "axes": [
+        "Py",
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 113,
+      "samples": 25,
+      "flat": [
+        "Py",
+        "Sy"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 82,
+      "index": 18,
+      "node": "cf_a_hit_waist1_spine_s",
+      "axes": [
+        "Py",
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 115,
+      "samples": 25,
+      "flat": [
+        "Sy"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 83,
+      "index": 19,
+      "node": "cf_a_spine01",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 22,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 84,
+      "index": 19,
+      "node": "cf_a_hit_spine01_spine1_s",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 111,
+      "samples": 25,
+      "flat": [
+        "Pz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 85,
+      "index": 19,
+      "node": "cf_a_hit_berry_spine1_s",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 113,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 86,
+      "index": 19,
+      "node": "cf_a_hit_waist1_spine_s",
+      "axes": [
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 115,
+      "samples": 25,
+      "flat": [
+        "Sz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 87,
+      "index": 20,
+      "node": "cf_a_spine01",
+      "axes": [
+        "Py"
+      ],
+      "domain": "body",
+      "srcId": 22,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 88,
+      "index": 20,
+      "node": "cf_a_hit_spine01_ty",
+      "axes": [
+        "Py"
+      ],
+      "domain": "body",
+      "srcId": 112,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 89,
+      "index": 21,
+      "node": "cf_a_spine02_aid_berry",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 21,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 90,
+      "index": 21,
+      "node": "cf_a_berry",
+      "axes": [
+        "Py",
+        "Pz",
+        "Rx",
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 23,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 91,
+      "index": 21,
+      "node": "cf_a_hit_spine02_berry",
+      "axes": [
+        "Py",
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 134,
+      "samples": 25,
+      "flat": [
+        "Py"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 92,
+      "index": 21,
+      "node": "cf_a_hit_spine01_berry",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 133,
+      "samples": 25,
+      "flat": [
+        "Sy",
+        "Sz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 93,
+      "index": 21,
+      "node": "cf_a_hit_berry_shape",
+      "axes": [
+        "Py",
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 83,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 94,
+      "index": 21,
+      "node": "cf_a_hit_waist1_berry",
+      "axes": [
+        "Py",
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 135,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 95,
+      "index": 21,
+      "node": "cf_a_sk_berry",
+      "axes": [
+        "Px",
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 86,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 96,
+      "index": 22,
+      "node": "cf_a_waist01",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "body",
+      "srcId": 24,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 97,
+      "index": 22,
+      "node": "cf_a_hit_siri_kosi1sz",
+      "axes": [
+        "Px",
+        "Py",
+        "Sx"
+      ],
+      "domain": "body",
+      "srcId": 120,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 98,
+      "index": 22,
+      "node": "cf_a_hit_waist1_kosi1_s",
+      "axes": [
+        "Py",
+        "Sx"
+      ],
+      "domain": "body",
+      "srcId": 116,
+      "samples": 25,
+      "flat": [],
+      "shared": {
+        "Py": [
+          23
+        ],
+        "Sx": [
+          23
+        ]
+      },
+      "match": "source"
+    },
+    {
+      "row": 99,
+      "index": 22,
+      "node": "cf_a_sk_01_00",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 87,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 100,
+      "index": 22,
+      "node": "cf_a_sk_02_00",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 90,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 101,
+      "index": 22,
+      "node": "cf_a_sk_03_00",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 93,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 102,
+      "index": 22,
+      "node": "cf_a_sk_05_00",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 97,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 103,
+      "index": 22,
+      "node": "cf_a_sk_06_00",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 99,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 104,
+      "index": 22,
+      "node": "cf_a_sk_07_00",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 101,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 105,
+      "index": 23,
+      "node": "cf_a_waist01",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 24,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 106,
+      "index": 23,
+      "node": "cf_a_hit_berry_kosi1_s",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 114,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 107,
+      "index": 23,
+      "node": "cf_a_hit_waist1_kosi1_s",
+      "axes": [
+        "Py",
+        "Pz",
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 116,
+      "samples": 25,
+      "flat": [],
+      "shared": {
+        "Py": [
+          22
+        ],
+        "Sx": [
+          22
+        ]
+      },
+      "match": "source"
+    },
+    {
+      "row": 108,
+      "index": 23,
+      "node": "cf_a_hit_waist2_kosi1_s",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 118,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 109,
+      "index": 23,
+      "node": "cf_a_hit_siri_kosi1sz",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 120,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 110,
+      "index": 23,
+      "node": "cf_a_sk_00_00",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 84,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 111,
+      "index": 23,
+      "node": "cf_a_sk_01_00",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 87,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 112,
+      "index": 23,
+      "node": "cf_a_sk_03_00",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 93,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 113,
+      "index": 23,
+      "node": "cf_a_sk_04_00",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 95,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 114,
+      "index": 23,
+      "node": "cf_a_sk_05_00",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 97,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 115,
+      "index": 23,
+      "node": "cf_a_sk_07_00",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 101,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 116,
+      "index": 24,
+      "node": "cf_a_waist02",
+      "axes": [
+        "Sx"
+      ],
+      "domain": "body",
+      "srcId": 25,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 117,
+      "index": 24,
+      "node": "cf_a_thigh01_L_aid",
+      "axes": [
+        "Px",
+        "Sx"
+      ],
+      "domain": "body",
+      "srcId": 28,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 118,
+      "index": 24,
+      "node": "cf_a_thigh01_R_aid",
+      "axes": [
+        "Px",
+        "Sx"
+      ],
+      "domain": "body",
+      "srcId": 30,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 119,
+      "index": 24,
+      "node": "cf_a_hit_waist1_kosi2_s",
+      "axes": [
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 117,
+      "samples": 25,
+      "flat": [
+        "Sx",
+        "Sy"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 120,
+      "index": 24,
+      "node": "cf_a_hit_waist2_kosi2_s",
+      "axes": [
+        "Sx",
+        "Sy"
+      ],
+      "domain": "body",
+      "srcId": 119,
+      "samples": 25,
+      "flat": [
+        "Sy"
+      ],
+      "shared": {
+        "Sx": [
+          25
+        ],
+        "Sy": [
+          25
+        ]
+      },
+      "match": "source"
+    },
+    {
+      "row": 121,
+      "index": 24,
+      "node": "cf_a_hit_siri_kosi2sx",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 121,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 122,
+      "index": 24,
+      "node": "cf_a_sk_01_01",
+      "axes": [
+        "Px",
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 88,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 123,
+      "index": 24,
+      "node": "cf_a_sk_02_01",
+      "axes": [
+        "Px",
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 91,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 124,
+      "index": 24,
+      "node": "cf_a_sk_03_01",
+      "axes": [
+        "Px",
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 94,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 125,
+      "index": 24,
+      "node": "cf_a_sk_05_01",
+      "axes": [
+        "Px",
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 98,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 126,
+      "index": 24,
+      "node": "cf_a_sk_06_01",
+      "axes": [
+        "Px",
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 100,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 127,
+      "index": 24,
+      "node": "cf_a_sk_07_01",
+      "axes": [
+        "Px",
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 102,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 128,
+      "index": 25,
+      "node": "cf_a_waist02",
+      "axes": [
+        "Pz",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 25,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 129,
+      "index": 25,
+      "node": "cf_a_thigh01_L_aid",
+      "axes": [
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 28,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 130,
+      "index": 25,
+      "node": "cf_a_thigh01_R_aid",
+      "axes": [
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 30,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 131,
+      "index": 25,
+      "node": "cf_a_dan",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 40,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 132,
+      "index": 25,
+      "node": "cf_a_hit_waist1_kosi2_s",
+      "axes": [
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 117,
+      "samples": 25,
+      "flat": [
+        "Sz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 133,
+      "index": 25,
+      "node": "cf_a_hit_waist2_kosi2_s",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 119,
+      "samples": 25,
+      "flat": [
+        "Sy"
+      ],
+      "shared": {
+        "Sx": [
+          24
+        ],
+        "Sy": [
+          24
+        ]
+      },
+      "match": "source"
+    },
+    {
+      "row": 134,
+      "index": 25,
+      "node": "cf_a_hit_siri_kosi2sz",
+      "axes": [
+        "Px",
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 122,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 135,
+      "index": 25,
+      "node": "cf_a_sk_00_01",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 85,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 136,
+      "index": 25,
+      "node": "cf_a_sk_01_01",
+      "axes": [
+        "Pz",
+        "Rz"
+      ],
+      "domain": "body",
+      "srcId": 88,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 137,
+      "index": 25,
+      "node": "cf_a_sk_03_01",
+      "axes": [
+        "Pz",
+        "Rz"
+      ],
+      "domain": "body",
+      "srcId": 94,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 138,
+      "index": 25,
+      "node": "cf_a_sk_04_01",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 96,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 139,
+      "index": 25,
+      "node": "cf_a_sk_05_01",
+      "axes": [
+        "Pz",
+        "Rz"
+      ],
+      "domain": "body",
+      "srcId": 98,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 140,
+      "index": 25,
+      "node": "cf_a_sk_07_01",
+      "axes": [
+        "Pz",
+        "Rz"
+      ],
+      "domain": "body",
+      "srcId": 102,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 141,
+      "index": 26,
+      "node": "cf_a_siri",
+      "axes": [
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 26,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 142,
+      "index": 26,
+      "node": "cf_a_hit_siri_siri",
+      "axes": [
+        "Px",
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 123,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 143,
+      "index": 26,
+      "node": "cf_a_sk_siri",
+      "axes": [
+        "Px",
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 92,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 144,
+      "index": 27,
+      "node": "cf_a_siri",
+      "axes": [
+        "Py",
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 26,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 145,
+      "index": 27,
+      "node": "cf_a_hit_siri_siri",
+      "axes": [
+        "Py"
+      ],
+      "domain": "body",
+      "srcId": 123,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 146,
+      "index": 27,
+      "node": "cf_a_sk_siri",
+      "axes": [
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 92,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 147,
+      "index": 28,
+      "node": "cf_a_thigh01_L",
+      "axes": [
+        "Px",
+        "Pz",
+        "Rx",
+        "Rz",
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 27,
+      "samples": 25,
+      "flat": [
+        "Rx",
+        "Rz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 148,
+      "index": 28,
+      "node": "cf_a_thigh01_R",
+      "axes": [
+        "Px",
+        "Pz",
+        "Rx",
+        "Rz",
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 29,
+      "samples": 25,
+      "flat": [
+        "Rx",
+        "Rz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 149,
+      "index": 28,
+      "node": "cf_a_thigh02_L_blend01",
+      "axes": [
+        "Px",
+        "Pz",
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 31,
+      "samples": 25,
+      "flat": [
+        "Pz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 150,
+      "index": 28,
+      "node": "cf_a_thigh02_R_blend01",
+      "axes": [
+        "Px",
+        "Pz",
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 33,
+      "samples": 25,
+      "flat": [
+        "Pz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 151,
+      "index": 28,
+      "node": "cf_a_siri_aid_thigh",
+      "axes": [
+        "Pz"
+      ],
+      "domain": "body",
+      "srcId": 125,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 152,
+      "index": 28,
+      "node": "cf_a_hipleg_aid_thigh",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 126,
+      "samples": 25,
+      "flat": [
+        "Px"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 153,
+      "index": 28,
+      "node": "cf_a_hit_siri_legup1",
+      "axes": [
+        "Px"
+      ],
+      "domain": "body",
+      "srcId": 124,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 154,
+      "index": 28,
+      "node": "cf_a_sk_thigh01_sx",
+      "axes": [
+        "Rx"
+      ],
+      "domain": "body",
+      "srcId": 89,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 155,
+      "index": 29,
+      "node": "cf_a_thigh02_L_blend03",
+      "axes": [
+        "Px",
+        "Pz",
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 32,
+      "samples": 25,
+      "flat": [
+        "Pz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 156,
+      "index": 29,
+      "node": "cf_a_thigh02_R_blend03",
+      "axes": [
+        "Px",
+        "Pz",
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 34,
+      "samples": 25,
+      "flat": [
+        "Pz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 157,
+      "index": 29,
+      "node": "cf_a_thigh03_L",
+      "axes": [
+        "Px",
+        "Pz",
+        "Rx",
+        "Rz",
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 35,
+      "samples": 25,
+      "flat": [
+        "Rx",
+        "Rz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 158,
+      "index": 29,
+      "node": "cf_a_thigh03_R",
+      "axes": [
+        "Px",
+        "Pz",
+        "Rx",
+        "Rz",
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 36,
+      "samples": 25,
+      "flat": [
+        "Rx",
+        "Rz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 159,
+      "index": 30,
+      "node": "cf_a_leg01_L",
+      "axes": [
+        "Px",
+        "Py",
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 37,
+      "samples": 25,
+      "flat": [
+        "Px"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 160,
+      "index": 30,
+      "node": "cf_a_leg01_R",
+      "axes": [
+        "Px",
+        "Py",
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 38,
+      "samples": 25,
+      "flat": [
+        "Px"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 161,
+      "index": 30,
+      "node": "cf_a_leg02_leg1_L",
+      "axes": [
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 127,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 162,
+      "index": 30,
+      "node": "cf_a_leg02_leg1_R",
+      "axes": [
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 129,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 163,
+      "index": 31,
+      "node": "cf_a_leg_knee_L",
+      "axes": [
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 131,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 164,
+      "index": 31,
+      "node": "cf_a_leg_knee_R",
+      "axes": [
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 132,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 165,
+      "index": 32,
+      "node": "cf_a_leg02_leg3_L",
+      "axes": [
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 128,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 166,
+      "index": 32,
+      "node": "cf_a_leg02_leg3_R",
+      "axes": [
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 130,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 167,
+      "index": 32,
+      "node": "cf_a_leg03",
+      "axes": [
+        "Sx",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 39,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 168,
+      "index": 33,
+      "node": "cf_a_shoulder",
+      "axes": [
+        "Px",
+        "Py"
+      ],
+      "domain": "body",
+      "srcId": 8,
+      "samples": 25,
+      "flat": [
+        "Py"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 169,
+      "index": 33,
+      "node": "cf_a_hit_shoulder_shoulderw",
+      "axes": [
+        "Px",
+        "Py"
+      ],
+      "domain": "body",
+      "srcId": 106,
+      "samples": 25,
+      "flat": [
+        "Py"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 170,
+      "index": 34,
+      "node": "cf_a_arm1",
+      "axes": [
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 136,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 171,
+      "index": 34,
+      "node": "cf_a_shoulder",
+      "axes": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 8,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 172,
+      "index": 34,
+      "node": "cf_a_hit_shoulder_shoulders",
+      "axes": [
+        "Py",
+        "Pz",
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 105,
+      "samples": 25,
+      "flat": [
+        "Pz"
+      ],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 173,
+      "index": 34,
+      "node": "cf_a_hit_arm_shoulder",
+      "axes": [
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 107,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 174,
+      "index": 35,
+      "node": "cf_a_arm02",
+      "axes": [
+        "Py",
+        "Pz",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 13,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 175,
+      "index": 35,
+      "node": "cf_a_arm03_blend01",
+      "axes": [
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 14,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 176,
+      "index": 35,
+      "node": "cf_a_hit_arm_arm",
+      "axes": [
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 108,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 177,
+      "index": 36,
+      "node": "cf_a_elbo",
+      "axes": [
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 139,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 178,
+      "index": 37,
+      "node": "cf_a_arm03_blend02",
+      "axes": [
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 15,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 179,
+      "index": 37,
+      "node": "cf_a_farm01",
+      "axes": [
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 16,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 180,
+      "index": 37,
+      "node": "cf_a_farm02_blend01",
+      "axes": [
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 17,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 181,
+      "index": 37,
+      "node": "cf_a_hit_farm_farm",
+      "axes": [
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 137,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 182,
+      "index": 38,
+      "node": "cf_a_farm02_blend03",
+      "axes": [
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 18,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 183,
+      "index": 38,
+      "node": "cf_a_farm03",
+      "axes": [
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 19,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 184,
+      "index": 38,
+      "node": "cf_a_hit_farm_wrist",
+      "axes": [
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 138,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 185,
+      "index": 39,
+      "node": "cf_a_hand_finger",
+      "axes": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 148,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    },
+    {
+      "row": 186,
+      "index": 39,
+      "node": "cf_a_hand",
+      "axes": [
+        "Sx",
+        "Sy",
+        "Sz"
+      ],
+      "domain": "body",
+      "srcId": 147,
+      "samples": 25,
+      "flat": [],
+      "shared": {},
+      "match": "source"
+    }
+  ],
+  "targets": [
+    {
+      "name": "cf_n_height",
+      "id": 0,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_head",
+      "id": 1,
+      "correct": 3,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_headlink",
+      "id": 2,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_Faceneck",
+      "id": 3,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_head_bone_00",
+        "p_cf_sv_head_bone_00_low",
+        "p_cf_sv_head_00",
+        "p_cf_sv_head_00_low",
+        "p_cf_sv_head_01",
+        "p_cf_sv_head_01_low"
+      ],
+      "direct": [
+        "p_cf_sv_head_00",
+        "p_cf_sv_head_00_low",
+        "p_cf_sv_head_01",
+        "p_cf_sv_head_01_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_neck",
+      "id": 4,
+      "correct": 1,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_neck",
+      "id": 5,
+      "correct": 2,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_spine03",
+      "id": 6,
+      "correct": 6,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_spinesk_00",
+      "id": 7,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_shoulder01_L",
+      "id": 8,
+      "correct": 15,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_shoulder02_L",
+      "id": 9,
+      "correct": 16,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_shoulder01_R",
+      "id": 10,
+      "correct": 17,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_shoulder02_R",
+      "id": 11,
+      "correct": 18,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_arm01_L",
+      "id": 12,
+      "correct": 19,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_arm01_R",
+      "id": 13,
+      "correct": 20,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bust00_L",
+      "id": 14,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_bust00_R",
+      "id": 15,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_hiplegroot",
+      "id": 16,
+      "correct": 32,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_hipleg1_L",
+      "id": 17,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_hipleg1_R",
+      "id": 18,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_kokan",
+      "id": 19,
+      "correct": 34,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_hand_L",
+      "id": 20,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_thumb01_L",
+      "id": 21,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_thumb02_L",
+      "id": 22,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_thumb03_L",
+      "id": 23,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_index01_L",
+      "id": 24,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_index02_L",
+      "id": 25,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_index03_L",
+      "id": 26,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_middle01_L",
+      "id": 27,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_middle02_L",
+      "id": 28,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_middle03_L",
+      "id": 29,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_ring01_L",
+      "id": 30,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_ring02_L",
+      "id": 31,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_ring03_L",
+      "id": 32,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_little01_L",
+      "id": 33,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_little02_L",
+      "id": 34,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_little03_L",
+      "id": 35,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_hand_sub_L",
+      "id": 36,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_hand_R",
+      "id": 37,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_thumb01_R",
+      "id": 38,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_thumb02_R",
+      "id": 39,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_thumb03_R",
+      "id": 40,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_index01_R",
+      "id": 41,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_index02_R",
+      "id": 42,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_index03_R",
+      "id": 43,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_middle01_R",
+      "id": 44,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_middle02_R",
+      "id": 45,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_middle03_R",
+      "id": 46,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_ring01_R",
+      "id": 47,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_ring02_R",
+      "id": 48,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_ring03_R",
+      "id": 49,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_little01_R",
+      "id": 50,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_little02_R",
+      "id": 51,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_little03_R",
+      "id": 52,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_hand_sub_R",
+      "id": 53,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_arm02_L",
+      "id": 54,
+      "correct": 21,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_arm02_R",
+      "id": 55,
+      "correct": 22,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_arm03_L",
+      "id": 56,
+      "correct": 23,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_arm03_R",
+      "id": 57,
+      "correct": 24,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_forearm01_L",
+      "id": 58,
+      "correct": 25,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_forearm01_R",
+      "id": 59,
+      "correct": 26,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_forearm02_L",
+      "id": 60,
+      "correct": 27,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_forearm02_R",
+      "id": 61,
+      "correct": 28,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_forearm03_L",
+      "id": 62,
+      "correct": 35,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_forearm03_R",
+      "id": 63,
+      "correct": 36,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_spine02",
+      "id": 64,
+      "correct": 5,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_spine01",
+      "id": 65,
+      "correct": 4,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_waist01",
+      "id": 66,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_waist02",
+      "id": 67,
+      "correct": 0,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_siri_L",
+      "id": 68,
+      "correct": 29,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_siri_R",
+      "id": 69,
+      "correct": 30,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_siri_C",
+      "id": 70,
+      "correct": 31,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_thigh01_L",
+      "id": 71,
+      "correct": 7,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_thigh01_R",
+      "id": 72,
+      "correct": 8,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_thigh02_L",
+      "id": 73,
+      "correct": 9,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_thigh02_R",
+      "id": 74,
+      "correct": 10,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_thigh03_L",
+      "id": 75,
+      "correct": 11,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_thigh03_R",
+      "id": 76,
+      "correct": 12,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_leg01_L",
+      "id": 77,
+      "correct": 13,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_leg01_R",
+      "id": 78,
+      "correct": 14,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_leg02_L",
+      "id": 79,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_leg02_R",
+      "id": 80,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_leg03_L",
+      "id": 81,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_leg03_R",
+      "id": 82,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bust01_L",
+      "id": 83,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bust02_L",
+      "id": 84,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bust03_L",
+      "id": 85,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_bust02_L",
+      "id": 86,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bnip01_L",
+      "id": 87,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bnip02_root_L",
+      "id": 88,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bnip02_tip_L",
+      "id": 89,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bust01_R",
+      "id": 90,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bust02_R",
+      "id": 91,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bust03_R",
+      "id": 92,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bust00_C",
+      "id": 93,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_bust02_R",
+      "id": 94,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bnip01_R",
+      "id": 95,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bnip02_root_R",
+      "id": 96,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bnip02_tip_R",
+      "id": 97,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "parents": []
+    },
+    {
+      "name": "cf_s_bnip02_root_nipblow_R",
+      "id": 98,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_bnip02_root_nipblow_L",
+      "id": 99,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_bnip02_tip_nipblow_R",
+      "id": 100,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_bnip02_tip_nipblow_L",
+      "id": 101,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_bnip02_tip_nipsize_R",
+      "id": 102,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_bnip02_tip_nipsize_L",
+      "id": 103,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_hit_siri_L",
+      "id": 104,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_siri_R",
+      "id": 105,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_shoulder_L",
+      "id": 106,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_shoulder_R",
+      "id": 107,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_arm_L",
+      "id": 108,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_arm_R",
+      "id": 109,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_spine01",
+      "id": 110,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_spine02",
+      "id": 111,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_waist01",
+      "id": 112,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_waist02",
+      "id": 113,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_berry",
+      "id": 114,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_knee_L",
+      "id": 115,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_knee_R",
+      "id": 116,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_hit_wrist_L",
+      "id": 117,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_hit_wrist_R",
+      "id": 118,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_elbo_L",
+      "id": 119,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_elbo_R",
+      "id": 120,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_t_bust01_L",
+      "id": 121,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_t_bust02_L",
+      "id": 122,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_t_bust03_L",
+      "id": 123,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_t_bust01_R",
+      "id": 124,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_t_bust02_R",
+      "id": 125,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_t_bust03_R",
+      "id": 126,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_bnip01_bustsize_R",
+      "id": 127,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_bnip01_bustsize_L",
+      "id": 128,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_bnip02_root_bustsize_R",
+      "id": 129,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_bnip02_root_bustsize_L",
+      "id": 130,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_bnip02_tip_bustsize_R",
+      "id": 131,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_bnip02_tip_bustsize_L",
+      "id": 132,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low",
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ],
+      "direct": [],
+      "parents": [
+        "p_cf_sv_body_00",
+        "p_cf_sv_body_00_low"
+      ]
+    },
+    {
+      "name": "cf_s_sk_00_00",
+      "id": 133,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_sk_01_00",
+      "id": 134,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_sk_02_00",
+      "id": 135,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_sk_03_00",
+      "id": 136,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_sk_04_00",
+      "id": 137,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_sk_05_00",
+      "id": 138,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_sk_06_00",
+      "id": 139,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    },
+    {
+      "name": "cf_s_sk_07_00",
+      "id": 140,
+      "correct": null,
+      "roots": [
+        "p_cf_sv_body_bone_00",
+        "p_cf_sv_body_bone_00_low"
+      ],
+      "direct": [],
+      "parents": []
+    }
+  ],
+  "rigs": {
+    "p_cf_sv_head_bone_00": {
+      "part": "face",
+      "file": "abdata/chara/head/bone/000.unity3d",
+      "mappedMatches": 55,
+      "targetMatches": 55,
+      "directTarget": 0,
+      "parentTarget": 0,
+      "transformNames": 93
+    },
+    "p_cf_sv_head_bone_00_low": {
+      "part": "face",
+      "file": "abdata/chara/head/bone/000.unity3d",
+      "mappedMatches": 55,
+      "targetMatches": 55,
+      "directTarget": 0,
+      "parentTarget": 0,
+      "transformNames": 93
+    },
+    "p_cf_sv_head_00": {
+      "mesh": {
+        "name": "cf_O_face",
+        "vertices": 3446,
+        "binds": 42,
+        "boneRefs": 42,
+        "channels": 53,
+        "channelFamilies": {
+          "face.eye": 13,
+          "face.kuti": 40
+        }
+      },
+      "part": "face",
+      "file": "abdata/chara/head/head_00.unity3d",
+      "mappedMatches": 55,
+      "targetMatches": 55,
+      "directTarget": 37,
+      "parentTarget": 11,
+      "transformNames": 110
+    },
+    "p_cf_sv_head_00_low": {
+      "mesh": {
+        "name": "cf_O_face",
+        "vertices": 3446,
+        "binds": 42,
+        "boneRefs": 42,
+        "channels": 53,
+        "channelFamilies": {
+          "face.eye": 13,
+          "face.kuti": 40
+        }
+      },
+      "part": "face",
+      "file": "abdata/chara/head/head_00.unity3d",
+      "mappedMatches": 55,
+      "targetMatches": 55,
+      "directTarget": 37,
+      "parentTarget": 11,
+      "transformNames": 110
+    },
+    "p_cf_sv_head_01": {
+      "mesh": {
+        "name": "cf_O_face",
+        "vertices": 3264,
+        "binds": 42,
+        "boneRefs": 42,
+        "channels": 53,
+        "channelFamilies": {
+          "face.eye": 13,
+          "face.kuti": 40
+        }
+      },
+      "part": "face",
+      "file": "abdata/chara/head/head_01.unity3d",
+      "mappedMatches": 55,
+      "targetMatches": 55,
+      "directTarget": 37,
+      "parentTarget": 11,
+      "transformNames": 110
+    },
+    "p_cf_sv_head_01_low": {
+      "mesh": {
+        "name": "cf_O_face",
+        "vertices": 3264,
+        "binds": 42,
+        "boneRefs": 42,
+        "channels": 53,
+        "channelFamilies": {
+          "face.eye": 13,
+          "face.kuti": 40
+        }
+      },
+      "part": "face",
+      "file": "abdata/chara/head/head_01.unity3d",
+      "mappedMatches": 55,
+      "targetMatches": 55,
+      "directTarget": 37,
+      "parentTarget": 11,
+      "transformNames": 110
+    },
+    "p_cf_sv_body_bone_00": {
+      "part": "body",
+      "file": "abdata/chara/body/bone/000.unity3d",
+      "mappedMatches": 0,
+      "targetMatches": 140,
+      "directTarget": 0,
+      "parentTarget": 0,
+      "transformNames": 708
+    },
+    "p_cf_sv_body_bone_00_low": {
+      "part": "body",
+      "file": "abdata/chara/body/bone/000.unity3d",
+      "mappedMatches": 0,
+      "targetMatches": 140,
+      "directTarget": 0,
+      "parentTarget": 0,
+      "transformNames": 708
+    },
+    "p_cf_sv_body_00": {
+      "mesh": {
+        "name": "o_body",
+        "vertices": 10597,
+        "binds": 103,
+        "boneRefs": 103,
+        "channels": 0,
+        "channelFamilies": {}
+      },
+      "part": "body",
+      "file": "abdata/chara/body/body_00.unity3d",
+      "mappedMatches": 0,
+      "targetMatches": 115,
+      "directTarget": 85,
+      "parentTarget": 30,
+      "transformNames": 284
+    },
+    "p_cf_sv_body_00_low": {
+      "mesh": {
+        "name": "o_body",
+        "vertices": 10597,
+        "binds": 103,
+        "boneRefs": 103,
+        "channels": 0,
+        "channelFamilies": {}
+      },
+      "part": "body",
+      "file": "abdata/chara/body/body_00.unity3d",
+      "mappedMatches": 0,
+      "targetMatches": 115,
+      "directTarget": 85,
+      "parentTarget": 30,
+      "transformNames": 284
+    }
+  },
+  "materials": [
+    {
+      "file": "abdata/chara/head/mat/create/000.unity3d",
+      "name": "cf_m_head_create_00",
+      "textureSlots": [
+        "_Eyeshadow_texture",
+        "_Facetype_texture",
+        "_Hokuro_texture",
+        "_Paint_mask",
+        "_Paint_texture_01",
+        "_Paint_texture_02",
+        "_Paint_texture_03",
+        "_Skin_mask",
+        "_texcoord",
+        "unity_Lightmaps",
+        "unity_LightmapsInd",
+        "unity_ShadowMasks"
+      ],
+      "scalarCount": 83,
+      "colorCount": 70
+    },
+    {
+      "file": "abdata/chara/body/mat/create/000.unity3d",
+      "name": "cf_m_body_create_00",
+      "textureSlots": [
+        "_Paint_mask",
+        "_Paint_texture_01",
+        "_Paint_texture_02",
+        "_Paint_texture_03",
+        "_Sunburn_texture",
+        "_texcoord",
+        "unity_Lightmaps",
+        "unity_LightmapsInd",
+        "unity_ShadowMasks"
+      ],
+      "scalarCount": 82,
+      "colorCount": 68
+    },
+    {
+      "file": "abdata/chara/clothes/mat/create/000.unity3d",
+      "name": "cf_m_clothes_create_00",
+      "textureSlots": [
+        "_Main_color_mask",
+        "_Main_texture",
+        "_Paint_mask",
+        "_Paint_texture_01",
+        "_Paint_texture_02",
+        "_Paint_texture_03",
+        "_PatternMask_01",
+        "_PatternMask_02",
+        "_PatternMask_03",
+        "_PatternMask_04",
+        "_texcoord",
+        "unity_Lightmaps",
+        "unity_LightmapsInd",
+        "unity_ShadowMasks"
+      ],
+      "scalarCount": 51,
+      "colorCount": 19
+    }
+  ],
+  "correction": {
+    "length": 1156,
+    "firstInt": 32,
+    "keys": 37,
+    "outsideDst": [
+      "cf_a_hipleg_aid_thigh"
+    ],
+    "shakeFields": [
+      "_bustGravity",
+      "_bustSpring1",
+      "_bustSpring2"
+    ]
+  },
+  "sources": {
+    "abdata/list/customshape.unity3d": "1e6dfc0293b68003c64cd2bee15880b66c91f3c42fe2edfe0bac8c72bc4e6dc1",
+    "abdata/localization/02/ui/5/100_00.unity3d": "f70c3097899f751bbd59f8a4fc0f983ebd72bb26d4324376149febac81c62238",
+    "abdata/localization/02/ui/5/100_01.unity3d": "a92f35b2255507992df49f3823e2c4b2e899044bfa181eebeab68da9ce76c5bb",
+    "abdata/chara/head/bone/000.unity3d": "d29425e0dbe25e4c2f9eaf62dac1f3d460c68b547287605e97c606f39c06272b",
+    "abdata/chara/head/head_00.unity3d": "bff20d20aa8763187b613af0d803d3719d2a8c3df29c453560a8dc950f633ee8",
+    "abdata/chara/head/head_01.unity3d": "e79b4c49253830e5e77f4793dfc16efa9978d4d82d5a24ba4817a082d19488a4",
+    "abdata/chara/body/bone/000.unity3d": "84d85f481f60b58852fb3d7555d11728b8a501498f0a2b46bc076c064bd301fb",
+    "abdata/chara/body/body_00.unity3d": "8ddea4469fd1b03336b17eceb286b17090d83ad4ad28627d632076c07df9a248",
+    "abdata/chara/head/mat/create/000.unity3d": "99fb64a29996caa3e7ac0c5fd8bccf6493b7ffd26a0af3d1117e683becd7740b",
+    "abdata/chara/body/mat/create/000.unity3d": "da1ae397366748135dcd5be9683d766c0570d407f54e3f699828be02093d5ed8",
+    "abdata/chara/clothes/mat/create/000.unity3d": "bb816235ced28119224fc71b6424ee0b815fc57e0341d1f6184d3bc38f23d8d2",
+    "abdata/list/shapecorrect/shapecorrect.unity3d": "c9dbfb28de6feacc7e855d1a09f991c27e19c7cbfc9612d418535affbc66f34a",
+    "abdata/list/shakecorrect/shakecorrect.unity3d": "99527869ff1576b5f4c67fbc582cc13801bea898dcefacb9b30617987f3867fa"
+  }
+}

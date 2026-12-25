@@ -1,0 +1,14 @@
+{
+  "browser": "159.0.8154.113",
+  "mode": "offline file:// | DefaultData | webkitdirectory",
+  "counts": [
+    "165",
+    "40",
+    "125",
+    "0"
+  ],
+  "layout": "服装卡\t—\t—\t1\t8 / 20 / 4\t125\n角色卡\t51\t40\t3\t8 / 20 / 4\t4\n角色卡\t52\t40\t3\t8 / 20 / 4\t36",
+  "errors": [],
+  "requests": [],
+  "invalid_sample_rejected": true
+}

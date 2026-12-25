@@ -1,0 +1,98 @@
+﻿区域,ID,名称,枚举,卡内候选位置,面板回调分支,映射行数,目标数,非平坦目标数,身体目标列表
+face,0,脸整体的宽度,FaceBaseW,Custom[0].shapeValueFace[0],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,1,脸上部前后,FaceUpZ,Custom[0].shapeValueFace[1],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,2,脸上部上下,FaceUpY,Custom[0].shapeValueFace[2],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,3,脸上部大小,FaceUpSize,Custom[0].shapeValueFace[3],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,4,脸下部前后,FaceLowZ,Custom[0].shapeValueFace[4],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,5,脸下部宽度,FaceLowW,Custom[0].shapeValueFace[5],"Character.HumanFace.SetShapeFaceValue(index,value)",3,,,
+face,6,下巴下部上下,ChinLowY,Custom[0].shapeValueFace[6],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,7,下巴下部深度,ChinLowZ,Custom[0].shapeValueFace[7],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,8,下巴上下,ChinY,Custom[0].shapeValueFace[8],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,9,下巴宽度,ChinW,Custom[0].shapeValueFace[9],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,10,下巴前后,ChinZ,Custom[0].shapeValueFace[10],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,11,下巴尖上下,ChinTipY,Custom[0].shapeValueFace[11],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,12,下巴尖前后,ChinTipZ,Custom[0].shapeValueFace[12],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,13,下巴尖宽度,ChinTipW,Custom[0].shapeValueFace[13],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,14,颚骨宽度,CheekBoneW,Custom[0].shapeValueFace[14],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,15,颚骨前后,CheekBoneZ,Custom[0].shapeValueFace[15],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,16,脸颊宽度,CheekW,Custom[0].shapeValueFace[16],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,17,脸颊前后,CheekZ,Custom[0].shapeValueFace[17],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,18,脸颊上下,CheekY,Custom[0].shapeValueFace[18],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,19,眉毛上下,EyebrowY,Custom[0].shapeValueFace[19],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,20,眉毛横向位置,EyebrowX,Custom[0].shapeValueFace[20],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,21,眉毛角度,EyebrowRotZ,Custom[0].shapeValueFace[21],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,22,眉毛内侧形状,EyebrowInForm,Custom[0].shapeValueFace[22],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,23,眉毛外侧形状,EyebrowOutForm,Custom[0].shapeValueFace[23],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,24,上眼睑形状1,EyelidsUpForm1,Custom[0].shapeValueFace[24],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,25,上眼睑形状2,EyelidsUpForm2,Custom[0].shapeValueFace[25],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,26,上眼睑形状3,EyelidsUpForm3,Custom[0].shapeValueFace[26],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,27,下眼睑形状1,EyelidsLowForm1,Custom[0].shapeValueFace[27],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,28,下眼睑形状2,EyelidsLowForm2,Custom[0].shapeValueFace[28],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,29,下眼睑形状3,EyelidsLowForm3,Custom[0].shapeValueFace[29],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,30,眼睛上下,EyeY,Custom[0].shapeValueFace[30],"Character.HumanFace.SetShapeFaceValue(index,value)",5,,,
+face,31,眼睛横向位置,EyeX,Custom[0].shapeValueFace[31],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,32,眼睛前后,EyeZ,Custom[0].shapeValueFace[32],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,33,眼睛角度,EyeTilt,Custom[0].shapeValueFace[33],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,34,眼睛纵向宽度,EyeH,Custom[0].shapeValueFace[34],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,35,眼睛横向宽度,EyeW,Custom[0].shapeValueFace[35],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,36,鼻尖高度,NoseTipH,Custom[0].shapeValueFace[36],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,37,鼻子上下,NoseY,Custom[0].shapeValueFace[37],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,38,鼻梁高度,NoseBridgeH,Custom[0].shapeValueFace[38],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,39,嘴上下,MouthY,Custom[0].shapeValueFace[39],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,40,嘴宽度,MouthW,Custom[0].shapeValueFace[40],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,41,嘴前后,MouthZ,Custom[0].shapeValueFace[41],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,42,嘴的形状上,MouthUpForm,Custom[0].shapeValueFace[42],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,43,嘴的形状下,MouthLowForm,Custom[0].shapeValueFace[43],"Character.HumanFace.SetShapeFaceValue(index,value)",1,,,
+face,44,嘴角角度,MouthCornerFormRot,Custom[0].shapeValueFace[44],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,45,嘴角上下,MouthCornerFormY,Custom[0].shapeValueFace[45],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,46,耳朵大小,EarSize,Custom[0].shapeValueFace[46],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,47,耳朵角度Y轴,EarRotY,Custom[0].shapeValueFace[47],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,48,耳朵角度Z轴,EarRotZ,Custom[0].shapeValueFace[48],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,49,耳朵上部形状,EarUpForm,Custom[0].shapeValueFace[49],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,50,耳朵下部形状,EarLowForm,Custom[0].shapeValueFace[50],"Character.HumanFace.SetShapeFaceValue(index,value)",2,,,
+face,-1,眉毛横向宽度,EyebrowWidth,Custom[0].eyebrowWidth,"Character.HumanFace.ChangeSettingEyebrowWidth(value,absValue)",0,,,
+face,-2,眉毛纵向宽度,EyebrowHeight,Custom[0].eyebrowHeight,"Character.HumanFace.ChangeSettingEyebrowHeight(value,absValue)",0,,,
+body,0,身高,Height,Custom[1].shapeValueBody[0],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",2,3,3,cf_n_height cf_s_hand_sub_L cf_s_hand_sub_R
+body,1,头部大小,HeadSize,Custom[1].shapeValueBody[1],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",2,3,3,cf_s_head cf_s_headlink cf_s_Faceneck
+body,2,脖子宽度,NeckSize,Custom[1].shapeValueBody[2],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",3,4,4,cf_s_headlink cf_s_Faceneck cf_s_neck cf_hit_neck
+body,3,胸部,BustSize,Custom[1].shapeValueBody[3],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",14,22,22,cf_s_spinesk_00 cf_s_bust01_L cf_s_bust02_L cf_s_bust03_L cf_hit_bust02_L cf_s_bust01_R cf_s_bust02_R cf_s_bust03_R cf_s_bust00_C cf_hit_bust02_R cf_t_bust01_L cf_t_bust02_L cf_t_bust03_L cf_t_bust01_R cf_t_bust02_R cf_t_bust03_R cf_s_bnip01_bustsize_R cf_s_bnip01_bustsize_L cf_s_bnip02_root_bustsize_R cf_s_bnip02_root_bustsize_L cf_s_bnip02_tip_bustsize_R cf_s_bnip02_tip_bustsize_L
+body,4,胸部上下位置,BustY,Custom[1].shapeValueBody[4],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",3,4,4,cf_s_spinesk_00 cf_s_bust00_L cf_s_bust00_R cf_s_bust00_C
+body,5,胸部左右开度,BustRotX,Custom[1].shapeValueBody[5],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",3,5,5,cf_s_bust00_L cf_s_bust00_R cf_s_bust00_C cf_t_bust01_L cf_t_bust01_R
+body,6,胸部左右位置,BustX,Custom[1].shapeValueBody[6],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",2,2,2,cf_t_bust01_L cf_t_bust01_R
+body,7,胸部上下角度,BustRotY,Custom[1].shapeValueBody[7],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",3,4,4,cf_s_spinesk_00 cf_s_bust00_L cf_s_bust00_R cf_s_bust00_C
+body,8,胸部尖度,BustSharp,Custom[1].shapeValueBody[8],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",3,12,12,cf_s_bust01_L cf_s_bust02_L cf_s_bust03_L cf_hit_bust02_L cf_s_bust01_R cf_s_bust02_R cf_s_bust03_R cf_hit_bust02_R cf_t_bust02_L cf_t_bust03_L cf_t_bust02_R cf_t_bust03_R
+body,9,胸部形状,BustForm1,Custom[1].shapeValueBody[9],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",5,9,9,cf_s_bust01_L cf_s_bust02_L cf_s_bust03_L cf_hit_bust02_L cf_s_bust01_R cf_s_bust02_R cf_s_bust03_R cf_s_bust00_C cf_hit_bust02_R
+body,10,胸部基部角度,BustForm2,Custom[1].shapeValueBody[10],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",5,6,6,cf_s_bust00_L cf_s_bust00_R cf_hit_bust02_L cf_hit_bust02_R cf_t_bust01_L cf_t_bust01_R
+body,11,乳晕鼓起,AreolaBulge,Custom[1].shapeValueBody[11],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",6,6,6,cf_s_bnip01_L cf_s_bnip01_R cf_s_bnip02_root_nipblow_R cf_s_bnip02_root_nipblow_L cf_s_bnip02_tip_nipblow_R cf_s_bnip02_tip_nipblow_L
+body,12,乳头粗细,NipWeight,Custom[1].shapeValueBody[12],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",3,4,4,cf_s_bnip02_root_L cf_s_bnip02_root_R cf_s_bnip02_tip_nipsize_R cf_s_bnip02_tip_nipsize_L
+body,13,乳头突出,NipStand,Custom[1].shapeValueBody[13],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",1,2,2,cf_s_bnip02_tip_L cf_s_bnip02_tip_R
+body,14,肩宽度,BodyShoulderW,Custom[1].shapeValueBody[14],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",7,7,7,cf_s_spine03 cf_s_shoulder02_L cf_s_shoulder02_R cf_s_arm01_L cf_s_arm01_R cf_hit_shoulder_L cf_hit_shoulder_R
+body,15,肩厚度,BodyShoulderZ,Custom[1].shapeValueBody[15],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",9,10,10,cf_s_spine03 cf_s_shoulder02_L cf_s_shoulder02_R cf_s_arm01_L cf_s_arm01_R cf_s_bust00_L cf_s_bust00_R cf_s_bust00_C cf_hit_shoulder_L cf_hit_shoulder_R
+body,16,躯体上部宽度,BodyUpW,Custom[1].shapeValueBody[16],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",3,3,3,cf_s_spine02 cf_hit_spine01 cf_hit_spine02
+body,17,躯体上部厚度,BodyUpZ,Custom[1].shapeValueBody[17],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",4,5,5,cf_s_bust00_L cf_s_bust00_R cf_s_spine02 cf_hit_spine01 cf_hit_spine02
+body,18,躯体下部宽度,BodyLowW,Custom[1].shapeValueBody[18],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",4,4,4,cf_s_spine01 cf_hit_spine01 cf_hit_waist01 cf_hit_berry
+body,19,躯体下部厚度,BodyLowZ,Custom[1].shapeValueBody[19],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",4,4,3,cf_s_spine01 cf_hit_spine01 cf_hit_waist01 cf_hit_berry
+body,20,腰部位置,WaistY,Custom[1].shapeValueBody[20],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",2,3,3,cf_s_spine01 cf_hit_waist01 cf_hit_berry
+body,21,腹部,Belly,Custom[1].shapeValueBody[21],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",7,12,12,cf_s_spine02 cf_s_spine01 cf_s_waist01 cf_hit_spine01 cf_hit_spine02 cf_hit_waist01 cf_hit_berry cf_s_sk_00_00 cf_s_sk_01_00 cf_s_sk_02_00 cf_s_sk_06_00 cf_s_sk_07_00
+body,22,腰上部宽度,WaistUpW,Custom[1].shapeValueBody[22],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",9,10,10,cf_s_waist01 cf_hit_siri_L cf_hit_siri_R cf_hit_waist01 cf_s_sk_01_00 cf_s_sk_02_00 cf_s_sk_03_00 cf_s_sk_05_00 cf_s_sk_06_00 cf_s_sk_07_00
+body,23,腰上部厚度,WaistUpZ,Custom[1].shapeValueBody[23],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",11,12,12,cf_s_waist01 cf_hit_siri_L cf_hit_siri_R cf_hit_waist01 cf_hit_waist02 cf_hit_berry cf_s_sk_00_00 cf_s_sk_01_00 cf_s_sk_03_00 cf_s_sk_04_00 cf_s_sk_05_00 cf_s_sk_07_00
+body,24,腰下部宽度,WaistLowW,Custom[1].shapeValueBody[24],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",12,13,12,cf_s_waist02 cf_s_thigh01_L cf_s_thigh01_R cf_hit_siri_L cf_hit_siri_R cf_hit_waist01 cf_hit_waist02 cf_s_sk_01_00 cf_s_sk_02_00 cf_s_sk_03_00 cf_s_sk_05_00 cf_s_sk_06_00 cf_s_sk_07_00
+body,25,腰下部厚度,WaistLowZ,Custom[1].shapeValueBody[25],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",13,17,16,cf_s_kokan cf_s_waist02 cf_s_siri_L cf_s_siri_R cf_s_siri_C cf_s_thigh01_L cf_s_thigh01_R cf_hit_siri_L cf_hit_siri_R cf_hit_waist01 cf_hit_waist02 cf_s_sk_00_00 cf_s_sk_01_00 cf_s_sk_03_00 cf_s_sk_04_00 cf_s_sk_05_00 cf_s_sk_07_00
+body,26,腰下部大小,HipSize,Custom[1].shapeValueBody[26],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",3,10,10,cf_s_siri_L cf_s_siri_R cf_s_siri_C cf_hit_siri_L cf_hit_siri_R cf_s_sk_02_00 cf_s_sk_03_00 cf_s_sk_04_00 cf_s_sk_05_00 cf_s_sk_06_00
+body,27,臀部角度,HipRotX,Custom[1].shapeValueBody[27],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",3,8,8,cf_s_siri_L cf_s_siri_R cf_s_siri_C cf_hit_siri_L cf_hit_siri_R cf_s_sk_03_00 cf_s_sk_04_00 cf_s_sk_05_00
+body,28,大腿上部宽度,ThighUpSize,Custom[1].shapeValueBody[28],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",8,17,17,cf_s_siri_L cf_s_siri_R cf_s_siri_C cf_s_thigh01_L cf_s_thigh01_R cf_s_thigh02_L cf_s_thigh02_R cf_hit_siri_L cf_hit_siri_R cf_s_sk_00_00 cf_s_sk_01_00 cf_s_sk_02_00 cf_s_sk_03_00 cf_s_sk_04_00 cf_s_sk_05_00 cf_s_sk_06_00 cf_s_sk_07_00
+body,29,大腿下部宽度,ThighLowSize,Custom[1].shapeValueBody[29],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",4,4,4,cf_s_thigh02_L cf_s_thigh02_R cf_s_thigh03_L cf_s_thigh03_R
+body,30,小腿,Calf,Custom[1].shapeValueBody[30],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",4,4,4,cf_s_leg01_L cf_s_leg01_R cf_s_leg02_L cf_s_leg02_R
+body,31,膝盖宽度,KneeSize,Custom[1].shapeValueBody[31],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",2,2,2,cf_s_knee_L cf_s_knee_R
+body,32,脚踝宽度,AnkleSize,Custom[1].shapeValueBody[32],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",3,4,4,cf_s_leg02_L cf_s_leg02_R cf_s_leg03_L cf_s_leg03_R
+body,33,肩宽,ShoulderW,Custom[1].shapeValueBody[33],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",2,6,6,cf_s_shoulder01_L cf_s_shoulder02_L cf_s_shoulder01_R cf_s_shoulder02_R cf_hit_shoulder_L cf_hit_shoulder_R
+body,34,肩部宽度,ShoulderZ,Custom[1].shapeValueBody[34],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",4,8,8,cf_s_shoulder02_L cf_s_shoulder02_R cf_s_arm01_L cf_s_arm01_R cf_hit_shoulder_L cf_hit_shoulder_R cf_hit_arm_L cf_hit_arm_R
+body,35,上臂宽度,ArmUpSize,Custom[1].shapeValueBody[35],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",3,6,6,cf_s_arm02_L cf_s_arm02_R cf_s_arm03_L cf_s_arm03_R cf_hit_arm_L cf_hit_arm_R
+body,36,手肘宽度,ElbowSize,Custom[1].shapeValueBody[36],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",1,2,2,cf_s_elbo_L cf_s_elbo_R
+body,37,小臂,ArmFront,Custom[1].shapeValueBody[37],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",4,8,8,cf_s_arm03_L cf_s_arm03_R cf_s_forearm01_L cf_s_forearm01_R cf_s_forearm02_L cf_s_forearm02_R cf_hit_wrist_L cf_hit_wrist_R
+body,38,手腕宽度,WristSize,Custom[1].shapeValueBody[38],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",3,6,6,cf_s_forearm02_L cf_s_forearm02_R cf_s_forearm03_L cf_s_forearm03_R cf_hit_wrist_L cf_hit_wrist_R
+body,39,手和手指的粗细,HandW,Custom[1].shapeValueBody[39],"Character.HumanBody.SetShapeBodyValueInBody(index,value)",2,32,32,cf_s_hand_L cf_s_thumb01_L cf_s_thumb02_L cf_s_thumb03_L cf_s_index01_L cf_s_index02_L cf_s_index03_L cf_s_middle01_L cf_s_middle02_L cf_s_middle03_L cf_s_ring01_L cf_s_ring02_L cf_s_ring03_L cf_s_little01_L cf_s_little02_L cf_s_little03_L cf_s_hand_R cf_s_thumb01_R cf_s_thumb02_R cf_s_thumb03_R cf_s_index01_R cf_s_index02_R cf_s_index03_R cf_s_middle01_R cf_s_middle02_R cf_s_middle03_R cf_s_ring01_R cf_s_ring02_R cf_s_ring03_R cf_s_little01_R cf_s_little02_R cf_s_little03_R
+body,-1,胸部基部柔软度,BustSoftness1,Custom[1].bustSoftness,"Character.HumanBody.ChangeBustSpring(value,absValue)",0,,,
+body,-2,胸部前段柔软度,BustSoftness2,Custom[1].bustSoftness2,"Character.HumanBody.ChangeBustSpring2(value,absValue)",0,,,
+body,-3,胸部重量,BustWeight,Custom[1].bustWeight,"Character.HumanBody.ChangeBustGravity(value,absValue)",0,,,
+body,-4,乳晕大小,AreolaSize,Custom[1].areolaSize,"Character.HumanBody.ChangeSettingAreolaSize(value,absValue)",0,,,

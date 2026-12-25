@@ -1,0 +1,281 @@
+{
+  "format": "charaAuto.HairSource",
+  "version": 1,
+  "parts": {
+    "front": {
+      "bundle": "chara/bo_hair_f_000_00.unity3d",
+      "root": "p_cf_hair_f_03_00",
+      "rootGameObjectID": "6512754609701251030",
+      "selection": 3,
+      "originals": [
+        {
+          "file": "source/models/0000/original/hair/bo_hair_f_000_00.unity3d/CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73",
+          "sha256": "f76fd28653a36eae8fa4ae2a2edfc3da2f02cd0e188fe9286095da56c874ea9a",
+          "bytes": 26027372
+        },
+        {
+          "file": "source/models/0000/original/hair/bo_hair_f_000_00.unity3d/CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73.resS",
+          "sha256": "4f7df24a0fa852d8c24eb0570f2a1b8db168c16c5b4f740decb5f5e25d6b5d2d",
+          "bytes": 314225312
+        }
+      ],
+      "glb": "62d752cb73925baac89e12ac2e1980afeed7a5be6f7ed693487f955c1e279631.glb",
+      "position": [
+        0.0,
+        0.028099998831748962,
+        0.005499999970197678
+      ],
+      "meshes": [
+        {
+          "renderer": "hair_f_o_03_00",
+          "mesh": "hair_f_o_03_00",
+          "pathID": "-3167446954649871074",
+          "prefabEnabled": true,
+          "vertices": 3338,
+          "uvSets": 3,
+          "triangles": 4700,
+          "bindSlots": 7,
+          "usedSlots": 7,
+          "weightSumError": 1.1920928955078125e-07,
+          "singleIndex": false,
+          "influenceHistogram": [
+            0,
+            2114,
+            880,
+            344,
+            0
+          ],
+          "maxBindMatrixError": 1.0456041660565313e-07,
+          "morphs": 0,
+          "materials": [
+            "cf_hair_f_m_o_03_00"
+          ],
+          "rendererID": "-1581042160183620782"
+        },
+        {
+          "renderer": "hair_f_o_03_00_line",
+          "mesh": "hair_f_o_03_00_line",
+          "pathID": "-5316657657743032485",
+          "prefabEnabled": true,
+          "vertices": 3635,
+          "uvSets": 3,
+          "triangles": 4700,
+          "bindSlots": 7,
+          "usedSlots": 7,
+          "weightSumError": 1.1920928955078125e-07,
+          "singleIndex": false,
+          "influenceHistogram": [
+            0,
+            2320,
+            971,
+            344,
+            0
+          ],
+          "maxBindMatrixError": 6.007344235560222e-07,
+          "morphs": 0,
+          "materials": [
+            "cf_hair_f_m_line_03_00"
+          ],
+          "rendererID": "7314097079846217998"
+        }
+      ],
+      "textures": {
+        "_Hair_color_mask": {
+          "cab": "CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73",
+          "pathID": "-6474829943705251297",
+          "name": "cf_hair_f_03_00_mc",
+          "width": 2048,
+          "height": 2048,
+          "format": 25,
+          "id": "5851d6d37ef096056135d43be2b51bd3fea94c05f02414ebf949ea05de12ee25.png"
+        },
+        "_Highlight_texture": {
+          "cab": "CAB-e1ce44a0239ff6d3c125ac4b7d557630",
+          "pathID": "1520713211703044326",
+          "name": "hair_highlight_00_00",
+          "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_00_00__1520713211703044326.png",
+          "id": "8b550372adc76de69741f50aef4ce54c789b5d81a3a72ced6f3c257b9eacae34.png"
+        },
+        "_Lamp": {
+          "cab": "CAB-ac25fc0c49b217138e6ef8e63dfdd930",
+          "pathID": "2682880433486309872",
+          "name": "jm_lamp_04",
+          "source": "02_Images/Texture2D/abdata/chara/mt_ramp_000_00.unity3d/jm_lamp_04__2682880433486309872.png",
+          "id": "577323e06c366281533c0fb6aaa4b9ba166982b734904e3ba9682eba9a45725b.png"
+        },
+        "_Mat_cap": {
+          "cab": "CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73",
+          "pathID": "6685884508651554503",
+          "name": "jinko_hari_highlight_cap_00",
+          "width": 512,
+          "height": 512,
+          "format": 10,
+          "id": "7dea4a6d7e7aa22d802217fcbc65444fb48065c5f0fe8aaf570b349f0a9bc573.png"
+        },
+        "_md_01": {
+          "cab": "CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73",
+          "pathID": "4847112912963353866",
+          "name": "cf_hair_f_03_00_md1",
+          "width": 2048,
+          "height": 2048,
+          "format": 10,
+          "id": "d05538a8fbfe2b0673cbd9afb6bf9a92ec135918fc769a133d3c233aaa0d0da9.png"
+        },
+        "_md_02": {
+          "cab": "CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73",
+          "pathID": "7145055404873880987",
+          "name": "cf_hair_f_03_00_md2",
+          "width": 2048,
+          "height": 2048,
+          "format": 25,
+          "id": "7825e3c6456240717d09c2ad370afb7203cd788301ba71749fed29902857814f.png"
+        },
+        "_shadematcap": {
+          "cab": "CAB-4b1b8cc5dd3e7bc297faa09e19bbaf73",
+          "pathID": "203952998813272749",
+          "name": "t_body_matcap",
+          "width": 512,
+          "height": 512,
+          "format": 10,
+          "id": "fbe91eb50ae3d5355b641b497a17c0026859f66adf576b858d22097d5a578b23.png"
+        }
+      },
+      "joints": 7
+    },
+    "back": {
+      "bundle": "chara/bo_hair_b_000_00.unity3d",
+      "root": "p_cf_hair_b_12_00",
+      "rootGameObjectID": "8325125429430261775",
+      "selection": 11,
+      "originals": [
+        {
+          "file": "source/models/0000/original/hair/bo_hair_b_000_00.unity3d/CAB-43d52aac9162f9586300ad2fc3b0c1ae",
+          "sha256": "b1642625cbd0906c7ae8e0946010354ab8b6ebb09d036a965b93ae770321db9e",
+          "bytes": 40872432
+        },
+        {
+          "file": "source/models/0000/original/hair/bo_hair_b_000_00.unity3d/CAB-43d52aac9162f9586300ad2fc3b0c1ae.resS",
+          "sha256": "a4c32a80fb1757c1ea28f819b31214c3d9be7d87727538d78dd923ba8aaea9f1",
+          "bytes": 196784128
+        }
+      ],
+      "glb": "2ebc032b8ce2e51727cb4729c12e2e26ab4d45ba2e2cbde47c7dbc168c558983.glb",
+      "position": [
+        -0.0,
+        0.02810000069439411,
+        0.005499999970197678
+      ],
+      "meshes": [
+        {
+          "renderer": "hair_b_o_12_00",
+          "mesh": "hair_b_o_12_00",
+          "pathID": "-7146664485630944938",
+          "prefabEnabled": true,
+          "vertices": 11173,
+          "uvSets": 3,
+          "triangles": 11612,
+          "bindSlots": 16,
+          "usedSlots": 16,
+          "weightSumError": 1.7881393432617188e-07,
+          "singleIndex": false,
+          "influenceHistogram": [
+            0,
+            3916,
+            216,
+            109,
+            6932
+          ],
+          "maxBindMatrixError": 3.40693462774766e-07,
+          "morphs": 0,
+          "materials": [
+            "cf_hair_b_m_o_12_00"
+          ],
+          "rendererID": "-6100309162404551881"
+        },
+        {
+          "renderer": "hair_b_o_12_00_line",
+          "mesh": "hair_b_o_12_00_line",
+          "pathID": "-4275236003119020870",
+          "prefabEnabled": true,
+          "vertices": 11082,
+          "uvSets": 3,
+          "triangles": 11612,
+          "bindSlots": 16,
+          "usedSlots": 16,
+          "weightSumError": 1.7881393432617188e-07,
+          "singleIndex": false,
+          "influenceHistogram": [
+            0,
+            3821,
+            217,
+            108,
+            6936
+          ],
+          "maxBindMatrixError": 3.40693462774766e-07,
+          "morphs": 0,
+          "materials": [
+            "cf_hair_b_m_line_12_00"
+          ],
+          "rendererID": "7057792343297436297"
+        }
+      ],
+      "textures": {
+        "_Hair_color_mask": {
+          "cab": "CAB-43d52aac9162f9586300ad2fc3b0c1ae",
+          "pathID": "6415221299792068562",
+          "name": "cf_hair_b_12_00_mc",
+          "width": 2048,
+          "height": 2048,
+          "format": 25,
+          "id": "ed5f64966d3d4abbce23bec3cb6f1e8d38c27b0e576d6ae96536fb90250cbc20.png"
+        },
+        "_Highlight_texture": {
+          "cab": "CAB-e1ce44a0239ff6d3c125ac4b7d557630",
+          "pathID": "1520713211703044326",
+          "name": "hair_highlight_00_00",
+          "source": "02_Images/Texture2D/abdata/chara/mt_hairgloss_000_00.unity3d/hair_highlight_00_00__1520713211703044326.png",
+          "id": "8b550372adc76de69741f50aef4ce54c789b5d81a3a72ced6f3c257b9eacae34.png"
+        },
+        "_Lamp": {
+          "cab": "CAB-ac25fc0c49b217138e6ef8e63dfdd930",
+          "pathID": "2682880433486309872",
+          "name": "jm_lamp_04",
+          "source": "02_Images/Texture2D/abdata/chara/mt_ramp_000_00.unity3d/jm_lamp_04__2682880433486309872.png",
+          "id": "577323e06c366281533c0fb6aaa4b9ba166982b734904e3ba9682eba9a45725b.png"
+        },
+        "_Mat_cap": {
+          "cab": "CAB-43d52aac9162f9586300ad2fc3b0c1ae",
+          "pathID": "6685884508651554503",
+          "name": "jinko_hari_highlight_cap_00",
+          "width": 512,
+          "height": 512,
+          "format": 10,
+          "id": "7dea4a6d7e7aa22d802217fcbc65444fb48065c5f0fe8aaf570b349f0a9bc573.png"
+        },
+        "_md_01": {
+          "cab": "CAB-43d52aac9162f9586300ad2fc3b0c1ae",
+          "pathID": "-2575170536982844331",
+          "name": "cf_hair_b_12_00_md1",
+          "width": 1024,
+          "height": 1024,
+          "format": 10,
+          "id": "6d063e7ab491dc29967177668e68afdc2f5f2b3a38c6aa2ada93deef9a8d9cd2.png"
+        },
+        "_shadematcap": {
+          "cab": "CAB-43d52aac9162f9586300ad2fc3b0c1ae",
+          "pathID": "203952998813272749",
+          "name": "t_body_matcap",
+          "width": 512,
+          "height": 512,
+          "format": 10,
+          "id": "fbe91eb50ae3d5355b641b497a17c0026859f66adf576b858d22097d5a578b23.png"
+        }
+      },
+      "joints": 16
+    }
+  },
+  "preset": {
+    "file": "source/configurations/0000/ill_Default_Female__33947696230833374.bytes",
+    "sha256": "8d55ef09777b52adb0c32c228a00bca51f46c429cba29afdaae23bea7ed5822f"
+  }
+}
