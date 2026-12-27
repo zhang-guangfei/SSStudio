@@ -1,6 +1,6 @@
 {
   "name": "sss-chara-auto",
-  "version": "1.12.1",
+  "version": "1.12.2",
   "private": true,
   "scripts": {
     "dev": "node dev.cjs",

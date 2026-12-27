@@ -3,7 +3,11 @@
 const {deflateSync,inflateSync}=require('node:zlib');
 const {createHash}=require('node:crypto');
 const {filterModel}=require('../../Core/IO/Packages/model-filter.mjs');
+const {selectedStyleMasks}=require('../../Core/Engine/Character/styles.mjs');
+const {defaultSV}=require('../../Core/IO/Cards/cards.mjs');
+const defaults=require('../../DefaultData/Character/0000/character.json');
 const startupFace=require('./startup-face.cjs');
+const startupRuntime=require('./startup-runtime.cjs');
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 const decode=text=>Buffer.from(text,'base64');
 const encode=bytes=>bytes.toString('base64');
@@ -50,6 +54,11 @@ function packFoundation(source,{external=false,dev=false,portable=false}={}){
  const foundation={...source,startupFace:startupFace(source),
   runtime:asset(source.runtime,'zip',dev?undefined:'deflate')};
  if(!source.looks)return {foundation,files};
+ const seed=external&&!portable&&!dev?startupRuntime(source):null;
+ if(seed){
+  foundation.startupRuntime={...publish(deflateSync(seed.bytes,{level:9}),'bin'),codec:'deflate'};
+  foundation.startupClothes=seed.clothes
+ }
  const looks=foundation.looks={...source.looks,files:{}};
  if(looks.physics){
   const rigs={};
@@ -81,7 +90,7 @@ function packFoundation(source,{external=false,dev=false,portable=false}={}){
   }
   return publish(bytes,'png')
  }
- for(const [id,entry] of Object.entries(source.looks.files)){
+ for(const [id,entry] of Object.entries({...source.looks.files,...seed?.files})){
   const {...record}=entry;
   delete record.content;
   const model=record.kind==='model';
@@ -128,10 +137,25 @@ function packFoundation(source,{external=false,dev=false,portable=false}={}){
  // Precompute once per release. Preview starts without recompressing hundreds
  // of MiB of masks and uses the same unfiltered decode path as older bundles.
  if(!dev&&looks.masks){
+  // The site starts with the maker's own masks. A different saved look
+  // fetches only its selections, before either the canvas or SVS reads them.
+  const active=external&&!portable&&source.maker&&selectedStyleMasks(looks,defaultSV(source.maker,defaults.coordinate));
   looks.masks=structuredClone(looks.masks);
   for(const catalog of Object.values(looks.masks))for(const row of Object.values(catalog)){
    const packed=compressPixels(row[0][2]);
-   row[0][2]=packed.filter?packed:packed.data
+   if(active&&row[1])row[1]=publish(decode(row[1]),'png').url;
+   row[0][2]=active&&packed.data.length>256&&Object.keys(catalog).length>1&&!active.has(row[0][2])
+    ?{...publish(decode(packed.data),'bin'),filter:packed.filter}
+    :packed.filter?packed:packed.data
+  }
+  if(active){
+   looks.deferredStyles=true;
+   const layer=value=>value?.pixels&&!active.has(value.pixels)
+    ?{...value,pixels:publish(decode(value.pixels),'bin')}:value;
+   if(looks.female?.eyeShade)looks.female={...looks.female,eyeShade:layer(looks.female.eyeShade)};
+   if(looks.heads)looks.heads=looks.heads.map(h=>h.detailMap?{...h,detailMap:layer(h.detailMap)}:h);
+   if(looks.bodyLayers)looks.bodyLayers=Object.fromEntries(Object.entries(looks.bodyLayers).map(([key,rows])=>
+    [key,Object.fromEntries(Object.entries(rows).map(([id,row])=>[id,layer(row)]))]))
   }
  }
  const portrait=source.svsShaders?.portrait;

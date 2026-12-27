@@ -1,4 +1,5 @@
 import {knownHead} from '../../Engine/Face/heads.mjs';
+import {pngSource} from '../../IO/Packages/assets.mjs';
 import {icon,esc} from '../Components/icons.mjs';
 import {ids,title,action,slider,color,chips,styleGrid} from '../Components/fields.mjs';
 
@@ -20,7 +21,7 @@ function picker(state,ui,pages){
   '<div class="tiles">'+options.map((n,i)=>{
    const [,png,name]=catalog[n];
    return '<button class="tile" title="'+esc(name)+' · ID '+n+'" aria-label="'+esc(label)+' '+ids(i)+'" aria-pressed="'+(n===current)+'"'+select(n)+'>'+
-    (png?'<img alt="" src="data:image/png;base64,'+png+'">':icon('X',24))+'<span>'+ids(i)+'</span></button>'
+    (png?'<img alt="" src="'+pngSource(png)+'">':icon('X',24))+'<span>'+ids(i)+'</span></button>'
   }).join('')+'</div>';
  return chips('style-layer',pages,key,'subtabs')+'<div class="inline-picks"></div>'
 }
@@ -45,7 +46,7 @@ function eyeChoices(state,ui){
  const match=key=>Object.entries(eyeSettings(looks,state.defaultFace,key,ui.eye,ui.colors)).every(([k,v])=>state.look.face[k]===v);
  const native=Object.keys(looks.eyePresets).map(id=>({id,name:'预设 '+ids(+id)}));
  const saved=[['default',state.defaultFace],...Object.entries(looks.eyes)].map(([id,f],i)=>({
-  id,name:i?'组合 '+ids(i-1):'默认',src:'data:image/png;base64,'+looks.masks.eye[f.leftId][1],
+  id,name:i?'组合 '+ids(i-1):'默认',src:pngSource(looks.masks.eye[f.leftId][1]),
   colors:[f.leftEye01Color,f.leftEye02Color,f.leftEye03Color]
  }));
  const grid=(slot,label,items,prefix='')=>styleGrid(slot,label,items,items.find(item=>match(prefix+item.id))?.id,

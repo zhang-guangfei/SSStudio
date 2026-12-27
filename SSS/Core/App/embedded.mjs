@@ -1,9 +1,10 @@
-import {initializeMaker} from '../Engine/Character/starter.mjs';
+import {initializeMaker,makerAppearance} from '../Engine/Character/starter.mjs';
+import {clothesSlots,hairSlots,recipeFor} from '../Engine/Clothes/wardrobe.mjs';
 import {newFoundation} from '../Engine/Assembly/foundation.mjs';
-import {parseProfile,demand} from '../Shared/document.mjs';
+import {parseProfile,demand,references} from '../Shared/document.mjs';
 import {openRuntime,readRuntime} from '../IO/Packages/runtime-package.mjs';
 
-import {assetBytes,bytesOf} from '../IO/Packages/assets.mjs';
+import {assetBytes,bytesOf,primeAsset} from '../IO/Packages/assets.mjs';
 export {bytesOf};
 // Opening a saved project can bypass installedFoundation entirely. Restore
 // the built-in recipes lazily without changing the save or adding assets.
@@ -29,11 +30,26 @@ export async function restorePreviousProfile(lib,doc){
  await lib.register(entry)
 }
 
-// Decode the two built-in parts only when this start source is selected.
+// Prime the selected coordinate, never the whole wardrobe or the outfit
+// marked "default" by the original 00 card. Saved projects skip this path.
+function primeOutfit(lib,start){
+ const {slots}=makerAppearance(start),looks=start.looks;
+ const part=slot=>slots[slot]?.id?recipeFor(start,slot,slots[slot])?.p:undefined;
+ const parts=clothesSlots.map(part).filter(Boolean);
+ const ids=new Set(references({parts}));
+ for(const slot of hairSlots)ids.add(part(slot)?.materials[0]?.hairPigment);
+ for(const id of ids)if(id&&!lib.assets.has(id))primeAsset(looks.files[id]);
+ const top=parts.find(p=>p.slot==='top');
+ if(top)primeAsset(looks.hems?.[top.asset])
+}
 export async function installedFoundation(lib,source){
  if(source.runtime){
-  const bytes=await assetBytes(source.runtime);
+  if(source.startupRuntime)primeOutfit(lib,source);
+  const bytes=await assetBytes(source.startupRuntime??source.runtime);
   const doc=await openRuntime(bytes,lib);
+  // Preserve the full verified revision's part recipes for old cards even
+  // though those models and textures now load only when actually selected.
+  if(source.startupRuntime)lib.parts?.register({...doc,parts:[...doc.parts,...source.startupClothes]});
   return initializeMaker(doc,source,lib)
  }
  const cfg=source.profile?parseProfile(source.profile):null;

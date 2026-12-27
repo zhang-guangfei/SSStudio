@@ -1,4 +1,4 @@
-# SSStudio · CharaAuto v1.12.1
+# SSStudio · CharaAuto v1.12.2
 
 [在线使用 CharaAuto](https://zhang-guangfei.github.io/SSStudio/) · [本机预览](http://127.0.0.1:8888/) · [更新日志](CHANGELOG.md)
 

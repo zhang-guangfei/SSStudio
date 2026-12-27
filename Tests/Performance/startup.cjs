@@ -5,6 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const {pathToFileURL}=require('node:url');
 const {start}=require('../../SSS/dev.cjs');
 const label=process.argv[2]??'current';
+const siteOnly=process.argv.includes('--site');
 assert.match(label,/^[a-z0-9-]+$/);
 const output=path.resolve(__dirname,'../Reports/sss/0000/performance');
 // Mount the static build below a prefix to catch accidental root-relative URLs.
@@ -23,7 +24,7 @@ async function serveSite(){
  await new Promise((resolve,reject)=>server.once('error',reject).listen(0,'127.0.0.1',resolve));
  return {url:'http://127.0.0.1:'+server.address().port+'/SSS/',close(){server.close();server.closeAllConnections()}}
 }
-async function visit(browser,url){
+async function visit(browser,url,deployed){
  const context=await browser.newContext({viewport:{width:1920,height:1080},deviceScaleFactor:1,reducedMotion:'reduce'});
  try{
   const page=await context.newPage(),errors=[];
@@ -42,6 +43,22 @@ async function visit(browser,url){
   assert.deepEqual(errors,[]);
   assert.equal(await page.inputValue('#maker-shading'),'svs');
   assert.ok(await page.isHidden('#maker-missing'));
+  if(deployed){
+   const report=await page.evaluate(()=>{
+    const start=__CA_START__,look=start.looks;
+    const timing=entry=>performance.getEntriesByName(new URL(entry.url,location.href).href)
+     .filter(r=>r.transferSize>0);
+    const bundles=[start.startupRuntime,start.svsShaders.portrait.imagePack];
+    const old=start.startupClothes.map(p=>look.files[p.asset]);
+    const deferred=Object.values(look.masks).flatMap(Object.values).map(row=>row[0][2]).filter(v=>v.url);
+    return {loads:bundles.map(entry=>timing(entry).length),
+     unneeded:[start.runtime,...old,...deferred].filter(entry=>timing(entry).length).map(entry=>entry.url),
+     warning:document.querySelector('#notice.bad')?.textContent}
+   });
+   assert.ok(!report.warning,report.warning);
+   assert.deepEqual(report.loads,[1,1],'Each preloaded bundle should transfer once');
+   assert.deepEqual(report.unneeded,[],'Unexpected legacy outfit or inactive makeup at startup')
+  }
   return await page.evaluate(()=>{
    const nav=performance.getEntriesByType('navigation')[0];
    const requests=performance.getEntriesByType('resource').filter(r=>r.name.startsWith('http'));
@@ -55,14 +72,17 @@ async function benchmark(){
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-precise-memory-info']});
  let dev,staticHost;
  try{
-  dev=await start(0);
-  const result={chrome:browser.version(),html:fs.statSync(web).size,windows:fs.statSync(personalZip).size};
-  const urls={dev:dev.url,offline:pathToFileURL(web).href};
-  if(fs.existsSync(site)){staticHost=await serveSite();urls.site=staticHost.url}
+  const result={chrome:browser.version()},urls={};
+  if(!siteOnly){
+   dev=await start(0);
+   Object.assign(result,{html:fs.statSync(web).size,windows:fs.statSync(personalZip).size});
+   Object.assign(urls,{dev:dev.url,offline:pathToFileURL(web).href})
+  }
+  if(siteOnly||fs.existsSync(site)){staticHost=await serveSite();urls.site=staticHost.url}
   for(const [name,url] of Object.entries(urls)){
    const runs=[];
    for(let i=0;i<3;i++){
-    const sample=await visit(browser,url);
+    const sample=await visit(browser,url,name==='site');
     assert.match(sample.title,/00/);
     runs.push(sample);
    }

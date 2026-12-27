@@ -1,6 +1,6 @@
 # charaAuto v1.12 开发说明
 
-当前版本从 **v1.0** 起迭代，后续公开版本使用 `v1.1`、`v1.2` 等格式。`SSS/package.json` 使用兼容 npm 的 `1.12.1` 内部值。开发预览和正式发行物分别验收。
+当前版本从 **v1.0** 起迭代，后续公开版本使用 `v1.1`、`v1.2` 等格式。`SSS/package.json` 使用兼容 npm 的 `1.12.2` 内部值。开发预览和正式发行物分别验收。
 
 [工作区导航](../../README.md) · [项目架构](../Architecture/ARCHITECTURE.md) · [测试入口](../../Tests/) · [打包说明](../../Packaging/README.md)
 

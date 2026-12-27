@@ -1,12 +1,16 @@
 // Check the bytes from the actual packaged scripts, not a separate invocation
-// of the packer. Requires release:personal and build:site for this version.
+// of the packer. Requires release:personal and build:site for this version,
+// or just build:site when invoked with --site.
 // Shared digest entries (e.g. clothing detail textures) have a single disk file.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {createInterface}=require('node:readline');
 const {inflateSync}=require('node:zlib');
 const {site,web,windows,fromApp}=require('../../Packaging/paths.cjs');
-const {selectedFoundation,sha}=fromApp('./editor-inputs.cjs');
+const {selectedFoundation,sha,welcome,welcomePath}=fromApp('./editor-inputs.cjs');
 const {assetBytes,maskPixels,portraitPixels}=fromApp('./Core/IO/Packages/assets.mjs');
+const {selectedStyleMasks}=fromApp('./Core/Engine/Character/styles.mjs');
+const {defaultSV}=fromApp('./Core/IO/Cards/cards.mjs');
+const defaults=fromApp('./DefaultData/Character/0000/character.json');
 const reference=selectedFoundation();
 const bytes=s=>Buffer.from(s,'base64');
 const same=(a,b,label)=>assert.ok(Buffer.from(a.buffer,a.byteOffset,a.byteLength).equals(b),label);
@@ -106,6 +110,18 @@ async function check(file,deployed){
  }
  assert.ok(source.runtime.url);
  same(await read(source.runtime),bytes(reference.runtime),'runtime.zip');
+ const startup=deployed?fromApp('./Tools/Builtin/startup-runtime.cjs')(reference):null;
+ if(startup){
+  same(await read(source.startupRuntime),startup.bytes,'startup runtime');
+  assert.deepEqual(source.startupClothes,startup.clothes);
+  const html=fs.readFileSync(site,'utf8');
+  const hints=[...html.matchAll(/<link rel="preload" as="fetch" crossorigin="anonymous" href="\.\/([^"]+)">/g)];
+  assert.deepEqual(hints.map(m=>m[1]),[source.startupRuntime.url,source.svsShaders.portrait.imagePack.url]);
+  if(fs.existsSync(welcomePath(welcome.portrait))){
+   const art=html.match(/<img id="guide-art"[^>]+data-src="([^"]+)"/);
+   await png(art?.[1],fs.readFileSync(welcomePath(welcome.portrait)).toString('base64'),'welcome art')
+  }
+ }
  same(await read(source.music),bytes(reference.music.content),'audio');
  assert.equal(source.svCard,reference.svCard);
  assert.deepEqual(source.maker,reference.maker);
@@ -130,8 +146,9 @@ async function check(file,deployed){
    same(await read(entry),data,id+' hem');
   }
  }
- assert.deepEqual(Object.keys(source.looks.files).sort(),Object.keys(reference.looks.files).sort());
- for(const [id,f] of Object.entries(reference.looks.files)){
+ const expectedFiles={...reference.looks.files,...startup?.files};
+ assert.deepEqual(Object.keys(source.looks.files).sort(),Object.keys(expectedFiles).sort());
+ for(const [id,f] of Object.entries(expectedFiles)){
   const item=source.looks.files[id];
   assert.equal(item.name,f.name);
   assert.equal(item.kind,f.kind);
@@ -170,11 +187,31 @@ async function check(file,deployed){
  for(const [id,blob] of Object.entries(reference.svsShaders.portrait.images)){
   same(await portraitPixels(portrait.images[id],pack),inflateSync(bytes(blob.data)),id);images++
  }
+ const deferred=deployed&&!!reference.maker;
+ assert.equal(!!source.looks.deferredStyles,deferred);
+ const active=deferred?selectedStyleMasks(reference.looks,defaultSV(reference.maker,defaults.coordinate)):null;
  for(const [key,options] of Object.entries(reference.looks.masks)){
-  for(const [id,[[,,data]]] of Object.entries(options)){
-   same(maskPixels(source.looks.masks[key][id][0][2]),inflateSync(bytes(data)),key+'/'+id);masks++
+  for(const [id,[[,,data],icon]] of Object.entries(options)){
+   const [[,,entry],thumb]=source.looks.masks[key][id],label=key+'/'+id;
+   if(deferred)await png(thumb,icon,label);
+   else assert.equal(thumb,icon,label);
+   if(active?.has(data))assert.ok(!entry.url,'Unexpected first-frame fetch for '+label);
+   const stored=entry.url?{data:await read(entry),filter:entry.filter}:entry;
+   same(maskPixels(stored),inflateSync(bytes(data)),label);masks++
   }
  }
+ async function layer(row,original,label){
+  assert.equal(!!row?.pixels,!!original?.pixels,label);
+  if(!original?.pixels)return;
+  assert.equal(!!row.pixels.url,deferred&&!active.has(original.pixels),label);
+  const data=row.pixels.url?await read(row.pixels):bytes(row.pixels);
+  same(data,bytes(original.pixels),label)
+ }
+ for(const [field,rows] of Object.entries(reference.looks.bodyLayers))for(const [id,row] of Object.entries(rows))
+  await layer(source.looks.bodyLayers[field][id],row,field+'/'+id);
+ for(const [i,head] of reference.looks.heads.entries())
+  await layer(source.looks.heads[i].detailMap,head.detailMap,'head/'+i);
+ await layer(source.looks.female.eyeShade,reference.looks.female.eyeShade,'eye shade');
  const files=deployed?fs.readdirSync(path.join(root,'app/library')).map(f=>'app/library/'+f):[...manifest.keys()];
  assert.deepEqual(files.sort(),[...used].sort());
  if(!deployed)await checkStandalone(js,blocks);
@@ -182,7 +219,7 @@ async function check(file,deployed){
   backgrounds:source.scenes.length,external:used.size,scriptBytes:js.length})
 }
 async function run(){
- await check(path.join(windows,'app/charaAuto.js'),false);
+ if(!process.argv.includes('--site'))await check(path.join(windows,'app/charaAuto.js'),false);
  await check(path.join(path.dirname(site),'app/charaAuto.js'),true)
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

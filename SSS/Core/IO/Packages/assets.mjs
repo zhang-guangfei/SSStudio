@@ -29,13 +29,27 @@ export function pngSource(value){
  return 'data:image/png;base64,'+value
 }
 
+// A new maker character needs several files per garment. Start requests
+// together, but let the existing serial installer verify and own each file.
+const pending=new WeakMap();
+export function primeAsset(entry){
+ if(!entry?.url||pending.has(entry))return;
+ const request=assetBytes(entry);
+ pending.set(entry,request);
+ request.catch(()=>pending.delete(entry))
+}
 export async function assetBytes(entry){
  if(typeof entry==='string'||entry instanceof Uint8Array)return bytesOf(entry);
+ if(pending.has(entry)){
+  const request=pending.get(entry);pending.delete(entry);return request
+ }
  let data;
  if(entry.url&&globalThis.location?.protocol==='file:'){
   data=bytesOf(embedded(entry.url))
  }else if(entry.url){
-  const response=await fetch(entry.url,{mode:'same-origin',redirect:'error',integrity:entry.integrity});
+  // Match the preload link's CORS mode without permitting external origins.
+  if(entry.preload&&new URL(entry.url,location.href).origin!==location.origin)throw Error('预载资源必须来自当前站点');
+  const response=await fetch(entry.url,{mode:entry.preload?'cors':'same-origin',redirect:'error',integrity:entry.integrity});
   if(!response.ok)throw Error('未能读取内置资源 · '+(entry.name??entry.url));
   data=new Uint8Array(await response.arrayBuffer())
  }else data=bytesOf(entry.content);

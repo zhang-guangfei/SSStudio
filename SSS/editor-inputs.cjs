@@ -205,11 +205,12 @@ const welcome={
 function welcomePath(asset){
  return ensureSafe(path.join(__dirname,asset.file))
 }
-function editorTemplate(dev=false){
+function editorTemplate(dev=false,emitPortrait){
  const logo=read('Core/UI/Layout/logo.svg');
  function guide(asset){
   const file=welcomePath(asset);
   if(!fs.statSync(file,{throwIfNoEntry:false})?.isFile())return '';
+  if(asset===welcome.portrait&&emitPortrait)return emitPortrait(fs.readFileSync(file));
   return dev?asset.url:'data:'+asset.type+';base64,'+fs.readFileSync(file).toString('base64')
  }
  const early=read('Core/UI/Welcome/welcome.js');

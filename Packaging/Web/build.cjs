@@ -13,7 +13,13 @@ async function compile({empty=false,deploy=false,check=false}={}){
  if(deploy)options.define={...options.define,__CA_DEV__:'true'};
  const result=await esbuild.build({...options,minify:true,charset:'ascii',write:false});
  const css=esbuild.transformSync(editorStyles(),{loader:'css',minify:true,charset:'utf8'}).code.trim();
- const template=deploy?editorTemplate().replace('media-src data:',"media-src 'self' data:"):editorTemplate();
+ const art=new Map();
+ // Keep the status text and voice in the initial HTML. The high-resolution
+ // illustration can arrive after the editor has begun fetching the character.
+ let template=deploy?editorTemplate(false,bytes=>{
+  const url='app/library/'+sha(bytes)+'.png';
+  art.set(url,bytes);return url
+ }).replace('media-src data:',"media-src 'self' data:").replace('fetchpriority="high"','fetchpriority="low"'):editorTemplate();
  for(const token of ['__SCRIPT_HASH__','<!--STYLES-->','<!--SCRIPT-->']){
   if(template.split(token).length!==2)throw Error('Invalid template placeholder '+token);
  }
@@ -23,6 +29,20 @@ async function compile({empty=false,deploy=false,check=false}={}){
  // Keep launcher's API/storage mode independent of asset placement. The
  // single-file page resolves the same hashes from inert HTML blocks.
  const packed=packFoundation(foundation,{external:true,portable:!deploy});
+ if(deploy){
+  for(const [name,bytes] of art)packed.files.set(name,bytes);
+  // The two fetches are independent. Their consumers still check integrity
+  // through assetBytes (Chrome ignores integrity on as=fetch hints).
+  const hints=['<link rel="preload" as="script" href="./app/charaAuto.js">'];
+  const start=packed.foundation;
+  for(const item of [start?.startupRuntime,start?.svsShaders?.portrait?.imagePack]){
+   if(!item?.url)continue;
+   if(!packed.files.has(item.url)||!/^app\/library\/[0-9a-f]{64}\.bin$/.test(item.url))throw Error('Invalid preload URL');
+   item.preload=true;
+   hints.push('<link rel="preload" as="fetch" crossorigin="anonymous" href="./'+item.url+'">')
+  }
+  template=template.replace('<!--STYLES-->',hints.join('\n ')+'\n <!--STYLES-->')
+ }
  const embedded=serializeFoundation(packed.foundation);
  const js='const __CA_START__=/*CA_FOUNDATION*/'+embedded+'/*CA_END*/;\n'+result.outputFiles[0].text.trim().replace(/<\/script/gi,'<\\/script');
  return {js,css,licenses,files:packed.files,html:template.replace('__SCRIPT_HASH__',sha(js,'base64'))};

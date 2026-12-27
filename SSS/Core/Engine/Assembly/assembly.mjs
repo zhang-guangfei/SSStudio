@@ -6,6 +6,7 @@ import {applyFacials,facialSourceIds} from '../Expression/face-pose.mjs';
 import {updateGagEyes} from '../Expression/gag-eyes.mjs';
 import {syncNails,prepareStamps} from '../Body/makeup.mjs';
 import {preparePixels} from '../../IO/Packages/assets.mjs';
+import {prepareStyleMasks} from '../Character/styles.mjs';
 import {applyCoverage,fittedTop} from '../Parameters/coverage.mjs';
 import {prepareHem,resetHem} from '../Clothes/shirt-hems.mjs';
 import {garmentContact} from '../Collision/garment-contact.mjs';
@@ -155,11 +156,11 @@ export class Assembly {
   const images=new Map([...this.textures.values()].map(t=>[t.id,t.texture.source]));
   const guard=()=>demand(tag===this.serial,'已跳过旧的加载任务。');
   try{
-   if(doc.sv?.body){
+   if(doc.sv){
     // A restored project can bypass paintSkin entirely. The SVS pass
     // still consumes the active alternate style's two-channel mask.
-    const style=this.looks?.skin?.styles?.[doc.sv.body.detailId];
-    await Promise.all([prepareStamps(doc.sv.body,this.looks?.female),
+    const style=this.looks?.skin?.styles?.[doc.sv.body?.detailId];
+    await Promise.all([prepareStyleMasks(this.looks,doc.sv),prepareStamps(doc.sv.body,this.looks?.female),
      style?.id!==1&&preparePixels(style?.mask)]);
     guard()
    }
