@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'sha256-__SCRIPT_HASH__' 'sha256-__GUIDE_HASH__'; img-src 'self' data: blob:; media-src data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
  <meta name="theme-color" content="#f4f7fa">
- <title>charaAuto · SSS</title>
+ <title>CharaAuto</title>
  <link rel="icon" type="image/svg+xml" href="__LOGO_URI__">
  <!--STYLES-->
 </head>
@@ -30,37 +30,48 @@
    <button class="flat" data-act="history" aria-label="版本历史" title="版本历史"><i data-icon="History"></i><span class="shrink">历史</span></button>
    <span class="line"></span>
    <button data-act="import" aria-label="导入" title="导入"><i data-icon="Upload"></i><span>导入</span><i data-icon="ChevronDown" data-size="13"></i></button>
-   <button data-act="export" aria-label="导出" title="导出"><i data-icon="Download"></i><span>导出</span><i data-icon="ChevronDown" data-size="13"></i></button>
+   <div class="export-tools">
+    <button data-act="workspace" data-ref="delivery" aria-label="导出" title="验证与导出"><i data-icon="Download"></i><span>导出</span></button>
+    <button data-act="export" aria-label="快速导出" title="快速导出" aria-expanded="false" aria-controls="popover"><i data-icon="ChevronDown" data-size="14"></i></button>
+   </div>
    <button id="save" class="primary" data-act="save" aria-label="保存角色" title="保存新版本 Ctrl S" disabled><i data-icon="Save"></i><span>保存</span></button>
    <button id="settings-open" class="flat" data-act="settings" aria-label="设置" title="设置" aria-expanded="false" aria-controls="popover"><i data-icon="Settings"></i><span class="shrink">设置</span></button>
   </div>
  </header>
  <main id="workbench">
+  <nav id="workspace-nav" aria-label="高级工具">
+   <button data-act="workspace" data-ref="catalog"><i data-icon="Database"></i>全部资产</button>
+   <button data-act="workspace" data-ref="assembly"><i data-icon="Layers"></i>角色装配</button>
+   <button data-act="workspace" data-ref="delivery"><i data-icon="FileDown"></i>验证与导出</button>
+   <span id="workspace-scope"></span>
+  </nav>
+  <section id="all-assets" aria-label="全部资产" hidden></section>
+  <section id="delivery" class="scroll" aria-label="验证与导出" hidden></section>
   <div id="shade" data-act="mobile-close" hidden></div>
   <aside id="left" class="panel">
-   <div class="panel-heading"><h2><i data-icon="Layers" data-size="18"></i>部件装配</h2><span class="badge" id="part-count">0</span><div class="grow"></div>
-    <button class="plain small" title="打开资产库" data-act="library" aria-label="打开资产库"><i data-icon="FolderOpen" data-size="18"></i></button><button class="plain small mobile" data-act="mobile-close" aria-label="关闭"><i data-icon="X"></i></button></div>
+   <div class="panel-heading"><h2><i data-icon="Layers" data-size="17"></i>部件装配</h2><span class="badge" id="part-count">0</span>
+    <div class="row ca-slot-switch">
+     <button class="plain small" data-ca-action="solo" aria-pressed="false" aria-label="仅显示当前部件"><i data-icon="Focus" data-size="15"></i><span>仅显示当前部件</span></button>
+     <button class="link" data-ca-action="empty" aria-expanded="false" aria-controls="slots">显示空槽</button>
+    </div>
+    <button class="plain small mobile" data-act="mobile-close" aria-label="关闭"><i data-icon="X"></i></button></div>
    <div id="slots" class="scroll"></div>
-   <div class="library-footer"><button class="wide" data-act="library"><i data-icon="Database"></i>资产库<span class="grow"></span><span id="asset-count">0 项</span><i data-icon="ChevronRight" data-size="15"></i></button></div>
   </aside>
   <section id="viewport" aria-label="三维视口" data-background="google">
    <div id="stage"></div>
    <!--MAKER-->
-   <div id="floor"></div>
-   <div id="tools">
-    <div class="floating" id="views">
-     <button class="plain small" data-act="view" id="view" aria-label="切换视角"><i data-icon="Box" data-size="16"></i><span id="view-label">正视图</span><i data-icon="ChevronDown" data-size="13"></i></button>
-     <span class="line"></span>
-     <button class="plain small" data-act="frame" title="居中显示 F" aria-label="居中显示"><i data-icon="Focus" data-size="17"></i></button>
-    </div>
-    <div class="floating" id="tools-right">
-     <button class="plain small" aria-pressed="true" data-act="grid" title="地面网格 G" aria-label="地面网格"><i data-icon="Grid3X3" data-size="17"></i></button>
-     <button class="plain small" aria-pressed="false" data-act="wire" title="线框 W" aria-label="线框"><i data-icon="Cuboid" data-size="18"></i></button>
-     <span class="line"></span>
-     <button class="plain small" data-act="capture" aria-label="导出截图" title="导出截图" disabled><i data-icon="Camera" data-size="17"></i></button>
-     <button class="plain small" data-act="expand" title="专注模式 V" aria-label="专注模式"><i data-icon="Maximize" data-size="17"></i></button>
-    </div>
+   <div id="tools" class="ca-layers" role="group" aria-label="视口工具">
+    <button class="plain small" data-ca-layer="clear" title="恢复外观，清除检查图层">外观</button>
+    <button class="plain small" data-ca-layer="wire" data-act="wire" title="只显示三角边线 W">线框</button>
+    <button class="plain small" data-ca-layer="texture" title="隐藏贴图，显示白模">贴图</button>
+    <button class="plain small" data-ca-layer="rig" title="按父子层级显示骨骼节点和连线">骨骼</button>
+    <button class="plain small" data-ca-layer="weights" title="显示选中关节的蒙皮权重">蒙皮</button>
+    <button class="plain small" data-ca-layer="mask" title="显示身体遮罩">遮罩</button>
+    <button class="plain small" data-ca-layer="bodies" title="显示碰撞体">碰撞体</button>
+    <button class="plain small" id="ca-playback" title="展开播放控制" aria-expanded="false" aria-controls="ca-clock">动作</button>
    </div>
+   <div id="ca-clock" class="ca-clock" role="group" aria-label="动作播放控制" hidden></div>
+   <button class="small" id="ca-show-right" aria-controls="right" title="展开部件装配清单" aria-label="展开部件装配清单"><i data-icon="PanelRightOpen" data-size="17"></i></button>
    <div id="welcome">
     <!--DIAGRAM-->
     <h1>装入第一个模型</h1>
@@ -82,10 +93,12 @@
    </div>
    <div id="drop" hidden><i data-icon="FileUp" data-size="35"></i><b>松开载入文件</b><small>模型会装入当前选中的槽位</small></div>
   </section>
+  <div id="ca-divider" role="separator" tabindex="0" aria-label="调整部件装配清单宽度" aria-orientation="vertical" aria-controls="right" title="拖动调整宽度，双击恢复默认宽度"></div>
   <aside id="right" class="panel">
-   <div class="panel-heading"><h2><i data-icon="SlidersHorizontal" data-size="17"></i>属性</h2><div class="grow"></div>
-    <span id="selection">基础模型</span><button class="plain small mobile" data-act="mobile-close" aria-label="关闭"><i data-icon="X"></i></button></div>
-   <div id="tabs" aria-label="属性类别"></div>
+   <div class="panel-heading"><h2><i data-icon="SlidersHorizontal" data-size="17"></i>部件装配清单</h2><div class="grow"></div>
+    <span id="selection" class="truncate">基础模型</span>
+    <button class="plain small" id="ca-hide-right" aria-controls="right" title="收起部件装配清单" aria-label="收起部件装配清单"><i data-icon="PanelRightClose" data-size="17"></i></button>
+    <button class="plain small mobile" data-act="mobile-close" aria-label="关闭"><i data-icon="X"></i></button></div>
    <div class="scroll" id="inspector"></div>
   </aside>
   <aside id="maker-dock" aria-label="人物制作工具">
@@ -100,11 +113,11 @@
  </main>
  <nav id="mobile-nav"><button class="plain" data-act="mobile-left"><i data-icon="Layers"></i>部件</button><button class="plain" data-act="library"><i data-icon="Database"></i>资产库</button><button class="plain" data-act="mobile-right"><i data-icon="SlidersHorizontal"></i>属性</button></nav>
  <footer>
-  <span class="row library-state"><i class="signal"></i><span id="storage">正在连接</span></span>
+  <span class="row library-state"><i class="signal"></i><span id="storage">正在连接</span><span id="asset-count">0 项</span></span>
   <span class="line"></span><span id="revision">尚未保存版本</span>
   <div class="grow"></div>
   <div id="statistics" hidden></div>
-  <span class="line"></span><span class="version">SSS&nbsp; 3.1</span>
+  <span class="line"></span><span class="version">SSS&nbsp; v__SSS_VERSION__</span>
  </footer>
 </div>
 <dialog id="dialog" aria-labelledby="modal-title">

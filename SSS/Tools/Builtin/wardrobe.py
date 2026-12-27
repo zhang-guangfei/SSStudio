@@ -183,8 +183,10 @@ class Base:
         require(a['componentType'] == 5126 and v['byteLength'] == len(self.joints)*64, 'Base pose data')
         self.inverse = np.frombuffer(body, dtype='<f4', offset=end+8+v['byteOffset'],
                                      count=16*len(self.joints)).reshape(-1, 16)
+        self.world = {self.nodes[k]['name']: np.linalg.inv(self.inverse[j].reshape(4, 4).T)
+                      for j, k in enumerate(self.joints)}
 
-    def garment(self, glb, fab, renderer, materials):
+    def garment(self, glb, fab, renderer, materials, *, retarget=None):
         # Some source clothes use a subset of the base joints, reordered, with
         # slight differences in the exporter's rest transforms. Preserve their
         # local weights but use the target bind matrices and hierarchy verbatim.
@@ -194,20 +196,33 @@ class Base:
         require(not mesh.m_Shapes.channels and len(mesh.m_SubMeshes) == 1, 'Garment geometry')
         names = [fab.names[b.path_id] for b in mr.m_Bones]
         require(len(names) == len(set(names)) == len(mesh.m_BindPose), 'Non-unique joints')
-        remap = np.array([self.palette[n] for n in names])
         c = channels(mesh)
-        c[13] = remap[c[13]]
-        transform = fab.world[key]
+        if retarget is None:
+            remap = np.array([self.palette[n] for n in names])
+            c[13] = remap[c[13]]
+        root_inv = np.linalg.inv(fab.world[fab.root])
+        transform = root_inv @ fab.world[key]
         # A few renderers (notably the denim shorts) carry an extra rotation
         # that Unity ignores during skinning. Use the actual common bind-space
         # transform when the renderer and the skin matrices disagree.
         mirror = np.diag([-1., 1., 1., 1.])
         inverse = np.array([[[getattr(mat, f'e{i}{j}') for j in range(4)] for i in range(4)]
                             for mat in mesh.m_BindPose])
-        matrices = np.array([fab.world[b.path_id] for b in mr.m_Bones]) @ mirror @ inverse @ mirror
+        matrices = np.array([root_inv @ fab.world[b.path_id] for b in mr.m_Bones]) @ mirror @ inverse @ mirror
         if not np.allclose(matrices, transform, atol=1e-5):
-            require(np.allclose(matrices, matrices[0], atol=1e-5), 'Inconsistent bind space')
-            transform = np.eye(4) if np.allclose(matrices, np.eye(4), atol=1e-5) else matrices[0]
+            base_mats = [self.world[n] @ mirror @ inv @ mirror for n, inv in zip(names, inverse) if n in self.world]
+            if base_mats and np.allclose(base_mats, np.eye(4), atol=1e-4):
+                transform = np.eye(4)
+            elif retarget is not None and not np.allclose(matrices, matrices[0], atol=1e-5):
+                # Dynamic cloth chains may have a nonzero rest pose. Work in
+                # the common bind space of the standard skeleton.
+                stable = [matrix for name, matrix in zip(names, matrices) if name in self.palette]
+                transform = np.median(stable if stable else matrices, axis=0)
+                if np.allclose(transform, np.eye(4), atol=1e-4):
+                    transform = np.eye(4)
+            else:
+                require(np.allclose(matrices, matrices[0], atol=1e-5), 'Inconsistent bind space')
+                transform = np.eye(4) if np.allclose(matrices, np.eye(4), atol=1e-5) else matrices[0]
         r = transform[:3, :3]
         require(np.allclose(r.T @ r, np.eye(3), atol=1e-5) and np.linalg.det(r)>0, 'Rest scale')
         for i in (0, 1, 2):
@@ -215,6 +230,7 @@ class Base:
                 c[i][:, :3] = c[i][:, :3] @ r.T
         c[0] += transform[:3, 3]
         attrs = geometry(glb, c)
+        transfer = retarget(names, c) if retarget else {}
         skin, stats, _ = skin_attributes(glb, c, len(self.joints))
         attrs.update(skin)
         if 'skins' not in glb.doc:
@@ -230,7 +246,7 @@ class Base:
         glb.doc['scenes'][0]['nodes'].append(node)
         return [dict(renderer=renderer, rendererID=str(mr.object_reader.path_id), pathID=str(ptr.path_id),
                      sourceJoints=len(names), baseSHA256=self.id, vertices=len(c[0]),
-                     triangles=len(idx)//3, **stats)]
+                     triangles=len(idx)//3, **stats, **transfer)]
 
 
 def cloth_maps(root, row):

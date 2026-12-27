@@ -1,8 +1,8 @@
 import {checked,demand,isObject,num,checkLighting,svsDefaults,renderStyles,normalizeRenderStyle} from '../../Shared/document.mjs';
 import {getParameterDefinitions,resolveParameter} from '../Parameters/definitions.mjs';
 import {exportShape,solveParameters} from '../Parameters/parameters.mjs';
-import {poseControls,posePresets,motions,checkPose,checkMotion} from '../Motion/motion-data.mjs';
-import {checkFacials,facialGroups,faceDefaults} from '../Expression/face-pose.mjs';
+import {poseControls,posePresets,motions,checkPose,checkMotion,checkLook,lookOptions} from '../Motion/motion-data.mjs';
+import {checkFacials,facialGroups,facialSourceIds,faceDefaults} from '../Expression/face-pose.mjs';
 import {svsPoses} from '../Motion/svs-poses.mjs';
 
 // Both the data-only engine and the browser adapter expose this contract.
@@ -100,7 +100,10 @@ export function createEngine({loadPreset,createBackend}){
    },
    getPerformanceOptions(){
     available();
-    return structuredClone({poseControls,posePresets,motions,clips:svsPoses,facialGroups,faceDefaults})
+    return structuredClone({poseControls,posePresets,motions,clips:svsPoses,facialGroups,facialSourceIds,faceDefaults,lookOptions})
+   },
+   setLook(settings){
+    available();doc.look={...doc.look,...checkLook(settings)};pending=true
    },
    setFacials(channels){
     available();checkFacials(channels);

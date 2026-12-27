@@ -1,12 +1,12 @@
 const deps=require('../Shared/deps.cjs');
 const preview=require('../Shared/preview.cjs');
-// Offline release-page benchmark. Inject only counters, no app hooks.
+// In-memory development preview by default, or an offline page with --release.
+// Inject only counters, no app hooks.
 // One motion event per display callback. No readPixels or gl.finish() in timed frames.
 const {chromium}=deps('playwright'),fs=require('node:fs'),path=require('node:path');
 const assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../..');
 const target=path.join(root,'Tests/Reports/sss/0000/camera');
-const sha=bytes=>require('node:crypto').createHash('sha256').update(bytes).digest('hex');
 const label=process.argv[2]||'current';
 assert.match(label,/^[a-z0-9-]+$/);
 const width=Number(process.env.CAMERA_WIDTH||1920),height=Math.round(width*9/16);
@@ -49,6 +49,7 @@ async function main(){
    assert.deepEqual(errors,[])
   };
   await page.goto((await preview.url(browser)));await ready();
+  await preview.showCamera(page);
   const info=await page.evaluate(()=>{
    const canvas=window.view=document.querySelector('#stage canvas');
    const gl=canvas.getContext('webgl2');
@@ -100,7 +101,14 @@ async function main(){
    }
    const statsByKey=Object.fromEntries(Object.keys(rows[0]).map(k=>[k,stats(rows.map(r=>r[k]))]));
    report.measurements[mode]={...statsByKey,tests};
-   console.log(mode,statsByKey)
+   console.log(mode,statsByKey);
+   // Budget work rather than wall time, which depends on the display and GPU.
+   // Full-body 00 uses 97 draws, including the pedestal depth pass. Drawing
+   // the shadow proxies again in the colour pass raises that count to 115.
+   if(mode==='svs'&&width===1920){
+    assert.ok(statsByKey.draws.max<=100,'Unexpected extra draws in the default SVS orbit');
+    assert.equal(statsByKey.uploads.max,0,'Camera-only movement reuploaded textures')
+   }
   }
   await measure('svs');
   if(process.env.CAMERA_MATRIX){

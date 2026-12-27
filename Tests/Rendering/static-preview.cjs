@@ -37,15 +37,17 @@ async function main(){
   assert.deepEqual(await p.locator('#maker-shading option').evaluateAll(options=>
    options.map(o=>[o.value,o.textContent.trim(),o.hidden,o.disabled])),
    [['svs','SVS',false,false],['mtoon','MToon',false,false]]);
+  await preview.showCamera(p);
   await click('#maker-controls [data-camera=head]');
   await click('#pv-open');await click('[data-pv-tab=display]');
+  assert.ok(Number(await p.inputValue('[data-edit="light:outline"]'))>0,'SVS default outline must be visible');
   await p.selectOption('select[data-edit="shadow:mode"]','soft');await ready();
   assert.match(await p.textContent('[data-svs-info]'),/实际 [1248]×/);
   await p.keyboard.press('Escape');await ready();
   assert.equal(await p.inputValue('#maker-shading'),'svs');
   await shot('editor');
   const original=await project();
-  assert.equal(original.light.style,'svs');assert.equal(original.light.shadowMode,'soft');
+   assert.equal(original.light.style,'svs');assert.equal(original.light.shadowMode,'soft');
   console.log('PASS SVS UI and shadow persistence');
   const hidden={face35:.75,face31:.60};
   const {views,png}=await p.evaluate(async values=>{
@@ -94,7 +96,7 @@ async function main(){
   await click('#undo');const undone=await project();
   assert.deepEqual(undone.values,original.values);assert.deepEqual(undone.light,original.light);
   assert.equal(applied.light.style,'svs');
-  assert.equal(applied.light.shadowMode,'soft');
+   assert.equal(applied.light.shadowMode,'soft');
   assert.deepEqual(errors,[]);
   const report={webpage:preview.fingerprint(),shots,style:applied.light.style,shadow:applied.light.shadowMode,status,hidden,
    result:Object.fromEntries(Object.keys(hidden).map(k=>[k,applied.values[k]])),undo:true,markerRoundTrip:true,errors};

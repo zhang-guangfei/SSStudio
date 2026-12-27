@@ -1,8 +1,11 @@
 import * as T from 'three';
-import {unzlibSync} from 'three/addons/libs/fflate.module.js';
+import {assetBytes,maskPixels,portraitPixels} from '../../../Core/IO/Packages/assets.mjs';
 import {adapt,fromStudio,unpack,dataTexture,programs,sources} from '../Vendor/svs.mjs';
 import {svsNeutral} from '../../../Core/Renderer/Lighting/light.mjs';
 import {lampSet} from '../Shared/lamps.mjs';
+import {bodyStamps} from '../../../Core/Engine/Body/makeup.mjs';
+import {usesSVSBodySize} from '../../../Core/Engine/Parameters/parameters.mjs';
+import {effectiveBodyValues} from '../../../Core/Engine/Parameters/wear-values.mjs';
 
 // Stage 25 uses bottom-up RGBA. Keep the lossless source bytes on the CPU
 // and use WebGL2 SRGB8_ALPHA8 to decode RGB (never alpha) at sample time.
@@ -19,22 +22,29 @@ function bytesTexture(bytes,w,h,kind,tile){
 const mapKey=(k,t)=>k+(t?'/repeat':'/clamp');
 async function loadMaps(data,owned){
  const cache=new Map(),pixels=new Map(),inputs={face:[],body:[]},maps=new Map();
- async function load(k,tile){
+ // Each descriptor can have several samplers. Inflate each image once, with
+ // bounded parallelism so 4K maps don't all allocate scratch space at once.
+ const pack=data.imagePack?await assetBytes(data.imagePack):null;
+ const entries=Object.entries(data.images);
+ async function decode([id,blob]){
+  pixels.set(id,await portraitPixels(blob,pack))
+ }
+ for(let i=0;i<entries.length;i+=4)await Promise.all(entries.slice(i,i+4).map(decode));
+ function load(k,tile){
   const {id,cube}=data.textures[k],key=[id,cube,...tile].join('/');
   if(cache.has(key))return cache.get(key);
   const blob=data.images[id],{encoding,shape:[h,w]}=blob;
-  const px=pixels.get(id)??await unpack(blob,encoding==='f32'?Float32Array:Uint8Array);
-  pixels.set(id,px);
+  const px=pixels.get(id);
   const tex=encoding==='f32'?dataTexture(px,w,h,{repeat:tile,cube,nearest:true}):bytesTexture(px,w,h,encoding,tile);
   tex.name=k;owned.add(tex);cache.set(key,tex);
   return tex
  }
- for(const k of ['face','body'])for(const d of data.inputs[k])inputs[k].push(await load(d.key,d.repeat));
+ for(const k of ['face','body'])for(const d of data.inputs[k])inputs[k].push(load(d.key,d.repeat));
  for(const row of data.frame.rows){
   const slots=programs[row.kind]??sources[row.kind];
   for(const [i,k] of row.textures.entries())if(!k.startsWith('@')){
    const tile=slots.repeat.includes(i);
-   maps.set(mapKey(k,tile),await load(k,[tile,tile]))
+   maps.set(mapKey(k,tile),load(k,[tile,tile]))
   }
  }
  return {inputs,maps}
@@ -47,12 +57,10 @@ const styles={brow:'eyebrowId',lash:'eyelineUpId',lower:'eyelineDownId',lid:'eye
  hiC:'Highlight3Id',nose:'noseId',shadow:'eyeshadowId',lip:'lipId',cheek:'cheekId',line:'lipLineId'};
 const textureKeys={face9:'cheek',face10:'lip',face11:'nose',face12:'line',inface7:'shadow'};
 function catalogMasks(looks,reference,data,inputs){
- const cache=new Map(),original=inputs.face[7];
+ const cache=new Map(),original=inputs.face[7],originalBody=inputs.body.slice();
  function texture(name,w,h,str,encoding,tile){
   if(!cache.has(name)){
-   const raw=atob(str),buf=new Uint8Array(raw.length);
-   for(let i=0;i<buf.length;i++)buf[i]=raw.charCodeAt(i);
-   const px=unzlibSync(buf);
+   const px=maskPixels(str);
    if(px.length!==w*h*4)throw Error('SVS 贴图尺寸异常 · '+name);
    const step=w*4,tmp=new Uint8Array(step);
    for(let i=0;i<(h>>1);i++){
@@ -76,11 +84,22 @@ function catalogMasks(looks,reference,data,inputs){
  }
  let overrides=new Map();
  return {
-  update(f,body){
+  update(f,body,stamps){
    if(!looks?.masks&&!looks?.bodyLayers)return;
    overrides=new Map();
    inputs.face[7]=choose(f,'','inface7',data.inputs.face[7].repeat)??original;
    const used=new Set([inputs.face[7]]);
+   for(const j of [1,3,4])inputs.body[j]=originalBody[j];
+   for(const {i,id,row} of stamps){
+    const tex=texture('bodyPaint/'+id,row.width,row.height,row.pixels,'srgb',[false,false]);
+    used.add(tex);inputs.body[[1,3,4][i]]=tex
+   }
+   const mask=f.detailId===1&&looks.female?.eyeShade;
+   if(mask){
+    const tex=texture('eyeShade',mask.width,mask.height,mask.pixels,'unorm',[false,false]);
+    used.add(tex);
+    for(const repeat of [true,false])overrides.set(mapKey('face7',repeat),tex)
+   }
    const detail=looks?.heads?.find(h=>h.id===f.headId&&h.id!==0)?.detailMap;
    if(detail?.pixels){
     const tex=texture('head/'+f.headId,detail.width,detail.height,detail.pixels,detail.encoding,[false,false]);
@@ -116,7 +135,16 @@ function catalogMasks(looks,reference,data,inputs){
 }
 
 const rgb=h=>new T.Color(h).toArray();
+const hexColor=c=>'#'+c.slice(0,3).map(x=>Math.round(255*x).toString(16).padStart(2,'0')).join('');
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(v,b));
+// Body 0418 scales the local UV1 sample about its centre using _Nip_size.
+// The controller curve is unknown. Approximate it with two linear segments
+// through the unedited 00 card and its distinct calibrated material value.
+function localSize(value,reference,baseline){
+ if(value===reference)return baseline;
+ return value<reference?baseline*value/reference:
+  baseline+(1-baseline)*(value-reference)/(1-reference)
+}
 // The absolute coefficients in the research preset were tuned independently
 // of the card swatches. Keep them exact when the corresponding field is reset.
 function swatch(m,i,source,ref,key){
@@ -204,9 +232,7 @@ function alternateMaps(looks){
   const rgba=context.getImageData(0,0,w,h).data;
   for(let i=0;i<rgba.length;i+=4){rgba[i+3]=rgba[i];rgba[i]=rgba[i+2]=255}
   normal=own(bytesTexture(new Uint8Array(rgba.buffer),w,h,'unorm',repeat));
-  const raw=atob(style.mask),compressed=new Uint8Array(raw.length);
-  for(let i=0;i<raw.length;i++)compressed[i]=raw.charCodeAt(i);
-  const bytes=unzlibSync(compressed),n=2048;
+  const bytes=maskPixels(style.mask),n=2048;
   if(bytes.length!==2*n*n)throw Error('SVS 身体细节通道无效');
   // Body 0418 reads only the first two channels of the detail texture.
   const pixels=new Uint8Array(n*n*4);
@@ -246,6 +272,19 @@ export async function createPortraitInputs(renderer,data,looks){
  const owned=new Set(),frame=structuredClone(data.frame),ref=data.reference;
  const ink=new T.Color();
  const sourcesByLabel=new Map(data.frame.rows.map(r=>[r.label,r]));
+ // The shared eye surface moves its sampling UVs for all renderers. SVS
+ // has a separate sclera sampler, so counter-shift it to keep the shading
+ // fixed under the lids. svsUV already inverted the V coordinate.
+ const eyeSource=sourcesByLabel.get('eye')?.mat;
+ function anchorSclera(rows,assembly){
+  if(!eyeSource)return;
+  const offsets=assembly?.motionLayer?.eyeOffsets;
+  for(const row of rows)if(row.kind==='eye'){
+   const p=offsets?.[row.name],m=row.mat;
+   m[54]=eyeSource[54]+(p?.x??0)*m[52];
+   m[55]=eyeSource[55]+(p?.y??0)*m[53]
+  }
+ }
  let closed=false,catalog;
  const other=alternateMaps(looks);
  function dispose(){
@@ -271,10 +310,16 @@ export async function createPortraitInputs(renderer,data,looks){
    // Only the skin/makeup blocks are needed. The selected outfit is already
    // reflected in the document, so keep the current coordinate when adapting.
    other.update(sv,assembly);
-   const card=JSON.stringify([sv.coordinate,sv.body,f,values['body-4']]);
+   // Reuse the live solver's decision and the active garment's values.
+   // Standalone material checks may have no assembly or spring simulation.
+   const materialSize=assembly?.plan?.materialSize??usesSVSBodySize(doc);
+   const bodyValues=materialSize?(assembly?.bodyValues??effectiveBodyValues(doc)):null;
+   const size=materialSize?clamp(bodyValues?.['body-4']??data.skin.body.areolaSize):undefined;
+   const card=JSON.stringify([sv.coordinate,sv.body,f,size]);
    const state=JSON.stringify([l,sv.slots?.front,sv.slots?.back,sv.hair,values['face-1'],values['face-2']]);
-   // Orbit changes light uniforms and depth maps, never the material rows.
+   // An orbit can move the irises without changing any card fields.
    if(previousCard===card&&previousState===state&&previousRows===rows){
+    anchorSclera(rows,assembly);
     if(!previousBasis.equals(basis)){
      lighting(frame,data.frame,l,lightDirection,basis);
      previousBasis.copy(basis)
@@ -283,16 +328,26 @@ export async function createPortraitInputs(renderer,data,looks){
    }
    if(card!==previousCard){
     const raw={...data.skin,coordinate:sv.coordinate??data.skin.coordinate};
-    const active=fromStudio(data.controls,raw,sv,values);
+    const active=fromStudio(data.controls,raw,sv,size===undefined?{}:{'body-4':size});
     // Opt into just the body highlight binding. The research adapter leaves
     // it at the asset's dim static tint unless every candidate is enabled.
     // Keep the card's raw RGBA and the independent wet/sweat controls.
-    const {stages}=adapt(data.controls,active,{override:{
-     'bf._Highlight_color':active.body.skinHighlightColor
-    }});
+    const override={'bf._Highlight_color':active.body.skinHighlightColor};
+    if(size!==undefined)
+     override['bf._Nip_size']=localSize(active.body.areolaSize,raw.body.areolaSize,data.controls.stages.bf.slots._Nip_size.static);
+    if(sv.body?.nipColor2&&sv.body.nipColor2!==hexColor(raw.body.nipColor2))
+     override['bf._Nip_color_02']=active.body.nipColor2;
+    if(sv.body?.skinShadowColor&&sv.body.skinShadowColor!==hexColor(raw.body.skinShadowColor))
+     override['hf._Shadow_color']=active.body.skinShadowColor;
+    const stamps=bodyStamps(sv.body,looks?.female);
+    for(const {i,tint,position} of stamps){
+     override['bc._Paint_position_0'+(i+1)]=position;
+     override['bc._Paint_color_0'+(i+1)]=tint
+    }
+    const {stages}=adapt(data.controls,active,{override});
     frame.create.face=stages.hc.rows.flat();frame.create.body=stages.bc.rows.flat();
     skin={face:stages.hf.rows.flat(),body:stages.bf.rows.flat()};
-    catalog.update(f,sv.body)
+    catalog.update(f,sv.body,stamps)
    }
    const strength=lighting(frame,data.frame,l,lightDirection,basis);
    previousBasis.copy(basis);
@@ -311,6 +366,10 @@ export async function createPortraitInputs(renderer,data,looks){
     // authored tent kernel on the face for clean fringe shadows at 1:1.
     row.shadowParams=[src.shadowParams[0]*clamp(strength),l.shadowMode==='sharp'&&k!=='face'?0:src.shadowParams[1]];
     const m=row.mat=(skin[k]??src.mat).slice();
+    if(['eye','lash','brow'].includes(k)){
+     const mode=k==='brow'?f.foregroundEyebrow:f.foregroundEyes;
+     row.stencil=mode===0?'none':src.stencil;row.ref=mode===2?2:src.ref
+    }
     if(k==='face'||k==='faceLine'){
      if(k==='faceLine'){
       // Unity _Line_color is stored in sRGB. The shared HDR target is linear.
@@ -319,6 +378,7 @@ export async function createPortraitInputs(renderer,data,looks){
      }
      m.splice(76,4,...shade);m[104]=wet;m[103]=sweat
     }else if(k==='body'){
+     resources.localGloss=(sv.body?.nipGlossPower??data.skin.body.nipGlossPower)-data.skin.body.nipGlossPower;
      // Stage 23 seam calibration. Keep head and body shadow color/power
      // synchronized even when light changes without rebaking the skin.
      m.splice(8,4,...shade);m[93]=frame.environment.power;m[98]=wet;m[97]=sweat
@@ -334,6 +394,7 @@ export async function createPortraitInputs(renderer,data,looks){
      for(const [i,a] of ['eyelidSize','eyelidX','eyelidY','eyelidRotation'].entries())m[8+i]+=(f[a]??ref.face[a])-ref.face[a]
     }
    }
+   anchorSclera(rows,assembly);
    previousRows=rows;previousState=state;previousCard=card
   }
   return {frame,resources,effect:structuredClone(data.effect),cells,noise:null,update,dispose}

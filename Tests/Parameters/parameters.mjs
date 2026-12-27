@@ -1,9 +1,10 @@
-// No dependency on a renderer, browser or loaded model.
+// The optional 0000 check loads the registered rig without a browser or renderer.
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
+import {mkdir,mkdtemp,writeFile,rm} from 'node:fs/promises';
+import {dirname,join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {empty,piece,parseProject,parseProfile,checked,changePart,snapshotHistory} from '../../SSS/Core/Shared/document.mjs';
+import {empty,piece,serializeProject,parseProfile,checked,changePart,snapshotHistory} from '../../SSS/Core/Shared/document.mjs';
 import {exportShape,defaults,shapeFile,mergeShape,solveParameters,blendExpression} from '../../SSS/Core/Engine/Parameters/parameters.mjs';
 import {PartCatalog} from '../../SSS/Core/Engine/Assembly/parts.mjs';
 
@@ -38,18 +39,44 @@ assert.deepEqual(saturated.clamped,['face0']);assert.equal(saturated.drives[0].v
 console.log('PASS normalized inputs, interpolation, missing targets, clamping, expressions and renderer independence');
 
 if(process.argv.includes('--0000')){
- const path=name=>fileURLToPath(new URL('../../Tests/Reports/sss/0000/'+name,import.meta.url));
- const original=parseProject(await readFile(path('assembly.json'),'utf8'));
- const report=JSON.parse(await readFile(path('foundation.json'),'utf8'));
+ const {runtimeRig}=await import('./runtime-rig.mjs');
+ const {foundationReview}=await import('../../SSS/Core/Engine/Assembly/foundation.mjs');
+ const {doc:original,assembly,lib}=await runtimeRig();
+ const profile=parseProfile(await lib.file(original.profile).text());
+ let report;
+ try{
+  report=foundationReview(original,assembly,lib);
+  assert.ok(report.layers.L3.ready);
+  assert.deepEqual(report.layers.L1.warnings,[])
+ }finally{assembly.dispose()}
  const expected=solveParameters(original,report.rig);
- assert.equal(expected.drives.length,original.bindings.length);assert.equal(expected.issues.length,0);
+ assert.equal(expected.issues.length,0);
+ assert.deepEqual(new Set(expected.linked),new Set(original.bindings.map(b=>b.key)));
+ assert.equal(expected.drives.filter(d=>d.slot!=='base').length,original.bindings.filter(b=>b.slot!=='base').length);
+ assert.ok(expected.bodySprings&&expected.drives.filter(d=>d.key==='body9').length===33);
  assert.equal(expected.unlinked.length,0);
  assert.equal(expected.linked.filter(k=>Object.hasOwn(source,k)&&k!=='body.pose').length,97);
  assert.deepEqual(expected.unlinked,report.layers.L1.unlinked);
- const solve=file=>JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL('../../SSS/Core/Automation/solve.mjs',import.meta.url)),
-  path('assembly.json'),path('foundation.json'),...file?[path(file)]:[]],{encoding:'utf8'}));
- assert.deepEqual(solve().drives,expected.drives);
- assert.deepEqual(solve(),solve('0000.shape.json'));
+ const temp=fileURLToPath(new URL('../Temp',import.meta.url));
+ await mkdir(temp,{recursive:true});
+ const dir=await mkdtemp(join(temp,'parameters-0000-'));
+ assert.equal(dirname(dir),temp);
+ try{
+  const path=name=>join(dir,name);
+  await writeFile(path('assembly.json'),serializeProject(original));
+  await writeFile(path('foundation.json'),JSON.stringify(report));
+  await writeFile(path('0000.shape.json'),JSON.stringify(exportShape(profile.values)));
+  const solve=file=>JSON.parse(execFileSync(process.execPath,[fileURLToPath(new URL('../../SSS/Core/Automation/solve.mjs',import.meta.url)),
+   path('assembly.json'),path('foundation.json'),...file?[path(file)]:[]],{encoding:'utf8',stdio:'pipe'}));
+  assert.deepEqual(solve().drives,expected.drives);
+  assert.deepEqual(solve(),solve('0000.shape.json'));
+  // A report from a different outfit must fail before emitting any drives.
+  const mismatch=structuredClone(report);
+  mismatch.rig.top.asset=report.rig.bottom.asset;
+  await writeFile(path('foundation.json'),JSON.stringify(mismatch));
+  assert.throws(()=>solve(),e=>e.status===1&&e.stdout===''&&e.stderr.trim()==='目标清单与装配不一致 · top');
+  console.log('PASS CLI rejected mismatched top asset before producing a plan')
+ }finally{await rm(dir,{recursive:true,force:true})}
  const catalog=new PartCatalog();catalog.register(original);
  const h=snapshotHistory(original);
  for(const slot of ['head','front','back','top']){

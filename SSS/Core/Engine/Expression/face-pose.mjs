@@ -1,16 +1,30 @@
 import neutral from '../../../DefaultData/Expression/neutral.json' with {type:'json'};
-// The uploaded head includes separate brow, lid, lash, mouth and dental
-// meshes. Resolve names at run time so these controls also work on reimports.
+import patterns from '../../../DefaultData/Expression/patterns.json' with {type:'json'};
+
+// Card values through 1.7 used our own ordering. Keep those IDs stable while
+// exposing the corresponding Unity PtnSet indices to the preview and tools.
+export const facialSourceIds={
+ brow:[0,3,1,5,8,2,7,6,9,10,4],
+ eyes:[0,3,2,5,6,9,7,10,11,8,12,1,4,13,14,15,16,17,18,19,20,21,22,23,24],
+ mouth:[0,2,1,5,7,9,12,24,19,20,21,22,23,3,4,6,8,10,11,13,14,15,16,17,18,25,26,27]
+};
 export const facialGroups={
- brow:['自然','生气','微笑','难过','为难','紧张','无奈','疑问','左挑眉','右挑眉'],
- eyes:['自然','微笑','笑眯眯','生气','难过','自信','不满','左眨眼','右眨眼','疑问','夸张'],
- mouth:['自然','浅笑','欢笑','生气','认真','难过','自信','猫嘴','啊','咿','呜','诶','哦']
+ brow:['自然','生气','微笑','难过','为难','紧张','无奈','疑问','左挑眉','右挑眉','低眉'],
+ eyes:['自然','微笑','笑眯眯','生气','难过','自信','不满','左眨眼','右眨眼','疑问',
+  '夸张 > <','闭眼','笑着闭眼','一字眼','大哭','斜视','发愣','圆眼','旋涡','椭圆眼','闪光','爱心','火焰','夸张右眨眼','夸张左眨眼'],
+ mouth:['自然','浅笑','欢笑','生气','认真','难过','自信','猫嘴','啊','咿','呜','诶','哦',
+  '紧张','微紧张','微怒','严肃','慌张','不满','吐舌','向左吐舌','向右吐舌','张圆嘴','嘟嘴','伸舌','三角嘴','灿笑','张口']
 };
 export const faceDefaults={...neutral};
-const brows=['','ikari','egao','sabisi','komari','doki','akire','gimon','winkL','winkR'];
-const eyes=['','egao_s_op','egao_op','ikari_op','sabisi_op','doya_op','human_op','winkL','winkR','gimon_op','gag'];
-export const isGagEyes=facials=>eyes[facials?.eyes]==='gag';
-const mouths=['def','egao_s','egao','ikari','sinken','sabisi','doya','neko','vo_a','vo_i','vo_u','vo_e','vo_o'];
+const source=(key,id)=>facialSourceIds[key][id??0];
+export const isGagEyes=facials=>source('eyes',facials?.eyes)>=12;
+export function fixedFacial(key,id){
+ // Eyebrows have independent blink correction. The eyelids alone decide
+ // whether changing the eye opening has an effect.
+ const rows=patterns[key][source(key,id)];
+ // Lateral tongue poses keep the lips still but still move the teeth.
+ return key==='eyes'?rows[0][0]===rows[0][1]:rows.every(([closed,open])=>closed===open)
+}
 export function checkFacials(opts){
  if(!opts||Object.getPrototypeOf(opts)!==Object.prototype)throw Error('表情配置无效。');
  for(const [key,v] of Object.entries(opts)){
@@ -18,28 +32,48 @@ export function checkFacials(opts){
    (facialGroups[key]?(!Number.isInteger(v)||!facialGroups[key][v]):v<0||v>1))throw Error('表情通道无效 · '+key)
  }
 }
+
+// Resolve by morph name, not by index. Mouth patterns independently animate
+// lips, upper/lower teeth, canines and tongue. Several patterns use the same
+// shape at both ends, and some switch to another expression's open shape.
+const names=new Set(Object.values(patterns).flat(3));
+function blend(weights,rows,amount){
+ for(const [closed,open] of rows){
+  weights.set(closed,closed===open?1:1-amount);
+  if(closed!==open)weights.set(open,amount)
+ }
+}
+function eyes(f,id,open){
+ const weights=new Map();
+ blend(weights,patterns.eyes[id],open);
+ const brow=patterns.brow[source('brow',f.brow)][0][0];
+ weights.set(brow,1);
+ return weights
+}
+
+// The close target is pattern-specific. Both smiles and winks blink into a
+// smiling lid. Fixed patterns, including animated eye overlays, never blink.
+export function facialBlink(head,facials){
+ if(fixedFacial('eyes',facials.eyes))return [];
+ const weights=eyes(facials,source('eyes',facials.eyes),0);
+ return head.source.morphs.flatMap(m=>{
+  if(!m.name.includes('.eye_f00_'))return [];
+  const closed=weights.get(m.name)??0;
+  return closed===m.value?[]:[{m,base:m.value,closed}]
+ })
+}
+
 export function applyFacials(assembly){
  const opts=assembly.doc.facials,head=assembly.units.get('head');
  if(!opts||!head)return;
- const f={...faceDefaults,...opts},e=eyes[f.eyes],b=brows[f.brow],m=mouths[f.mouth];
+ const f={...faceDefaults,...opts};
+ // A reimport lacking the overlay mesh falls back to ordinary closed eyes.
+ const id=isGagEyes(f)&&!head.gagActive?1:source('eyes',f.eyes);
+ const weights=eyes(f,id,fixedFacial('eyes',f.eyes)?1:f.eyeOpen);
+ blend(weights,patterns.mouth[source('mouth',f.mouth)],f.mouthOpen);
  for(const target of head.source.morphs){
-  const name=target.name.split('.').at(-1);
-  let v;
-  if(name.startsWith('eye_f00_')){
-   const key=name.slice(8);
-   // Both open and closed entries in FaceBlendShape PtnSet[12] use
-   // the same sealed face. The eyebrows keep their own independent dial.
-   if(e==='gag'&&!target.name.startsWith('mayuge.')){
-    const channel=!head.gagActive?'def_cl':target.name.startsWith('face.')?'gag':'def_op';
-    v=Number(key===channel)
-   }else v=key==='def_cl'?1-f.eyeOpen:key===e?f.eyeOpen:0
-  }else if(target.name.startsWith('mayuge.'))v=name==='f00_'+b?1:0;
-  else if(name.startsWith('kuti_f00_')){
-   const key=name.slice(9);
-   v=key===m+'_cl'&&m!=='def'?1-f.mouthOpen:key===m+'_op'||key===m?f.mouthOpen:0
-  }else if(/^(canine|tooth|tang)\.f00_def_op$/.test(target.name))v=f.mouthOpen;
-  if(v!==undefined){
-   assembly.expressionRestore.push([target,target.value]);target.set(v)
-  }
+  if(!names.has(target.name))continue;
+  assembly.expressionRestore.push([target,target.value]);
+  target.set(weights.get(target.name)??0)
  }
 }

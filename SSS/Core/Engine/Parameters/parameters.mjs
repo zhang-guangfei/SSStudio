@@ -1,5 +1,8 @@
 // Pure data only. No renderer, storage, PNG decoder or UI dependency.
 import fields from '../../IO/Cards/Codec/fields.js';
+import {calibrateBody} from './body-shape.mjs';
+import {effectiveBodyValues} from './wear-values.mjs';
+export {usesSVSBodySize} from './body-shape.mjs';
 
 export const params=Object.freeze(fields.params.map(field=>Object.freeze({...field})));
 const names=new Set(params.map(p=>p.key));
@@ -42,7 +45,9 @@ export const lerpRule=(rule,value)=>{
 // Input: a validated assembly and a JSON description of available targets.
 // The result contains absolute morph weights and rest-relative joint
 // operations. Expression blending happens *after* any external animation.
-export function solveParameters({parts,bindings,values,expressions,expression},rig){
+export function solveParameters(doc,rig){
+ const {parts,bindings,expressions,expression}=doc;
+ const values=effectiveBodyValues(doc);
  const active=new Map();
  for(const {slot,asset} of parts){
   const entry=rig[slot];
@@ -67,7 +72,8 @@ export function solveParameters({parts,bindings,values,expressions,expression},r
   if(target<active.get(slot)?.morphCount)blend.push({slot,target,value,weight:expression.weight});
   else issues.push({slot,target,reason:'missing-expression'})
  }
- return {drives,blend,linked:[...linked],unlinked:[...names].filter(k=>!linked.has(k)),clamped:[...clamped],issues}
+ const body=calibrateBody(doc,active.get('base'),values,drives);
+ return {...body,blend,linked:[...linked],unlinked:[...names].filter(k=>!linked.has(k)),clamped:[...clamped],issues}
 }
 
 export const blendExpression=(current,{value,weight})=>current+(value-current)*weight;

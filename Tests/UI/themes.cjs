@@ -36,6 +36,7 @@ async function run(){
   const setSize=async(width,height)=>{await page.setViewportSize({width,height});await ready()};
   await page.goto((await preview.url(browser)));await ready();
   await shot('maker');
+  await preview.showCamera(page);await click('[data-camera=front]');
   // The studio must stay out of the portrait bloom pass. The two shoes
   // overlap the pale base here and should keep their opaque dark soles.
   const checkFeet=async mode=>{

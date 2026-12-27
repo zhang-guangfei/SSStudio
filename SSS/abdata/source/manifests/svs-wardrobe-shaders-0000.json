@@ -1,0 +1,47 @@
+{
+  "format": "charaAuto.SVS.WardrobeShaders",
+  "version": 1,
+  "base": "23b442fc7dfc815c84179a7eebbcfdcab8a69ed244aed8ff849c2f281448e951",
+  "bytes": 989074,
+  "sha256": "59ea3e2d9140aa630f5f8320286a30109b8d1ff7d73795a0b962e6dfdb81d3a0",
+  "garments": 207,
+  "materials": 220,
+  "variants": {
+    "cloth/96/standard": {
+      "sha256": "924518edb8246bbbbcc6340b93e5a7b20b51f28f2a24a4ce8a8f4abbb308cd7d",
+      "count": 97
+    },
+    "cloth/97/standard": {
+      "sha256": "61bfde0272009d5401afddd0f33cc75284f3eb82b7ad8faaff9998c541896360",
+      "count": 82
+    },
+    "transparent/97/standard": {
+      "sha256": "a713ecb65007066a49d9feea06e2b0b9770f13973ec500c895cfcbaccfc79ca6",
+      "count": 11
+    },
+    "cloth/97/colorBase": {
+      "sha256": "6bf96d9e051d7b1ef10cae115df20b6078cac0dd98eaf69312b78cc2ed1a0a4f",
+      "count": 5
+    },
+    "transparent/96/standard": {
+      "sha256": "bf14c2567031342c36ead199cb61cc2d520f0e5dd3b010ecf0c92f670fababa4",
+      "count": 18
+    },
+    "socks/97/standard": {
+      "sha256": "b412fbfdb6d73b7eb0a0c3e5681c8b34a837dcdb3d9f5d2b21acf718d505347a",
+      "count": 3
+    },
+    "socksAlpha/97/standard": {
+      "sha256": "12c5b047a413c6b3cc19dd3a8269812084e6735374e2e720c8eddb24a277414b",
+      "count": 2
+    },
+    "socksAlpha/96/standard": {
+      "sha256": "00dcf707f612d0da8a9d71652708e29d0574a6dd16befcf64bc54f991d4e1ff6",
+      "count": 1
+    },
+    "socks/96/standard": {
+      "sha256": "abb2c1d053427d7b6c5be584d0778b45213d99e86d2fa0187d23cbc79a850644",
+      "count": 1
+    }
+  }
+}

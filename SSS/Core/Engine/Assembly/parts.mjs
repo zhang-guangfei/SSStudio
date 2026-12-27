@@ -19,7 +19,7 @@ export class PartCatalog {
   const matches=this.#versions.get(version(doc))?.parts.filter(p=>p.asset===id);
   return !matches?.length||matches.some(p=>p.slot===slot)
  }
- install(doc,slot,id){
+ install(doc,slot,id,maker){
   const source=this.#versions.get(version(doc));
   const recipe=source?.parts.find(p=>p.slot===slot&&p.asset===id);
   changePart(doc,slot,id);
@@ -27,7 +27,8 @@ export class PartCatalog {
   const i=doc.parts.findIndex(p=>p.slot===slot);
   doc.parts[i]={...structuredClone(recipe),visible:true};
   // Only restore topology-specific targets from the very same rig profile.
-  if(doc.profile!==source.profile)return doc;
+  // The maker profile only overrides the default values on this exact rig.
+  if(doc.profile!==source.profile&&!(maker&&source.profile===maker.baseProfile&&doc.profile===maker.profile))return doc;
   doc.bindings.push(...structuredClone(source.morphs.filter(b=>b.slot===slot)));
   for(const expression of source.expressions??[]){
    const targets=expression.targets.filter(t=>t.slot===slot);

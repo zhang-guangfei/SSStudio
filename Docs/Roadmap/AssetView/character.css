@@ -1,0 +1,76 @@
+[hidden]{display:none!important}
+.spaces{display:flex;align-items:stretch;gap:6px;height:100%;padding-left:16px}
+.spaces button{font-size:14px;white-space:nowrap;font-weight:600;border-radius:0;border:0;border-bottom:3px solid transparent;color:#476282;padding:3px 15px 0}
+.spaces button.active{background:#f7faff;border-color:var(--blue);color:var(--blue)}
+.onRole{flex:none}
+#inspector .block:has(.bindings) .head{flex-wrap:wrap;gap:6px}
+#inspector .block:has(.bindings) .link{padding-inline:3px}
+@media(max-width:1030px){#breadcrumb .onRole{display:none}}
+#assets.treeActive #library>:not(#rigBrowser){display:none}
+#assets.treeActive #library{min-height:0}
+@media(min-width:1031px){#assets.treeActive{grid-template-columns:clamp(164px,13vw,226px) clamp(293px,22vw,394px) minmax(0,1fr)}}
+@media(max-width:800px){#rigBrowser{height:420px;flex:none!important}}
+#assets .viewtools{flex-wrap:wrap}
+#assets .modes{max-width:100%;overflow:auto}
+#assets .modes button{white-space:nowrap}
+#assets .viewtools .modes:has(button:nth-child(5)) button{padding-inline:8px}
+#assets .viewtools:has(.modes button:nth-child(5)){flex-wrap:nowrap}
+#assets .viewtools>.modes{min-width:0}
+#role{display:grid;grid-template-columns:clamp(244px,19.5vw,362px) minmax(0,1fr) clamp(350px,26.5vw,490px);min-height:0;min-width:0}
+#role>aside{overflow-y:auto;background:#fff}
+#worn{border-right:1px solid var(--line)}
+#binding{border-left:1px solid var(--line)}
+.c-pad{padding:14px 16px;border-bottom:1px solid var(--line)}
+.c-pad .link{font-size:12px;padding:2px}
+#role .c-entity{display:flex;align-items:center;gap:12px}
+.slotGroup{padding:2px 10px 9px;border-bottom:1px solid var(--line)}
+.slotGroup>h3{display:flex;justify-content:space-between;color:#4b6484;padding:11px 8px 4px;font-weight:600}
+.slotGroup>button,.c-empty{width:100%;display:flex;gap:10px;align-items:center;text-align:left;padding:6px}
+.slotGroup .thumb{width:36px;height:36px}
+.slotGroup .bits small{margin-top:1px}
+.slotGroup>button.active{border:1px solid #bad0fa;box-shadow:inset 3px 0 #2365ee}
+.c-empty{font-size:12px;color:var(--faint)}
+#stageArea{display:flex;flex-direction:column;min-width:0;min-height:0}
+#stageBar{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:10px 12px;background:white;border-bottom:1px solid var(--line)}
+#stageBar button{white-space:nowrap;padding:6px 9px;gap:6px}
+#stageBar button.active,.c-toggle button.active{box-shadow:inset 0 0 0 1px #c0d4fb}
+.layerDot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+.c-face{position:relative;background:radial-gradient(ellipse at 50% 46%,#fcfdff 2%,#f0f5fc 68%,#e3edf9);flex:1;min-height:0}
+#stageHost{position:absolute;inset:0;overflow:hidden}
+#stageHost canvas{position:absolute;display:block;inset:0;width:100%;height:100%;outline:0;cursor:grab}
+#stageHost canvas:active{cursor:grabbing}
+#stageHost .jointLabels{pointer-events:none}
+#roleTools,#roleLegend{position:absolute;left:12px;top:12px;font-size:12px;display:flex;gap:2px}
+#roleTools,#roleLegend>span{background:#ffffffef;border:1px solid #d8e1ef;box-shadow:0 2px 6px #34589a0a;padding:3px;border-radius:8px}
+#roleTools button{font-size:12px;padding:5px 8px}
+#roleLegend{top:auto;bottom:12px;right:12px;flex-wrap:wrap;gap:6px;pointer-events:none}
+#roleLegend>span{display:flex;align-items:center;gap:7px;padding:6px 9px;color:#345376}
+#timeline{background:white;border-top:1px solid var(--line);padding:12px 16px}
+.c-controls,.c-note,.c-range,.c-toggle{display:flex;align-items:center;gap:8px}
+.c-controls select{width:140px;max-width:32%;flex-shrink:0}
+.c-controls input[type=range]{flex:1;width:auto}
+.c-chip{display:inline-block;width:36px;height:18px;border:1px solid #93a2ba66;border-radius:4px;margin-left:4px}
+.c-detail details summary{overflow-wrap:anywhere;cursor:pointer;padding:7px 0}
+.c-detail h3{padding:10px 0;font-weight:600}
+.c-controls button,.c-controls output{white-space:nowrap}
+.c-controls output,.c-range output{font:12px Consolas,monospace;min-width:52px;text-align:right}
+.c-note{padding-top:8px;color:var(--faint);font-size:12px}
+#binding{font-size:13px}
+#binding .c-accordion{width:100%;justify-content:flex-start;gap:10px;font-size:13px;border:0;border-bottom:1px solid #e7edf6;border-radius:0;padding:14px 16px;font-weight:600}
+.c-accordion small{font-weight:400}
+.c-detail{padding:12px 17px;border-bottom:1px solid var(--line);background:#fbfcfe}
+.c-detail>.c-entity{margin:12px 0}
+.c-detail .link{font-size:12px;padding:5px 0}
+.c-detail .meta{margin:10px 0}
+.c-detail .c-range{margin:12px 0}
+.c-detail .c-range>span{min-width:70px}
+.c-detail .c-toggle{margin:8px 0 11px}
+.c-toggle button{font-size:12px;flex:1}
+.c-influences{max-height:200px;overflow:auto;margin-top:6px}
+.c-influences button{display:grid;grid-template-columns:minmax(118px,55%) 1fr 39px;align-items:center;gap:8px;font-size:12px;padding:6px;text-align:left;width:100%}
+.c-influences i,.c-influences b{height:5px;display:block;border-radius:3px;background:#e7eef7}
+.c-influences b{background:#5485db}
+.c-influences small{text-align:right}
+@media(max-width:1240px){#role{grid-template-columns:225px minmax(0,1fr) 330px}.spaces{gap:0;padding-left:2px}.spaces button{padding-inline:9px}.c-controls{flex-wrap:wrap}.c-controls input[type=range]{width:auto;flex:1}#stageBar button{padding:5px 6px}#roleTools{left:6px;top:6px}}
+@media(max-width:1040px){header>.badge{display:none}.spaces button{font-size:13px;padding-inline:6px}#role{grid-template-columns:186px minmax(0,1fr) 296px}.slotGroup{padding-inline:4px}.slotGroup .bits b{font-size:12px}.c-detail{padding:8px}.c-controls{gap:4px}.c-controls button{padding:3px 5px}.c-pad{padding:10px}}
+@media(max-width:800px){#role{display:block}.spaces{order:4;width:100%;height:42px}.spaces button{flex:1}.brand svg{width:24px}.slotGroup{display:inline-flex;vertical-align:top;align-items:center;gap:6px;min-width:max-content}.slotGroup>button{width:147px}.slotGroup>h3,.slotGroup .bits small{display:none}#worn{display:flex;overflow:auto}#worn .c-pad{min-width:214px}#worn .head{white-space:nowrap}.c-face{min-height:490px}.c-controls select{max-width:45%}#roleTools button{padding:4px 6px}.slotGroup>.c-empty{width:auto}}

@@ -1,7 +1,7 @@
 {
   "format": "charaAuto.StandingClips",
-  "version": 1,
-  "digest": "98e3262dd01c75ca7d92bda8d70079c2bd38afc36f81125b5d296d0ba86eca48",
+  "version": 2,
+  "digest": "6d3e44c88696ea31b7119f212c4b692b2e7fc3cc1179a74c3627c5be5a2e3bee",
   "sources": {
     "body.glb": "8f82928dc070fba47c4863469d7f2bbb2651e8a8fe5ab463d522ded66edd0cf4",
     "05_Text/TextAsset/abdata/custom/list/pose/female/000_00.unity3d/cus_pose_f__-6491534011650050724.bytes": "ff564ea90bfd5b1a6b5cf3050783dafe492e180833984ec33d2eff812684782e",
@@ -16,7 +16,8 @@
       "sourceName": "デフォルト待機",
       "name": "默认待机",
       "pathID": "-5536126628268368635",
-      "frames": 10,
+      "fps": 30.0,
+      "frames": 40,
       "joints": 100
     },
     {
@@ -25,7 +26,18 @@
       "sourceName": "Aポーズ",
       "name": "A 字站姿",
       "pathID": "3367644720368429384",
-      "frames": 10,
+      "fps": 30.0,
+      "frames": 40,
+      "joints": 100
+    },
+    {
+      "id": "action_f_00_22",
+      "sourceId": 2,
+      "sourceName": "胸揺れ",
+      "name": "原地轻跳 · 胸部晃动",
+      "pathID": "4941409293824051482",
+      "fps": 30.0,
+      "frames": 15,
       "joints": 100
     },
     {
@@ -34,7 +46,8 @@
       "sourceName": "待機：普通",
       "name": "自然待机",
       "pathID": "2744656279227805289",
-      "frames": 10,
+      "fps": 30.0,
+      "frames": 40,
       "joints": 100
     },
     {
@@ -43,7 +56,8 @@
       "sourceName": "待機：生意気",
       "name": "轻快待机",
       "pathID": "-3501821037078736319",
-      "frames": 10,
+      "fps": 30.0,
+      "frames": 40,
       "joints": 100
     },
     {
@@ -52,7 +66,78 @@
       "sourceName": "待機：クール",
       "name": "冷静待机",
       "pathID": "-2810306588709849936",
-      "frames": 10,
+      "fps": 30.0,
+      "frames": 40,
+      "joints": 100
+    },
+    {
+      "id": "Default_Loop_003",
+      "sourceId": 6,
+      "sourceName": "待機：ギャル",
+      "name": "辣妹待机",
+      "pathID": "6255806232633360028",
+      "fps": 30.0,
+      "frames": 40,
+      "joints": 100
+    },
+    {
+      "id": "Default_Loop_004",
+      "sourceId": 7,
+      "sourceName": "待機：健気",
+      "name": "坚毅待机",
+      "pathID": "-3788634781297707744",
+      "fps": 30.0,
+      "frames": 40,
+      "joints": 100
+    },
+    {
+      "id": "Default_Loop_005",
+      "sourceId": 8,
+      "sourceName": "待機：妖艶",
+      "name": "妩媚待机",
+      "pathID": "-4851112616791007604",
+      "fps": 30.0,
+      "frames": 40,
+      "joints": 100
+    },
+    {
+      "id": "Default_Loop_006",
+      "sourceId": 9,
+      "sourceName": "待機：純粋無垢",
+      "name": "天真待机",
+      "pathID": "7064417561373549026",
+      "fps": 30.0,
+      "frames": 40,
+      "joints": 100
+    },
+    {
+      "id": "Default_Loop_007",
+      "sourceId": 10,
+      "sourceName": "待機：母性",
+      "name": "温柔待机",
+      "pathID": "6878987277345181273",
+      "fps": 30.0,
+      "frames": 40,
+      "joints": 100
+    },
+    {
+      "id": "Default_Loop_008",
+      "sourceId": 11,
+      "sourceName": "待機：小悪魔",
+      "name": "小恶魔待机",
+      "pathID": "-4898766658180386848",
+      "fps": 30.0,
+      "frames": 40,
+      "joints": 100
+    },
+    {
+      "id": "Default_Loop_009",
+      "sourceId": 12,
+      "sourceName": "待機：ヤンキー",
+      "name": "不良少女待机",
+      "pathID": "6726656387939038653",
+      "fps": 30.0,
+      "frames": 40,
       "joints": 100
     },
     {
@@ -61,7 +146,18 @@
       "sourceName": "立ちポーズ02",
       "name": "站姿 02",
       "pathID": "-3624013708897379516",
-      "frames": 10,
+      "fps": 30.0,
+      "frames": 40,
+      "joints": 100
+    },
+    {
+      "id": "f_pose_00_06",
+      "sourceId": 14,
+      "sourceName": "立ちポーズ06",
+      "name": "站姿 06",
+      "pathID": "-565884638891496377",
+      "fps": 30.0,
+      "frames": 40,
       "joints": 100
     },
     {
@@ -70,7 +166,8 @@
       "sourceName": "立ちポーズ03",
       "name": "站姿 03",
       "pathID": "-8747414684070248497",
-      "frames": 10,
+      "fps": 30.0,
+      "frames": 40,
       "joints": 100
     },
     {
@@ -79,7 +176,8 @@
       "sourceName": "立ちポーズ04",
       "name": "站姿 04",
       "pathID": "-8351096701280707146",
-      "frames": 10,
+      "fps": 30.0,
+      "frames": 40,
       "joints": 100
     },
     {
@@ -88,9 +186,10 @@
       "sourceName": "立ちポーズ05",
       "name": "站姿 05",
       "pathID": "1060973202686272352",
-      "frames": 10,
+      "fps": 30.0,
+      "frames": 40,
       "joints": 100
     }
   ],
-  "notes": "Local joint rotations and grounded hips only. No IK or physics."
+  "notes": "Zlib-compressed int16 XYZW rotations, hip offsets and optional airborne lift in meters. No baked IK or physics."
 }

@@ -66,6 +66,19 @@
 | thumb/eye/12 | 虹膜 · 类型 13 | [贴图](../../standard/textures/e99ffa2876972345e3244b805ca4a0b1f5549235901d219b83571dba8ce41de5.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
 | thumb/eye/13 | 虹膜 · 类型 14 | [贴图](../../standard/textures/48f5b5edcccb9923392bf065dd9c146ed18be5b3cf7791a66ee0a49ddd800267.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
 | thumb/eye/14 | 虹膜 · 类型 15 | [贴图](../../standard/textures/109bb779dfe63c37d39842dd49abe2fb08fa9cd5245e36bb9709b8b531c73136.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
+| thumb/eyePreset/0 | SVS 眼睛预设 1 | [贴图](../../standard/textures/bd6f0e0024afeca0d17afd65b2e4173cdd5d51509652030415e05a1d2aaa51a5.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/eyePreset/1 | SVS 眼睛预设 2 | [贴图](../../standard/textures/011a864216fcad2b7b466bffd8ceecf6343f34ce957b9d5daf05bd42088595c3.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/eyePreset/2 | SVS 眼睛预设 3 | [贴图](../../standard/textures/ea4be3d25788ec4124e5ceedf561a64f4413b0ad824a6dd555e5e6a81685f77a.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/eyePreset/3 | SVS 眼睛预设 4 | [贴图](../../standard/textures/c7eb4e11441d878ab850b5320c78641f2ad916d3e8cef78703b42e6605012925.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/eyePreset/4 | SVS 眼睛预设 5 | [贴图](../../standard/textures/ed12956ba35cde6218004944d10756288350ca350dc3275bf326c0213cbdbc45.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/eyePreset/5 | SVS 眼睛预设 6 | [贴图](../../standard/textures/9c370b1d1bfa6d66bf32fe5c0e5b610fb11d5da5fa013650f9f64850e9e60c93.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/eyePreset/6 | SVS 眼睛预设 7 | [贴图](../../standard/textures/2e267255b25f9e5f78deeb91b9a8f3af9dd3f77610181f42be60bad273878acc.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/eyePreset/7 | SVS 眼睛预设 8 | [贴图](../../standard/textures/4561d5c25b71fb847b428ec1a19dcaa3e482b41aa270fcc971452780e3e6446d.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/eyePreset/8 | SVS 眼睛预设 9 | [贴图](../../standard/textures/d4393193ded206c90fe625d8b887e41ac2115bee9d73c9ec0745c4b07671d02e.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/eyePreset/9 | SVS 眼睛预设 10 | [贴图](../../standard/textures/1b83a968d6a137f6caccf9763d0af36d7234f6ff6af7565740257af976cd4578.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/eyePreset/10 | SVS 眼睛预设 11 | [贴图](../../standard/textures/9f5b14b16cf7eee0af747efedeb83fd7c84a72d12c662fa622ef468f813df5b1.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/eyePreset/11 | SVS 眼睛预设 12 | [贴图](../../standard/textures/7e58fa5a00340b5f681a82c37b6fb909d06a2f999d27f9b6b6e820914a897412.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/eyePreset/12 | SVS 眼睛预设 13 | [贴图](../../standard/textures/4c9b487ac55cb132bf104808705e5beb932521ef64e6e2e3368af654de26c89a.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
 | thumb/front/1 | 前发 · 卷边刘海 | [贴图](../../standard/textures/11bfbdf37896388f15e6af498b563646c5e8c7bed3077e6e2c574795e0231268.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
 | thumb/front/3 | 前发 · 轻盈刘海 | [贴图](../../standard/textures/012b9934874dbcaf287c42468550588f515659a6833285f36dbc5bdcd999e6fb.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
 | thumb/front/5 | 前发 · 碎齐刘海 | [贴图](../../standard/textures/e0bbf675391e8fec71bf07744add75f64ed6445cc4c732fda0bf051f42e4c282.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
@@ -74,6 +87,34 @@
 | thumb/front/9 | 前发 · 交叉 M 型刘海 | [贴图](../../standard/textures/8977222679c5e8c5c70b25a7782bf6f824a1dbfcd7815b9af71c2dc240df0d33.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
 | thumb/front/18 | 前发 · 中分波浪 | [贴图](../../standard/textures/2886ba5c3c9f01e8be7ecd57fba0246257608690999fe8020dcbd510be64e1e1.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
 | thumb/front/21 | 前发 · 左分不对称刘海 | [贴图](../../standard/textures/a940632d9c7f63f389d07abea128a590e8b5b074d839785d5f66f127ada873bf.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
+| thumb/gloss/0 | 发丝高光 · 无 | [贴图](../../standard/textures/3cc2a43d91b9806a7a2233affcbe2b3ebf21d6f58747216ad0b4a3b70d31d102.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/1 | 发丝高光 · 条带Ⅰ | [贴图](../../standard/textures/81293f82cca62b561d754c963aa3966ec97cd15c25dd2e917afcecbcccbdd643.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/2 | 发丝高光 · 条带Ⅱ | [贴图](../../standard/textures/8da136d9d0a4e45c2f35bf9bf5dc3017bec44fc67f216cf1fe792848afbca8ea.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/3 | 发丝高光 · 电弧条带 | [贴图](../../standard/textures/70e7371156fe8710c73c2437d5a93ac95e5062f8a296c040a1b893f8f2e4dec3.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/4 | 发丝高光 · 闪电Ⅰ | [贴图](../../standard/textures/1d18eaececaa859c09dbb045186e9006e48f2b15b49bc3187c858f11e7b6054a.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/5 | 发丝高光 · 闪电Ⅱ | [贴图](../../standard/textures/ac1c07edd96d1c88a50d29bf8324d4f7c0372d293dce467c9ea38e18389cb50e.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/6 | 发丝高光 · 圆点 | [贴图](../../standard/textures/61bfc634de0af3218670222cdb9a4bed044f89c7305cc5b2b4402dbed8b7d878.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/7 | 发丝高光 · 锯齿 | [贴图](../../standard/textures/f5ac522bcca5776412c7aa377bbead5c633f90774d5dd1ea15de2d2ea5ab479b.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/8 | 发丝高光 · 细线 | [贴图](../../standard/textures/90ef0760c5f4fb55b64cf258f14b3ff376c7b9d65fc578aa4abd9d9cac4cc8c2.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/9 | 发丝高光 · 长线 | [贴图](../../standard/textures/a234b1e770f05c5964893e48584e80220a083a9a88d74036a3c680a102b49fa0.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/10 | 发丝高光 · 叠线 | [贴图](../../standard/textures/b5305ee790cdb82cf62dbcc7a301f9c82e00985867d436f10367266af546a4bc.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/11 | 发丝高光 · 断线 | [贴图](../../standard/textures/2f237847e493f6a4bc10787b23ada1fa380cfd2942ef3dd29cd8da2d38a34eee.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/12 | 发丝高光 · 波纹 | [贴图](../../standard/textures/6359f754a9e5bb3aa5d7087b64db358b197b8ee5f5d95cd47004c82cde73a314.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/13 | 发丝高光 · 方块 | [贴图](../../standard/textures/cc8d2a13b1c4eca19ffb32061ab6f373885b4d9e47334eb246fda68aa9c6e053.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/14 | 发丝高光 · 小方块 | [贴图](../../standard/textures/35224cef12a23eb1eb5a80694285f8453c8e8a08faea3359f7e7b4ccbd2395d9.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/15 | 发丝高光 · 拱形 | [贴图](../../standard/textures/348cc993bd087de0d617a21f6ea3636726313ee08156a4f002c1c84c2d091154.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/16 | 发丝高光 · 水滴 | [贴图](../../standard/textures/3184430daa58ffc33e2809f0e9a5a8a4633b5fb176317ada3cb034c69fff6a60.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/17 | 发丝高光 · 渐变线 | [贴图](../../standard/textures/b0cfb7cc5cd422f70bfb378f0760750da2dfa393d98b24b803cf4818f07f259b.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/18 | 发丝高光 · 双向渐变 | [贴图](../../standard/textures/2bb75231698c1f7a2a64bfef329084a9552d7d27a38a749297394bf52f0f7885.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/19 | 发丝高光 · 下渐变 | [贴图](../../standard/textures/9ee62cdf6646a099d5719fa2e33b115c69b10a365bf388d26c9c97d3fc694138.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/20 | 发丝高光 · 厚涂 | [贴图](../../standard/textures/7a280dd21f9555b416d54479917000d91b3ca53d4d600c2e49fc0c83d26e10ce.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/21 | 发丝高光 · 双层厚涂 | [贴图](../../standard/textures/5d80e4327a27496ea44d72028f59e48048edf45551e11b9e39968e1e156791cc.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/22 | 发丝高光 · 边缘光 | [贴图](../../standard/textures/9f1f3ec0cecaba6baa9994e47a8c8151267a692c07d1cf3dde305e5a74d3de80.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/23 | 发丝高光 · 圆形 | [贴图](../../standard/textures/cc7090633bab6407f1a03117281e58fe30ff24d1a15bf764230a2ee360b607e4.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/24 | 发丝高光 · 三角 | [贴图](../../standard/textures/6904a86abdea30300fe3d142f8529ff70f39b549076e3462f9707ec8b4a04f04.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/25 | 发丝高光 · 闪耀 | [贴图](../../standard/textures/22c91b0641011d59594c032d4728f9301fbd4f9c6462f321b1254561bfe9f7a8.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/26 | 发丝高光 · 六角 | [贴图](../../standard/textures/7950e2688db5cebbf932f755c0f105bd7a31b40eeb16ea7fd8d95a1e54b3abbf.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/gloss/27 | 发丝高光 · 星星 | [贴图](../../standard/textures/3ccc0b174e3654f3165fc2138e9364ad7dfa58f141d32d63a4e0d24c50b57c49.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
 | thumb/gloves/1 | 手套 · 短手套 | [贴图](../../standard/textures/35ac308b420fbc3944ae6fbf3298cfb58d52ee0ab48bdc1a48fb3a9ef10b498c.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
 | thumb/grade/0 | 虹膜渐变 · 无 | [贴图](../../standard/textures/3cc2a43d91b9806a7a2233affcbe2b3ebf21d6f58747216ad0b4a3b70d31d102.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
 | thumb/grade/1 | 虹膜渐变 · 类型 1 | [贴图](../../standard/textures/8a79faf3c69e366b19d846cb90aad59efb60489a6a757e4f3c6a7929f1874cab.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
@@ -204,6 +245,13 @@
 | thumb/lower/23 | 下眼线 · 类型 23 | [贴图](../../standard/textures/d5ab8351da2d5139d7c78142441aa2474933330c3f5716389538c9074eef2a14.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
 | thumb/lower/24 | 下眼线 · 类型 24 | [贴图](../../standard/textures/6afb0db9cabbeb6bbdc7f3032537c8f8f2cc427d54feaddc03df5b9f62759433.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
 | thumb/lower/25 | 下眼线 · 类型 25 | [贴图](../../standard/textures/c9a23b01d7afabe76862189cc2096e3e139eb8ed654247d7955d0afe439d8276.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
+| thumb/nipId/0 | 乳头 · cf_t_nip_00 | [贴图](../../standard/textures/e20d44b870c373d5d8b5c8339dfbe46743ae6baa5a60a033f0264b8d74136b27.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/nipId/1 | 乳头 · cf_t_nip_01 | [贴图](../../standard/textures/badef73319050b0a5d51c8594cb476394e39060a603629a2d04806fc7f61dfc4.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/nipId/2 | 乳头 · cf_t_nip_02 | [贴图](../../standard/textures/e6b8744386c2d31380c7dd3a5777795011c9e9c9eb98747bdc3cf861ea7b3387.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/nipId/3 | 乳头 · cf_t_nip_03 | [贴图](../../standard/textures/efb518dbde3b334998cb35fc5669a64739c8cb1e9d07555b14a40915e9b18f83.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/nipId/4 | 乳头 · cf_t_nip_04 | [贴图](../../standard/textures/28ff119175fb9ff3a83c9db0aea065b0aaa6b52dc0b185d2f737c625138060e3.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/nipId/5 | 乳头 · cf_t_nip_05 | [贴图](../../standard/textures/3707da4eadd8a522a008ea2215293d7408998d3cd34879a69a2b420c5b9672ed.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/nipId/6 | 乳头 · cf_t_nip_06 | [贴图](../../standard/textures/2d0fa35feed8a51138194e04681fa366131574e46f66b7c8035923eefe3c2e04.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
 | thumb/nose/0 | 鼻部 · 无 | [贴图](../../standard/textures/3cc2a43d91b9806a7a2233affcbe2b3ebf21d6f58747216ad0b4a3b70d31d102.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
 | thumb/nose/1 | 鼻部 · 类型 1 | [贴图](../../standard/textures/d7aacdf327be9401478351c7d074e54e147fb03df327a0d9eb76b02b9520faf8.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
 | thumb/nose/2 | 鼻部 · 类型 2 | [贴图](../../standard/textures/dc8d70cca3dd48bf63c2caf9a33e5b28cb95b792b1bf179ab305b05ea90d24fb.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
@@ -258,6 +306,11 @@
 | thumb/side/5 | 侧发 · 短侧发 | [贴图](../../standard/textures/c35441edd7f661019dfd4194f49b576cef9e26e28889cfb5536209c19f372b70.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
 | thumb/side/7 | 侧发 · 波浪侧发 | [贴图](../../standard/textures/732618195211d03dd330d58b86e9c7ae2248897e475fd7de195f6a7335704f5a.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
 | thumb/side/9 | 侧发 · 细侧编发 | [贴图](../../standard/textures/ebf2c85316120f3237e94f22388d72c43a7ef25dde24d838aa7581c9b3936ec7.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
+| thumb/skin/0 | 身体细节 · 无 | [贴图](../../standard/textures/3cc2a43d91b9806a7a2233affcbe2b3ebf21d6f58747216ad0b4a3b70d31d102.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/skin/1 | 身体细节 · 普通 | [贴图](../../standard/textures/ead651e7c57cf50893e238b47fc4c31ecef25ed3f80f7ddb66bfe8a01da7a1be.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/skin/2 | 身体细节 · 丰满 | [贴图](../../standard/textures/000cc7e707a5ad2b53b0fcf403dae9f72bd72b32acfc8aa72a27a3b970af48e6.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/skin/3 | 身体细节 · 纤细 | [贴图](../../standard/textures/7f80d5f1ec51627919a887be2c7d883c33059699250d72502342ba859a059d54.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/skin/4 | 身体细节 · 肌肉 | [贴图](../../standard/textures/56d4401121278f69b7b5b653798dd1a0c923d10c7265ae5bd99ca9e0e12c366c.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
 | thumb/socks/2 | 袜子 · 翻边短袜 | [贴图](../../standard/textures/e14ce848508b1b6d4c21909f6b803658fa1f8f54a69812188471add51da87594.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
 | thumb/socks/4 | 袜子 · 中筒袜 | [贴图](../../standard/textures/b1b37829ebc73972d896935757766c3428d1dbf0dbfafb8c088fbdc88c9e6537.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
 | thumb/socks/5 | 袜子 · 短袜 | [贴图](../../standard/textures/7879bce158e8a7f8578d494f9bc331d04f579ab174eb862ed01d9ff47ba53776.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
@@ -272,6 +325,20 @@
 | thumb/top/46 | 上装 · 运动外套 | [贴图](../../standard/textures/2af6ae51035cbced72259a8a20fe7c7196df2d0b0d8dc8d5e64a0c60714249ed.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
 | thumb/top/47 | 上装 · 修身运动外套 | [贴图](../../standard/textures/6b77b292c1a415f4bc2dd84e2372972441332e97c170eccc9734cf8fc4164fa1.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
 | thumb/top/52 | 上装 · 安保衬衫 | [贴图](../../standard/textures/ff675059e6e3a402a32d464a3f367494e068d05033d95261e2b18d79bce7537f.png) | — | — | [登记表](../../source/manifests/previews-0000.json) |
+| thumb/underhairId/0 | 阴毛 · 无 | [贴图](../../standard/textures/3cc2a43d91b9806a7a2233affcbe2b3ebf21d6f58747216ad0b4a3b70d31d102.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/1 | 阴毛 · cf_mnpk_01_t | [贴图](../../standard/textures/21fe7d72f4c95a5a8713fd208105e517436116d67a353dcdcc3a97575696e0e6.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/2 | 阴毛 · cf_mnpk_02_t | [贴图](../../standard/textures/8f43b5ed75f10b622beffe4729ab9876b507b38974d8b85dc02c116797376b5a.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/3 | 阴毛 · cf_mnpk_03_t | [贴图](../../standard/textures/c2dd624cbe6b686066d3fc7c96a5512a89179ed41bd56fe08f77d809a493d372.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/4 | 阴毛 · cf_mnpk_04_t | [贴图](../../standard/textures/af0ca29f4244f1e03ac5bff65afe67d9a6d0f24ce35c8c185db1c1333593c221.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/5 | 阴毛 · cf_mnpk_05_t | [贴图](../../standard/textures/a0c391d7a8ff44497d63ed5f411c5a4afbf929bd0cbf93b7313f7750e417b4d8.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/6 | 阴毛 · cf_mnpk_06_t | [贴图](../../standard/textures/5f79485e5528bae7c2db1a2ec1fce9ab64ee3ec41e0b2a133e488e619e71495d.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/7 | 阴毛 · cf_mnpk_07_t | [贴图](../../standard/textures/c35142cfae91348c19b870af8d2be3755e5dad62fee8a53559de040b83533c7b.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/8 | 阴毛 · cf_mnpk_08_t | [贴图](../../standard/textures/8178f6d1b86f726065403736db49b4ba70cb697971ec0fe6b9e4df2cc092a3fe.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/9 | 阴毛 · cf_mnpk_09_t | [贴图](../../standard/textures/4f5d696b4b74ddf509a97e039466e81b90ffd69a3913241ebf2571a42c4f04d2.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/10 | 阴毛 · cf_mnpk_10_t | [贴图](../../standard/textures/767dc27da192bbfc520cc731d45423e97ffbcf6a93669a24e8641ba6870ec58d.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/11 | 阴毛 · cf_mnpk_13_t | [贴图](../../standard/textures/a60de7981d97f5e5641a89d7708b56129362a756fe389c7986b37799509ecf6e.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/12 | 阴毛 · cf_mnpk_11_t | [贴图](../../standard/textures/300af2c0bdc338af190894c0cbdaf0011338ad4fe9ea7207ad1140fe3d39304b.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
+| thumb/underhairId/13 | 阴毛 · cf_mnpk_12_t | [贴图](../../standard/textures/9b772b5c7c1e1677a53f94177bad6226f6684dd133cc6fe4330f5a60e93cf238.png) | — | — | [登记表](../../source/manifests/maker-previews-0000.json) |
 | thumb/white/0 | 眼白 · 无 | [贴图](../../standard/textures/3cc2a43d91b9806a7a2233affcbe2b3ebf21d6f58747216ad0b4a3b70d31d102.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
 | thumb/white/1 | 眼白 · 类型 1 | [贴图](../../standard/textures/c1c58b2a743c29003939909998fafdbf98c3bf13ca651a68dafe0a59c5a3a160.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |
 | thumb/white/2 | 眼白 · 类型 2 | [贴图](../../standard/textures/3e1da90aff8c99537d6033e7816f1c28904c8c4dd5dbcb25bf643490b70cc0f4.png) | — | — | [登记表](../../source/manifests/styles-0000.json) |

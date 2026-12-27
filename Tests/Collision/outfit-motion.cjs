@@ -1,5 +1,5 @@
 const deps=require('../Shared/deps.cjs');
-// Geometry regression for the three built-in coordinates. No UI or renderer required.
+// Geometry regression for the three built-in coordinates and the legacy suit.
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const {createHash}=require('node:crypto');
 const {Vector3,Ray}=deps('three');
@@ -21,28 +21,47 @@ const clothes=manifest('wardrobe').parts.filter(p=>p.mode==='skin').map(p=>({
  selection:p.selection,slot:p.slot,asset:p.glb,bytes:read('standard/meshes/'+p.glb),default:p.default,
  mask:p.textures.bodyMask&&read('standard/textures/'+p.textures.bodyMask.id)
 }));
-const body=require('../../SSS/Tools/Builtin/coverage.cjs')({body:entries['body.glb'],clothes});
+// --calibrated uses the registered 0000 skin and the bindings actually
+// shipped in its bundle. The historical fixture remains available without
+// this switch, so it can still test the offline conversion in isolation.
+function registeredBody(){
+ const {sha256}=require('../../SSS/DefaultData/Character/0000/runtime.json');
+ const bytes=read('bundles/'+sha256+'.sss.zip');
+ assert.equal(digest(bytes),sha256);
+ const pack=unzipSync(bytes),source=JSON.parse(Buffer.from(pack['assembly.json']));
+ const base=source.parts.find(p=>p.slot==='base'),body=pack['models/'+base.asset];
+ assert.equal(digest(body)+'.glb',base.asset);
+ assert.equal(source.library.id,'samples-0000');
+ return {body,base,source}
+}
+const calibrated=process.argv.includes('--calibrated')?registeredBody():null;
+const body=calibrated?.body??require('../../SSS/Tools/Builtin/coverage.cjs')({body:entries['body.glb'],clothes});
 const base=digest(body)+'.glb',files=new Map([[base,body]]);
 for(const c of clothes){
  assert.equal(digest(c.bytes)+'.glb',c.asset);files.set(c.asset,c.bytes)
 }
 const pose=['L','R'].map((side,i)=>({key:'body.pose',slot:'base',target:'cf_j_arm00_'+side,
  axis:'z',kind:'rotation',curve:[[0,0],[1,i?65:-65]]}));
-const doc=checked({...empty(),parts:[piece('base',base),...clothes.filter(c=>c.default)
- .map(c=>({...piece(c.slot,c.asset),mode:'skin'}))],bindings:[...bindings,...pose],values:{...shapeValues,'body.pose':1}});
+const basePart=()=>calibrated?{...piece('base',base),prefab:calibrated.base.prefab,
+ position:[...calibrated.base.position]}:piece('base',base);
+const initial=calibrated?.source.values??{...shapeValues,'body.pose':1};
+const doc=checked({...empty(),parts:[basePart(),...clothes.filter(c=>c.default)
+ .map(c=>({...piece(c.slot,c.asset),mode:'skin'}))],values:{...initial},
+ ...(calibrated?{library:calibrated.source.library,bindings:calibrated.source.bindings.filter(r=>r.slot==='base')}:
+  {bindings:[...bindings,...pose]})});
 const assembly=new Assembly({check(){},file:id=>new File([files.get(id)],id)});
 const {svsPoses}=require('../../SSS/Core/Engine/Motion/svs-poses.mjs');
 const {motions,posePresets}=require('../../SSS/Core/Engine/Motion/motion-data.mjs');
 const {withBodyGeometry}=require('../../SSS/Core/Engine/Parameters/coverage.mjs');
 const outfits={
  casual:{top:3,bottom:12,socks:4,shoes:5},
+ knit:{top:6,bottom:17,socks:5,shoes:7},
  uniform:{top:24,bottom:9,socks:11,shoes:2},
  swim:{innerTop:3,innerBottom:2,shoes:26}
 };
 const catalog=process.argv.includes('--catalog');
 if(catalog){
  Object.assign(outfits,{
-  knit:{top:6,bottom:17,socks:5,shoes:7},
   vest:{top:34,bottom:9,socks:11,shoes:2},
   sport:{top:46,bottom:29,socks:4,shoes:5},
   blouse:{top:19,bottom:18,socks:4,shoes:2},
@@ -177,22 +196,29 @@ function regionOf([p,i]){
 }
 const quick=process.argv.includes('--quick'),details=process.argv.includes('--details');
 const self=process.argv.includes('--self-contact'),regions=process.argv.includes('--regions');
-const dense=process.argv.includes('--cycles'),raw=process.argv.includes('--no-clearance');
+const additions=process.argv.includes('--added-clips');
+const dense=additions||process.argv.includes('--cycles'),raw=process.argv.includes('--no-clearance');
+const addedClips=new Set(svsPoses.filter(({sourceId})=>sourceId===2||
+ (sourceId>=6&&sourceId<=12)||sourceId===14).map(c=>c.id));
+const phases=additions?[0,.2,.4,.5,.6,.8]:dense?[0,.2,.4,.6,.8]:[.5];
+const clips=additions?svsPoses.filter(c=>addedClips.has(c.id)):svsPoses;
+if(additions)assert.equal(clips.length,9);
 const trace=regions?console.error:console.log;
 async function run(){
  const out={};
  if(catalog)out.catalog={parts:clothes.length,shapes,poses:posePresets.map(c=>c.id),motions:motions.map(c=>c.id),clips:svsPoses.map(c=>c.id)};
  if(regions)out.regionAudit={
   scope:'一次取样为一个搭配、体型、动作和时刻。原片段取样位置见 phases。接触数不表示穿透深度或可见破洞数。',
-  units:'time 为秒，静置位置以米为单位。搭配 uniform 指职业装。',
+  units:'time 为秒，静置位置以米为单位。搭配 knit 指当前职业装，uniform 为旧西装。',
   intersection:'蒙皮后的可见网格双向边与面相交。total 按配对左侧三角形去重，aligned 仅计至少一次两面单位法线点积大于阈值的左侧三角形。',
-  alignedDot,limits,phases:dense?[0,.2,.4,.6,.8]:[.5],clearance:!raw,
+  alignedDot,limits,phases,clearance:!raw,
   byRegion:'仅统计 aligned。每个左侧三角形取首次符合条件的右侧三角形。两侧各用蒙皮前首顶点按 y 从低到高分 leg、hip、上身，上身按 |x| 从内到外分 torso、upperArm、forearm、hand。服装使用同一近似分区。',
   bodySelf:'只对原片段单独测完整身体，不限法向。armTorso 为远端手臂与躯干，armUpper 为远端手臂与上臂，lowerLegs 为左右小腿。区域边界有留白，不能据此认定某次衣物接触的原因。'
  };
  for(const [name,spec] of Object.entries(outfits)){
+  if(additions&&!['casual','knit','swim'].includes(name))continue;
   if(process.env.SSS_LOOK&&!process.env.SSS_LOOK.split(',').includes(name))continue;
-  doc.parts=[piece('base',base),...Object.entries(spec).map(([slot,n])=>{
+  doc.parts=[basePart(),...Object.entries(spec).map(([slot,n])=>{
    const c=clothes.find(item=>item.slot===slot&&item.selection===n);assert.ok(c,slot+' '+n);
    return {...piece(slot,c.asset),mode:'skin'}
   })];
@@ -223,19 +249,21 @@ async function run(){
   if(spec.top&&spec.bottom)pairs.push(['top','bottom']);
   if(spec.legwear&&spec.shoes)pairs.push(['legwear','shoes']);
   if(spec.gloves&&spec.top)pairs.push(['top','gloves']);
-  const frames=[
+  const otherFrames=additions?[]:[
    ...posePresets.map(({id,pose})=>({label:id,pose})),
-   ...motions.map(({id,duration})=>({label:id,motion:{id},time:duration*(id==='look'?.25:.5)})),
-   ...svsPoses.flatMap(({id,duration})=>(dense?[0,.2,.4,.6,.8]:[.5]).map(t=>({label:id,svs:id,time:duration*t})))
+   ...motions.map(({id,duration})=>({label:id,motion:{id},time:duration*(id==='look'?.25:.5)}))
   ];
+  const frames=otherFrames.concat(clips.flatMap(({id,duration})=>
+   phases.map(t=>({label:id,svs:id,time:duration*t}))));
   for(const [shape,values] of Object.entries(shapes)){
    if(quick&&shape!=='default')continue;
-   doc.values={...shapeValues,'body.pose':1,...values};
+   doc.values={...initial,...values};
    for(const {label,pose,motion,svs,time=0} of frames){
     doc.pose=pose??{};doc.motion=motion??(raw?{clearance:false}:{});
     if(svs)doc.clip=svs;else delete doc.clip;
     assembly.apply(doc);
     assert.deepEqual(assembly.warnings,[]);
+    if(calibrated)assert.ok(assembly.bodyValues,'calibrated body rules and springs inactive');
     assembly.sample(time);
     if(svs&&shape==='default'&&time>0){
      // Cross-check exact seeking after touching an unrelated sample.
@@ -270,7 +298,9 @@ async function run(){
      }
      // Enforce no same-facing crossings on the standard editor poses and
      // motion samples. Imported clips include self-contact, e.g. crossed arms.
-     if(!catalog&&(!svs||!dense&&!raw&&(key==='base/bottom'||key==='base/shoes'||key==='socks/shoes')))
+     const added=addedClips.has(svs)&&(!dense||name!=='uniform');
+     const fittedPair=key==='base/bottom'||key==='base/shoes'||key==='socks/shoes';
+     if(!catalog&&(!svs||!raw&&(added||!dense&&fittedPair)))
       assert.equal(aligned,0,[name,shape,label,key].join(' '));
      if(aligned)anyAligned=true;
      if(total){
@@ -282,12 +312,23 @@ async function run(){
     }
     if(anyAligned)target.alignedSamples++;
    }
+   // The downward response peaks before mid-loop. Check the fitted band
+   // separately, including the fastest supported playback.
+   if(name==='swim'&&shape==='tall'&&!raw){
+    doc.clip='action_f_00_22';doc.pose={};
+    for(const speed of [.5,1,2]){
+     doc.motion={speed};assembly.apply(doc);
+     assembly.sample(assembly.motionLayer.period*.2);
+     assert.equal(contacts(snapshot('base'),snapshot('innerTop')).aligned,0,'swim jump at '+speed+'x')
+    }
+   }
   }
   delete doc.clip;doc.motion={};doc.pose={};
   assembly.apply(doc);
   assert.deepEqual(attrs(),rest,'a pose must not permanently modify garment geometry');
   assert.equal(target.samples,frames.length*(quick?1:Object.keys(shapes).length));
-  assert.ok(target.nativeSamples>0&&target.samples>target.nativeSamples);
+  assert.equal(target.nativeSamples,clips.length*phases.length*(quick?1:Object.keys(shapes).length));
+  assert.ok(target.nativeSamples>0&&(additions||target.samples>target.nativeSamples));
   if(regions){
    assert.equal(target.regions.length,target.samples);
    assert.equal(target.regions.filter(r=>Object.values(r.pairs).some(p=>p.aligned)).length,target.alignedSamples)

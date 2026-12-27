@@ -2,13 +2,15 @@
 // foundation is loaded once per start. Refresh to pick up source changes.
 const fs=require('node:fs'),http=require('node:http');
 const esbuild=require('esbuild');
+const {packFoundation,serializeFoundation}=require('./Tools/Builtin/payload.cjs');
 const {selectedFoundation,editorOptions,editorStyles,editorTemplate,welcome,welcomePath,sha}=require('./editor-inputs.cjs');
 const host='127.0.0.1';
+const previewPort=8888;
 
 function inputs(){
- const foundation=selectedFoundation();
- const payload=Buffer.from('const __CA_START__='+JSON.stringify(foundation)+';\n');
- return {payload,etag:'"'+sha(payload)+'"',options:editorOptions(foundation)}
+ const {foundation,files}=packFoundation(selectedFoundation(),{dev:true,external:true});
+ const payload=Buffer.from('const __CA_START__='+serializeFoundation(foundation)+';\n');
+ return {payload,files,etag:'"'+sha(payload)+'"',options:editorOptions(foundation)}
 }
 function html(){
  return editorTemplate(true)
@@ -24,9 +26,9 @@ function listen(server,port){
   server.listen(port,host)
  })
 }
-async function start(port=5173){
+async function start(port=previewPort){
  if(!Number.isInteger(port)||port<0||port>65535)throw Error('Invalid development port');
- const {payload,etag,options}=inputs();
+ const {payload,files,etag,options}=inputs();
  const project=await esbuild.context({...options,define:{__CA_DEV__:'true'}});
  const server=http.createServer(async (req,res)=>{
   res.setHeader('Cache-Control','no-store');
@@ -55,6 +57,24 @@ async function start(port=5173){
     if(req.headers['if-none-match']===etag){res.writeHead(304);res.end();return}
     return send(js,payload)
    }
+   const registered=files.get(url.slice(1));
+   if(registered&&url.startsWith('/app/library/')){
+    const bytes=typeof registered==='function'?registered():registered;
+    const ext=url.split('.').pop();
+    const type={png:'image/png',mp3:'audio/mpeg',glb:'model/gltf-binary',zip:'application/zip'}[ext]??'application/octet-stream';
+    res.setHeader('Cache-Control','private, max-age=31536000, immutable');
+    if(ext==='mp3'){
+     res.setHeader('Accept-Ranges','bytes');
+     const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range);
+     if(range){
+      const start=Number(range[1]),last=bytes.length-1,end=range[2]?Math.min(last,Number(range[2])):last;
+      if(start>end){res.setHeader('Content-Range','bytes */'+bytes.length);return send(text,'',416)}
+      res.setHeader('Content-Range','bytes '+start+'-'+end+'/'+bytes.length);
+      return send(type,bytes.subarray(start,end+1),206)
+     }
+    }
+    return send(type,bytes)
+   }
    const asset=Object.values(welcome).find(a=>a.url===url);
    if(asset){
     const file=welcomePath(asset);
@@ -68,11 +88,7 @@ async function start(port=5173){
  });
  try{
   await project.rebuild();
-  try{await listen(server,port)}
-  catch(error){
-   if(!['EADDRINUSE','EACCES'].includes(error.code)||!port)throw error;
-   await listen(server,0)
-  }
+  await listen(server,port)
  }catch(error){await project.dispose();throw error}
  return {url:'http://'+host+':'+server.address().port+'/',async close(){
   server.close();server.closeAllConnections();await project.dispose()
@@ -86,22 +102,25 @@ function openPreview(url){
  child.unref()
 }
 async function launch(){
- const port=Number(process.env.PORT??5173);
  const open=process.platform==='win32'&&process.argv.includes('--open');
- if(open&&Number.isInteger(port)&&port>0&&port<=65535){
-  // Reuse the existing origin so double-clicking again keeps the same IndexedDB.
-  const existing='http://'+host+':'+port+'/';
-  try{
-   const response=await fetch(existing,{redirect:'error',signal:AbortSignal.timeout(1200)});
-   if(response.ok&&response.headers.get('x-sss-preview')==='charaAuto'){
-    openPreview(existing);return
-   }
-  }catch{/* Start a new preview when nothing is listening. */}
- }
- const {url,close}=await start(port);
-  console.log('charaAuto 开发预览  '+url);
-  if(open)openPreview(url);
-  console.log('修改源码后刷新页面。更换内置资产后重启服务。按 Ctrl+C 停止。');
-  process.once('SIGINT',close);process.once('SIGTERM',close)
+ const existing='http://'+host+':'+previewPort+'/';
+ try{
+  const response=await fetch(existing,{method:'HEAD',redirect:'error',signal:AbortSignal.timeout(1200)});
+  if(response.ok&&response.headers.get('x-sss-preview')==='charaAuto'){
+   console.log('charaAuto 开发预览已在运行  '+existing);
+   if(open)openPreview(existing);
+   return
+  }
+ }catch{/* Start a new preview when nothing is listening. */}
+ const {url,close}=await start();
+ console.log('charaAuto 开发预览  '+url);
+ if(open)openPreview(url);
+ console.log('修改源码后刷新页面。更换内置资产后重启服务。按 Ctrl+C 停止。');
+ process.once('SIGINT',close);process.once('SIGTERM',close)
 }
-if(require.main===module)launch().catch(error=>{console.error(error);process.exitCode=1});
+if(require.main===module)launch().catch(error=>{
+ if(['EADDRINUSE','EACCES'].includes(error.code)&&error.port===previewPort)
+  console.error('无法监听 '+host+':'+previewPort+'，请检查端口占用和权限后重试。');
+ else console.error(error);
+ process.exitCode=1
+});

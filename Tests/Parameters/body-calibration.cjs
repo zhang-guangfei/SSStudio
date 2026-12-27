@@ -112,7 +112,7 @@ async function run(){
    staticApproximation:id<0?drives.map(({target,axis,kind,curve})=>({target,axis,kind,curve})):undefined})
  }
  const curves=rows.flatMap(r=>r.curves);
- const result={scope:'44 个身体字段。原文件比对覆盖 40 项轨道与 4 组弹簧配置。4 项附加滑块为静态近似。未取得 SVS 实机逐帧骨架或渲染数据。',
+ const result={scope:'44 个身体字段的离线基础绑定。原文件比对覆盖 40 项轨道与 4 个胸部弹簧点。此检查保留 4 项附加滑块的兼容绑定，运行时形变、物理与材质另见 test:body。未取得 SVS 实机逐帧骨架或渲染数据。',
   method:'每条曲线去除重定向增益、轴向反射及中值偏移，按 25 个原采样点和 24 个中间点还原源增量。residual 为该反算过程的数值误差。traced 表示源与目标轴在静态依赖表对应，不证明原作最终公式。五档顶点距离为 SSS 身体 T 姿势相对 00 起点的几何响应，单位为毫米。',
   sourceReparsed:!!external,sourceHashes:source.sources,influenceSha256:digest(fs.readFileSync(pathFile)),
   springs,summary:{...report,curveChecks:curves.length,matchedDependency:curves.filter(c=>c.traced).length,

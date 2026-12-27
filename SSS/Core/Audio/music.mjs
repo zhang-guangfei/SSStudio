@@ -1,22 +1,23 @@
 import {icon} from '../UI/Components/icons.mjs';
 
-export const hasMusic=typeof __CA_START__!=='undefined'&&!!__CA_START__?.music?.content;
+const music=typeof __CA_START__!=='undefined'&&__CA_START__?.music;
+export const hasMusic=!!(music?.content||music?.url);
 
 // One player per editor. Its state never enters the character or undo history.
 export function createMusic(panel,onError){
  const key='charaAuto.music.v1',button=document.querySelector('#maker-bgm');
  if(!hasMusic){button.hidden=true;return {sync(){}}}
- const audio=new Audio();
+ const audio=new Audio(),voice=document.querySelector('#guide-audio');
  audio.loop=true;audio.preload='none';
- let volume=12,resume=false;
+ let volume=12,enabled=true,activation,previewing=false;
  try{
   const data=JSON.parse(localStorage.getItem(key));
   if(Number.isInteger(data?.volume)&&data.volume>=0&&data.volume<=100)volume=data.volume;
-  resume=data?.enabled===true
+  enabled=data?.enabled!==false
  }catch{ /* Local files can have storage disabled. */ }
  audio.volume=volume/100;
  function remember(){
-  try{localStorage.setItem(key,JSON.stringify({enabled:!audio.paused,volume}))}catch{}
+  try{localStorage.setItem(key,JSON.stringify({enabled,volume}))}catch{}
  }
  function sync(){
   const playing=!audio.paused,label=playing?'暂停背景音乐':'播放背景音乐';
@@ -34,24 +35,54 @@ export function createMusic(panel,onError){
   slider.style.setProperty('--at',volume+'%');
   slider.nextElementSibling.textContent=volume+'%'
  }
- async function toggle(){
-  document.removeEventListener('click',unlock,true);
-  if(!audio.paused){audio.pause();sync();remember();return}
-  if(!audio.src)audio.src='data:audio/mpeg;base64,'+__CA_START__.music.content;
+ function cancelUnlock(){activation?.abort();activation=null}
+ function unlock(e){
+  if(!e.isTrusted||document.hidden||e.target.closest?.('#maker-bgm,[data-music],[data-volume],[data-guide-voice],#guide-settings'))return;
+  if(e.type==='pointerdown'&&e.pointerType!=='mouse')return;
+  if(e.type==='keydown'&&(e.repeat||e.ctrlKey||e.altKey||e.metaKey||e.key==='Escape'))return;
+  play()
+ }
+ function waitForGesture(){
+  if(activation||!enabled)return;
+  activation=new AbortController();
+  for(const type of ['pointerdown','pointerup','click','keydown']){
+   window.addEventListener(type,unlock,{capture:true,passive:true,signal:activation.signal})
+  }
+ }
+ async function play(){
+  if(!enabled||!audio.paused||!voice.paused)return;
+  if(!audio.src)audio.src=music.url??'data:audio/mpeg;base64,'+music.content;
   try{
-   const started=audio.play();sync();await started;remember()
+   const started=audio.play();sync();await started;cancelUnlock()
   }catch(error){
    if(error.name==='AbortError')return;
    audio.pause();sync();
+   if(error.name==='NotAllowedError'){waitForGesture();return}
+   cancelUnlock();
    onError('背景音乐未能播放，请点击 BGM 重试。')
   }
  }
- // Restoring playback needs user activation, even on a local page.
- function unlock(e){
-  if(!e.isTrusted||e.target.closest('#maker-bgm,[data-music],[data-volume],[data-guide-voice],#guide-settings'))return;
-  toggle()
+ function toggle(){
+  cancelUnlock();
+  enabled=audio.paused;
+  remember();
+  if(!enabled){audio.pause();sync();return}
+  voice.pause();play()
  }
- if(resume)document.addEventListener('click',unlock,true);
+ // Browser autoplay refusal and a manual voice preview are transient. Only
+ // a deliberate change to the BGM controls updates the stored preference.
+ globalThis.charaWelcome.ready.then(ok=>{
+  if(!ok)return;
+  voice.addEventListener('play',()=>{
+   if(voice.paused)return;
+   previewing=true;audio.pause();sync()
+  });
+  voice.addEventListener('pause',()=>{
+   if(!previewing)return;
+   previewing=false;play()
+  });
+  play()
+ });
  button.onclick=toggle;
  panel.addEventListener('click',e=>{if(e.target.closest('[data-music]'))toggle()});
  panel.addEventListener('input',e=>{

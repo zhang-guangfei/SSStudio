@@ -1,6 +1,6 @@
 const deps=require('../Shared/deps.cjs');
 const preview=require('../Shared/preview.cjs');
-// Measure the built single-file application using an empty, offline profile.
+// Exercise the dev server or --release in a clean browser context.
 // No app internals or renderer readbacks in the timed path.
 const {chromium}=deps('playwright'),fs=require('node:fs'),path=require('node:path');
 const assert=require('node:assert/strict');
@@ -33,11 +33,12 @@ function instrument(){
  }
 }
 async function main(){
- const report={webpage:preview.fingerprint(),viewport:{width:1600,height:1000},errors:[],tests:{}};
+ const reducedMotion=process.argv.includes('--motion')?'no-preference':'reduce';
+ const report={webpage:preview.fingerprint(),reducedMotion,viewport:{width:1600,height:1000},errors:[],tests:{}};
  const browser=await chromium.launch({channel:'chrome',headless:true});
  try{
   report.browser=browser.version();
-  const p=await browser.newPage({viewport:report.viewport,reducedMotion:'reduce'});
+  const p=await browser.newPage({viewport:report.viewport,reducedMotion});
   p.setDefaultTimeout(60000);
   p.on('pageerror',e=>report.errors.push(e.message));
   p.on('console',e=>{if(e.type()==='error'||/GL_INVALID/.test(e.text()))report.errors.push(e.text().slice(0,200))});
@@ -55,6 +56,7 @@ async function main(){
    return {gpu:g.getParameter(g.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL),ms:Math.round(performance.now())}
   });
   console.log(report.startup);
+  await preview.showCamera(p);await p.click('[data-camera=front]');await ready();
   const click=async s=>{await p.locator(s).first().click();await ready()};
   function summarize(name,samples){
    const result=report.tests[name]=Object.fromEntries(Object.keys(samples[0]).map(k=>[k,stats(samples.map(s=>s[k]))]));

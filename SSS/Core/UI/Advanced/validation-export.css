@@ -1,0 +1,71 @@
+#delivery{background:var(--bg-app);container-type:inline-size}
+.ve-wrap{max-width:1250px;padding:24px clamp(16px,3vw,48px) 50px;margin:auto}
+.ve-heading{display:flex;align-items:center;gap:15px;margin:0 0 20px}
+.ve-heading h1{font-size:22px;letter-spacing:0;overflow-wrap:anywhere;margin-block:3px}
+.ve-heading>div{min-width:0}
+.ve-heading>div>small{color:var(--accent);font-weight:600}
+.ve-photo{flex:none;width:66px;height:82px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--edge);overflow:hidden;color:var(--dim);background:var(--pale)}
+.ve-photo img{width:100%;height:100%;object-fit:contain}
+.ve-columns{display:grid;gap:20px;grid-template-columns:minmax(0,1.72fr) minmax(310px,1fr);align-items:start}
+.ve-formats{display:grid;gap:16px;min-width:0}
+.ve-surface{background:var(--bg-panel);border:1px solid var(--line);border-radius:14px;padding:19px 20px;min-width:0}
+.ve-surface h2{font-size:15px;margin:0 0 16px;flex-wrap:wrap}
+.ve-surface h2 small{margin-left:auto;font-weight:400;letter-spacing:0}
+.ve-surface h2 svg,.ve-option>svg:first-child,.ve-models article h3 svg,.ve-intro svg{color:var(--accent)}
+.ve-models,.ve-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ve-models article{padding:16px 15px 14px;border-radius:11px;background:var(--pale);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.ve-models article:first-child{background:color-mix(in srgb,var(--tint) 78%,var(--bg-panel));border-color:color-mix(in srgb,var(--active) 27%,var(--bg-panel))}
+.ve-models h3{font-size:15px}
+.ve-models p{color:var(--ink);line-height:1.7}
+.ve-models button{margin-top:auto;height:38px}
+.ve-models small{margin-bottom:5px}
+.ve-surface .ve-hint{display:flex;gap:6px;margin:13px 0 0;align-items:baseline;font-size:12px;line-height:1.65}
+.ve-hint svg{transform:translateY(3px)}
+.ve-receipt{display:flex;gap:6px;align-items:flex-start;color:var(--accent);margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.ve-receipt svg{margin-top:2px}
+.ve-receipt small,.ve-receipt code{display:block;margin-top:3px}
+.ve-receipt summary{font-size:12px;cursor:pointer;margin-top:3px}
+.ve-list{gap:0 16px}
+.ve-option{border:0;border-radius:6px;justify-content:flex-start;text-align:left;gap:10px;height:auto;white-space:normal;padding:10px 5px}
+.ve-option span,.ve-intro span{display:grid;gap:4px;flex:1}
+.ve-option>svg:last-child{color:var(--faint)}
+.ve-option small{font-weight:400}
+.ve-intro{margin:20px 0}
+.ve-intro h3{margin-bottom:5px;color:var(--dim);font-size:12px}
+.ve-intro>div{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ve-columns aside{min-width:0}
+.ve-columns aside .row{margin-top:13px}
+.ve-columns aside .primary{height:40px}
+.ve-results{margin:10px 0;padding:0}
+.ve-results li{display:flex;align-items:flex-start;gap:8px;list-style:none;padding:10px 0;border-bottom:1px solid var(--line)}
+.ve-results li>svg{margin-top:2px}
+.ve-results li>div{flex:1;overflow-wrap:anywhere}
+.ve-results li small{display:block;margin-top:3px}
+.ve-results li>span{font-size:12px}
+.ve-summary{margin:16px 0 5px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ve-summary b{font-size:16px}
+.ve-summary button{margin-left:auto}
+.ve-summary [data-status=pass],.ve-results [data-status=pass]>:is(span,svg){color:var(--accent)}
+.ve-summary [data-status=fail],.ve-results [data-status=fail]>:is(span,svg),.ve-issue{color:#cb594b}
+.ve-issue{font-size:12px;margin-top:6px}
+.ve-issue .link{display:inline-flex;margin-left:4px}
+.ve-summary [data-status=skip],.ve-results [data-status=skip]>:is(span,svg){color:var(--dim)}
+@container (max-width:930px){
+ .ve-wrap{padding:16px 12px 38px}
+ .ve-columns{gap:12px;grid-template-columns:minmax(0,1.6fr) minmax(265px,1fr)}
+ .ve-surface{padding:14px}
+ .ve-models article{padding:11px}
+ .ve-option{gap:7px}
+}
+@container (max-width:760px){
+ .ve-columns{display:flex;flex-direction:column;align-items:stretch}
+ .ve-formats{display:contents}
+ .ve-formats .ve-surface:not(:first-child){order:2}
+ .ve-heading{margin-bottom:12px}
+ .ve-heading h1{font-size:18px}
+}
+@container (max-width:480px){
+ .ve-models,.ve-list{grid-template-columns:minmax(0,1fr)}
+ .ve-surface h2 small{width:100%}
+ .ve-photo{width:58px;height:73px}
+}

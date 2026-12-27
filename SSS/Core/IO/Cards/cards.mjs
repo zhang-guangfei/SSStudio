@@ -1,5 +1,6 @@
 // Native assembly cards and SVChara copies. Source data stays read-only.
 import codec from './Codec/codec.js';
+import {bytesOf} from '../Packages/assets.mjs';
 import StudioModel from './Codec/model.js';
 import {copyCoordinateGroups,readSV,writeSV} from './Codec/sv.mjs';
 
@@ -175,7 +176,7 @@ function template(start){
   check(typeof start?.svCard==='string' && start.svCard.length<=Math.ceil(codec.MAX/3)*4,
     '此版本未内置 SVS 人物底卡，请先导入一张游戏人物卡');
   if(!embeddedCards.has(start)){
-    const bytes=Uint8Array.from(atob(start.svCard),c=>c.charCodeAt(0));
+    const bytes=bytesOf(start.svCard);
     const source=StudioModel.fromBytes(bytes,'SVS-0000.png');
     embeddedCards.set(start,{source,sv:readSV(source.card)});
   }
@@ -184,6 +185,10 @@ function template(start){
 export function defaultSV(start,index) {
   const {source,sv}=template(start);
   return index===undefined||index===sv.coordinate?structuredClone(sv):readSV(source.card,index);
+}
+export function defaultValues(start){
+  const {source}=template(start);
+  return Object.fromEntries(params.map(({key})=>[key,source.get(key)]));
 }
 export function svForCoordinate(source,index){
   check(source instanceof StudioModel.Document && source.card?.faceCount,'请先导入一张原版女性人物卡');

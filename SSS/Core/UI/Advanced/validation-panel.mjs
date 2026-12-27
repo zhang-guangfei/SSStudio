@@ -11,8 +11,9 @@ function displacement(b,symbol,title,part){
  const driven=b.channels.filter(c=>c.probes);
  const data=driven.length?'<details><summary>逐项位移与复位</summary><p>相对当前姿态的最大位移，单位为场景单位。复位最大误差 '+measure(b.resetError)+'</p>'+
   (driven.some(c=>c.extraLevelsOmitted)?'<p>部分参数的采样位置超过 65 个，仅检查五个等距位置。</p>':'')+
-  driven.map(c=>'<div class="kv"><span>'+esc(c.name)+'</span><b>'+c.probes.length+' 档 · '+measure(c.max)+'</b></div>').join('')+'</details>':'';
- return panel(symbol,title,b.responding+' / '+b.channels.length+' 项有位移',
+  driven.map(c=>'<div class="kv"><span>'+esc(c.name)+'</span><b>'+(c.material?'材质调节':c.probes.length+' 档 · '+measure(c.max))+'</b></div>').join('')+'</details>':'';
+ const materials=driven.filter(c=>c.material).length;
+ return panel(symbol,title,b.responding+' / '+b.channels.length+' 项有位移'+(materials?'，另有 '+materials+' 项材质调节':''),
   '<p>'+(b.samples?'测量'+part+'的 '+number(b.samples)+' / '+number(b.vertices)+' 个顶点。'+b.linked+' 项参数已绑定。':'等待可见的'+part+'。实例化网格不参与测量。')+'</p>'+data)
 }
 export function validationHTML(report){

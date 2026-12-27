@@ -1,0 +1,29 @@
+#workbench{--ws-height:44px}
+.export-tools{display:flex;align-items:center}
+#file-tools .export-tools>button:first-child{padding-right:9px;border-radius:8px 0 0 8px}
+#file-tools .export-tools>button:last-child{border-radius:0 8px 8px 0;border-left:none;padding:0 5px;width:25px;min-width:23px}
+@media(max-width:750px){
+ #file-tools .export-tools>button:last-child{width:17px;min-width:17px}
+ #file-tools .export-tools>button:first-child{width:27px;min-width:27px}
+}
+#app:not(.maker) #workbench{padding-top:var(--ws-height)}
+#app.maker #workspace-nav{display:none}
+#workspace-nav{position:absolute;inset:0 0 auto;z-index:4;display:flex;align-items:stretch;height:var(--ws-height);padding:0 18px;gap:12px;background:var(--bg-panel);border-bottom:1px solid var(--line)}
+#workspace-nav button{height:auto;padding:0 12px;color:var(--dim);font-weight:600;background:none;border:0;border-radius:0;border-bottom:2px solid transparent}
+#workspace-nav button[aria-current=page],#workspace-nav button:hover{border-color:var(--active);color:var(--accent)}
+#workspace-scope{display:flex;align-items:center;margin-left:auto;color:var(--dim);font-size:12px}
+#all-assets,#delivery{position:absolute;inset:var(--ws-height) 0 0;background:var(--bg-app);z-index:3;min-height:0}
+#all-assets{overflow:hidden}
+#app[data-workspace=catalog] #workbench>:is(#left,#right,#viewport),#app[data-workspace=delivery] #workbench>:is(#left,#right,#viewport){visibility:hidden;pointer-events:none}
+#app:is([data-workspace=catalog],[data-workspace=delivery]) #mobile-nav{display:none!important}
+.ws-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.ws-shortcuts .menu-entry{font-size:12px;gap:6px;padding:7px;min-height:34px}
+#popover.settings-menu{width:260px}
+@media(max-width:860px){
+ #app:is([data-workspace=catalog],[data-workspace=delivery]){grid-template-rows:55px minmax(0,1fr) 29px}
+ #workspace-scope{display:none}
+ #workspace-nav{padding:0 5px;gap:1px;justify-content:center}
+ #workspace-nav button{padding-inline:6px;font-size:12px;gap:4px;flex:1}
+}
+@media(max-height:580px){#workbench{--ws-height:36px}}
+@media(max-width:345px){#workspace-nav svg{display:none}}

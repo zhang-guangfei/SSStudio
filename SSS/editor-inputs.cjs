@@ -58,8 +58,8 @@ function selectedFoundation(){
   if(id!==0)looks.files[asset]={name:'p_cf_sv_head_'+String(id).padStart(2,'0')+'.glb',kind:'model',content:bytes.toString('base64')};
   return {id,name,asset,thumbnail,detailMap:id!==0&&detailMap?pixelLayer(detailMap):undefined}
  });
- // The first special expression (cha_eyeset 12) belongs to both built-in
- // heads. Keep the additional mesh separate from their original morph arrays.
+ // All special expressions share the same two skinned eye panels. Keep their
+ // geometry separate from the head's original morph arrays.
  const gag=catalog('gag-eyes');
  const eyeBytes=fs.readFileSync(ensureSafe(path.join(library,'standard/presets/gag-eyes-0000.json')));
  if(gag.version!==1||gag.eyeSet.id!==12||gag.eyeSet.fields[34]!=='cf_t_gageye_00'||
@@ -67,10 +67,73 @@ function selectedFoundation(){
     !looks.heads.every(h=>gag.heads.some(row=>row.id===h.id&&row.head===h.asset)))
   throw Error('Invalid special eye registration');
  const eyes=JSON.parse(eyeBytes);
+ const exp=catalog('expressions');
+ if(exp.version!==1||exp.sha256!==gag.eyeSet.sha256||exp.textures.cf_t_gageye_00.asset!==gag.texture||
+    sha(read('DefaultData/Expression/patterns.json')+'\n')!==exp.patterns||
+    !looks.heads.every(h=>exp.heads[h.id]?.asset===h.asset)||exp.styles.length!==13||
+    !exp.styles.every((s,i)=>s.id===12+i&&exp.textures[s.left]&&exp.textures[s.right]))
+  throw Error('Invalid expression registration');
  looks.gagEyes={heads:Object.fromEntries(looks.heads.map(h=>[h.asset,eyes[h.id]])),
-  texture:pixelLayer({name:gag.eyeSet.fields[34],asset:gag.texture,encoding:'srgb',width:1024,height:1024})};
+  styles:Object.fromEntries(exp.styles.map(s=>[s.id,s])),
+  textures:Object.fromEntries(Object.entries(exp.textures).map(([name,layer])=>[name,pixelLayer(layer)]))};
  looks.previews=catalog('previews');
+ const wardrobe=require('./Tools/Builtin/wardrobe-library.cjs').extend(looks);
+ if(wardrobe){
+  const cloth=JSON.parse(fs.readFileSync(ensureSafe(path.join(dest,'DefaultData/Character/0000/cloth-physics.json'))));
+  if(cloth.version!==1||cloth.manifest!==catalog('wardrobe-svs').sha256||
+    !Object.keys(cloth.rigs).every(id=>looks.files[id]?.kind==='model'))
+   throw Error('Regenerate clothing physics for the selected wardrobe');
+  looks.physics={...cloth,base:looks.base};
+  const hems=JSON.parse(fs.readFileSync(ensureSafe(path.join(dest,'DefaultData/Character/0000/wardrobe-hems.json'))));
+  if(hems.version!==1||hems.manifest!==catalog('wardrobe-svs').sha256||
+    !Object.keys(hems.entries).every(id=>looks.files[id]?.kind==='model'))
+   throw Error('Regenerate clothing hems for the selected wardrobe');
+  looks.hems=hems.entries;
+  const outfitsPath=ensureSafe(path.join(dest,'DefaultData/Character/0000/wardrobe-outfits.json'));
+  const outfits=JSON.parse(fs.readFileSync(outfitsPath));
+  if(outfits.version!==1||!Array.isArray(outfits.entries)||!outfits.entries.length||outfits.entries.length!==outfits.count)
+   throw Error('Invalid wardrobe outfits');
+  const {clothesSlots}=require('./Core/Engine/Clothes/wardrobe.mjs');
+  const {checkSV,accessoryParents}=require('./Core/IO/Cards/Codec/sv.mjs');
+  const ids=new Set(),codes=new Set(),combinations=new Set();
+  for(const o of outfits.entries){
+   if(!o.id||ids.has(o.id)||!/^[PFN]\d{2}$/.test(o.code)||codes.has(o.code)||
+      o.variantOf!==undefined&&!outfits.entries.some(b=>!b.variantOf&&b.id===o.variantOf))
+    throw Error('Invalid outfit identity: '+o.id);
+   ids.add(o.id);codes.add(o.code);
+   if(!['uniform','theme','casual','swim','inner'].includes(o.category))
+    throw Error('Invalid outfit category: '+o.id+' '+o.category);
+   if(typeof o.icon!=='string'||!o.icon.length)
+    throw Error('Missing outfit icon: '+o.id);
+   if(![0,1].includes(o.shirtType)||Object.keys(o.slots).length!==clothesSlots.length||
+      !clothesSlots.every(k=>Number.isSafeInteger(o.slots[k]?.id)))
+    throw Error('Invalid outfit slots: '+o.id);
+   const signature=clothesSlots.map(k=>o.slots[k].id).join('/');
+   if(combinations.has(signature))throw Error('Duplicate outfit: '+o.id);
+   combinations.add(signature);
+   for(const [slot,item] of Object.entries(o.slots)){
+    if(!item?.id)continue;
+    if(!looks.catalog.some(r=>r.slot===slot&&r.selection===item.id&&!r.male))
+     throw Error('Outfit references missing garment: '+o.id+' '+slot+'/'+item.id)
+   }
+   const extras=o.accessories??[];
+   if(!Array.isArray(extras)||extras.length>2||new Set(extras.map(a=>a.type+'/'+a.id)).size!==extras.length)
+    throw Error('Invalid outfit accessories: '+o.id);
+   for(const a of extras){
+    checkSV({slots:{item0:a}});
+    if(!a.visible||!accessoryParents[a.parentKeyType]||
+       !looks.catalog.some(r=>r.slot==='item0'&&r.category===a.type&&r.selection===a.id&&r.socket))
+     throw Error('Invalid outfit accessory: '+o.id+' '+a.type+'/'+a.id)
+   }
+  }
+  looks.outfits=outfits.entries
+ }
  looks.eyes=catalog('eyes');
+ require('./Tools/Builtin/female-library.cjs').extend(looks,catalog);
+ const {thumbnails,eyePresets}=catalog('maker-previews');
+ looks.eyePresets=eyePresets;
+ looks.makerThumbs=Object.fromEntries(Object.entries(thumbnails).map(([slot,rows])=>[slot,
+  Object.fromEntries(Object.entries(rows).map(([id,{asset}])=>[id,'data:image/png;base64,'+standard('textures',asset).toString('base64')]))]));
  const scenes=catalog('backgrounds').images.map(({id,name,asset},i)=>{
   if(id!=='svs0'+i||!asset.endsWith('.png'))throw Error('Invalid backdrop: '+id);
   return {id,name,content:standard('textures',asset).toString('base64')}
@@ -86,7 +149,11 @@ function selectedFoundation(){
     sha(fs.readFileSync(path.join(__dirname,'Shaders/SVS/Vendor/svs.mjs')))!==shaders.module)throw Error('Invalid SVS shader registration');
  const data=fs.readFileSync(ensureSafe(path.join(library,'material/shaders',shaders.sha256+'.json')));
  if(data.length!==shaders.bytes||sha(data)!==shaders.sha256)throw Error('Invalid SVS material package');
- return {...start,looks,scenes,svsShaders:JSON.parse(data),svCard:require('./Tools/Builtin/coordinates.cjs')()}
+ const svsShaders=JSON.parse(data);
+ require('./Tools/Builtin/wardrobe-shaders.cjs').extendCloth(svsShaders.cloth,looks,ensureSafe);
+ looks.assetIndex=require('./Tools/Library/asset-index.cjs')(start.runtime,looks,wardrobe);
+ const maker=require('./Tools/Builtin/sv-card.cjs').maker(bytes);
+ return {...start,looks,scenes,svsShaders,maker,svCard:require('./Tools/Builtin/coordinates.cjs')()}
 }
 // Local developer artwork is optional and has no dependency on the model bundle.
 const makerDecor=['badge','face','body','hair','clothes','items','layers'].map(key=>{
@@ -125,11 +192,14 @@ function editorOptions(foundation){
   bundle:true,write:false,legalComments:'none',charset:'utf8',format:'iife',target:['chrome109','edge109','firefox115','safari16.4']}
 }
 function editorStyles(){
- return [read('Core/UI/Layout/style.css'),read('Core/UI/Layout/maker.css'),read('Core/UI/Reference/reference-panel.css'),read('Core/UI/Themes/themes.css'),read('Core/UI/Welcome/welcome.css'),makerDecor].join('\n')
+ return [read('Core/UI/Layout/style.css'),read('Core/UI/Layout/maker.css'),read('Core/UI/Reference/reference-panel.css'),
+  read('Core/UI/Themes/themes.css'),read('Core/UI/Welcome/welcome.css'),makerDecor,read('Core/UI/Advanced/workspaces.css'),
+  read('Core/UI/Components/texture-channels.css'),read('Core/UI/Advanced/validation-export.css'),
+  read('Core/UI/Advanced/assembly.css'),read('Core/UI/Assets/assets.css')].join('\n')
 }
 
 const welcome={
- portrait:{file:'abdata/custom/welcome/guide.png',url:'/art/welcome/guide.png',type:'image/png'},
+ portrait:{file:'abdata/custom/welcome/guide-hd.png',url:'/art/welcome/guide-hd.png',type:'image/png'},
  voice:{file:'abdata/sound/voice/greeting.wav',url:'/art/welcome/greeting.wav',type:'audio/wav'}
 };
 function welcomePath(asset){
@@ -144,6 +214,7 @@ function editorTemplate(dev=false){
  }
  const early=read('Core/UI/Welcome/welcome.js');
  return read('Core/UI/Layout/layout.html').replace('<!--GUIDE-->',read('Core/UI/Welcome/welcome.html'))
+  .replace('__SSS_VERSION__',JSON.parse(read('package.json')).version.split('.').slice(0,2).join('.'))
   .replace('__GUIDE_HASH__',sha(early,'base64')).replace('<!--GUIDE_SCRIPT-->',()=>'<script id="guide-start">'+early+'</script>')
   .replace('<!--MAKER-->',read('Core/UI/Layout/maker.html')).replaceAll('<!--LOGO-->',logo).replace('<!--DIAGRAM-->',read('Core/UI/Layout/diagram.svg'))
   .replace('__LOGO_URI__','data:image/svg+xml;base64,'+Buffer.from(logo).toString('base64'))

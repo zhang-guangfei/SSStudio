@@ -19,7 +19,10 @@ async function check() {
     await page.waitForFunction(() => document.body.dataset.ready && !document.querySelector('#app').inert,
       null, {timeout:90000});
     assert.equal(await page.getAttribute('body', 'data-ready'), 'yes');
+    assert.equal(await page.title(), 'CharaAuto');
     assert.ok(await page.isVisible('#stage canvas'));
+    const version=require('../../SSS/package.json').version.split('.').slice(0,2).join('.');
+    assert.equal((await page.textContent('.version')).trim().split(/\s+/).pop(),'v'+version);
     assert.equal(await page.textContent('#revision'), baseline.revision);
     assert.equal(await page.inputValue('#maker-shading'), baseline.shading);
     assert.deepEqual(await page.locator('#maker-shading option').evaluateAll(options=>options.map(o=>o.value)), baseline.modes);
@@ -27,6 +30,16 @@ async function check() {
     const count = Number(await page.textContent('#statistics [data-stat=meshes]'));
     assert.ok(count > 2);
     await page.screenshot({path:path.resolve(__dirname,'../Screenshots/startup.png')});
+    const name = await page.textContent('#title');
+    await page.click('#header [data-act=rename]');
+    await page.fill('#new-name', 'QA-0000');
+    await page.click('[data-act=apply-name]');
+    await page.locator('#dirty').waitFor({state:'visible'});
+    assert.equal(await page.textContent('#title'), 'QA-0000');
+    assert.equal(await page.title(), 'CharaAuto');
+    await page.click('#undo');
+    await page.waitForFunction(previous => document.querySelector('#title').textContent === previous, name);
+    assert.equal(await page.title(), 'CharaAuto');
     assert.deepEqual(errors, []);
     console.log('PASS 00 · SVS · '+count+' meshes');
   } finally {

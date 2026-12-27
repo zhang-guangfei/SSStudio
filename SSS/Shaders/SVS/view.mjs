@@ -6,6 +6,7 @@ import {createBodyOutline} from './Outline/body-outline.mjs';
 import {createBodyShadow} from './Shadow/body-shadow.mjs';
 import {mainLight} from '../../Core/Renderer/Lighting/light.mjs';
 import {skinLamp} from './Shared/lamps.mjs';
+import {localSkinGloss} from './Skin/local-gloss.mjs';
 import {createSVSCloth} from './Clothes/cloth.mjs';
 import {svsDefaults} from '../../Core/Shared/document.mjs';
 import {backdrop} from '../../Core/Renderer/Materials/display.mjs';
@@ -55,10 +56,10 @@ export class SVSView{
    this.report(!data?'未安装 SVS 材质包，使用基础材质':'设备不支持浮点渲染，使用基础材质');return
   }
   const img=sceneImage(doc.light.background);if(img?.decode)await img.decode();
-  if(this.pass)return;
+  if(this.pass)return this.cloth.prepare(doc);
   try{
    this.inputs=await createPortraitInputs(this.r,data.portrait,this.source.looks);
-   this.cloth=await createSVSCloth(this.r,data.cloth);
+   this.cloth=await createSVSCloth(this.r,data.cloth,doc);
    this.pass=new AAPipeline(this.r,{...options,width:16,height:16,cells:this.inputs.cells,samples:doc.light.svsSamples??svsDefaults.svsSamples});
    this.bodyShadow=createBodyShadow(this.r,this.inputs.cells);
    // Submit every portrait variant before the first blocking program lookup.
@@ -68,12 +69,16 @@ export class SVSView{
     setup.call(sc,renderer,sc,camera,target);
     for(const {mesh,kind} of pass.cache.values()){
      if(kind==='face'||kind==='body')skinLamp(mesh.material,this.sharp);
-     if(kind==='body')this.bodyShadow.apply(mesh.material)
+     if(kind==='body'){
+      localSkinGloss(mesh.material,this.inputs.resources.localGloss);
+      this.bodyShadow.apply(mesh.material)
+     }
     }
    };
    scene.onBeforeRender=(renderer,sc,camera,target)=>{
     sync(renderer,sc,camera,target);
     sc.onBeforeRender=sync;
+    if(this.preparing)return;
     renderer.compile(sc,camera);
     this.cloth.compile(camera);
     if(doc.light.svsPost??svsDefaults.svsPost){
@@ -85,6 +90,64 @@ export class SVSView{
    this.finish=new AAOutput(this.r);
    this.copy=screenMesh(finalFragment,{image:{value:null},exposure:{value:1},studio:{value:null},coverage:{value:null},neutral:{value:0}});
   }catch(e){this.dispose();throw e}
+ }
+ // The pipeline creates several materials only while visiting their passes.
+ // Submit those exact variants with their own targets, cameras and layers.
+ // No renderer hook survives the synchronous traversal or spans an await.
+ async warmup(scene,camera,assembly,basis,direction){
+  const r=this.r;
+  if(!this.pass||document.hidden||!r.extensions.has('KHR_parallel_shader_compile'))return;
+  const draw=r.render,textures=new Set();
+  const compile=(object,cam,host)=>{
+   for(const mat of r.compile(object,cam,host)){
+    if(!mat.uniforms)continue;
+    for(const {value} of Object.values(mat.uniforms)){
+     if(value?.isTexture&&!value.isRenderTargetTexture&&!value.isDepthTexture&&value.version>0)textures.add(value)
+    }
+   }
+  };
+  try{
+   this.preparing=true;
+   r.render=(object,cam)=>{
+    if(object.isScene)object.onBeforeRender(r,object,cam,r.getRenderTarget());
+    if(object===scene){
+     // Host geometry hidden by the portrait pass should never be compiled.
+     object.traverseVisible(o=>{if(o.isMesh&&o.layers.test(cam.layers))compile(o,cam,scene)})
+    }else compile(object,cam)
+   };
+   this.render(scene,camera,assembly,null,basis,direction)
+  }finally{
+   r.render=draw;
+   this.preparing=false;
+   // No draw took place. Rebuild the create maps and all depth atlases.
+   this.invalidate()
+  }
+  const gl=r.getContext(),limit=performance.now()+10000;
+  gl.flush();
+  const programs=r.info.programs.slice(),pending=new Set(programs);
+  while(pending.size&&!gl.isContextLost()&&!document.hidden&&performance.now()<limit){
+   for(const p of pending)if(p.isReady())pending.delete(p);
+   if(pending.size)await new Promise(resolve=>setTimeout(resolve,12))
+  }
+  // Three checks shader logs and reflects uniforms and attributes together.
+  // Query them before the first real draw so the driver need not drain
+  // previously queued draws for each newly used variant.
+  if(pending.size||gl.isContextLost())return;
+  for(const p of programs){
+   p.getUniforms();
+   if(p.diagnostics?.runnable===false)throw Error(p.diagnostics.programLog||'着色器编译失败')
+  }
+  // Upload decoded maps in short batches. Their first use in the middle
+  // of a draw can otherwise stall on earlier commands in the GPU queue.
+  let start=performance.now();
+  for(const texture of textures){
+   if(gl.isContextLost()||document.hidden)return;
+   r.initTexture(texture);
+   if(performance.now()-start>12){
+    await new Promise(resolve=>setTimeout(resolve,0));
+    start=performance.now()
+   }
+  }
  }
  // Rebind only after the assembly replaces units. Geometry, bone and morph
  // updates during dragging are read directly from the live scene each draw.
@@ -118,17 +181,22 @@ export class SVSView{
   }
   return this.bg
  }
- render(scene,camera,a,display,basis,direction){
+ render(scene,camera,a,display,basis,direction,soloSlot){
   const {r,inputs,pass,finish}=this;
   if(a.doc?.light.style!=='svs'||a.wireframe||!pass)return false;
   this.bind(a);
   const b=this.binding,doc=a.doc,light={...svsDefaults,...doc.light};
   light.background=normalizeBackground(light.background);
-  camera.updateMatrixWorld(true);a.group.updateMatrixWorld(true);
+  // Camera motion changes the light basis, not the solved assembly pose.
+  camera.updateMatrixWorld(true);
   const {width,height}=r.domElement;
-  this.refined=closeBody(camera,a,height,this.refined);
-  b.sync(this.refined);
-  if(!b.rows.some(row=>row.kind==='face'||row.kind==='body')){
+  // The focused camera has its own detail threshold. Zooming in on a shoe
+  // must not change the torso refinement when returning to the full outfit.
+  const refined=closeBody(camera,a,height,soloSlot?this.soloRefined:this.refined);
+  if(soloSlot)this.soloRefined=refined;
+  else this.refined=refined;
+  b.sync(refined);
+  if(!soloSlot&&!b.rows.some(row=>row.kind==='face'||row.kind==='body')){
    this.report('未匹配 00 号头身，使用基础材质');return false
   }
   const sun=direction??mainLight(light,basis),center=new T.Vector3(0,.084,.04);
@@ -153,9 +221,14 @@ export class SVSView{
   this.bodyShadow.prepare(a,b,sun,light,this.cloth);
   const target=pass.render(frame,{...inputs.resources,object:b.object},camera,{
    casters:light.shadowMode==='none'?'none':'all',coverageAlpha:true,
-   shadowKey:'portrait',poseRevision:a.poseRevision
+   shadowKey:'portrait',poseRevision:a.poseRevision,skipCaster:!b.rows.length
   });
-  if(this.hasCloth)this.cloth.render(target,camera,doc,sun,env,a.poseRevision,inputs.resources.lamp);
+  if(this.hasCloth){
+   // A covered or switched-off garment still uses its live dyes and shader.
+   const part=soloSlot&&doc.parts.find(p=>p.slot===soloSlot);
+   const outfit=part?{...doc,parts:[{...part,visible:true}]}:doc;
+   this.cloth.render(target,camera,outfit,sun,env,a.poseRevision,inputs.resources.lamp,refined)
+  }
   const omitted=new Map(),background=scene.background;
   const skip=m=>{omitted.set(m,m.layers.mask);m.layers.mask=0};
   try{
@@ -198,7 +271,7 @@ export class SVSView{
   const names=Object.keys(labels).filter(k=>garments.some(g=>g.slot===k)).map(k=>labels[k]);
   const count=b.rows.filter(r=>r.kind==='hairWorld'||r.kind==='hairTangent').length;
   this.info={samples:pass.samples,layers:b.rows.length,hair:count,top,garments:garments.map(g=>g.key),post:finish.fx.steps.length,
-   draws:pass.shadow.drawCount,dimensions:[width,height],sun:sun.toArray(),refined:this.refined,
+   draws:pass.shadow.drawCount,dimensions:[width,height],sun:sun.toArray(),refined,
    lamp:inputs.resources.lamp?.name??'custom',shadowSize:side};
   this.report('实际 '+pass.samples+'× · '+b.rows.length+' 层'+(names.length?' · SVS '+names.join('、'):'')+' · 其他部件用基础材质');
   return true

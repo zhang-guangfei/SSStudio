@@ -1,4 +1,5 @@
 import {drawStudio,studioPlate} from '../Lighting/studios.mjs';
+import {pngSource} from '../../IO/Packages/assets.mjs';
 // Store only the stable ID in editing history and project cards. The six
 // photographic backdrops are decoded on demand for the personal build.
 const scenes=typeof __CA_START__==='undefined'?[]:__CA_START__?.scenes??[];
@@ -10,9 +11,8 @@ export function sceneImage(id){
  const source=scenes.find(s=>s.id===id);
  if(!source)return null;
  if(!loaded.has(id)){
-  const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(source.content):Uint8Array.from(atob(source.content),ch=>ch.charCodeAt(0));
   const img=new Image();
-  img.src=URL.createObjectURL(new Blob([bytes],{type:'image/png'}));
+  img.src=pngSource(source.url??source.content);
   loaded.set(id,img)
  }
  return loaded.get(id)

@@ -100,7 +100,7 @@ async function expectModel(){
  assert.equal(await stat('bones'),2);
  assert.equal(await stat('morphs'),1);
  assert.equal(await stat('triangles'),12);
- assert.equal(await text('#view-label'),'正视图');
+ assert.equal(await el('#maker-controls [data-camera=front]').getAttribute('aria-pressed'),'true');
  assert.ok(await el('#dirty').isHidden());
  assert.ok(await el('#welcome').isHidden())
 }

@@ -2,7 +2,7 @@ const deps=require('../Shared/deps.cjs');
 const preview=require('../Shared/preview.cjs');
 const {chromium}=deps('playwright');
 const fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
-const {readCard,svForCoordinate,defaultSV}=require('../../SSS/Core/IO/Cards/cards.mjs');
+const {readCard,svForCoordinate}=require('../../SSS/Core/IO/Cards/cards.mjs');
 const {posePresets,poseControls,motions}=require('../../SSS/Core/Engine/Motion/motion-data.mjs');
 const {svsPoses}=require('../../SSS/Core/Engine/Motion/svs-poses.mjs');
 const {facialGroups}=require('../../SSS/Core/Engine/Expression/face-pose.mjs');
@@ -68,13 +68,15 @@ async function run(){
    ['face','body','hair','clothes','items']);
   assert.ok(await page.locator('#statistics').isHidden());
   const initial=await project();
+  await preview.showCamera(page);
   await tab('clothes');await camera('front');
   const outfits=[
-   {id:0,name:'casual',ids:{top:3,bottom:12,innerTop:7,innerBottom:4,gloves:0,legwear:0,socks:4,shoes:5},slot:'top',color:'#987358'},
-   {id:1,name:'job',ids:{top:6,bottom:17,innerTop:7,innerBottom:4,gloves:0,legwear:0,socks:5,shoes:7},slot:'top',color:'#757392'},
+   {id:0,name:'casual',ids:{top:3,bottom:12,innerTop:8,innerBottom:5,gloves:0,legwear:0,socks:4,shoes:5},slot:'top',color:'#987358'},
+   {id:1,name:'job',ids:{top:6,bottom:17,innerTop:8,innerBottom:5,gloves:0,legwear:0,socks:6,shoes:7},slot:'top',color:'#757392'},
    {id:2,name:'swim',ids:{top:0,bottom:0,innerTop:3,innerBottom:2,gloves:0,legwear:0,socks:0,shoes:26},slot:'innerTop',color:'#4f82c3'}
   ];
-  const source=defaultSV({svCard:require('../../SSS/Tools/Builtin/sv-card.cjs')()});
+  const source02=path.join(root,'SSS/abdata/source/configurations/0000/ill_Default_Female__-8049414255271642089.bytes');
+  const {sv:source,source:template}=await readCard(new Blob([fs.readFileSync(source02)]));
   assert.equal(source.coordinate,1);assert.equal(initial.sv.coordinate,0);
   for(const [key,val] of Object.entries(outfits[1].ids))assert.equal(source.slots[key].id,val,'original/'+key);
   for(const [key,val] of Object.entries(outfits[0].ids))assert.equal(initial.sv.slots[key].id,val,'initial/'+key);
@@ -82,6 +84,9 @@ async function run(){
   for(const {id,name,ids,slot,color} of cycle){
    await coordinate(id);await group(slot);await camera('front');
    const d=await project();assert.equal(d.sv.coordinate,id);
+   const expected=svForCoordinate(template,id);
+   assert.deepEqual(d.sv.face,expected.face,name+' makeup');
+   assert.deepEqual(d.sv.body,expected.body,name+' body');
    for(const [key,val] of Object.entries(ids))assert.equal(d.sv.slots[key].id,val,name+'/'+key);
    for(const k of [slot,id===2?'innerBottom':'bottom'])assert.ok(part(d,k)?.visible,k);
    await shot('outfit-'+name);
@@ -104,7 +109,7 @@ async function run(){
   console.log('PASS three separate outfit edits in SVChara');
   await click('#header [data-act=new]');
   assert.deepEqual((await project()).sv,initial.sv);
-  await tab('body');await group('肉感');
+  await tab('body');await click('[data-isolate]');await group('肉感');
   const skin=page.locator('#maker-content [data-act="skin-detail"]');
   const entries=await skin.evaluateAll(list=>list.map(b=>Number(b.dataset.ref)));
   assert.deepEqual(entries,[0,1,2,3,4]);
@@ -129,6 +134,7 @@ async function run(){
   }
   result.skin={styles:entries,distinctMaterials:maps.size,strength:.63,lines:true,bustShadow:true};
   console.log('PASS five skin detail presets and both shading channels');
+  await click('[data-isolate]');
   const layout=glbLayout(await dl('save-model'));
   assert.ok(layout.length>5);await click('[data-isolate]');
   assert.equal(await page.getAttribute('[data-isolate]','aria-pressed'),'true');
@@ -188,11 +194,13 @@ async function run(){
   await tab('clothes');await group('top');await camera('front');await pv('motion');
   const groups=await page.locator(selector('track:id')+' optgroup').evaluateAll(list=>list.map(g=>[...g.children].map(c=>c.value)));
   assert.deepEqual(groups,[svsPoses.map(c=>c.id),motions.map(c=>c.id)]);
-  assert.deepEqual(groups.map(g=>g.length),[9,5]);
+  assert.deepEqual(groups.map(g=>g.length),[18,5]);
+  assert.equal(await page.inputValue(selector('motion:speed')),'0.5');
   for(const [index,list] of groups.entries())for(const id of list){
    await set('track:id',id);
    const doc=await project();assert.equal(doc.clip,index?undefined:id);
    assert.equal(doc.motion.id,index?id:'');
+   assert.equal(doc.motion.speed,.5);
    assert.ok(await page.locator('#pv-panel [data-seek]').isEnabled(),id)
   }
   await set('track:id','Default_Loop_002');
@@ -215,12 +223,14 @@ async function run(){
   await toggle.click();const stopped=await time();await page.waitForTimeout(400);assert.equal(await time(),stopped);
   await shot('preview-motion');
   result.tracks={svs:groups[0],loops:groups[1],seek:t,pause:true,resume:true,speed:1.25,strength:.8,physicsToggle:true,clearanceToggle:true};
-  console.log('PASS 9 + 5 tracks, scrub and pause');
+  console.log('PASS 18 + 5 tracks, scrub and pause');
   await set('track:id','');
   // Automatic blinking keeps the clock active even without a body track.
   assert.ok(await slider.isEnabled());
   await pv('face');await set('motion:noBlink',true);await pv('motion');
   assert.ok(await slider.isDisabled());
+  assert.ok(await page.locator('#pv-panel .pv-poses').isHidden());
+  await click('#pv-panel .pv-posture summary');
   for(const {id,pose} of posePresets){
    await click('#pv-panel [data-act=set-pose][data-ref="'+id+'"]');
    assert.deepEqual((await project()).pose,pose)
@@ -309,11 +319,11 @@ async function run(){
   for(const k of ['outline','shade','stylize','shadowMode'])assert.equal(d.light[k],initial.light[k]);
   await click('#pv-panel [data-pv-close]');
   await tab('hair');await click('#maker-content .eye-preset summary');
-  const glossOptions=page.locator('select[data-edit="sv:hair:glossId"] option');
+  const glossOptions=page.locator('[data-style-grid=gloss] button');
   assert.equal(await glossOptions.count(),28);
   const glossMaps=new Set();
   for(const id of [0,1,6,20,27]){
-   await edit('sv:hair:glossId',id);const draft=await project();
+   await click('[data-style-grid=gloss] [data-choice="'+id+'"]');const draft=await project();
    const map=part(draft,'front').materials[0].hairGloss;
    assert.equal(part(draft,'back').materials[0].hairGloss,map);
    glossMaps.add(map)

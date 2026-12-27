@@ -9,14 +9,14 @@ import {inspectView} from '../../Shaders/Debug/inspection-views.mjs';
 import {poseBounds,getLandmarks,getMeasurements} from '../Engine/Measurement/geometry.mjs';
 import {getSurfaceLandmarks,projectLandmarks,referenceCamera,calibrateView,fitReference} from '../Engine/Measurement/fit.mjs';
 import {readRuntime} from '../IO/Packages/runtime-package.mjs';
-import {bytesOf} from '../App/embedded.mjs';
+import {assetBytes} from '../IO/Packages/assets.mjs';
 import {Assembly} from '../Engine/Assembly/assembly.mjs';
 import {Compositor} from '../Renderer/Materials/compositor.mjs';
 import {demand,references,isObject} from '../Shared/document.mjs';
 import {sha} from '../Storage/library.mjs';
 import {extension} from './Validation/inspection.mjs';
 import {defaultSV,saveCard,saveGameCard,switchCoordinate} from '../IO/Cards/cards.mjs';
-import {dress,recolor,recipeFor,hairSlots,clothesSlots,wearCard} from '../Engine/Clothes/wardrobe.mjs';
+import {dress,recolor,recipeFor,hairSlots,clothesSlots,wearCard,selectGarment} from '../Engine/Clothes/wardrobe.mjs';
 import {paintLook} from '../Engine/Character/styles.mjs';
 import {paintSkin} from '../Engine/Body/skin.mjs';
 
@@ -28,10 +28,10 @@ export function createBrowserEngine(source){
  return createEngine({
   async loadPreset(id){
    demand(id==='0000'&&source?.runtime,'当前版本没有这个内置人物 · '+id);
-   cached??=readRuntime(typeof source.runtime==='string'?bytesOf(source.runtime):source.runtime);
+   cached??=assetBytes(source.runtime).then(bytes=>readRuntime(bytes)).catch(error=>{cached=null;throw error});
    const raw=await cached,pending=new Map(raw.pending);
    const doc=await initializeMaker(structuredClone(raw.doc),source,memoryLibrary(pending));
-   return {doc,pending,hair:source.hair,looks:source.looks,svCard:source.svCard,svsShaders:source.svsShaders}
+   return {doc,pending,hair:source.hair,looks:source.looks,svCard:source.svCard,startupFace:source.startupFace,svsShaders:source.svsShaders}
   },
   createBackend
  })
@@ -66,12 +66,11 @@ function wardrobe(start,lib,reference){
    });
    for(const {slot,recipe} of changes){
     if(!recipe){visible(d,slot,false);continue}
+    if(group==='clothes')selectGarment(d,start,slot,recipe);
     if(current(d,slot)?.asset!==recipe.p.asset||d.sv.slots[slot]?.id!==recipe.selection||
       item(slot)&&d.sv.slots[slot]?.type!==recipe.category)
      await dress(d,slot,recipe,start,lib,reference);
     visible(d,slot,true);
-    for(const outer of ({innerTop:['top'],innerBottom:['bottom'],legwear:['bottom','socks']}[slot]??[]))
-     visible(d,outer,false)
    }
   },
   colors(d,selection){
@@ -79,7 +78,7 @@ function wardrobe(start,lib,reference){
     const p=current(d,slot),setting=d.sv.slots[slot];
     demand(p&&setting&&isObject(colors),'请先装配对应部件 · '+slot);
     const allowed=hairSlots.includes(slot)?['color','startColor','endColor','glossColor']:
-     p.materials[0]?.tints?['color','color2','color3']:['color'];
+     p.materials[0]?.tints?['color','color2','color3','color4']:['color'];
     for(const [key,color] of Object.entries(colors)){
      demand(allowed.includes(key)&&typeof color==='string'&&/^#[0-9a-f]{6}$/i.test(color),'部件颜色无效 · '+slot+'.'+key);
      setting[key]=color
@@ -140,9 +139,8 @@ async function createBackend(start,doc){
   if(candidate.parts.some(p=>Object.values(p.materials).some(m=>m.layerMask)))initRenderer();
   await assembly.sync(candidate);
   demand(!assembly.warnings.length,assembly.warnings.join('，'));
-  // Each card already contains all three coordinates. Older snapshots
-  // have no remaining owner after a successful commit.
-  for(const [id,entry] of pending)if(entry.kind==='card'&&id!==candidate.card)pending.delete(id);
+  // A full reset still references the initial card after a coordinate change.
+  for(const [id,entry] of pending)if(entry.kind==='card'&&id!==candidate.card&&id!==doc.card)pending.delete(id);
   return assembly.plan
  }
  const scene=new T.Scene();
@@ -180,19 +178,21 @@ async function createBackend(start,doc){
   let output=renderer.domElement;
   renderer.setClearColor(bg?0:backdrop(assembly.doc.light),bg?0:1);
   const draw=()=>renderer.render(scene,cam);
-  if(mode==='preview'){
-   await svs.prepare(assembly.doc);
-   if(!svs.render(scene,cam,assembly)){
-    if(bg?.decode)await bg.decode();
-    outlines.draw(renderer,scene,cam,assembly);
-    if(bg){
-     output=document.createElement('canvas');output.width=768;output.height=1024;
-     const ctx=output.getContext('2d');drawScene(ctx,bg,768,1024);
-     ctx.drawImage(renderer.domElement,0,0)
+  assembly.setViewpoint(cam.position);
+  try{
+   if(mode==='preview'){
+    await svs.prepare(assembly.doc);
+    if(!svs.render(scene,cam,assembly)){
+     if(bg?.decode)await bg.decode();
+     outlines.draw(renderer,scene,cam,assembly);
+     if(bg){
+      output=document.createElement('canvas');output.width=768;output.height=1024;
+      const ctx=output.getContext('2d');drawScene(ctx,bg,768,1024);
+      ctx.drawImage(renderer.domElement,0,0)
+     }
     }
-   }
-  }
-  else inspectView(scene,assembly,{mode,slot,bone},draw);
+   }else inspectView(scene,assembly,{mode,slot,bone},draw);
+  }finally{assembly.setViewpoint(null)}
   demand(!renderer.getContext().isContextLost(),'无法生成检查图。');
   return new Promise((ok,fail)=>output.toBlob(
    blob=>blob?ok(blob):fail(Error('无法生成 PNG。')),'image/png'))

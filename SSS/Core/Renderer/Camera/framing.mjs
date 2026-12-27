@@ -7,6 +7,11 @@ export function fullBodyFront(dir){
  const pitch=deg(preset.frontPitch);
  return dir.set(0,Math.sin(pitch),Math.cos(pitch))
 }
+// A fixed face-view near plane cannot separate sub-millimetre clothing
+// layers after dollying back. Ease it in for very close inspection.
+export function portraitNear(distance,scale=1){
+ return Math.max(.001*scale,.04*distance*Math.min(1,distance/(2*scale)))
+}
 export function fitDistance(camera,size,dir,aspect){
   const right=new V().crossVectors(camera.up,dir).normalize();
   const up=new V().crossVectors(dir,right).normalize();

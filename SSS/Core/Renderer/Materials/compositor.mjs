@@ -10,7 +10,11 @@ export function maskScale(w,h,mw,mh,limit=8192){
  const max=Math.min(limit,8192)
  demand([w,h,mw,mh].every(n=>Number.isInteger(n)&&n>0&&n<=max)&&mw*mh<=33554432,
   '分区遮罩或基础色尺寸无效，或超过贴图及设备限制。')
- demand(mw===w&&mh===h||mw===2*w&&mh===2*h,'分区遮罩的宽和高必须与基础色相同，或各为基础色的两倍。')
+ // SVS includes small colour-zone maps (down to 4×4). Accept matching
+ // aspect and exact powers of two without allocating an expanded texture.
+ const divisor=w/mw
+ demand(mw*h===mh*w&&(divisor===.5||Number.isInteger(divisor)&&(divisor&(divisor-1))===0),
+  '分区遮罩需要与基础色等比例，尺寸可为两倍、原尺寸或按 2 的整数次幂缩小。')
  return mw/w
 }
 export function checkLayers(base,mask,limit){

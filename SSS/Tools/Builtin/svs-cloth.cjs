@@ -94,3 +94,6 @@ module.exports=function svsCloth(sourceRoot){
  const {probe,sh,sun,camera,center,energy,shadow}=template;
  return {garments,images,control:{probe,sh,sun,camera,center,energy,shadow},create:template.presets.material.c}
 };
+// Additional garments use the same named constant-buffer layout. The base
+// shader package stays independently reproducible and binary-identical.
+module.exports.constants=constants;

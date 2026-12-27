@@ -8,46 +8,54 @@ const {pathToFileURL}=require('node:url');
 const {createHash}=require('node:crypto');
 const {chromium}=deps('playwright');
 const {PNG}=deps('pngjs');
-const {unzipSync}=deps('three/addons/libs/fflate.module.js');
-const {defaultSV}=require('../../SSS/Core/IO/Cards/cards.mjs');
-const {parseProject,serializeProject,references}=require('../../SSS/Core/Shared/document.mjs');
+const {unzipSync,Unzip,UnzipInflate}=deps('three/addons/libs/fflate.module.js');
+const {defaultSV,defaultValues}=require('../../SSS/Core/IO/Cards/cards.mjs');
+const {parseProject,serializeProject}=require('../../SSS/Core/Shared/document.mjs');
 const root=path.resolve(__dirname,'../..'),entry=outputs.web;
 const out=path.join(root,'Tests/Reports/sss/0000');
-// assembly.json is the unchanged runtime bundle, whose original card selects
-// office wear. Derive the expected startup independently from the 00 catalog.
+// The runtime is still based on 000_00. Derive the expected 000_02
+// appearance and resources independently of the browser initializer.
 function expectedStartup(){
- const raw=parseProject(fs.readFileSync(path.join(out,'assembly.json'),'utf8'));
+ const source=require('../../SSS/editor-inputs.cjs').selectedFoundation();
+ const assembly=unzipSync(Buffer.from(source.runtime,'base64'),{filter:e=>e.name==='assembly.json'});
+ const raw=parseProject(new TextDecoder().decode(assembly['assembly.json']));
  assert.equal(raw.sv.coordinate,1);
- const {optionId}=require('../../SSS/DefaultData/Character/0000/runtime.json');
- const {catalog}=JSON.parse(fs.readFileSync(path.join(root,'SSS/abdata/standard/presets',optionId+'.json')));
- raw.sv=defaultSV({svCard:require('../../SSS/Tools/Builtin/sv-card.cjs')()},0);
- assert.equal(raw.sv.face.cheekId,3);
- raw.sv.face.cheekId=1;
+ const {catalog}=source.looks;
+ assert.equal(raw.profile,source.maker.baseProfile);
+ raw.card=source.maker.card;raw.profile=source.maker.profile;
+ raw.sv=defaultSV(source.maker,0);
+ Object.assign(raw.values,defaultValues(source.maker));
+ assert.equal(raw.sv.face.cheekId,1);
+ const face=require('../../SSS/Tools/Builtin/startup-face.cjs')(source);
+ const head=raw.parts.find(p=>p.slot==='head');
+ assert.equal(face.layers.length,5);
+ for(const [i,layer] of [face,...face.layers].entries())head.materials[i].map=layer.id;
+ for(const p of raw.parts.filter(p=>p.slot==='front'||p.slot==='back')){
+  const recipe=catalog.find(r=>r.slot===p.slot&&r.selection===raw.sv.slots[p.slot].id);
+  const pigment=recipe.p.materials[0].hairPigment;
+  if(pigment)for(const m of Object.values(p.materials))if(m.role==='hair')m.hairPigment=pigment
+ }
  for(const slot of ['top','bottom','shoes','innerTop','innerBottom','socks']){
   const field=raw.sv.slots[slot],recipe=catalog.find(r=>r.slot===slot&&r.selection===field.id);
-  assert.ok(recipe,'Unregistered casual garment '+slot);
+   assert.ok(recipe,'Unregistered casual garment '+slot);
+   if(recipe.palette){
+    for(const [i,value] of recipe.palette.colors.entries()){
+     const key=i?'color'+(i+1):'color';
+     field[key]=value;field[key+'Alpha']=recipe.palette.alpha[i]
+    }
+   }
   assert.deepEqual(recipe.p.materials[0].tints,[field.color,field.color2,field.color3]);
   const i=raw.parts.findIndex(p=>p.slot===slot);
   assert.ok(i>=0,'Missing garment slot '+slot);
   raw.parts[i]=recipe.p
  }
- const {svsNeutral}=require('../../SSS/Core/Renderer/Lighting/light.mjs');
- Object.assign(raw.light,svsNeutral,{background:'google',azimuth:11.85977871476356,elevation:25.161963244091197,
-  shadowMode:'sharp',softness:.01,threshold:-.04,stylize:.84});
+ const {svsNeutral,svsOriginalDisplay}=require('../../SSS/Core/Renderer/Lighting/light.mjs');
+ Object.assign(raw.light,svsNeutral,svsOriginalDisplay,{background:'google',azimuth:11.85977871476356,elevation:25.161963244091197});
  return JSON.parse(serializeProject(raw))
 }
 const initialDoc=expectedStartup();
 function assertStartup(doc){
- // Browser PNG encoders can legitimately assign different digests to the
- // freshly baked casual makeup. It must differ from the source card's map.
- const expected=structuredClone(initialDoc);
- const skin=d=>d.parts.find(p=>p.slot==='head').materials[0];
- assert.match(skin(doc).map,/^[a-f0-9]{64}\.png$/);
- assert.notEqual(skin(doc).map,skin(expected).map);
- skin(expected).map=skin(doc).map;
- // Regenerate the sorted resources list after the dynamic diffuse digest.
- expected.resources=references(expected);
- assert.deepEqual(doc,expected)
+ assert.deepEqual(doc,initialDoc)
 }
 const initial=initialDoc.values;
 const rangeValue=k=>String(Math.round(initial[k]*1000)/1000);
@@ -55,32 +63,105 @@ const desktop={width:1600,height:1000},phone={width:390,height:844};
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const errors=[],screenshots={};
 const windowsZip=outputs.personalZip;
-let packaged=null;
+let packaged=null,webpage;
 let server;
 
+// Large wardrobes should never require the ZIP, its expanded contents and
+// the complete base64 HTML in memory simultaneously.
+async function digestFile(file){
+ const hash=createHash('sha256');
+ for await(const bytes of fs.createReadStream(file))hash.update(bytes);
+ return hash.digest('hex')
+}
+async function verifyStandalone(script){
+ const html=createHash('sha256'),main=createHash('sha256');
+ const tag=Buffer.from('<script>const __CA_START__=/*CA_FOUNDATION*/');
+ let tail=Buffer.alloc(0),remaining=script.bytes;
+ for await(const chunk of fs.createReadStream(entry)){
+  html.update(chunk);
+  if(!remaining)continue;
+  let data=chunk;
+  if(tail){
+   data=Buffer.concat([tail,chunk]);
+   const pos=data.indexOf(tag);
+   if(pos<0){tail=data.subarray(-tag.length);continue}
+   data=data.subarray(pos+'<script>'.length);tail=null
+  }
+  const count=Math.min(data.length,remaining);
+  main.update(data.subarray(0,count));remaining-=count
+ }
+ assert.equal(remaining,0,'Missing standalone script');
+ assert.equal(main.digest('hex'),script.sha256,'Local and standalone scripts differ');
+ return html.digest('hex')
+}
+async function extractApplication(zip,dir,expected){
+ const archiveHash=createHash('sha256'),received=new Set();
+ let fd=null;
+ const archive=new Unzip(file=>{
+  const name=file.name.slice(4),record=expected.get(name);
+  if(!file.name.startsWith('SSS/')||!record){
+   assert.ok(!file.name.startsWith('SSS/app/'),'Unregistered file '+file.name);
+   return
+  }
+  const target=path.join(dir,name),hash=createHash('sha256');
+  fs.mkdirSync(path.dirname(target),{recursive:true});
+  fd=fs.openSync(target,'wx');
+  let bytes=0;
+  file.ondata=(err,chunk,done)=>{
+   if(err)throw err;
+   bytes+=chunk.length;
+   assert.ok(bytes<=record.bytes,'Oversized '+name);
+   hash.update(chunk);fs.writeFileSync(fd,chunk);
+   if(done){
+    fs.closeSync(fd);fd=null;
+    assert.equal(bytes,record.bytes,name);
+    assert.equal(hash.digest('hex'),record.sha256,'Run release:personal to update '+name);
+    received.add(name)
+   }
+  };
+  file.start()
+ });
+ archive.register(UnzipInflate);
+ try{
+  for await(const chunk of fs.createReadStream(zip)){
+   archiveHash.update(chunk);archive.push(chunk,false)
+  }
+  archive.push(new Uint8Array(0),true)
+ }finally{if(fd!==null)fs.closeSync(fd)}
+ assert.equal(received.size,expected.size,'Incomplete Windows package');
+ return archiveHash.digest('hex')
+}
 async function serve(dir){
  // No existing catalog, registered files, user saves or default overrides.
  const app=outputs.windows;
  const manifest=JSON.parse(fs.readFileSync(path.join(app,'assets/manifest.json')));
- const zip=fs.existsSync(windowsZip)?fs.readFileSync(windowsZip):null;
- const archive=zip&&unzipSync(zip);
- if(archive)packaged=sha(zip);
- const copy=name=>{
-  const dest=path.join(dir,name);
-  fs.mkdirSync(path.dirname(dest),{recursive:true});
-  if(archive){
-   const bytes=archive['SSS/'+name];
-   assert.ok(bytes&&sha(bytes)===sha(fs.readFileSync(path.join(app,name))),'Run release:personal to update '+name);
-   fs.writeFileSync(dest,bytes,{flag:'wx'})
-  }else fs.copyFileSync(path.join(app,name),dest,fs.constants.COPYFILE_EXCL)
- };
- copy('charaAuto.exe');copy('assets/manifest.json');
- for(const name of ['app/index.html','app/charaAuto.js','app/charaAuto.css','assets/THIRD_PARTY.txt']){
-  copy(name);
-  const data=fs.readFileSync(path.join(dir,name));
-  assert.equal(sha(data),manifest.files.find(x=>x.path===name).sha256,name);
-  if(name==='app/charaAuto.js')assert.ok(fs.readFileSync(entry).includes(data),'Local and standalone scripts differ')
+ const core=new Set(['app/index.html','app/charaAuto.js','app/charaAuto.css','assets/THIRD_PARTY.txt']);
+ const expected=new Map();
+ for(const record of manifest.files){
+  const name=record.path;
+  if(!core.delete(name)){
+   assert.match(name,/^app\/library\/[a-f0-9]{64}\.(png|bin)$/);
+   assert.equal(record.sha256,path.basename(name).slice(0,64),name)
+  }
+  assert.ok(!expected.has(name),'Duplicate manifest entry '+name);
+  expected.set(name,record)
  }
+ assert.equal(core.size,0,'Missing launcher files');
+ for(const name of ['charaAuto.exe','assets/manifest.json'])expected.set(name,null);
+ const zipped=fs.existsSync(windowsZip);
+ for(const [name,record] of expected){
+  const src=path.join(app,name),dest=path.join(dir,name);
+  const bytes=fs.statSync(src).size,sha256=await digestFile(src);
+  if(record){
+   assert.equal(bytes,record.bytes,name);assert.equal(sha256,record.sha256,name)
+  }else expected.set(name,{bytes,sha256});
+  if(!zipped){
+   fs.mkdirSync(path.dirname(dest),{recursive:true});
+   fs.copyFileSync(src,dest,fs.constants.COPYFILE_EXCL)
+  }
+ }
+ if(zipped)packaged=await extractApplication(windowsZip,dir,expected);
+ webpage=await verifyStandalone(expected.get('app/charaAuto.js'));
  server=spawn(path.join(dir,'charaAuto.exe'),['--headless','--port','0'],{cwd:dir,windowsHide:true});
  server.stderr.on('data',d=>process.stderr.write(d));
  return new Promise((resolve,reject)=>{
@@ -137,7 +218,10 @@ async function maker(page){
  assert.ok(await page.locator('#maker-missing').isHidden(),notice||'No visible model')
 }
 const tab=(page,key)=>click(page,'#maker-dock [data-maker-tab='+key+']');
-const camera=(page,key)=>click(page,'#maker-controls [data-camera='+key+']');
+const camera=async(page,key)=>{
+ await require('../Shared/preview.cjs').showCamera(page);
+ await click(page,'#maker-controls [data-camera='+key+']')
+};
 async function debugTools(page){
  if(await page.locator('#maker-debug-back').isVisible())return;
  await click(page,'#settings-open');
@@ -166,7 +250,12 @@ async function verifyFrame(page,save,style='svs'){
  assert.deepEqual(scene.materials.issues,[]);
  assert.equal(scene.face.responding,53);
  assert.equal(scene.face.resetError,0);
- assert.equal(scene.body.responding,44);
+ assert.equal(scene.body.responding,style==='svs'?43:44);
+ const local=scene.body.channels.find(c=>c.key==='body-4');
+ if(style==='svs'){
+  assert.equal(local.material,'bf._Nip_size');
+  assert.equal(local.max,0)
+ }else assert.ok(local.max>scene.body.threshold);
  assert.equal(scene.body.resetError,0);
  for(const slot of ['base','head','front','back','top','bottom','shoes','socks']){
   const asset=initialDoc.parts.find(p=>p.slot===slot).asset;
@@ -184,7 +273,8 @@ async function verifyFrame(page,save,style='svs'){
   assert.ok(triangles>10000&&calls>=3,'Expected a complete 3D scene');
   assert.ok(pixels>width*height*.01&&pixels<width*height,'Unexpected canvas coverage: '+pixels)
  }
- await tab(page,'face');
+ // Leave diagnostics without triggering the face tab's head close-up.
+ await click(page,'#maker-debug-back');
  return scene
 }
 function checkSheet(bytes){
@@ -343,7 +433,14 @@ async function exercise(page){
  await idle(page);
  assert.deepEqual(await project(),{...original,values:{...original.values,...patch.values}});
  await click(page,'[data-act=maker-reset]');
+ assert.deepEqual(await project(),{...original,values:{...original.values,...patch.values}},'Hair reset changed body or face');
+ await tab(page,'face');await click(page,'[data-maker-group="脸部轮廓"]');
+ await click(page,'[data-act=maker-reset]');
+ assert.deepEqual(await project(),{...original,values:{...original.values,body0:.42}},'Face reset changed body');
+ await tab(page,'body');await click(page,'[data-maker-group="全身"]');
+ await click(page,'[data-act=maker-reset]');
  assert.deepEqual(await project(),original,'Importing a shape must not change the reset profile');
+ await tab(page,'hair');await camera(page,'head');
  await page.locator('#notice').waitFor({state:'hidden'});
  assert.equal(await imageHash(),styled,'Preset did not restore the same portrait');
  const appearances=new Set([styled]);
@@ -478,10 +575,9 @@ async function check(browser,address,platform){
  // Capture the actual startup, including its selected camera.
  const {world,projection}=scene.render.camera;
  const upper=world[13]>1.1&&world[13]-(Math.abs(world[14])+.16)/projection[5]>.88;
- if(offline){
-  assert.ok(!upper&&await page.locator('[data-camera=front][aria-pressed=true]').count());
-  await shoot(page,'desktop.png')
- }
+ assert.ok(upper&&await page.locator('[data-camera=bust][aria-pressed=true]').count());
+ assert.ok(await page.isHidden('#maker-controls'));
+ if(offline)await shoot(page,'desktop.png');
  const exports=await checkExports(page,L3.stats,offline),views={};
  for(const key of ['front','right','angle','head']){
   await camera(page,key);
@@ -550,7 +646,25 @@ async function check(browser,address,platform){
   assert.ok(Math.abs(Number(await azimuth.inputValue())-initialDoc.light.azimuth)<1e-8);
   await page.keyboard.press('Escape');await idle(page);
   await shoot(page,'windows-svs.png');
-  console.log('PASS Windows SVS',svs)
+  console.log('PASS Windows SVS',svs);
+  // A new installation cannot rely on a previously cached garment.
+  const requests=[];
+  page.on('response',r=>{
+   if(r.url().startsWith(address+'app/library/'))requests.push([r.url(),r.status()])
+  });
+  await tab(page,'clothes');
+  const sailor='.garment-grid [data-number="1"]';
+  await click(page,sailor);
+  assert.equal(await page.getAttribute(sailor,'aria-pressed'),'true');
+  assert.ok(requests.some(([url])=>url.endsWith('.bin'))&&requests.some(([url])=>url.endsWith('.png')));
+  assert.ok(requests.every(([,status])=>status===200));
+  await click(page,'[data-act=export]');
+  const changed=await download(page,'save-project');
+  assert.equal(changed.sv.slots.top.id,1);
+  assert.equal(changed.parts.find(p=>p.slot==='top').asset,
+   require('../../SSS/abdata/standard/wardrobe/manifest.json').parts.find(p=>p.slot==='top'&&p.selection===1).glb);
+  await shoot(page,'windows-wardrobe.png');
+  console.log('PASS Windows garment #1',requests.length,'verified local responses')
  }
  await context.close();
  console.log('PASS '+platform,name,L3.stats,scene.parts.map(p=>p.slot),scene.render.svs.layers+' SVS layers');
@@ -570,7 +684,7 @@ async function run(){
   assert.deepEqual(local.scene.parts,offline.scene.parts);
   assert.deepEqual(local.review.layers.L3.stats,offline.review.layers.L3.stats);
   assert.deepEqual(errors,[]);
-  const result={verified:true,time:new Date().toISOString(),chrome:browser.version(),webpage:sha(fs.readFileSync(entry)),
+  const result={verified:true,time:new Date().toISOString(),chrome:browser.version(),webpage,
    scope:'用户上传的 0 号人物。离线网页与临时 Windows 空库实测。未比对原游戏实机画面。',
    packaged,screenshots,offline,local,errors};
   fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(result,null,2)+'\n')

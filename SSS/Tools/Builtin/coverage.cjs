@@ -18,7 +18,7 @@ const fits=new Map([
  ['o_shose_cusual','highTop'],['cf_o_loafer_00','loafer'],['o_cf_socks_heroine00','midSocks']
 ]);
 
-module.exports=function coverage({body,clothes}){
+module.exports=function coverage({body,clothes,rulesOnly=false}){
  const bytes=Buffer.from(body),doc=preflight(bytes),offset=20+bytes.readUInt32LE(12);
  const primitive=doc.meshes[0].primitives[0];
  assert.equal(doc.meshes[0].name,'o_body');
@@ -33,7 +33,7 @@ module.exports=function coverage({body,clothes}){
  const index=data(primitive.indices,Uint16Array,1);
  const triangles=index.length/3,rules=[];
  assert.equal(triangles,19382);
- for(const {slot,asset,bytes:garment,mask} of clothes){
+ for(const {slot,selection,asset,bytes:garment,mask} of clothes){
   const gltf=preflight(garment);
   const name=gltf.meshes[0].name,fit=fits.get(name);
   // Two registered sport jackets use the same Unity mesh name. Read the
@@ -87,7 +87,9 @@ module.exports=function coverage({body,clothes}){
     case 'o_cm_socks_01':return y<.112;
     case 'o_shoes_03':return y<.021&&x>.05&&x<.11;
     case 'o_gloves_short_00':return x>.504;
-    case 'o_panst_a':return y<1.09;
+    // The shorts and western garters reuse the tights mesh with large
+    // transparent cutouts. Keep the legs beneath those cutouts intact.
+    case 'o_panst_a':return selection!==7&&selection!==9&&y<1.09;
     default:return false
    }
   }
@@ -101,6 +103,7 @@ module.exports=function coverage({body,clothes}){
   assert.ok(removed<triangles,'Body coverage would remove entire model: '+slot);
   if(removed||fit)rules.push({slot,asset,mask:bits.toString('base64'),removed,fit})
  }
+ if(rulesOnly)return {version:1,triangles,rules};
  doc.asset.extras={...doc.asset.extras,charaAutoCoverage:{version:1,triangles,rules}};
  const json=Buffer.from(JSON.stringify(doc));
  const out=Buffer.concat([bytes.subarray(0,20),json,Buffer.alloc((-json.length)&3,32),bytes.subarray(offset)]);

@@ -1,6 +1,6 @@
 import {knownHead} from '../../Engine/Face/heads.mjs';
 import {icon,esc} from '../Components/icons.mjs';
-import {ids,title,action,slider,color,chips} from '../Components/fields.mjs';
+import {ids,title,action,slider,color,chips,styleGrid} from '../Components/fields.mjs';
 
 export const faceGroups=[
  ['脸部轮廓','轮廓',['脸部轮廓','下巴','脸颊','耳朵']],['眉','眉',['眉形','眉毛宽高']],
@@ -16,7 +16,7 @@ function picker(state,ui,pages){
  const select=n=>' data-act="face-style" data-ref="'+key+':'+n+':'+ui.eye+'"';
  const arrow=(i,ic,aria)=>'<button class="plain small" aria-label="'+aria+'"'+select(options[(pos+i+options.length)%options.length])+'>'+icon(ic,17)+'</button>';
  ui.palette='<div class="row pick-title">'+icon('LayoutGrid',17)+'<b>'+esc(label)+'</b><i class="grow"></i><small>'+options.length+' 款</small></div>'+
-  '<div class="row stepper">'+arrow(-1,'ChevronLeft','上一款')+'<b>'+(pos<0?'未收录 · '+current:ids(pos)+'　'+esc(catalog[current][2].replace(/^タイプ\s*/, '款式 ')))+'</b>'+arrow(1,'ChevronRight','下一款')+'</div>'+
+  '<div class="row stepper">'+arrow(-1,'ChevronLeft','上一款')+'<b>'+(pos<0?'未收录 · '+current:ids(pos)+'　'+esc(catalog[current][2].replace(/^\u30bf\u30a4\u30d7\s*/, '款式 ')))+'</b>'+arrow(1,'ChevronRight','下一款')+'</div>'+
   '<div class="tiles">'+options.map((n,i)=>{
    const [,png,name]=catalog[n];
    return '<button class="tile" title="'+esc(name)+' · ID '+n+'" aria-label="'+esc(label)+' '+ids(i)+'" aria-pressed="'+(n===current)+'"'+select(n)+'>'+
@@ -25,14 +25,51 @@ function picker(state,ui,pages){
  return chips('style-layer',pages,key,'subtabs')+'<div class="inline-picks"></div>'
 }
 
+// SVS position and size are shared by both eyes. A single-eye selection
+// must leave these six controls alone so the opposite eye stays unchanged.
+export function eyeSettings(looks,defaultFace,key,side,colors){
+ const native=key.startsWith('svs');
+ const values=native?looks.eyePresets[key.slice(3)]:key==='default'?defaultFace:looks.eyes[key];
+ const result={};
+ for(const [field,v] of Object.entries(values)){
+  if(field.startsWith('left')){
+   if(!colors&&field.includes('Color'))continue;
+   if(side!=='right')result[field]=v;
+   if(side!=='left')result['right'+field.slice(4)]=v
+  }else if(native&&side==='both')result[field]=v
+ }
+ return result
+}
+function eyeChoices(state,ui){
+ const looks=__CA_START__.looks;
+ const match=key=>Object.entries(eyeSettings(looks,state.defaultFace,key,ui.eye,ui.colors)).every(([k,v])=>state.look.face[k]===v);
+ const native=Object.keys(looks.eyePresets).map(id=>({id,name:'预设 '+ids(+id)}));
+ const saved=[['default',state.defaultFace],...Object.entries(looks.eyes)].map(([id,f],i)=>({
+  id,name:i?'组合 '+ids(i-1):'默认',src:'data:image/png;base64,'+looks.masks.eye[f.leftId][1],
+  colors:[f.leftEye01Color,f.leftEye02Color,f.leftEye03Color]
+ }));
+ const grid=(slot,label,items,prefix='')=>styleGrid(slot,label,items,items.find(item=>match(prefix+item.id))?.id,
+  {action:'eye-preset',ref:id=>prefix+id+':'+ui.eye+':'+Number(ui.colors)});
+ return '<details class="eye-preset"><summary>眼睛预设 · SVS '+native.length+' 组</summary>'+
+  '<label><input type="checkbox" data-inc-color'+(ui.colors?' checked':'')+'> 应用预设颜色</label>'+
+  grid('eyePreset','SVS 眼睛预设',native,'svs')+
+  title('角色卡组合','虹膜与配色')+grid('cardEyes','角色卡组合',saved)+
+  '<div class="copy-row">'+action('auto-eye','匹配虹膜颜色','Eye:'+ui.eye,'plain')+action('auto-eye','匹配瞳孔颜色','Pupil:'+ui.eye,'plain')+'</div></details>'
+}
+
 export function faceEditors(state,ui,group){
  if(!state.look||!state.doc.parts.some(p=>p.slot==='head'&&knownHead(__CA_START__?.looks,p.asset)))return '';
  const f=state.look.face,side=ui.eye==='both'?'left':ui.eye;
+ const foreground=(field,label)=>'<label class="row">'+label+'<select data-edit="sv:face:'+field+'">'+
+  ['随头发遮挡','显示在头发前'].map((name,n)=>'<option value="'+n+'"'+(Number(!!f[field])===n?' selected':'')+'>'+name+'</option>').join('')+'</select></label>';
  if(group==='脸部轮廓'&&__CA_START__.looks.heads?.length){
   const heads=__CA_START__.looks.heads;
   return title('基础头型',heads.length+' 款')+'<div class="head-kinds">'+heads.map(h=>
    '<button data-act="head-kind" data-ref="'+h.id+'" aria-pressed="'+(h.id===f.headId)+'">'+
-   '<img alt="" src="'+esc(h.thumbnail)+'"><span>'+esc(h.name)+'</span></button>').join('')+'</div>'
+   '<img alt="" src="'+esc(h.thumbnail)+'"><span>'+esc(h.name)+'</span></button>').join('')+'</div>'+
+   title('特殊表现')+styleGrid('eyeShade','特殊表现',[{id:0,name:'无'},{id:1,name:'眼周阴影'}],f.detailId,
+    {path:'sv:face:detailId'})+
+   (f.detailId===1?color('sv:face:detailColor','阴影颜色',f.detailColor)+slider('sv:face:detailPower','阴影浓度',f.detailPower):'')
  }
  const edit=k=>'sv:face:'+k+':'+ui.eye;
  const ink=(k,n)=>color(edit(k),n,f[k]);
@@ -41,19 +78,14 @@ export function faceEditors(state,ui,group){
   const [k]=pages.find(([id])=>id===ui.layer)??pages[0];
   return picker(state,ui,pages)+content(k)
  };
- if(group==='眉')return picker(state,ui,[['eyebrowId','眉毛种类','brow']])+ink('eyebrowColor','眉毛颜色')+ink('eyebrowColor2','辅色');
- if(group==='眼周围')return section([['eyelineUpId','上睫毛','lash'],['eyelineDownId','下睫毛','lower'],['eyelidId','双眼皮','lid'],['whiteId','眼白','white']],k=>
+ if(group==='眉')return picker(state,ui,[['eyebrowId','眉毛种类','brow']])+ink('eyebrowColor','眉毛颜色')+ink('eyebrowColor2','辅色')+
+  foreground('foregroundEyebrow','眉毛遮挡')+action('sync-hair','眉色应用到头发与体毛','brow','wide');
+ if(group==='眼周围')return foreground('foregroundEyes','眼睛遮挡')+section([['eyelineUpId','上睫毛','lash'],['eyelineDownId','下睫毛','lower'],['eyelidId','双眼皮','lid'],['whiteId','眼白','white']],k=>
    k==='eyelidId'?ink('eyelidColor','线条颜色')+adjust('eyelidX','横向位置')+adjust('eyelidY','纵向位置')+adjust('eyelidRotation','旋转')+adjust('eyelidSize','大小'):
    k==='whiteId'?ink('whiteBaseColor','眼白底色')+ink('whiteSubColor','眼白阴影'):
    ink('eyelineColor','睫毛主色')+ink('eyelineColor2','辅色')+ink('eyelineColor3','阴影')+adjust('eyelineUpWeight','上睫毛浓度'));
  if(group==='眼睛'){
-  const options=[['default','00 号预设'],...Object.keys(__CA_START__.looks.eyes).map((k,i)=>[k,'组合 '+ids(i)+' · 眼球 '+ids(+k)])];
-  const preset='<details class="eye-preset"><summary>眼睛预设 · '+options.length+' 组</summary>'+
-   '<select class="wide" aria-label="眼睛预设" data-eye-preset data-side="'+ui.eye+'"><option value="">选择预设</option>'+
-   options.map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select>'+
-   '<label><input type="checkbox" data-inc-color'+(ui.colors?' checked':'')+'> 应用预设颜色</label>'+
-   '<div class="copy-row">'+action('auto-eye','匹配虹膜颜色','Eye:'+ui.eye,'plain')+action('auto-eye','匹配瞳孔颜色','Pupil:'+ui.eye,'plain')+'</div></details>';
-  const prefix=preset+chips('eye-side',[['both','双眼'],['left','左眼'],['right','右眼']],ui.eye,'subtabs sides')+
+  const prefix=eyeChoices(state,ui)+chips('eye-side',[['both','双眼'],['left','左眼'],['right','右眼']],ui.eye,'subtabs sides')+
    '<div class="copy-row">'+action('copy-eye','左 → 右','left','plain')+action('copy-eye','右 → 左','right','plain')+'</div>';
   return prefix+section([[side+'Id','眼球','eye'],[side+'OverId','瞳孔','pupil'],[side+'GradMaskId','色调','grade'],
    ...[1,2,3].map(i=>[side+'Highlight'+i+'Id','高光 '+i,'hiA'])],k=>{

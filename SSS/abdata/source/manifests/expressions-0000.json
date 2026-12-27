@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "heads": [
+    {
+      "asset": "e0832d90dc3db12c801848396787ba65c673c66b772f688d242e466dfd9b3f0c.glb",
+      "source": "08_Structure/abdata/chara/head/head_00.unity3d.jsonl",
+      "sha256": "5d9f9e9b281698d5a4d2265e9f149bda06256d5eb4f01cf8ebf56b1e5b24d2fa",
+      "controller": "2144194076701273277"
+    },
+    {
+      "asset": "733362bf4f7fcc850ecb3f53bef373e67b1cb63036c7333a25f0f44f1b04f96d.glb",
+      "source": "08_Structure/abdata/chara/head/head_01.unity3d.jsonl",
+      "sha256": "3d7d28526a92f4aadc6157800b5c805a65407392de14f4bda58552ee42d6fde1",
+      "controller": "131902107562454767"
+    }
+  ],
+  "source": "05_Text/TextAsset/abdata/list/characustom/000_00.unity3d/cha_eyeset[000_00]__-7596927088868948215.bytes",
+  "sha256": "805498a4665020f4a3381bce92c650813b65eb206f8bb9277ecfc2376046cfff",
+  "patterns": "2dad12a94d84e94c7fc69104cdc5ed850730c15770d9d84ed14bdee507aeba00",
+  "styles": [
+    {
+      "id": 12,
+      "name": "> <",
+      "overlay": false,
+      "left": "cf_t_gageye_00",
+      "right": "cf_t_gageye_00",
+      "tile": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "pulse": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 13,
+      "name": "横一文字",
+      "overlay": false,
+      "left": "cf_t_gageye_01",
+      "right": "cf_t_gageye_01",
+      "tile": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "pulse": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 14,
+      "name": "デフォルメ泣き",
+      "overlay": false,
+      "left": "cf_t_gageye_02",
+      "right": "cf_t_gageye_02",
+      "tile": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "pulse": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 15,
+      "name": "ジト目",
+      "overlay": false,
+      "left": "cf_t_gageye_03",
+      "right": "cf_t_gageye_03",
+      "tile": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "pulse": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 16,
+      "name": "きょとん",
+      "overlay": false,
+      "left": "cf_t_gageye_04",
+      "right": "cf_t_gageye_04",
+      "tile": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "pulse": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 17,
+      "name": "丸目",
+      "overlay": false,
+      "left": "cf_t_gageye_05",
+      "right": "cf_t_gageye_05",
+      "tile": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "pulse": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 18,
+      "name": "ぐるぐる",
+      "overlay": false,
+      "left": "cf_t_gageye_06",
+      "right": "cf_t_gageye_06",
+      "tile": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        1,
+        -1
+      ],
+      "pulse": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 19,
+      "name": "楕円",
+      "overlay": false,
+      "left": "cf_t_gageye_07",
+      "right": "cf_t_gageye_07",
+      "tile": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "pulse": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 20,
+      "name": "キラリ",
+      "overlay": false,
+      "left": "cf_t_gageye_08",
+      "right": "cf_t_gageye_08",
+      "tile": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "pulse": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 21,
+      "name": "ハート",
+      "overlay": false,
+      "left": "cf_t_gageye_09",
+      "right": "cf_t_gageye_09",
+      "tile": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "pulse": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": 22,
+      "name": "目に炎",
+      "overlay": true,
+      "left": "cf_t_gageye_10",
+      "right": "cf_t_gageye_10",
+      "tile": [
+        1,
+        6,
+        1
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "pulse": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 23,
+      "name": "デフォルメウインク",
+      "overlay": false,
+      "left": "cf_t_gageye_05",
+      "right": "cf_t_gageye_00",
+      "tile": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "pulse": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": 24,
+      "name": "デフォルメウインク",
+      "overlay": false,
+      "left": "cf_t_gageye_00",
+      "right": "cf_t_gageye_05",
+      "tile": [
+        1,
+        1,
+        0
+      ],
+      "rotation": [
+        0,
+        0
+      ],
+      "pulse": [
+        0,
+        0
+      ]
+    }
+  ],
+  "textures": {
+    "cf_t_gageye_00": {
+      "name": "cf_t_gageye_00",
+      "width": 1024,
+      "height": 1024,
+      "encoding": "srgb",
+      "asset": "dffa7dd0e3260496c7f2dd4b4ff803576746fdff027eca6465f05fc744e8c1a8.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_t_gageye_00__1369026536231029692.png"
+    },
+    "cf_t_gageye_01": {
+      "name": "cf_t_gageye_01",
+      "width": 1024,
+      "height": 1024,
+      "encoding": "srgb",
+      "asset": "cb32adf07c97d1e1dca7ce80cdd37a1291e2644a3a415c0d2f5b65856d0cb4c3.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_t_gageye_01__8282440287774357144.png"
+    },
+    "cf_t_gageye_02": {
+      "name": "cf_t_gageye_02",
+      "width": 1024,
+      "height": 1024,
+      "encoding": "srgb",
+      "asset": "aaacfa08264fed9c0702f31b528c6a75a36ebee570ac00baff97a415e7973cb6.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_t_gageye_02__5753766247012475144.png"
+    },
+    "cf_t_gageye_03": {
+      "name": "cf_t_gageye_03",
+      "width": 1024,
+      "height": 1024,
+      "encoding": "srgb",
+      "asset": "8c3273a842002d3fcadd052e869c5d82655209a8d0fa21aaea86c588e8bb4441.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_t_gageye_03__-5092957940341562161.png"
+    },
+    "cf_t_gageye_04": {
+      "name": "cf_t_gageye_04",
+      "width": 1024,
+      "height": 1024,
+      "encoding": "srgb",
+      "asset": "1917d5505a31c62ccaf9ee31554c16695e1f24b10b7c0beda53d8c7cc6c3ce34.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_t_gageye_04__-4992469827335144348.png"
+    },
+    "cf_t_gageye_05": {
+      "name": "cf_t_gageye_05",
+      "width": 1024,
+      "height": 1024,
+      "encoding": "srgb",
+      "asset": "d97834a4858bb7b64dcedacedea54f507863d50d94077218911555b8e825ef78.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_t_gageye_05__-6932827692381614789.png"
+    },
+    "cf_t_gageye_06": {
+      "name": "cf_t_gageye_06",
+      "width": 1024,
+      "height": 1024,
+      "encoding": "srgb",
+      "asset": "c5a196e9bdb4a6bff0893b44e72ddadb2c44c07979b65e4dc89d60a24d1e91c7.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_t_gageye_06__-4516712766611121568.png"
+    },
+    "cf_t_gageye_07": {
+      "name": "cf_t_gageye_07",
+      "width": 1024,
+      "height": 1024,
+      "encoding": "srgb",
+      "asset": "5d0820ab888bcd28543ed6fe1d6fc3bf33c769e1ce22b8a4b9db10881e5b4d0a.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_t_gageye_07__-539277298063738608.png"
+    },
+    "cf_t_gageye_08": {
+      "name": "cf_t_gageye_08",
+      "width": 1024,
+      "height": 1024,
+      "encoding": "srgb",
+      "asset": "10c254e9927dfa8cd0761725a1766f8fab10188a0e79fd7e81b675fe81202e19.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_t_gageye_08__-7629271339486534481.png"
+    },
+    "cf_t_gageye_09": {
+      "name": "cf_t_gageye_09",
+      "width": 1024,
+      "height": 1024,
+      "encoding": "srgb",
+      "asset": "2263fff205b971142f2aac9732e43eac4d101740bfaa3b5f8789b9ee3df8230a.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_t_gageye_09__-2557626173294410306.png"
+    },
+    "cf_t_gageye_10": {
+      "name": "cf_t_gageye_10",
+      "width": 256,
+      "height": 2048,
+      "encoding": "srgb",
+      "asset": "dca5cd533b56e6a2b18b6f74f3e084203cd9ba1904b0d5d7b223175cf993de6d.png",
+      "source": "02_Images/Texture2D/abdata/chara/mt_eye_000_00.unity3d/cf_t_gageye_10__1035695024043558793.png"
+    }
+  }
+}

@@ -15,14 +15,25 @@ async function run(){
  fs.mkdirSync(out,{recursive:true});
  const music=JSON.parse(fs.readFileSync(path.join(root,'SSS/abdata/source/manifests/music-0000.json')));
  const r={webpage:preview.fingerprint(),track:music.id,asset:music.asset,errors:[],images:{},backdrops:{}};
- const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});
+ const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio','--autoplay-policy=no-user-gesture-required']});
  try{
   const p=await browser.newPage({viewport:{width:1600,height:1000},reducedMotion:'reduce'});
   p.setDefaultTimeout(65000);
   p.on('pageerror',e=>r.errors.push(e.message));
   p.on('console',m=>{if(m.type()==='error'||/GL_INVALID|WebGL:/i.test(m.text()))r.errors.push(m.text().slice(0,300))});
   p.on('dialog',d=>d.accept());
-  await p.addInitScript(()=>{window.Audio=class extends Audio{constructor(...args){super(...args);window.track=this}}});
+  await p.addInitScript(()=>{
+   window.sounds=[];
+   window.Audio=class extends Audio{
+    constructor(...args){
+     super(...args);window.track=this;
+     this.addEventListener('play',()=>sounds.push({type:'music',ready:document.body.dataset.ready,voicePaused:document.querySelector('#guide-audio').paused}))
+    }
+   };
+   document.addEventListener('play',e=>{
+    if(e.target.id==='guide-audio')sounds.push({type:'voice',ready:document.body.dataset.ready??'loading'})
+   },true)
+  });
   async function ready(){
    await p.waitForFunction(()=>document.body.dataset.ready==='yes'&&!document.querySelector('#app').inert);
    await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))));
@@ -38,14 +49,16 @@ async function run(){
   await p.goto((await preview.url(browser)));await ready();
   assert.equal(await p.getAttribute('#viewport','data-background'),'google');
   assert.equal(await p.inputValue('#maker-shading'),'svs');
-  assert.ok(await p.evaluate(()=>track.paused&&!track.src));
   const undo=await p.isDisabled('#undo');
-  await click('#maker-bgm');
   await p.waitForFunction(()=>!track.paused&&track.currentTime>.1&&track.readyState>=2);
+  assert.deepEqual(await p.evaluate(()=>sounds),[{type:'voice',ready:'loading'},{type:'music',ready:'yes',voicePaused:true}]);
   r.music=await p.evaluate(()=>({duration:track.duration,loop:track.loop,volume:track.volume,embedded:track.src.startsWith('data:audio/mpeg;base64,')}));
-  assert.ok(r.music.embedded&&r.music.loop&&Math.abs(r.music.duration-86.4)<.1&&r.music.volume===.12);
-  const encoded=await p.evaluate(()=>track.src.split(',')[1]);
-  assert.equal(sha(Buffer.from(encoded,'base64'))+'.mp3',music.asset);
+  assert.ok(r.music.loop&&Math.abs(r.music.duration-86.4)<.1&&r.music.volume===.12);
+  assert.equal(r.music.embedded,process.argv.includes('--release'));
+  const src=await p.evaluate(()=>track.src);
+  if(!r.music.embedded)assert.equal(src,new URL('app/library/'+music.asset,p.url()).href);
+  const audio=r.music.embedded?Buffer.from(src.split(',')[1],'base64'):await (await p.request.get(src)).body();
+  assert.equal(sha(audio)+'.mp3',music.asset);
   await click('#pv-open');await click('[data-pv-tab=music]');
   await click('[data-pv-tab=theme]');
   assert.equal(await p.getAttribute('#theme-panel [data-act=background][data-ref=google]','aria-pressed'),'true');
@@ -61,15 +74,16 @@ async function run(){
   assert.equal(await p.isDisabled('#undo'),undo);
   await click('#maker-bgm');await p.waitForFunction(()=>!track.paused);
   await p.reload();await ready();
-  assert.ok(await p.evaluate(()=>track.paused&&track.volume===.34));
-  await click('#pv-open');await p.waitForFunction(()=>!track.paused&&track.currentTime>0);
+  await p.waitForFunction(()=>!track.paused&&track.currentTime>0);
+  assert.equal(await p.evaluate(()=>track.volume),.34);
+  await click('#pv-open');
   await click('#maker-bgm');await click('[data-pv-tab=music]');
   assert.equal(await p.inputValue('[data-volume]'),'34');
   r.music.persistent=true;
   await click('[data-pv-tab=theme]');await click('#theme-panel [data-ref=oat][data-act=background]');
   assert.equal(await p.getAttribute('#viewport','data-background'),'oat');
   await click('#undo');assert.equal(await p.getAttribute('#viewport','data-background'),'google');
-  await click('#pv-open');await click('#maker-controls [data-camera=bust]');
+  await click('#pv-open');await preview.showCamera(p);await click('#maker-controls [data-camera=bust]');
   // Include the dark and off-centre gradients. End on the default for the ink test.
   const samples=['night','gemini','google'];
   for(const style of ['svs','mtoon']){
@@ -107,6 +121,9 @@ async function run(){
    const a=colors('svs'),b=colors('mtoon');
    assert.ok(a.every((x,i)=>Math.abs(x-b[i])<=5),key+' '+a+' vs '+b)
   }
+  await p.reload();await ready();await p.keyboard.press('a');
+  assert.ok(await p.evaluate(()=>track.paused&&track.volume===.34&&sounds.every(e=>e.type!=='music')),
+   'An explicit music pause must survive reload and ordinary gestures');
   for(const width of [900,390,320]){
    await p.setViewportSize({width,height:820});await ready();
    if(await p.locator('#maker-dock').isVisible()&&width<780)await p.keyboard.press('Escape');

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src file: data: blob:; connect-src 'none'">
+ <title>资产视图 · charaAuto 设计原型</title>
+ <link rel="stylesheet" href="layout.css">
+ <link rel="stylesheet" href="surface.css">
+ <link rel="stylesheet" href="rig-tree.css">
+ <link rel="stylesheet" href="character.css">
+ <link rel="stylesheet" href="validation.css">
+ <script src="inventory.js" defer></script>
+ <script src="workbench.js" defer></script>
+</head>
+<body>
+ <header>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><path fill="#79a5ff" d="M20 2 36 11 20 20 4 11Z"/><path fill="#2661ef" d="M4 15 17.8 22.7V38L4 30.2ZM21.7 22.7 36 15v7.1l-8.2 4.6v4L36 26v4.2L21.7 38Z"/></svg>chara<b>Auto</b></div>
+  <div class="spaces" role="group" aria-label="管理范围">
+   <button data-space="assets">全部资产</button>
+   <button data-space="role">当前角色</button>
+   <button data-space="check">自动验证</button>
+  </div>
+  <span class="badge">评审版 02</span>
+  <div class="space"></div>
+  <button id="findAll" data-cmd="findAll" class="outline">搜索整个资产库 <kbd>Ctrl K</kbd></button>
+  <div class="history"><button data-cmd="undo" aria-label="撤销草稿修改" title="撤销草稿修改" id="undo"></button><button data-cmd="redo" aria-label="重做草稿修改" title="重做草稿修改" id="redo"></button></div>
+  <button id="review" data-cmd="review" class="primary">查看变更</button>
+ </header>
+ <main id="assets">
+  <nav id="categories" aria-label="资产类别"></nav>
+  <aside id="library">
+   <div id="rigBrowser" hidden></div>
+   <div class="bar"><h2 id="type"></h2><div class="space"></div><button id="sort" data-cmd="sort" title="切换排序"></button></div>
+   <div class="searchbox"><span id="lens"></span><input type="search" id="q" aria-label="筛选列表" autocomplete="off" placeholder="筛选名称、文件、编号或摘要"></div>
+   <div class="filterbar"><select id="facet" aria-label="筛选条件"></select><div class="space"></div><button data-cmd="list" id="listmode" aria-label="列表"></button><button data-cmd="tiles" id="tilemode" aria-label="缩略图"></button></div>
+   <div id="results" aria-label="资产列表"></div>
+   <div id="pages"></div>
+  </aside>
+  <article>
+   <div id="breadcrumb"></div>
+   <div id="workspace">
+    <section id="viewport" aria-label="资产预览"></section>
+    <section id="inspector" aria-label="检查器"></section>
+   </div>
+   <section id="dependencies" aria-label="资产关系"></section>
+  </article>
+ </main>
+ <section id="role" hidden></section>
+ <section id="validation" hidden></section>
+ <footer><span class="dot"></span>内置资产 · 0000 <span id="version"></span><span id="status" role="status"></span><span class="space"></span><span>原件只读 · 草稿仅在当前页面</span></footer>
+ <dialog id="modal"></dialog>
+ <div id="toast" role="status" hidden></div>
+ <svg class="defs" aria-hidden="true" width="0" height="0"><defs id="filters"></defs></svg>
+</body>
+</html>

@@ -2,7 +2,7 @@ import camera from '../../DefaultData/Camera/default.json' with {type:'json'};
 import postProcessing from '../../DefaultData/System/render.json' with {type:'json'};
 import {defaultStudio,normalizeBackground,studios} from '../Renderer/Lighting/studios.mjs';
 import {svsPoses} from '../Engine/Motion/clip-list.mjs';
-import {checkPose,checkMotion} from '../Engine/Motion/motion-data.mjs';
+import {checkPose,checkMotion,checkLook} from '../Engine/Motion/motion-data.mjs';
 import {checkFacials} from '../Engine/Expression/face-pose.mjs';
 import {checkSV} from '../IO/Cards/Codec/sv.mjs';
 import {shapeFile} from '../Engine/Parameters/parameters.mjs';
@@ -22,11 +22,11 @@ export const slotName=k=>slots.find(s=>s[0]===k)?.[1]||k;
 export const target='0000',format='charaAuto.Assembly';
 export const standardLight={environment:1.55,key:2.15,fill:1.15,rim:1.35,exposure:1,azimuth:35,elevation:42,
  keyColor:'#fff4ec',fillColor:'#d9ebff',rimColor:'#f0f8ff',tone:'neutral',embedded:true,background:defaultStudio,
- fov:camera.fov,style:'svs',shade:'#b9a9ca',threshold:.08,softness:.055,edge:.18,stylize:.75,outline:0,shadowMode:'custom',backgroundColor:'#d7eaf7'};
+ fov:camera.fov,style:'svs',shade:'#b9a9ca',threshold:.08,softness:.055,edge:.18,stylize:.75,outline:.3431069254875183,shadowMode:'custom',backgroundColor:'#d7eaf7'};
 export const lightLimits={outline:[0,3,.05],environment:[0,5,.05],key:[0,8,.05],fill:[0,8,.05],rim:[0,8,.05],exposure:[.1,3,.01],azimuth:[-180,180,1],elevation:[-90,90,1],fov:[15,80,1],threshold:[-.9,.9,.01],softness:[.005,.5,.005],edge:[0,1,.01],stylize:[0,1,.01]};
 export const texKeys=['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap','alphaMap'];
 export const roles={standard:'通用',skin:'皮肤',eyes:'眼睛',hair:'头发',lashes:'眉睫',clothes:'服装'};
-export const hairChannels=['hairGloss','hairCap','hairRamp','hairExtra'];
+export const hairChannels=['hairGloss','hairCap','hairRamp','hairExtra','hairPigment'];
 export const clothChannels=['clothDetail','clothExtra','clothCap','clothCap2','clothCapMask'];
 export const resourceChannels=[...texKeys,'layerMask',...clothChannels,...hairChannels];
 export const channels={map:'基础色',normalMap:'法线',roughnessMap:'粗糙度',metalnessMap:'金属度',aoMap:'环境遮蔽',emissiveMap:'自发光',alphaMap:'透明度',layerMask:'分区染色遮罩'};
@@ -71,8 +71,14 @@ export function checkLighting(light){
  demand(typeof final.embedded==='boolean'&&typeof final.style==='string'&&Object.hasOwn(renderStyles,final.style)&&['neutral','aces','none'].includes(final.tone)&&typeof final.background==='string'&&(Object.hasOwn(studios,final.background)||final.background==='custom'||/^svs0[0-5]$/.test(final.background))&&['custom','sharp','blur','soft','none'].includes(final.shadowMode),'渲染配置不受支持。');
  return final
 }
+function checkOutfitAccessory(slot,source){
+ only(source,['previous','digest'],'套装饰物');
+ demand(/^item\d+$/.test(slot)&&source.previous?.type===120&&typeof source.digest==='string'&&/^[a-f0-9]{64}$/.test(source.digest),'套装饰物记录无效。');
+ checkSV({slots:{[slot]:source.previous}})
+}
 function checkPart(part){
- only(part,[...Object.keys(piece('base','')),'prefab','axisScale'],'部件');
+ only(part,[...Object.keys(piece('base','')),'prefab','axisScale','outfitAccessory'],'部件');
+ if(part.outfitAccessory!==undefined)checkOutfitAccessory(part.slot,part.outfitAccessory);
  if(part.prefab!==undefined)demand(logicalId(part.prefab),'预制体逻辑编号无效。');
  demand(slotKeys.includes(part.slot)&&validId(part.asset)&&/\.(glb|gltf|obj)$/.test(part.asset),'未识别的部件或模型。');
  demand(typeof part.visible==='boolean'&&['world','socket','skin'].includes(part.mode)&&simple(part.anchor),'装配模式有误。');
@@ -146,10 +152,32 @@ export function checkBindings(list){
  }
  return list
 }
+// Legacy type 03 applied these ratios to type 01 at evaluation time.
+// Fold them into ordinary sliders once, after validating the original data.
+function migrateShortHead({headVariant,...doc}){
+ const values={...doc.values};
+ const ratios={face2:.505,face30:.85,face37:.954,face8:.26,face11:.36,face13:1.26,face16:1.45,face39:2.2};
+ for(const [key,ratio] of Object.entries(ratios)){
+  const x=values[key]??.5;
+  if(x>0&&x<1)values[key]=ratio*x/(1-x+ratio*x)
+ }
+ demand(Object.keys(values).length<=512,'卡片数值过多。');
+ return {...doc,values}
+}
 export function checked(doc){
- only(doc,[...Object.keys(empty()),'library','labels','expressions','expression','sv','pose','motion','facials','clip'],'装配单');
+ only(doc,[...Object.keys(empty()),'library','labels','expressions','expression','sv','pose','motion','facials','clip','look','inactiveAccessories','headVariant','bodyCoverPreview'],'装配单');
+ if(doc.bodyCoverPreview!==undefined)demand(typeof doc.bodyCoverPreview==='boolean','衣物体型修正预览设置无效。');
+ if(doc.headVariant!==undefined)demand(doc.headVariant==='short'&&doc.library?.id==='samples-0000'&&doc.sv?.face?.headId===0,'头型预设与基础头型不匹配。');
+ if(doc.inactiveAccessories!==undefined){
+  only(doc.inactiveAccessories,['0','1','2'],'其他搭配的套装饰物');
+  for(const slots of Object.values(doc.inactiveAccessories)){
+   demand(isObject(slots)&&Object.keys(slots).length<=2,'套装饰物数量无效。');
+   for(const [slot,source] of Object.entries(slots))checkOutfitAccessory(slot,source)
+  }
+ }
  if(doc.pose!==undefined)checkPose(doc.pose);
  if(doc.motion!==undefined)checkMotion(doc.motion);
+ if(doc.look!==undefined)checkLook(doc.look);
  if(doc.facials!==undefined)checkFacials(doc.facials);
  if(doc.clip!==undefined)demand(svsPoses.some(c=>c.id===doc.clip)&&!doc.motion?.id,'动作编号无效。');
  if(doc.sv!==undefined)checkSV(doc.sv);
@@ -186,6 +214,7 @@ export function checked(doc){
  demand(isObject(doc.values)&&Object.keys(doc.values).length<=512&&Object.entries(doc.values).every(([k,v])=>isParam(k)&&num(v,-1e4,1e4)),'卡片数值有误。');
  checkBindings(doc.bindings);
  const light=checkLighting(doc.light);
+ if(doc.headVariant==='short')doc=migrateShortHead(doc);
  const patch={};
  for(const key of ['style','background'])if(doc.light[key]!==undefined&&doc.light[key]!==light[key])patch[key]=light[key];
  return Object.keys(patch).length?{...doc,light:{...doc.light,...patch}}:doc
@@ -215,8 +244,8 @@ export function strictJSON(text){
 export function parseProject(text){
  const data=strictJSON(text);
  demand(isObject(data),'无法识别装配单。');
- const {resources,...doc}=data;
- checked(doc);
+ const {resources,...raw}=data;
+ const doc=checked(raw);
  demand(JSON.stringify(resources)===JSON.stringify(references(doc)),'资源引用与清单不一致。');
  doc.light=checkLighting(doc.light);return doc
 }

@@ -3,17 +3,14 @@ import {newFoundation} from '../Engine/Assembly/foundation.mjs';
 import {parseProfile,demand} from '../Shared/document.mjs';
 import {openRuntime,readRuntime} from '../IO/Packages/runtime-package.mjs';
 
-export function bytesOf(runtime){
- const text=atob(runtime),bytes=new Uint8Array(text.length);
- for(let i=0;i<bytes.length;i++)bytes[i]=text.charCodeAt(i);
- return bytes
-}
+import {assetBytes,bytesOf} from '../IO/Packages/assets.mjs';
+export {bytesOf};
 // Opening a saved project can bypass installedFoundation entirely. Restore
 // the built-in recipes lazily without changing the save or adding assets.
 let indexed=false;
 export async function ensureParts(lib,source,doc){
  if(indexed||!source?.runtime||!doc.library||lib.parts.has(doc))return;
- const data=await readRuntime(bytesOf(source.runtime));
+ const data=await readRuntime(await assetBytes(source.runtime));
  lib.parts.register(data.doc);indexed=true
 }
 
@@ -35,13 +32,13 @@ export async function restorePreviousProfile(lib,doc){
 // Decode the two built-in parts only when this start source is selected.
 export async function installedFoundation(lib,source){
  if(source.runtime){
-  const bytes=bytesOf(source.runtime);
-  const doc=await openRuntime(new File([bytes],'0000.sss.zip',{type:'application/zip'}),lib);
+  const bytes=await assetBytes(source.runtime);
+  const doc=await openRuntime(bytes,lib);
   return initializeMaker(doc,source,lib)
  }
  const cfg=source.profile?parseProfile(source.profile):null;
  async function model(slot){
-  const bytes=Uint8Array.from(atob(source[slot]),c=>c.charCodeAt(0));
+  const bytes=bytesOf(source[slot]);
   const file=new File([bytes],slot+'.glb',{type:'model/gltf-binary'});
   return lib.prepare(file,'model')
  }

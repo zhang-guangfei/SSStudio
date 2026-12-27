@@ -5,6 +5,7 @@ import {createHash} from 'node:crypto'
 import fs from 'node:fs'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
+import wardrobe from '../Builtin/wardrobe-library.cjs'
 
 const root=fileURLToPath(new URL('../../abdata/',import.meta.url))
 const check=process.argv.includes('--check')
@@ -79,6 +80,12 @@ const options=json(location(preset))
 const shader=manifest('svs-shaders')
 const material=file('material/shaders/'+shader.sha256+'.json',shader.sha256,'SVS 渲染输入')
 const styles=manifest('styles'),poses=manifest('poses'),gag=manifest('gag-eyes')
+const maker=manifest('maker-previews')
+function makerStyle(group,slot,id,name,source,entry){
+ const key=slot+'/'+id,thumbnail=maker.thumbnails[slot][id].asset
+ add(group,key,name,source,{...entry,thumbnail})
+ add('thumb','thumb/'+key,name,'maker-previews',{asset:thumbnail})
+}
 standard(styles.digest+'.json','面部图层')
 standard(poses.digest+'.json','动作数据')
 file(gag.file,gag.sha256,'特殊眼型')
@@ -87,10 +94,10 @@ for(const head of manifest('heads').heads)
  add('head','head/'+head.id,head.name,'heads',{asset:head.asset,root:head.source.root,
   textures:[head.detailMap,head.asset===options.head?options.headMaps:null]})
 for(const style of manifest('skin').styles)
- add('body','skin/'+style.id,'身体细节 · '+style.name,'skin',{asset:style.normal,textures:style})
+ makerStyle('body','skin',style.id,'身体细节 · '+style.name,'skin',{asset:style.normal,textures:style})
 for(const [slot,choices] of entries(manifest('body-layers').slots)){
  for(const [id,entry] of entries(choices))
-  add('body',slot+'/'+id,(slot==='nipId'?'乳头':'阴毛')+' · '+entry.name,'body-layers',entry)
+  makerStyle('body',slot,id,(slot==='nipId'?'乳头':'阴毛')+' · '+entry.name,'body-layers',entry)
 }
 for(const [slot,choices] of entries(styles.catalog)){
  for(const [id,entry] of entries(choices)){
@@ -103,9 +110,14 @@ for(const [slot,choices] of entries(styles.catalog)){
 }
 for(const [id,entry] of entries(manifest('eyes')))
  add('eye','color/'+id,'眼色预设 '+id,'eyes',{detail:entry.leftBaseColor})
-add('eye','eyeSet/'+gag.eyeSet.id,'特殊眼型','gag-eyes',{asset:gag.texture})
+for(const [id,entry] of entries(maker.eyePresets))
+ makerStyle('eye','eyePreset',id,'SVS 眼睛预设 '+(+id+1),'maker-previews',{detail:entry.leftEye01Color})
+const expressions=manifest('expressions')
+for(const {id,name,left,right} of expressions.styles)
+ add('eye','eyeSet/'+id,'特殊眼型 · '+name,'expressions',
+  {asset:expressions.textures[left].asset,textures:[expressions.textures[right]]})
 for(const style of manifest('gloss'))
- add('hair','gloss/'+style.selection,'发丝高光 · '+style.name,'gloss',{asset:style.id})
+ makerStyle('hair','gloss',style.selection,'发丝高光 · '+style.name,'gloss',{asset:style.id})
 const previews=manifest('previews')
 const clothes=new Map(manifest('wardrobe').parts.map(p=>[p.slot+'/'+p.selection,p]))
 const cloth=manifest('cloth-materials')
@@ -120,6 +132,30 @@ for(const {slot,selection,name,p} of options.catalog){
   textures:[p.materials,source.textures,cloth.parts[id]?.textures]})
  if(thumbnail)add('thumb','thumb/'+id,title,'previews',{asset:thumbnail})
  partCount[group]=(partCount[group]??0)+1
+}
+const expanded={...options,catalog:[...options.catalog],files:{...options.files},previews:{}}
+const expansion=wardrobe.extend(expanded)
+if(expansion){
+ const source='standard/wardrobe/manifest.json'
+ const registry=json(location('source/manifests/wardrobe-svs-0000.json'))
+ file(source,registry.sha256,'SVS 服装扩展库')
+ const register=(id,use)=>{
+  assert.match(id,/^[0-9a-f]{64}\.(glb|png)$/)
+  return file('standard/wardrobe/'+(id.endsWith('.glb')?'meshes/':'textures/')+id,id.slice(0,64),use)
+ }
+ const recipes=new Map(expanded.catalog.map(recipe=>[recipe.slot+'/'+recipe.selection,recipe]))
+ for(const part of expansion.parts){
+  const id=part.slot+'/'+part.selection,recipe=recipes.get(id)
+  const name=slots[part.slot]+' · '+recipe.name,use=id+' '+name
+  assert.ok(!items.has(id)&&recipe.p.asset===part.glb)
+  const asset=register(part.glb,use)
+  const textures=[...new Set([part.textures,...part.materials.map(m=>m.textures)]
+   .flatMap(t=>Object.values(t).map(o=>o.id)))].sort().map(t=>register(t,use+' · 材质'))
+  const detail=[part.sourceName,part.coversBottom?'连体':'',part.meshes.some(m=>m.auxiliaryBones?.length)?'附加骨已重映射':''].filter(Boolean).join(' · ')
+  items.set(id,{id,name,source,group:'clothes',asset,textures,prefab:part.root,detail})
+  partCount.clothes++
+ }
+ assert.equal(partCount.clothes,registry.count)
 }
 const backgrounds=manifest('backgrounds').images.map(b=>({id:b.id,name:b.name,asset:standard(b.asset,b.name)}))
 const music=manifest('music'),song=standard(music.asset,'背景音乐 · '+music.id)

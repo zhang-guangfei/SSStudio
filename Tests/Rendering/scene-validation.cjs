@@ -85,6 +85,7 @@ async function exercise(page,out){
  await validate(page);
  assert.deepEqual(await download(page,'save-frame'),initial,'Validation changed the rendered frame');
  await page.keyboard.press('Escape');
+ await require('../Shared/preview.cjs').showCamera(page);
  await page.click('[data-camera=angle]');await idle(page);
  await validate(page);await reference(page,initial);
  const other=(await report(page)).comparison;

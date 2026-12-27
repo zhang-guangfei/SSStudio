@@ -1,5 +1,6 @@
 const deps=require('../Shared/deps.cjs');
 const preview=require('../Shared/preview.cjs');
+const matching=require('../Shared/same-frame.cjs');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {chromium}=deps('playwright');
 const root=path.resolve(__dirname,'../..'),dir=path.join(root,'Tests/Reports/sss/0000/eyes');
@@ -36,8 +37,14 @@ async function run(){
   fs.mkdirSync(dir,{recursive:true});
   await p.goto((await preview.url(browser)));await ready();
   await click('[data-maker-tab=face]');await click('[data-maker-group="脸部轮廓"]');
+  await preview.showCamera(p);
   await click('#maker-controls [data-camera=head]');await click('#pv-open');await click('[data-pv-tab=face]');
   const png=deps('pngjs').PNG;
+  function sameFrame(first,second){
+   if(frames[first]===frames[second])return;
+   const [a,b]=[first,second].map(name=>fs.readFileSync(path.join(dir,name+'.png')));
+   assert.ok(matching(a,b),first+' and '+second+' differ')
+  }
   function assertEyes(buffer){
    const {data,width}=png.sync.read(buffer);
    // The inward-facing tips are near the nose, the two arms near the temples.
@@ -64,9 +71,9 @@ async function run(){
   await capture('preset');await change('eyes',0);await capture('natural');
   await change('eyes',10);assertEyes(await capture('gag'));
   assert.equal(await p.locator('#pv-panel [data-edit="facials:eyeOpen"]').count(),0);
-  await click('#undo');await capture('undo');assert.equal(frames.natural,frames.undo);
-  await click('#redo');await capture('redo');assert.equal(frames.gag,frames.redo);
-  await change('eyes',0);await capture('restored');assert.equal(frames.natural,frames.restored);
+  await click('#undo');await capture('undo');sameFrame('natural','undo');
+  await click('#redo');assertEyes(await capture('redo'));sameFrame('gag','redo');
+  await change('eyes',0);await capture('restored');sameFrame('natural','restored');
   await change('eyeOpen',.33);await change('eyes',10);assertEyes(await capture('reduced'));
   await change('eyes',0);assert.equal(await p.inputValue('#pv-panel [data-edit="facials:eyeOpen"]'),'0.33');
   await change('eyeOpen',1);await change('eyes',10);

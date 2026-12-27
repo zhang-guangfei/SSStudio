@@ -1,7 +1,8 @@
 const deps=require('../Shared/deps.cjs');
 const preview=require('../Shared/preview.cjs');
+const sameFrame=require('../Shared/same-frame.cjs');
 // Drive the current development editor in a fresh profile, independent of user saves.
-// Expectations come from the unmodified, digest-checked 00 card and mesh register.
+// The maker starts from _02. The underlying runtime and older cards still use _00.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {createHash}=require('node:crypto');
 const {chromium}=deps('playwright'),{PNG}=deps('pngjs');
@@ -10,22 +11,39 @@ const {readSV,writeSV}=require('../../SSS/Core/IO/Cards/Codec/sv.mjs');
 const root=path.resolve(__dirname,'../..');
 const out=path.join(root,'Tests/Reports/sss/0000/outfits');
 const wardrobe=JSON.parse(fs.readFileSync(path.join(root,'SSS/abdata/source/manifests/wardrobe-0000.json')));
-const sourceBytes=Buffer.from(require('../../SSS/Tools/Builtin/sv-card.cjs')(),'base64'),source=codec.parse(sourceBytes);
+const extra=JSON.parse(fs.readFileSync(path.join(root,'SSS/abdata/standard/wardrobe/manifest.json')));
+const prefabColors=JSON.parse(fs.readFileSync(path.join(root,'SSS/DefaultData/Character/0000/wardrobe-presets.json'))).entries;
+const wardrobeHems=JSON.parse(fs.readFileSync(path.join(root,'SSS/DefaultData/Character/0000/wardrobe-hems.json'))).entries;
+const {resolveHemMode}=require('../../SSS/Core/Engine/Clothes/shirt-hems.mjs');
+const sha=data=>createHash('sha256').update(data).digest('hex');
+const sourceBytes=fs.readFileSync(path.join(root,'SSS/abdata/source/configurations/0000/ill_Default_Female__-8049414255271642089.bytes'));
+assert.equal(sha(sourceBytes),'4d3e84c7cedc0814f7a34b63186b861371e41068b2171f5e9f9c6001c2545837');
+const source=codec.parse(sourceBytes);
+const originalBytes=Buffer.from(require('../../SSS/Tools/Builtin/sv-card.cjs')(),'base64'),original=codec.parse(originalBytes);
 const initial=0,sourceInitial=source.status.coordinateType;
-assert.equal(sourceInitial,1,'The original 00 card must still select office wear');
+assert.equal(sourceInitial,1,'The original _02 card must still select office wear');
+assert.equal(original.status.coordinateType,1,'The original _00 card must still select office wear');
 const names=['casual','office','swim'];
 const slots=['top','bottom','innerTop','innerBottom','gloves','legwear','socks','shoes'];
 const expected=names.map((_,i)=>readSV(source,i));
-// Only the casual coordinate of a new draft uses the short-stroke blush.
-// Office and swim makeup, and the original card, stay unchanged.
-expected[initial].face.cheekId=1;
+// New drafts use the ChaClothesComponent prefab palette for the starting
+// casual outfit. Imported SVS cards continue to preserve their own colours.
+for(const slot of slots){
+ const value=expected[initial].slots[slot],meta=prefabColors[slot+'/'+value.id];
+ if(!meta||!value.id)continue;
+ for(let i=0;i<4;i++){
+  const key=i?'color'+(i+1):'color';
+  value[key]=meta.palette.colors[i];value[key+'Alpha']=meta.palette.alpha[i]
+ }
+}
 const draft=codec.parse(writeSV(source,expected[initial]));
-const clothing=new Map(wardrobe.parts.filter(p=>slots.includes(p.slot)).map(p=>[p.slot+'/'+p.selection,p]));
+const maker={source,expected,draft},legacy={source:original,expected:names.map((_,i)=>readSV(original,i)),draft:original};
+const clothing=new Map([...wardrobe.parts,...extra.parts].filter(p=>slots.includes(p.slot)).map(p=>[p.slot+'/'+p.selection,p]));
 const meshNames=new Set([...clothing.values()].flatMap(p=>p.meshes.map(m=>m.renderer)));
-const sha=data=>createHash('sha256').update(data).digest('hex');
 
-function verifyAssembly(doc,index){
+function verifyAssembly(doc,index,{source,expected}=maker){
  assert.equal(doc.sv.coordinate,index);
+ assert.deepEqual(doc.sv.face,expected[index].face,'coordinate makeup');
  const pieces=[],parts=doc.parts.filter(p=>slots.includes(p.slot));
  assert.equal(new Set(parts.map(p=>p.slot)).size,parts.length,'duplicate wardrobe slot');
  for(const [key,node] of source.shapes)assert.equal(doc.values[key],node.v,key);
@@ -48,8 +66,19 @@ function verifyAssembly(doc,index){
   assert.deepEqual(material.tints,tints.slice(0,material.tints.length),label+' tint');
   const outer={innerTop:'top',innerBottom:'bottom'}[slot];
   const covered=!!outer&&parts.some(q=>q.slot===outer&&q.visible);
-  pieces.push({slot,id:field.id,name:asset.name,visible:p.visible,covered,tints,
-   meshes:covered||!p.visible?[]:asset.meshes.map(m=>[m.renderer,m.vertices,m.triangles])})
+  let meshes=covered||!p.visible?[]:asset.meshes.map(m=>[m.renderer,m.vertices,m.triangles]);
+  if(slot==='top'&&meshes.length&&wardrobeHems[asset.glb]){
+   const hem=wardrobeHems[asset.glb];
+   const botField=expected[index].slots.bottom;
+   const hasBottom=!!botField?.id&&botField.visible&&!parts.some(q=>q.slot==='bottom'&&!q.visible);
+   const skirtType=hasBottom?(prefabColors['bottom/'+botField.id]?.flags?.['136']??0):0;
+   const mode=resolveHemMode(hem,{shirtType:expected[index].slots.top.shirtType,hasBottom,skirtType});
+   if(mode!==hem.defaultMode){
+    const v=hem.variants[mode];
+    meshes=meshes.map(row=>row[0]===hem.replaces?[hem.replaces,v.vertices,v.triangles]:row)
+   }
+  }
+  pieces.push({slot,id:field.id,name:asset.name,visible:p.visible,covered,tints,meshes})
  }
  return pieces
 }
@@ -71,7 +100,7 @@ function verifyModel(bytes,pieces){
  return got.length
 }
 
-function verifySV(bytes,index){
+function verifySV(bytes,index,{expected,draft}=maker){
  const parsed=codec.parse(bytes);
  assert.equal(parsed.status.coordinateType,index);
  for(const [i,want] of expected.entries())assert.deepEqual(readSV(parsed,i),want,'coordinate '+i);
@@ -120,7 +149,12 @@ async function run(){
   }
   const project=async()=>JSON.parse(await exportFile('save-project'));
   const select=async i=>click('#maker-content [data-coordinate="'+i+'"]');
-  const capture=()=>getFile(()=>p.locator('[data-act=capture]').first().evaluate(b=>b.click()));
+  const capture=()=>exportFile('capture');
+  async function importCard(buffer){
+   await click('#header [data-act=import]');
+   const [picker]=await Promise.all([p.waitForEvent('filechooser'),p.click('#popover [data-act=card]')]);
+   await picker.setFiles({name:'00-SVChara.png',mimeType:'image/png',buffer});await ready()
+  }
   await p.goto((await preview.url(browser)));await ready();
   const first=await project(),startup=verifyAssembly(first,initial);
   assert.equal(first.light.style,'svs');
@@ -129,6 +163,7 @@ async function run(){
   console.log('PASS casual startup',initial,'original coordinate',sourceInitial,startup.map(o=>o.slot+'/'+o.id));
   assert.equal(await p.inputValue('#maker-shading'),'svs');
   await click('#maker-nav [data-maker-tab=clothes]');
+  await preview.showCamera(p);
   await click('#maker-controls [data-camera=front]');
   const outfits=[];
   for(const i of [initial,...[0,1,2].filter(index=>index!==initial)]){
@@ -148,22 +183,34 @@ async function run(){
   }
   assert.equal(new Set(outfits.map(o=>o.png)).size,3);
   await select(initial);
-  assert.deepEqual(verifyAssembly(await project(),initial),startup);
-  assert.equal(sha(await capture()),outfits[initial].png,'starting outfit did not render identically');
+  const restored=await project();
+  assert.deepEqual(verifyAssembly(restored,initial),startup);
+  assert.deepEqual(restored.parts,first.parts,'reloading changed a model or material binding');
+  assert.ok(sameFrame(await capture(),shots.casual),'starting outfit did not render identically');
   await select(sourceInitial);
-  await click('#header [data-act=import]');
-  const [picker]=await Promise.all([p.waitForEvent('filechooser'),p.click('#popover [data-act=card]')]);
-  await picker.setFiles({name:'00-SVChara.png',mimeType:'image/png',buffer:card});await ready();
+  await importCard(card);
   assert.deepEqual(verifyAssembly(await project(),initial),startup);
   verifySV(await exportFile('save-original'),initial);
+  // Import the unmodified earlier template. Its 97 parameters, inner layers,
+  // socks and original palettes must survive all three coordinate changes.
+  await importCard(originalBytes);
+  await click('#maker-nav [data-maker-tab=clothes]');
+  const legacyOutfits=[];
+  for(const i of [1,2,0,1]){
+   if(legacyOutfits.length)await select(i);
+   const pieces=verifyAssembly(await project(),i,legacy);
+   const cardInfo=verifySV(await exportFile('save-original'),i,legacy);
+   legacyOutfits.push({coordinate:i,pieces,card:cardInfo})
+  }
   assert.deepEqual(errors,[]);
   assert.equal(preview.fingerprint(),webpage,'release changed during test');
   fs.mkdirSync(out,{recursive:true});
   const report={webpage,browser:browser.version(),sourceSHA256:sha(sourceBytes),initial,sourceInitial,sourceCoordinateBlock:sha(source.groups.get('Coordinate')),
-   startupSV:sv,slots,checkedSlots:24,shapes:97,restored:true,reimported:true,outfits,errors};
+   startupSV:sv,slots,checkedSlots:24,shapes:97,restored:true,reimported:true,outfits,errors,
+   legacy:{sourceSHA256:sha(originalBytes),outfits:legacyOutfits}};
   for(const [key,png] of Object.entries(shots))fs.writeFileSync(path.join(out,key+'.png'),png);
   fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify(report,null,2)+'\n');
-  console.log('PASS original 00 card, all 24 slot records, visible GLB meshes, pixel restoration and SVChara reimport')
+  console.log('PASS _02 maker and _00 import, all 24 slot records per card, visible GLB meshes, pixel restoration and SVChara reimport')
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,30 +1,46 @@
 // The asset-level extras stay in the source JSON. GLB and OBJ exporters
 // receive the actual visible indices, never the internal bit masks.
 import {BufferAttribute,MathUtils,Vector3} from 'three';
-import {looseHem} from '../Clothes/shirt-hems.mjs';
+import {applyHem,looseHem,resolveHemMode} from '../Clothes/shirt-hems.mjs';
+import {effectiveBodyValues} from './wear-values.mjs';
 
 const states=new WeakMap(),fits=new WeakMap();
 const ramp=(x,a,b)=>MathUtils.smoothstep(x,a,b);
+// Symmetric seam allowance in metres (inward, down, forward). Null uses
+// the original panel fit alone or its existing single-leg correction.
+const raisedThigh=[.0075,.003,.003];
+// Compression in metres where the left upper arm rests on the swimsuit.
+const swimArm=new Map([['f_pose_00_03',.0005],['Default_Loop_005',.00025]]);
+const suitArm=new Map([['Default_Loop_009',.0085],['f_pose_00_03',.014],['f_pose_00_04',.016]]);
+const swimSeams=new Map([
+ ['Default_Loop_000',null],['Default_Loop_001',null],['Default_Loop_003',raisedThigh],
+ ['Default_Loop_004',[.004,.002,.002]],['Default_Loop_006',raisedThigh],
+ ['Default_Loop_007',null],['Default_Loop_008',raisedThigh],
+ ['f_pose_00_03',null],['f_pose_00_05',null],['f_pose_00_06',[.011,.002,.005]]
+]);
 
 export function fittedTop(units){
+ const gloves=units.get('gloves');
+ if(gloves?.cloth?.data.root==='p_cf_gloves_yamato00'&&gloves.meshes.some(m=>m.visible))return 'yamatoSleeves';
  for(const slot of ['top','innerTop']){
   const m=units.get(slot)?.meshes.find(m=>m.visible);
   if(m)return fits.get(m)?.mode
  }
 }
 
-function load(base){
+function load(base,extension){
  const spec=base.source?.sourceJSON?.asset?.extras?.charaAutoCoverage;
  const geometry=base.meshes[0]?.geometry,index=geometry?.index;
  if(spec?.version!==1||base.meshes.length!==1||!index||index.count!==spec.triangles*3||
     !Array.isArray(spec.rules)||spec.rules.length>64)return null;
- const rules=[];
- for(const rule of spec.rules){
+ const rules=new Map();
+ const extra=extension?.base===base.id&&extension?.triangles===spec.triangles?extension.rules:[];
+ for(const rule of [...spec.rules,...extra]){
   if(typeof rule?.mask!=='string'||rule.mask.length!==4*Math.ceil(spec.triangles/24))continue;
   let bits;
   try{bits=atob(rule.mask)}catch{continue}
   if(bits.length!==Math.ceil(spec.triangles/8))continue;
-  rules.push({...rule,bits})
+  rules.set(rule.asset,{...rule,bits})
  }
  return {geometry,index,rules,signature:'',removed:0}
 }
@@ -32,8 +48,16 @@ function load(base){
 // Box-shaped blend weights across the two seam panels. The front and back
 // runs are cut on the same grid, so coincident UV seam vertices stay welded.
 const across=(x,a,b)=>MathUtils.clamp((x-a)/(b-a),0,1);
-function easeSeam(p,i,pose,pressure){
+function easeSeam(p,i,pose,pressure,allowance){
  const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+ if(allowance){
+  const ax=Math.abs(x);
+  if(ax>=.068||y>=.97)return;
+  const w=pressure*across(ax,.002,.014)*(1-across(ax,.045,.068))*(1-across(y,.941,.97))*across(z,-.043,-.015);
+  const [inset,down,front]=allowance;
+  p.setXYZ(i,x-Math.sign(x)*inset*w,y-down*w,z+front*w);
+  return
+ }
  if(x<=0||x>=.07||y>.97)return;
  if(pose==='Default_Loop_001'){
   const w=pressure*across(x,.003,.016)*(1-across(x,.05,.069))*(1-across(y,.941,.97))*across(z,-.039,-.014);
@@ -46,9 +70,9 @@ function easeSeam(p,i,pose,pressure){
 
 // In rest coordinates (metres) before skinning. Move the garment, not the
 // skin, at open edges and closures. Never accumulate scale on reapply.
-function fitMesh(mesh,mode,pose='',pressure=0){
+function fitMesh(mesh,mode,pose='',pressure=0,stretch=0){
  const previous=fits.get(mesh);
- if((previous?.mode??'')===mode&&(!mode||previous.pose===pose&&previous.pressure===pressure))return;
+ if((previous?.mode??'')===mode&&(!mode||previous.pose===pose&&previous.pressure===pressure&&previous.stretch===stretch))return;
  const g=mesh.geometry;
  const {position,normal}=previous??g.attributes;
  g.dispose();
@@ -58,6 +82,8 @@ function fitMesh(mesh,mode,pose='',pressure=0){
   fits.delete(mesh)
  }else{
   const p=position.clone(),n=normal?.clone(),v=new Vector3();
+  const allowance=mode==='swimBottomSeam'&&swimSeams.get(pose);
+  const armInset=mode==='swimTop'&&swimArm.get(pose);
   const [sx,sy,sz,drop]=mode==='layer'?[1.10,1.20,1.03,.003]:[1.06,1.12,1.01,.002];
   for(let i=0;i<p.count;i++){
    const x=position.getX(i),y=position.getY(i),z=position.getZ(i);
@@ -96,28 +122,54 @@ function fitMesh(mesh,mode,pose='',pressure=0){
    }else if(mode==='tshirt'){
     // Clear the thick rolled front waistband of the short denim bottoms.
     const w=ramp(y,.98,1.02)*(1-ramp(y,1.07,1.135));
-    p.setXYZ(i,x*(1+.04*w),y,z*(1+(.03+.205*ramp(z,-.02,.04))*w))
+    const arm=pose==='Default_Loop_005'?pressure*ramp(x,.059,.089)*(1-ramp(x,.115,.15))*
+     ramp(y,1.22,1.255)*(1-ramp(y,1.295,1.33))*(1-ramp(Math.abs(z-.05),.013,.043)):0;
+    p.setXYZ(i,x*(1+.04*w)-.0005*arm,y,z*(1+(.03+.205*ramp(z,-.02,.04))*w))
    }else if(mode==='denim'){
     const w=ramp(y,1.025,1.067);
     p.setXYZ(i,x*(1+.018*w),y,z*(1+.018*w))
    }else if(mode==='suit'){
     const w=.06*ramp(ax,.315,.39);
-    p.setXYZ(i,x,y+(y-1.345)*w,z+(z+.047)*w)
+    // Ease the V opening down slightly where it meets the chest. Keep the
+    // lapel, sleeve fit and waistband outside this patch unchanged.
+    const opening=(1-ramp(ax,.03,.067))*ramp(y,1.234,1.274)*(1-ramp(y,1.30,1.33))*ramp(z,.04,.065);
+    // A small lift at the V opening on rebound. Fold the panel under the
+    // forearms separately when they are crossed in front of the torso.
+    const lift=pose==='action_f_00_22'?.0015*pressure*opening:0;
+    const inset=suitArm.get(pose);
+    const forearm=inset?inset*pressure*ramp(pose==='Default_Loop_009'?x:ax,.027,.049)*(1-ramp(ax,.093,.125))*
+     ramp(y,1.144,1.18)*(1-ramp(y,1.29,1.324))*ramp(z,.04,.07):0;
+    p.setXYZ(i,x,y+(y-1.345)*w-.0025*opening,z+(z+.047)*w+lift-forearm)
    }else if(mode==='skirt'){
     const w=pressure*(1-ramp(y,.82,.94));
     const back=w*(1-ramp(ax,.06,.12))*(1-ramp(z,-.058,-.025));
     p.setXYZ(i,x*(1+.02*w),y+.014*back,z*(1+.04*w)-.025*back)
    }else if(mode==='swimTop'){
-    p.setZ(i,z-.004*ramp(y,1.35,1.39)*(1-ramp(z,-.065,-.04)))
+    // The turned shoulder in standing pose 06 leaves less room at the nape.
+    const depth=.004-(pose==='f_pose_00_06'?.0015*pressure:0);
+    // The centre of the lower band follows different weights from the
+    // neighbouring skin. Give the edge vertical room during rebound.
+    const band=(1-ramp(ax,.052,.095))*(1-ramp(y,1.237,1.266))*ramp(z,.035,.065);
+    const arm=armInset?armInset*pressure*ramp(x,.07,.097)*ramp(y,1.22,1.255)*
+     (1-ramp(y,1.295,1.33))*(1-ramp(Math.abs(z-.028),.01,.035)):0;
+    // At high volume the two inner edges converge. Draw the bridge
+    // down over the fold, easing out towards the side panels.
+    const edge=y-.0025*band;
+    const ease=stretch*(1-ramp(edge,1.242,1.291))*ramp(z,-.008,.014);
+    const outer=ramp(ax,.057,.089);
+    p.setXYZ(i,x-arm+Math.sign(x)*.001*ease*outer,
+     edge-ease*(.003+.0115*(1-ramp(ax,.028,.051))),
+     z+.002*ease*(1-outer)-depth*ramp(y,1.35,1.39)*(1-ramp(z,-.065,-.04)))
    }else if(mode==='swimBottom'||mode==='swimBottomSeam'){
     const seam=mode==='swimBottomSeam'&&pose==='Default_Loop_001'?(1-ramp(y,.92,.968))*(1-ramp(ax,.044,.063)):0;
     // Ease the seam into the fold of the raised leg. Only affect a
     // narrow strip and leave the garment's side edges and waistband intact.
     const panel=pressure*(1-ramp(y,.945,.995))*(1-ramp(ax,.052,.085))*ramp(z,-.05,-.015);
+    const back=(1-ramp(ax,.008,.036))*ramp(y,.88,.92)*(1-ramp(y,.985,1.007))*(1-ramp(z,-.085,-.065));
     const bend=pose==='f_pose_00_05',inset=bend?.004:pose==='Default_Loop_001'?.002:0;
     p.setXYZ(i,x*(1+.02*ramp(ax,.08,.118))-Math.sign(x)*inset*panel*ramp(ax,.006,.02),
-     y-.003*seam*pressure-(bend?.002*panel:0),z+(bend?.008:.006)*panel*ramp(z,-.025,.018))
-    if(pressure)easeSeam(p,i,pose,pressure)
+     y-.003*seam*pressure-(bend?.002*panel:0),z-.0025*back+(bend?.008:.006)*panel*ramp(z,-.025,.018))
+    if(pressure)easeSeam(p,i,pose,pressure,allowance)
    }else if(mode==='flipflops'){
     const w=ramp(y,.021,.043);
     const strap=(1-ramp(Math.abs(z-.078),.005,.022))*(1-ramp(Math.abs(ax-.068),.004,.022));
@@ -127,7 +179,7 @@ function fitMesh(mesh,mode,pose='',pressure=0){
   if(pressure>0&&(mode==='suit'||mode==='tshirt'))settleWaist(p,mode,pose,pressure,g);
   g.setAttribute('position',p);
   if(n)g.setAttribute('normal',n);
-  fits.set(mesh,{mode,position,normal,pose,pressure})
+  fits.set(mesh,{mode,position,normal,pose,pressure,stretch})
  }
  g.computeBoundingBox();g.computeBoundingSphere()
 }
@@ -204,8 +256,10 @@ function settleWaist(p,mode,pose,pressure,g){
 // No part, history, card or export ever sees this temporary visibility.
 export function withBodyGeometry(units,draw){
  const hidden=[],base=units.get('base'),state=states.get(base);
+ const nails=[...(base?.nails?.values()??[])].filter(n=>!n.mesh.visible);
  const old=state?.geometry.index;
  try{
+  for(const n of nails)n.mesh.visible=true;
   for(const [slot,u] of units)if(!['base','head','eyes','front','back','side','otherHair'].includes(slot)&&u.node.visible){
    u.node.visible=false;hidden.push(u.node)
   }
@@ -213,19 +267,30 @@ export function withBodyGeometry(units,draw){
   return draw()
  }finally{
   if(state)state.geometry.setIndex(old);
+  for(const n of nails)n.mesh.visible=false;
   for(const obj of hidden)obj.visible=true
  }
 }
-export function applyCoverage(units,doc){
+export function applyCoverage(units,doc,extension,skirtTypes){
  const base=units.get('base');
- if(base&&!states.has(base))states.set(base,load(base));
+ if(base&&!states.has(base))states.set(base,load(base,extension));
  const state=states.get(base);
- const active=state?.rules.filter(({slot,asset})=>{
-  const p=doc.parts.find(p=>p.slot===slot),u=units.get(slot);
-  return p?.visible&&p.mode==='skin'&&p.asset===asset&&u?.id===asset&&u.meshes[0]?.visible
- })??[];
- const layer=active.some(r=>r.slot==='socks'||r.slot==='legwear');
+ const active=[];
+ let layer=false;
+ if(state)for(const p of doc.parts){
+  const rule=state.rules.get(p.asset),u=units.get(p.slot);
+  if(rule?.slot!==p.slot||!p.visible||p.mode!=='skin'||u?.id!==p.asset||!u.meshes.some(m=>m.visible))continue;
+  if(rule.slot==='socks'||rule.slot==='legwear')layer=true;
+  // Older body bundles and wardrobe extensions both baked an opaque
+  // leg cutout for this dyeable mesh. Keep the skin and the shoe fit.
+  if(rule.slot==='legwear'&&u.meshes.some(m=>m.name==='o_panst_a'))continue;
+  active.push(rule)
+ }
  const waistband=active.some(r=>r.slot==='bottom');
+ const bottomUnit=units.get('bottom');
+ const hasBottom=!!bottomUnit?.meshes.some(m=>m.visible);
+ const skirtType=hasBottom?(skirtTypes?.get(bottomUnit.id)??0):0;
+ const shirtType=doc.sv?.slots?.top?.shirtType;
  for(const [slot,u] of units){
   let mode=active.find(r=>r.slot===slot)?.fit??'';
   if(mode==='sandal03')mode=layer?'layer':'bare';
@@ -235,16 +300,32 @@ export function applyCoverage(units,doc){
   if((mode==='sportSocks'||mode==='midSocks'||mode==='tuckedSock')&&!active.some(r=>['sneakers','trainer','loafer'].includes(r.fit)))mode='';
   const clip=doc.motion?.clearance===false?'':doc.clip;
   // Extra ease at the seat when a pose bends a thigh across the body.
-  if(mode==='swimBottom'&&['Default_Loop_000','Default_Loop_001','f_pose_00_03','f_pose_00_05'].includes(clip))mode='swimBottomSeam';
+  if(mode==='swimBottom'&&swimSeams.has(clip))mode='swimBottomSeam';
   if(mode==='skirt'&&clip!=='f_pose_00_03')mode='';
   if(mode==='tshirt'&&!active.some(r=>r.fit==='denim'))mode='';
   const contact=mode==='suit'||mode==='tshirt'&&clip!=='Default_Loop_000';
-  const pose=(mode==='skirt'||mode==='swimBottomSeam'||contact&&/^Default_Loop_00[012]$/.test(clip))?clip:'';
+  const upper=mode==='swimTop'&&(swimArm.has(clip)||clip==='f_pose_00_06')||
+   mode==='suit'&&(suitArm.has(clip)||clip==='action_f_00_22')||mode==='tshirt'&&clip==='Default_Loop_005';
+  const pose=(mode==='skirt'||mode==='swimBottomSeam'||upper||contact&&/^Default_Loop_00[012]$/.test(clip))?clip:'';
   const pressure=pose?ramp(doc.motion?.strength??1,.72,1):0;
+  const stretch=mode==='swimTop'&&doc.library?.id==='samples-0000'?ramp(effectiveBodyValues(doc).body3??.5,.62,1):0;
   const loose=!waistband&&(mode==='blouse'||mode==='security');
+  const hemMode=slot==='top'&&u.hem&&doc.library?.id==='samples-0000'?
+   resolveHemMode(u.hem,{shirtType:shirtType??(u.hem.defaultMode==='in'?0:1),hasBottom,skirtType}):null;
   for(const m of u.meshes){
-   if(slot==='top'&&looseHem(m,u.id,loose))fits.delete(m);
-   else fitMesh(m,mode,pose,pressure)
+   if(hemMode&&m.name===u.hem.replaces){
+    if(hemMode!==u.hem.defaultMode){
+     fitMesh(m,'');
+     applyHem(m,u.hem,hemMode)
+    }else{
+     applyHem(m,u.hem,hemMode);
+     fitMesh(m,mode,pose,pressure)
+    }
+   }else if(!hemMode&&slot==='top'){
+    if(loose)fitMesh(m,'');
+    if(looseHem(m,u.id,loose))fits.delete(m);
+    else fitMesh(m,mode,pose,pressure)
+   }else fitMesh(m,mode,pose,pressure,stretch)
   }
  }
  if(!state)return 0;

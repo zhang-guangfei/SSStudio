@@ -1,4 +1,4 @@
-import {bytesOf} from '../../App/embedded.mjs';
+import {assetBytes} from '../../IO/Packages/assets.mjs';
 import {demand} from '../../Shared/document.mjs';
 
 export const knownHead=(looks,asset)=>!!asset&&(asset===looks?.head||!!looks?.heads?.some(h=>h.asset===asset));
@@ -11,7 +11,7 @@ export async function restoreHead(lib,doc,start){
  if(!knownHead(start?.looks,asset)||lib.assets.has(asset))return;
  const f=start.looks.files[asset];
  demand(f?.kind==='model','请先载入内置 00 号头部。');
- const entry=await lib.prepare(new File([bytesOf(f.content)],f.name,{type:'model/gltf-binary'}),'model');
+ const entry=await lib.prepare(new File([await assetBytes(f)],f.name,{type:'model/gltf-binary'}),'model');
  demand(entry.record.id===asset,'头部模型摘要不匹配。');
  await lib.register(entry)
 }

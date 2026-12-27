@@ -16,3 +16,21 @@ export {outlinePass} from '../../../Shaders/Shared/outline.mjs';
 export function bodyInspection(assembly,draw){
  return withBodyGeometry(assembly.units,draw)
 }
+
+// Socket-mounted parts live under the body's bones. Keep their ancestors
+// active and filter the actual meshes for just this synchronous render pass.
+export function partInspection(assembly,unit,draw){
+ const changed=[];
+ try{
+  for(const u of assembly.units.values())for(const mesh of u.meshes){
+   const show=u===unit&&unit.partMeshes.has(mesh);
+   if(mesh.visible!==show){
+    changed.push([mesh,mesh.visible]);
+    mesh.visible=show
+   }
+  }
+  return unit.slot==='base'?bodyInspection(assembly,draw):draw()
+ }finally{
+  for(const [mesh,visible] of changed)mesh.visible=visible
+ }
+}

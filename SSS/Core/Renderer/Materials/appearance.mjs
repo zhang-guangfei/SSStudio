@@ -30,7 +30,7 @@ function activeMaterial(slot,edit,light,hair,cloth,shader){
  }
  return slot.active
 }
-export function applyAppearance(u,p,textures,wireframe,light,compositor){
+export function applyAppearance(u,p,textures,wireframe,light,compositor,slotColors){
  // SVS keeps a portable base material for GLB export and unmatched parts.
  const materialMap=new Map(),shader=shaderFor(light.style);
  for(const m of u.settings){
@@ -41,6 +41,13 @@ export function applyAppearance(u,p,textures,wireframe,light,compositor){
    params:edit.clothParams,maps:Object.fromEntries(clothChannels.filter(ch=>edit[ch]).map(ch=>[ch,textures.get(textureKey(p,m.id,ch)).texture]))
   }:null;
   const active=activeMaterial(m,edit,light,hair,cloth,shader);
+  if(p.materials[0]?.role==='hair'&&p.prefab?.startsWith('samples.')){
+   // The native eye and eyebrow passes tag only the visible fragments.
+   // Use the same stencil rule on additional hairstyles in the host scene.
+   active.stencilWrite=!!shader.portrait&&light.shadowMode!=='none';
+   active.stencilFunc=T.GreaterStencilFunc;active.stencilRef=1;
+   active.stencilFail=active.stencilZFail=active.stencilZPass=T.KeepStencilOp
+  }
   // Eye decals have their own silhouettes. The supplied hairstyles already
   // include a thin, inverted glTF shell. Expand only the real hair surface.
   active.caSkipOutline=edit.role==='lashes'||edit.role==='eyes'||
@@ -70,7 +77,7 @@ export function applyAppearance(u,p,textures,wireframe,light,compositor){
    }
    if(tex!==active[k]){active[k]=tex;rebuild=true}
   }
-  if(edit.role==='hair')applyHairTint(active,edit,hair?.hairExtra);
+  if(edit.role==='hair')applyHairTint(active,edit,hair?.hairExtra,slotColors,textures.get(textureKey(p,m.id,'hairPigment'))?.texture);
   if(active.emissive){
    active.emissiveIntensity=edit.emissiveIntensity??src.emissiveIntensity??1;
    if(edit.emissive)active.emissive.set(edit.emissive);else if(src.emissive)active.emissive.copy(src.emissive);else active.emissive.set(0);

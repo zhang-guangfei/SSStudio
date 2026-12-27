@@ -14,6 +14,7 @@ import {analyze,hash,unityObjects} from '../../SSS/Tools/AssetPipeline/project.m
 import {publish,selectRevision} from '../../SSS/Tools/AssetPipeline/release.mjs'
 import {compile} from '../../SSS/Tools/AssetPipeline/compile.mjs'
 import {copyReview,testReview} from './review.mjs'
+import orbit from './orbit.cjs'
 import {makeProject,ids} from '../../SSS/Tools/AssetPipeline/unity-fixture.mjs'
 import {parseProject,serializeProject,checked,lerpRule} from '../../SSS/Core/Shared/document.mjs'
 import {tintPixels} from '../../SSS/Tools/AssetPipeline/material.mjs'
@@ -286,19 +287,26 @@ async function integration({runtime,broken,assembly,base,mask}){
  const {page,el,act,idle,change,exportFile,open}=await pageFor(url)
  const catalog=()=>page.evaluate(()=>fetch('/api/catalog').then(r=>r.json()))
  const meshCount=async()=>Number(await el('[data-stat=meshes]').innerText())
+ // The fixture contains one mesh per part. Its shared top starts hidden,
+ // so model registration and visible geometry have different totals.
+ const visible=plan.parts.filter(p=>p.visible!==false).length
+ const checkParts=async()=>{
+  assert.equal(Number(await el('#part-count').textContent()),plan.parts.length)
+  assert.equal(await meshCount(),visible,await el('#notice').innerText())
+ }
  try{
   await open(broken)
   assert.match(await el('#notice').innerText(),/摘要/)
   assert.equal((await catalog()).assets.length,0);assert.equal(await meshCount(),0)
   fs.writeFileSync(entry('characters/0000/default.sss.zip'),runtime,{flag:'wx'})
   await page.reload();await page.waitForSelector('[data-ready="yes"]');await idle()
-  assert.equal(await meshCount(),plan.parts.length,await el('#notice').innerText())
+  await checkParts()
   assert.equal((await catalog()).versions.length,0)
   assert.ok(await el('#dirty').isHidden())
   assert.equal(serializeProject(parseProject((await exportFile('save-project')).toString())),serializeProject(assembly))
   pass('多部件运行包作为默认人物起点，自动装配并保留参数、材质与骨架绑定')
   await act('import');await act('open-release')
-  assert.equal(await meshCount(),plan.parts.length,await el('#notice').innerText())
+  await checkParts()
   assert.equal((await catalog()).assets.length,JSON.parse(serializeProject(assembly)).resources.length)
   const rec=read(entry('records/'+assembly.parts[0].asset+'.json'))
   assert.equal(rec.origin,'sss-runtime')
@@ -306,13 +314,19 @@ async function integration({runtime,broken,assembly,base,mask}){
   pass('隔离原工程，空库拒绝破损包，Windows 当前发布版校验并登记来源')
   await el('#settings-open').click()
   await el('#popover [data-act=advanced][data-ref=shape]').click();await idle()
+  assert.equal(await el('#slots [data-slot=top]').getAttribute('data-status'),'off')
+  await act('visible','top')
+  assert.equal(await meshCount(),plan.parts.length)
+  await act('undo')
+  await checkParts()
   assert.ok((await page.locator('body').innerText()).includes('宽度校准'))
   await change('value:face.width',.75)
   assert.equal(await el('input[type=range][data-edit="morph:0"]').inputValue(),'0.6')
   await change('expression:id','rise');await change('expression:weight',.5)
   assert.equal(await el('input[type=range][data-edit="morph:0"]').inputValue(),'0.8')
-  await act('view');await act('set-view','angle')
+  await orbit(page);await idle()
   await page.screenshot({path:path.join(report,'expressions.png')})
+  await act('tab','drivers')
   await act('edit-rule','0')
   assert.equal((await el('#rule-curve').inputValue()),JSON.stringify(assembly.bindings[0].curve))
   await act('apply-rule')

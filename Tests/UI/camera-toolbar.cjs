@@ -23,15 +23,20 @@ async function run(){
   };
   async function corner(){
    const box=await dock.boundingBox(),v=await page.locator('#viewport').boundingBox();
-   const gapX=v.x+v.width-box.x-box.width,gapY=v.y+v.height-box.y-box.height;
-   assert.ok(box.x>=v.x&&box.y>=v.y&&gapX>=0&&gapX<=24&&gapY>=0&&gapY<=20,JSON.stringify({v,box}));
-   const blocked=await dock.locator('button:visible').evaluateAll(buttons=>buttons.filter(b=>{
+   const gapX=box.x-v.x,gapY=box.y-v.y;
+   assert.ok(box.x+box.width<=v.x+v.width&&gapX>=0&&gapX<=24&&gapY>=0&&gapY<=20,JSON.stringify({v,box}));
+   const blocked=await page.locator('.maker-top button:visible,.maker-top select:visible').evaluateAll(buttons=>buttons.filter(b=>{
     const r=b.getBoundingClientRect();
-    return b.scrollWidth>b.clientWidth+1||!b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+    const v=b.closest('#viewport').getBoundingClientRect();
+    return r.right>v.right||r.left<v.left||b.scrollWidth>b.clientWidth+1||!b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
    }).map(b=>b.id||b.textContent));
    assert.deepEqual(blocked,[])
   }
-  await corner();
+  assert.ok(await bar.isHidden());
+  assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  assert.equal(await page.locator('.maker-hint').count(),0);
+  assert.equal(await page.getAttribute('[data-camera=bust]','aria-pressed'),'true');
+  await corner();await preview.showCamera(page);await corner();
   await page.click('[data-camera=head]');
   await toggle.click();assert.ok(await bar.isHidden());await corner();
   await full.click();await active(true);

@@ -32,9 +32,19 @@ export function tintPixels(base,mask,colors){
  const stride=mask.width*4,m=mask.data
  // Average linear RGB before normalizing overlapping mask weights, without rounding to bytes.
  const sample=scale===1?i=>m[i]/255:i=>(m[i]+m[i+4]+m[i+stride]+m[i+stride+4])/1020
+ // Match the shader's bilinear lookup at texel centres. Mask channels are
+ // linear data in the generic offline tint path. Keep alpha from the base.
+ function small(x,y,ch){
+  const u=Math.max(0,(x+.5)*scale-.5),v=Math.max(0,(y+.5)*scale-.5)
+  const left=Math.floor(u),top=Math.floor(v),fx=u-left,fy=v-top
+  const right=Math.min(left+1,mask.width-1),bottom=Math.min(top+1,mask.height-1)
+  const row=n=>m[n*stride+left*4+ch]*(1-fx)+m[n*stride+right*4+ch]*fx
+  return (row(top)*(1-fy)+row(bottom)*fy)/255
+ }
  for(let y=0;y<base.height;y++)for(let x=0;x<base.width;x++){
   const i=4*(y*base.width+x),j=scale*(stride*y+4*x)
-  const r=sample(j),g=sample(j+1),b=sample(j+2),total=r+g+b
+  const r=scale<1?small(x,y,0):sample(j),g=scale<1?small(x,y,1):sample(j+1),b=scale<1?small(x,y,2):sample(j+2)
+  const total=r+g+b
   for(let c=0;c<3;c++){
    const gain=Math.max(0,1-total)+(tints[0][c]*r+tints[1][c]*g+tints[2][c]*b)/Math.max(total,1)
    out.data[i+c]=Math.round(clamp(srgb(linear(base.data[i+c]/255)*gain))*255)

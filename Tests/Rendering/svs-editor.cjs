@@ -42,9 +42,12 @@ async function main(){
   assert.equal(await p.inputValue('#maker-shading'),'svs');
   console.log('SVS startup',await p.textContent('#notice'));
   await shot('editor-full');
+  await preview.showCamera(p);
   await click('#maker-controls [data-camera=head]');await shot('editor-head');
   await panel('display');await shot('display');
-  assert.equal(await p.inputValue('[data-edit="shadow:mode"]'),'sharp');
+  assert.equal(await p.inputValue('[data-edit="shadow:mode"]'),'blur');
+  assert.ok(Number(await p.inputValue('[data-edit="light:outline"]'))>0,'SVS default outline must be visible');
+  assert.deepEqual(await p.locator('[data-edit="shadow:mode"] option').evaluateAll(rows=>rows.map(o=>o.value)),['sharp','blur','soft','none']);
   const actual=await p.textContent('[data-svs-info]');console.log(actual);
   assert.match(actual,/实际 .*12 层.*SVS 上衣、下装、袜子、鞋/);
   await click('[data-pv-tab=clothes]');
@@ -78,8 +81,8 @@ async function main(){
    await capture('shadow-'+key);assert.equal(await p.inputValue('#maker-shading'),'svs')
   }
   assert.equal(new Set(['sharp','soft','blur','none'].map(k=>screenshots['shadow-'+k])).size,4);
-  for(let i=0;i<3;i++)await undo();
-  assert.equal(await p.inputValue('[data-edit="shadow:mode"]'),'sharp');
+  for(let i=0;i<4;i++)await undo();
+  assert.equal(await p.inputValue('[data-edit="shadow:mode"]'),'blur');
   await select('[data-edit="light:svsSamples"]',1);await capture('single');
   await select('[data-edit="light:svsSamples"]',8);await capture('msaa');
   const maxAA=await p.textContent('[data-svs-info]');console.log(maxAA);

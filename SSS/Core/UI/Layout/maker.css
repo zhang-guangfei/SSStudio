@@ -3,7 +3,7 @@
 #welcome .maker-entry [data-act]{margin:0;color:#176d75;background:#ffffffb3;border:1px solid #cde4e9}
 #welcome .maker-entry [data-act=maker-open]{background:#e1f7f6}
 #welcome .maker-entry [data-act]:hover{background:var(--bg-panel);border-color:#89c1c9}
-#maker-view,#maker-dock,.maker #maker-shortcut,.maker #left,.maker #right,.maker #mobile-nav,.maker #tools,.maker #bottom,.maker #welcome,.maker #floor,.maker #viewport::before{display:none!important}
+#maker-view,#maker-dock,.maker #maker-shortcut,.maker #left,.maker #right,.maker #mobile-nav,.maker #tools,.maker #bottom,.maker #welcome,.maker #viewport::before{display:none!important}
 @media(max-height:670px){.maker-entry{margin-top:9px}}
 
 #app.maker{--sky:var(--active);--dock:clamp(374px,27vw,450px);grid-template-rows:60px minmax(0,1fr) 31px;background:var(--bg-app)}
@@ -51,6 +51,18 @@
 .maker-layer h3 span{padding:3px 7px;background:var(--tint);color:var(--accent);font-size:12px;border-radius:7px}
 .maker-layer h3 svg{color:var(--accent)}
 .maker-layer p{font-size:12px;margin:9px 0;overflow-wrap:anywhere}
+.physics-debug{margin-bottom:16px}
+.physics-debug>button{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.physics-debug>button span{font-size:12px;color:var(--accent)}
+.physics-toggles,.physics-clock{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+.physics-debug button.flat,.physics-clock button{height:32px;padding:0 6px;font-size:12px;border:1px solid var(--edge);border-radius:9px}
+.physics-toggles button.flat{display:flex;justify-content:flex-start;gap:6px;color:var(--dim)}
+.physics-toggles i{width:8px;height:8px;border-radius:50%;opacity:.35}
+.physics-debug button[aria-pressed=true]{color:var(--accent-text);background:var(--accent-bg);border-color:var(--accent-border)}
+.physics-debug button[aria-pressed=true] i{opacity:1}
+.physics-debug output,.physics-debug p{display:block;font-size:12px;line-height:1.65}
+.physics-debug output{font-variant-numeric:tabular-nums;white-space:pre-line;background:var(--pale);padding:8px 10px;border-radius:9px}
+.physics-debug p{margin:8px 0;color:var(--dim)}
 [data-act=validate-scene]{margin-bottom:14px}
 .scene-validation{font-size:12px;overflow-wrap:anywhere}
 .validation-grid,.frame-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -71,37 +83,37 @@
 .maker-actions button{flex:1;border-radius:11px;font-size:12px;font-weight:600;padding-inline:2px;height:39px}
 #maker-debug-back{background:var(--sky);color:var(--primary-text);border-color:transparent}
 #maker-debug-back:hover{background:var(--primary-hover);color:var(--primary-text)}
-.maker-top{position:absolute;top:18px;left:24px;right:22px;gap:9px}
-.maker-top button,.maker-angles{border:1px solid var(--edge);background:var(--glass);box-shadow:0 2px 4px #3d688719,0 1px 1px #417ca415;border-radius:13px}
-.maker-top button{font-size:12px;color:var(--ink)}
+.maker-top{position:absolute;top:max(16px,env(safe-area-inset-top));left:max(22px,env(safe-area-inset-left));right:max(22px,env(safe-area-inset-right));gap:9px}
+.maker-top>button,.maker-angles{border:1px solid var(--edge);background:var(--glass);box-shadow:0 2px 4px #3d688719,0 1px 1px #417ca415;border-radius:13px}
+.maker-top>button{font-size:12px;color:var(--ink)}
 #maker-bgm[aria-pressed=true]{background:var(--solid);color:var(--primary-text);border-color:var(--active)}
 .pv-music{justify-content:space-between;color:var(--ink)}
 .pv-music button{min-width:70px;height:30px}
 @media(max-width:1140px),(max-height:640px){#maker-bgm span{display:none}}
 #maker-panel-toggle{display:none}
-#maker-camera-dock{--inset:clamp(9px,2cqi,22px);--action:34px;position:absolute;display:grid;place-items:end;
- right:max(var(--inset),env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));max-width:calc(100% - 2 * var(--inset) - env(safe-area-inset-right) - env(safe-area-inset-left))}
-#maker-controls{grid-area:1/1;display:grid;justify-items:end;gap:7px;min-width:0;max-width:100%}
-.maker-view-actions{grid-area:1/1;display:flex;padding:2px;gap:2px;border-radius:12px;pointer-events:auto}
+#maker-camera-dock{--action:34px;display:flex;align-items:center;gap:7px;flex:none}
+.maker-view-actions{display:flex;padding:2px;gap:2px;border-radius:12px;pointer-events:auto}
 .maker-view-actions button.plain{width:var(--action);height:var(--action);padding:0;border-radius:9px}
-.maker-angles{padding:4px;gap:2px;border-radius:14px;pointer-events:auto;max-width:100%}
-.maker-angles button.flat{font-size:13px;padding:0 clamp(6px,1cqi,11px);color:var(--ink);border-radius:10px}
+.maker-angles{padding:2px;gap:2px;border-radius:12px;pointer-events:auto;max-width:100%}
+.maker-angles button.flat{height:var(--action);font-size:13px;padding:0 clamp(6px,1cqi,11px);color:var(--ink);border-radius:9px}
 .maker-angles button[aria-pressed=true]{background:var(--solid);color:var(--primary-text);box-shadow:0 2px 6px #006c7e26}
-.maker-hint{font-size:12px;color:var(--dim);white-space:nowrap;min-height:calc(var(--action) + 6px);margin-right:calc(2 * var(--action) + 15px)}
-.maker-hint>span{display:flex;align-items:center;gap:5px}
 #app.is-maker-fullscreen #viewport{position:fixed;inset:0;width:100%;height:100%;z-index:6}
 #app.is-maker-fullscreen :is(#header,#maker-dock,#maker-palette,footer,#maker-panel-toggle){visibility:hidden}
-@container (max-width:445px){
- .maker-angles .line,.maker-angles svg,.maker-hint>span{display:none}
- .maker-angles{gap:0}
- .maker-angles button.flat{min-width:min(46px,12.6cqi);padding:0 4px;font-size:12px}
+/* A narrow rail keeps the presets off the character's face in portrait views. */
+@container (max-width:950px){
+ .maker-angles{position:absolute;top:calc(100% + 6px);left:0;display:grid;grid-template-columns:repeat(1,48px)}
+ .maker-angles .line,.maker-angles svg{display:none}
+ .maker-angles button.flat{padding:0 3px}
 }
-@media(pointer:coarse){
- #maker-camera-dock{--action:38px}
- .maker-hint>span,#maker-right{display:none}
- .maker-hint::after{content:"单指旋转 · 双指平移或缩放"}
+@container (max-width:445px){#maker-panel-toggle span{display:none}}
+@media(max-height:455px){
+ @container (max-width:950px){
+  .maker-angles{grid-template-columns:repeat(2,46px)}
+  .maker-angles button.flat{height:32px}
+  .maker-angles [data-camera=head]{grid-column:1/-1}
+ }
 }
-#maker-right{background:var(--glass);color:var(--ink)}
+@media(pointer:coarse){#maker-camera-dock{--action:38px}}
 #maker-camera-info{position:absolute;right:17px;top:65px;font:11px/1.4 Consolas,monospace;color:var(--dim);white-space:pre}
 #app:not(.developer):not(.maker-debug) #maker-camera-info{display:none}
 #app.maker-folded #workbench{grid-template-columns:1fr}
@@ -116,7 +128,7 @@
  #maker-nav button{height:63px;font-size:12px}
  .maker-actions{padding:10px 8px}
  .maker-actions button{gap:3px}
- .maker-top{left:14px;right:14px}
+ .maker-top{left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right))}
 }
 @media(max-width:780px),(max-height:520px){
  #app.maker{grid-template-rows:54px minmax(0,1fr) 29px}
@@ -124,23 +136,19 @@
  .maker #viewport{grid-column:1}
  .maker #maker-dock{position:absolute;inset:0 auto 0 0;width:min(370px,100%);background:var(--bg-app);padding:9px;box-shadow:10px 0 36px #23537424}
  #maker-panel-toggle{display:flex}
- .maker-top{top:12px;gap:6px}
- .maker-top button{height:33px;padding:0 9px}
+ .maker-top{top:max(12px,env(safe-area-inset-top));gap:6px}
+ .maker-top>button{height:33px;padding:0 9px}
  #maker-camera-info{top:58px;font-size:10px}
- #maker-camera-dock{bottom:max(10px,env(safe-area-inset-bottom))}
 }
 @media(max-width:560px){
- .maker-hint{font-size:11px}
  .maker-actions button .ico{display:none}
 }
 @media(max-height:680px){
- #maker-camera-dock{bottom:max(8px,env(safe-area-inset-bottom))}
- .maker-hint{font-size:11px}
  .maker-heading{height:44px}
  .maker-actions{padding:7px}
 }
 @media(max-height:520px){
- #maker-camera-info,.maker-hint>span{display:none}
+ #maker-camera-info{display:none}
 }
 
 /* Compact editing on the left, the selected mask library on the right. */
@@ -157,9 +165,9 @@
 .maker-param input[type=range]{height:20px;margin:0}
 .maker button:focus-visible{outline:2px solid var(--primary-hover);outline-offset:-2px}
 .maker .swatch{min-height:41px;font-size:13px;gap:8px;color:var(--ink)}
-.head-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 0}
-.head-kinds button{height:68px;background:var(--pale);color:var(--ink);display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--edge);border-radius:10px;font-size:13px;padding:3px}
-.head-kinds img{height:58px;width:48%;object-fit:contain}
+.head-kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:4px 0}
+.head-kinds button{height:auto;min-width:0;background:var(--pale);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid var(--edge);border-radius:10px;font-size:13px;padding:5px 2px}
+.head-kinds img{height:54px;width:100%;object-fit:contain}
 .head-kinds button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent-border);box-shadow:inset 0 0 0 1px var(--accent-border);font-weight:600}
 .head-kinds button:hover{border-color:var(--accent-border)}
 .swatch code{font:12px Consolas,monospace;color:var(--dim)}
@@ -204,12 +212,112 @@ button.import-slot{margin-top:6px;font-size:12px;background:var(--pale);color:va
 
 .eye-preset{margin-top:14px;border:1px solid var(--edge);border-radius:10px;padding:9px 11px;color:var(--ink);font-size:12px}
 .eye-preset summary{font-weight:600;cursor:pointer}
-.eye-preset select{margin:10px 0}
-.eye-preset label{display:flex;align-items:center;gap:6px}
+.eye-preset label{display:flex;align-items:center;gap:6px;margin:10px 0}
+.style-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0 12px}
+.style-grid button{position:relative;display:flex;flex-direction:column;gap:0;min-width:0;height:auto;padding:0;overflow:hidden;border-radius:10px;border:1px solid var(--edge);background:var(--pale);color:var(--ink);box-shadow:none}
+.style-grid img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.style-grid button>span:last-child{display:block;max-width:100%;padding:3px 1px;font-size:11px;line-height:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.style-grid button:hover{border-color:var(--active)}
+.style-grid button[aria-pressed=true]{border-color:var(--accent-border);background:var(--solid);color:var(--primary-text);outline:2px solid var(--accent-border);outline-offset:-1px}
+.style-grid button[aria-pressed=true] img{background:var(--pale)}
+.style-strip{display:flex;width:100%;height:6px}
+.style-strip i{flex:1}
+.maker-colors{margin:0 0 6px}
+.maker-colors+.maker-colors{border-top:1px solid var(--line)}
+.current-color{width:34px;height:20px;border-radius:6px;box-shadow:inset 0 0 0 1px #0002}
+.maker-colors summary{display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--dim);font-size:12px;min-height:32px}
+.maker-colors summary svg{margin-left:auto}
+.maker-colors summary::-webkit-details-marker{display:none}
+.maker-colors details[open] summary svg{transform:rotate(180deg)}
+.maker-colors details[open] summary{color:var(--accent)}
+.maker-colors details .garment-swatches{grid-template-columns:repeat(8,minmax(0,1fr));margin:4px 0 10px}
+.custom-hex{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:12px;margin:8px 0 12px}
+.custom-hex input[data-custom-hex]{height:28px;width:95px;font:12px Consolas,monospace}
+@media(max-width:380px){.style-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .eye-preset .copy-row{margin-top:6px}
 button.recipe{height:59px;padding:4px 11px 4px 5px;gap:11px}
 .part-thumb{display:block;width:47px;height:47px;object-fit:contain;border-radius:8px}
 .recipe[aria-pressed=true]::after{content:"✓";font-weight:700;color:var(--accent)}
+.garment-picker{margin:10px 0 4px}
+.garment-search{gap:7px;margin-bottom:8px}
+.garment-search label{display:flex;align-items:center;position:relative}
+.garment-search svg{position:absolute;left:9px;pointer-events:none;color:var(--dim)}
+.garment-search input[type=search]{height:32px;width:100%;border-radius:9px;padding:0 6px 0 29px;font-size:12px}
+.garment-search input:focus{outline:2px solid var(--active);outline-offset:-1px}
+.garment-search output{font-size:12px;white-space:nowrap;color:var(--dim)}
+.garment-picker p{margin:10px 0;padding:12px;border-radius:10px;background:var(--pale);font-size:12px}
+.garment-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(73px,1fr));gap:6px;max-height:306px;overflow-y:auto;scrollbar-gutter:stable;scrollbar-width:thin;overflow-anchor:none}
+@media(max-height:900px){.garment-grid{max-height:202px}}
+@media(min-height:1070px){.garment-grid{max-height:410px}}
+.garment-grid button.recipe{height:82px;position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:54px 18px;justify-items:center;align-items:center;gap:0;padding:4px 3px;margin:0;border-radius:10px;background:var(--pale);font-size:12px}
+.developer .garment-grid button.recipe{height:98px;grid-template-rows:54px 18px 16px}
+.garment-grid button.recipe:hover:enabled{background:var(--btn-hover);border-color:var(--active)}
+.garment-grid button.recipe[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent-border);box-shadow:inset 0 0 0 .5px var(--accent-border)}
+.garment-grid .recipe[aria-pressed=true]::after{position:absolute;right:4px;top:4px;width:16px;line-height:16px;text-align:center;border-radius:50%;background:var(--solid);color:var(--primary-text)}
+.garment-grid .part-thumb{width:54px;height:54px;border-radius:7px}
+.garment-grid .recipe span{max-width:100%}
+.garment-grid .recipe small{margin:0;font-size:11px;line-height:16px}
+.garment-grid .recipe[data-worn]:not([aria-pressed=true]){border-color:var(--accent-border);border-style:dashed}
+.garment-grid .recipe[data-worn]:not([aria-pressed=true])::after{content:"穿回";position:absolute;right:3px;top:3px;font-size:10px;padding:2px 4px;border-radius:5px;background:var(--glass);color:var(--accent-text)}
+.garment-grid .recipe[data-worn=covered][aria-pressed=false]::after{content:"查看"}
+.maker .maker-part .garment-state{margin:0 3px 0 0;padding:2px 5px;border-radius:5px;font-size:11px;white-space:nowrap;background:var(--pale)}
+.maker .maker-part .garment-state[data-status=worn]{color:var(--accent-text);background:var(--accent-bg)}
+@media(max-width:380px){
+ .maker-part:has(.garment-state){display:grid;grid-template-columns:1fr repeat(3,auto);gap:3px}
+ .maker-part:has(.garment-state)>.ico{display:none}
+ .maker-part:has(.garment-state)>.grow{display:contents}
+ .maker-part:has(.garment-state)>.grow>small{grid-area:2/1/3/-1;margin-top:0}
+ .maker .maker-part .garment-state{grid-area:1/1;justify-self:start}
+ .maker-part:has(.garment-state)>.grow>b{display:none}
+}
+.garment-options,.garment-hem{margin:12px 0 8px}
+.garment-options .maker-group-title,.garment-hem .maker-group-title{margin:0 0 6px}
+.garment-option-list{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.garment-option-list button.flat{display:flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 6px;border:1px solid var(--edge);border-radius:9px;background:var(--pale);color:var(--dim);font-size:12px}
+.garment-option-list button.flat:hover:enabled{border-color:var(--active)}
+.garment-option-list button.flat[aria-pressed=true]{color:var(--accent-text);background:var(--accent-bg);border-color:var(--accent-border);font-weight:600}
+.garment-fixed{font-size:12px;margin-top:12px}
+.garment-colors{margin:12px 0 10px}
+.garment-colors .maker-group-title{margin:0 0 6px}
+.garment-colors button.plain{margin-left:auto;color:var(--accent);font-size:12px;gap:4px;padding:0 6px;height:28px}
+.garment-schemes,.garment-zones,.garment-swatches,.garment-values{display:grid;gap:6px}
+.garment-schemes{grid-template-columns:repeat(3,minmax(0,1fr))}
+.garment-schemes button{flex-direction:column;gap:4px;padding:5px;height:49px;font-size:11px;border-radius:9px;background:var(--pale)}
+.garment-schemes span{display:flex;width:100%;height:18px;border-radius:5px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.garment-schemes i{flex:1}
+.garment-schemes i:first-child{flex:2}
+.garment-zones{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:12px 0 4px}
+.garment-zones button{padding:0 4px;gap:5px;height:32px;font-size:12px}
+.garment-zones i{width:14px;height:14px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px #0002}
+.garment-colors :is(.garment-schemes,.garment-zones) button[aria-pressed=true]{border-color:var(--active);background:var(--tint);color:var(--accent);font-weight:600}
+.garment-current{justify-content:space-between;font-size:12px;color:var(--dim)}
+.garment-swatches{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}
+.garment-swatches button{height:25px;padding:0;border:1px solid #0001;border-radius:7px;box-shadow:inset 0 0 0 1px #ffffff24}
+.garment-swatches button:is(:hover,[aria-pressed=true]){outline:2px solid var(--active);outline-offset:1px}
+.garment-colors details{margin:12px 0 5px;font-size:12px;border-block:1px solid var(--line)}
+.garment-colors details+details{margin-top:0;border-top:0}
+.garment-colors details .garment-swatches{margin:3px 0 12px}
+.maker-groups [data-maker-group=outfit]{grid-column:1/-1}
+.outfit-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0 0 8px}
+.outfit-cats button.flat{height:28px;font-size:12px;border:1px solid var(--edge);border-radius:8px;background:var(--pale);color:var(--ink)}
+.outfit-cats button.flat:hover:enabled{border-color:var(--active)}
+.outfit-cats button.flat[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent-border);font-weight:600}
+#maker-content:has(>.outfit-picker){display:flex;flex-direction:column;padding-bottom:0}
+.outfit-picker{display:flex;flex-direction:column;flex:1;min-height:290px;margin:5px 0 0}
+.outfit-grid{grid-template-columns:repeat(2,minmax(0,1fr));flex:1;max-height:none;align-content:start}
+.outfit-grid button.recipe{height:160px;grid-template-rows:114px 34px;padding:6px 4px}
+.developer .outfit-grid button.recipe{height:176px;grid-template-rows:114px 34px 16px}
+.outfit-grid .recipe span{line-height:16px;white-space:normal;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+.outfit-grid .part-thumb{width:80px;height:112px;object-fit:cover;border-radius:7px}
+.garment-colors summary{display:flex;align-items:center;gap:8px;cursor:pointer;min-height:35px;color:var(--ink)}
+.garment-colors summary::-webkit-details-marker{display:none}
+.garment-colors summary small{font-size:11px}
+.garment-colors summary svg{margin-left:auto;color:var(--dim)}
+.garment-colors details[open] summary svg{transform:rotate(180deg)}
+.garment-values{grid-template-columns:minmax(78px,1.6fr) repeat(3,minmax(0,1fr));padding:0 0 10px;color:var(--dim)}
+.garment-values input:not([type=range]){width:100%;padding:0 3px;height:32px;margin-top:3px;font-size:12px;font-variant-numeric:tabular-nums;text-align:center;color:var(--ink)}
+.garment-values input[data-hex]{text-transform:uppercase;font-family:Consolas,monospace}
+.garment-values input::-webkit-inner-spin-button{appearance:none}
 /* In-viewport preview controls share the real editor document and history. */
 #viewport[data-background=custom]{background:var(--ca-background)}
 #pv-panel{position:absolute;top:65px;right:20px;width:min(308px,calc(100% - 24px));background:var(--bg-panel);border-radius:15px;border:1px solid var(--line);box-shadow:0 9px 34px #234f7320,0 1px 4px #36547022;color:var(--ink);pointer-events:auto;overflow:hidden;z-index:5}
@@ -226,6 +334,10 @@ button.recipe{height:59px;padding:4px 11px 4px 5px;gap:11px}
 .pv-option,.pv-range,.pv-check,.pv-scrub{display:flex;align-items:center;gap:8px;min-height:39px}
 .pv-option select,.pv-option input{margin-left:auto;max-width:65%}
 .pv-option select{min-width:115px}
+.pv-picker{display:flex;align-items:center;gap:5px;min-height:40px}
+.pv-picker>span{flex:0 0 22px}
+.pv-picker>select{flex:1;min-width:0;text-overflow:ellipsis}
+.pv-picker>button.plain{flex:0 0 30px;height:31px;padding:0;border:1px solid var(--line);border-radius:8px;color:var(--accent)}
 .pv-option input[type=color]{height:24px;width:38px;padding:1px}
 .pv-option code{font-size:11px;color:var(--dim)}
 .pv-range span{width:68px}
@@ -234,11 +346,17 @@ button.recipe{height:59px;padding:4px 11px 4px 5px;gap:11px}
 .pv-range output{flex:0 0 56px;white-space:nowrap}
 .pv-check{cursor:pointer;padding:0 2px}
 .pv-check input{accent-color:var(--active);width:15px;height:15px}
+.pv-direction{display:grid;grid-template-columns:68px 1fr 1fr;gap:8px;align-items:center;margin:7px 0}
+.pv-direction button{min-width:0;height:31px}
+.pv-content .pv-direction button[aria-pressed=true]{background:var(--solid);border-color:var(--solid);color:var(--primary-text)}
 .pv-pair,.pv-visibility,.pv-poses{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.pv-posture{margin-top:8px;border-top:1px solid var(--line)}
+.pv-posture>summary{padding:12px 2px 4px;cursor:pointer;color:var(--ink);font-size:13px;font-weight:600}
+.pv-posture>summary::marker{color:var(--accent)}
 #app #viewport.with-scene{background:var(--ca-image) center center/cover no-repeat}
 #app #viewport.with-studio{background-size:100% 100%}
-#viewport.with-scene:after,#viewport.with-scene:before,#viewport.with-scene #floor{display:none}
-#viewport.with-scene :is(#maker-camera-info,.maker-hint){color:var(--ink);background:var(--glass);border-radius:9px;padding:4px 8px}
+#viewport.with-scene:after,#viewport.with-scene:before{display:none}
+#viewport.with-scene #maker-camera-info{color:var(--ink);background:var(--glass);border-radius:9px;padding:4px 8px}
 .pv-poses button:last-child{grid-column:1/-1}
 .pv-content button:not(.plain),button.isolate,.outfits button{border:1px solid var(--edge);border-radius:9px;color:var(--ink);font-size:12px;padding-inline:5px;background:var(--pale)}
 .pv-content button:not(.plain):hover:enabled,button.isolate:hover,.outfits button:hover{border-color:var(--active)}
@@ -251,8 +369,8 @@ button.isolate{margin-top:10px}
 .pv-axes b{width:100%;font-weight:500}
 .pv-axes label{flex:1;min-width:0;display:flex;gap:3px;align-items:center}
 .pv-axes input[type=number]{min-width:0;width:100%;padding:3px;font-size:12px}
-@media(max-width:1140px), (max-height:640px){#pv-open span{display:none}.maker-top button{padding-inline:8px}.maker-top{gap:5px}}
-@media(max-width:600px){#pv-panel{top:53px;right:12px}#pv-panel:not([hidden]){max-height:calc(100% - 84px)}.maker-top{left:9px;right:9px}.maker-top #maker-shading{width:79px}#maker-panel-toggle{font-size:0;padding:0 7px;gap:0}}
+@media(max-width:1140px), (max-height:640px){#pv-open span{display:none}.maker-top>button{padding-inline:8px}.maker-top{gap:5px}}
+@media(max-width:600px){#pv-panel{top:53px;right:12px}#pv-panel:not([hidden]){max-height:calc(100% - 84px)}.maker-top{left:max(9px,env(safe-area-inset-left));right:max(9px,env(safe-area-inset-right))}.maker-top #maker-shading{width:79px}#maker-panel-toggle{font-size:0;padding:0 7px;gap:0}}
 #pv-panel:not([hidden]){max-height:calc(100% - 175px)}
 @media(max-height:650px){#pv-panel:not([hidden]){max-height:calc(100% - 122px)}}
 @media(min-width:781px) and (max-width:1140px){#pv-panel{right:10px;width:270px}.pv-tabs{gap:0}}

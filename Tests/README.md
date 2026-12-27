@@ -8,8 +8,8 @@
 
 | 双击入口 | 用途 |
 | --- | --- |
-| [一键快速测试.cmd](一键快速测试.cmd) | 运行 6 组检查，覆盖参数、几何、角色卡、骨骼装配、已登记资产及默认人物启动 |
-| [一键完整测试.cmd](一键完整测试.cmd) | 运行 25 组开发回归，增加服装、动作、碰撞、材质、模型读写、角色接口、相机、欢迎语和光照检查 |
+| [一键快速测试.cmd](一键快速测试.cmd) | 运行 7 组检查，覆盖参数、几何、角色卡、套装、骨骼装配、已登记资产及默认人物启动 |
+| [一键完整测试.cmd](一键完整测试.cmd) | 在快速测试基础上增加服装、全部制作表情和动作、碰撞、材质、模型读写、角色接口、相机、欢迎语和光照检查 |
 | [查看测试报告.cmd](查看测试报告.cmd) | 打开最近一次的本机报告，点击单项展开日志 |
 
 快速与完整测试使用当前源码，即使未打开开发预览，或 `Research/` 已归档，也可以运行。完整测试通过系统 PATH 或 `SSS_BLENDER` 寻找 Blender，未找到时会明确标记 FBX 项目为「跳过」。测试从独立的校准模型生成 FBX，检查转换和回导。
@@ -29,11 +29,26 @@ node Tests/run.cjs report
 
 ```powershell
 npm.cmd --prefix SSS run test:engine
+npm.cmd --prefix SSS run test:body
+node Tests/Rendering/nails.cjs
+node Tests/Collision/outfit-motion.cjs --calibrated
 npm.cmd --prefix SSS run test:rig
 npm.cmd --prefix SSS run test:welcome
 npm.cmd --prefix SSS run test:lighting
+npm.cmd --prefix SSS run test:preview-library
+node Tests/UI/preview-library.cjs --local
 node Tests/Assembly/default-outfits.cjs
+node Tests/UI/camera-toolbar.cjs
+node Tests/UI/garment-picker.cjs
+node Tests/Cards/wardrobe-roundtrip.cjs
+npm.cmd --prefix SSS run test:wardrobe
 ```
+
+后三项为服装专项回归。依次验证搜索、缩略图和选中状态，验证新资料库中的双格式角色卡、蒙皮 GLB 与默认动作速度，再逐件选择 241 款服装并渲染。对已有个人版单文件网页，可以在脚本后加 `--release`，例如 `node Tests/Assembly/full-wardrobe.cjs --release`。窗口截图和清单在 [wardrobe](Reports/sss/0000/wardrobe/)。
+
+`test:body` 使用登记的 00 号运行包。检查身体曲线、命令行求解、44 项身体调节、六点物理、穿着修正、SVS 局部材质、方向边界和 97 项参数复位及存卡，生成[逐项验收表](Reports/sss/0000/parameter-coverage.md)。其中[胸部轮廓检查](Parameters/chest-profile.cjs)从来源清单读取 25 档绝对值，核对左右骨骼、混合参数和蒙皮后的侧面截线。`--calibrated` 使用实际运行包的身体和绑定检查服装接触，省略该参数时检查离线转换结果。
+
+浏览器内的四种方向组合、两种头型与两种材质见 [look-direction.cjs](UI/look-direction.cjs)。[旧卡迁移](Cards/legacy-short-head.mjs)验证原「03 短脸」的八项换算及重复保存。[新建人物](UI/maker-presets.cjs)按 `000_02` 的常服搭配核对 97 项初值、妆容和身体外观。[指甲颜色检查](Rendering/nails.cjs)在 SVS 和 MToon 下采样手脚甲面的实际像素，覆盖默认色、蓝色、黑色和透明涂层。
 
 ## 查找测试代码
 
@@ -51,6 +66,8 @@ node Tests/Assembly/default-outfits.cjs
 运行专项脚本前，可查看文件头部说明。部分专项依赖之前生成的 `Tests/Reports/sss/` 实测数据、外部源素材、Python 或 Blender。完整开发测试的范围由 [run.cjs](run.cjs) 定义，发行版验收另行执行。
 
 ## 发行验证
+
+个人版和网页部署版都生成后，运行 `npm.cmd --prefix SSS run test:payload` 可逐字节检查实际成品中解码的模型、贴图、遮罩、场景和音频。用 `npm.cmd --prefix SSS run bench:startup` 复测冷启动，用 `npm.cmd --prefix SSS run bench:camera` 复测旋转。见[测量范围与结果](../Docs/Development/DELIVERY-PERFORMANCE.md)。
 
 空库版与个人版按各自的构建结果分开验证。发行路径由 [Packaging/paths.cjs](../Packaging/paths.cjs) 根据版本号提供。请先按[开发说明](../Docs/Development/DEVELOPMENT.md)完成相应版本的打包。开发期间无需运行这些步骤。
 

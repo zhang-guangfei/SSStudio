@@ -20,6 +20,18 @@ export const motions=Object.freeze([
  ['idle','呼吸与眨眼',4.8],['wave','挥手',3.2],['nod','点头',2.4],['look','左右环顾',5],['blink','眨眼',2]
 ].map(([id,name,duration])=>Object.freeze({id,name,duration})));
 const plain=o=>o!=null&&typeof o==='object'&&Object.getPrototypeOf(o)===Object.prototype;
+// Missing fields preserve the pose and iris coordinates of older projects.
+export const lookDefaults=Object.freeze({eyes:'front',head:'pose'});
+export const lookOptions=Object.freeze({
+ eyes:[['camera','镜头'],['front','正面']],
+ head:[['camera','镜头'],['pose','随动作']]
+});
+export function checkLook(look){
+ if(!plain(look)||!Object.entries(look).every(([k,v])=>
+  Object.hasOwn(lookOptions,k)&&lookOptions[k].some(([mode])=>mode===v)))
+  throw Error('视线或头部方向无效。');
+ return look
+}
 const bounded=(v,min,max)=>Number.isFinite(v)&&v>=min&&v<=max;
 export function checkPose(pose){
  if(!plain(pose))throw Error('姿势应为关节角度对象。');

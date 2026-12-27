@@ -303,7 +303,7 @@ class Prefab:
 
         visit(self.root, np.eye(4), True)
 
-    def bake(self, glb, materials, selected):
+    def bake(self, glb, materials, selected, *, posed_hair=False):
         if selected:
             for name in selected:
                 require(sum(self.names[k] == name for k, *_ in self.parts) == 1,
@@ -356,7 +356,10 @@ class Prefab:
                     # Accessories may have a common offset in all active skin matrices.
                     # Keep it once in the skin. Never bake in the renderer transform again.
                     spread = float(np.abs(matrices[used] - matrices[used[0]]).max())
-                    require(spread < 1e-5, f"{name}: rest matrices disagree ({spread:.5g})")
+                    # A small number of authored hair chains start in a posed
+                    # state. Keep both the authored pose and inverse binds.
+                    require(spread < 1e-5 or (posed_hair and np.isfinite(spread) and spread < .1),
+                            f"{name}: rest matrices disagree ({spread:.5g})")
                     row["bindNote"] = "Renderer differs from skin. Kept original joint transforms and inverse bind matrices."
                     row["activeMatrixSpread"] = spread
                 sig = tuple(joints), ibm.tobytes()

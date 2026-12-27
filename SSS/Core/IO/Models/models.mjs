@@ -591,7 +591,7 @@ function portableAttributes(g,material) {
   }
 }
 
-function snapshot(root, tracked, forGlb) {
+export function snapshotModel(root, tracked, forGlb=true) {
   const copy = cloneRig(root);
   const materials = new Map(), geometries = new Map(), textures = new Map();
   function material(m) {
@@ -701,11 +701,19 @@ function exactImageLengths(writer) {
   return {};
 }
 
+export async function encodeGLB(scene, animations=[], maxTextureSize=8192) {
+  const bytes=await new GLTFExporter().register(sharedSkinWriter).register(exactImageLengths).parseAsync(scene,{
+    binary:true, onlyVisible:true, animations, maxTextureSize
+  });
+  ensure(bytes?.byteLength > 28, '模型导出失败。');
+  return new Blob([bytes],{type:'model/gltf-binary'});
+}
+
 export async function writeModel(root, format, clips=[]) {
   ensure(root?.isObject3D && (format==='glb'||format==='obj'), '请选择有效的模型与导出格式。');
   const tracked=new Set();
   try {
-    const copy=snapshot(root,tracked,format==='glb');
+    const copy=snapshotModel(root,tracked,format==='glb');
     if (format==='obj') return objBlob(copy);
     let scene=copy;
     if(loadedScenes.has(root)&&copy.matrix.equals(new THREE.Matrix4())){
@@ -714,12 +722,7 @@ export async function writeModel(root, format, clips=[]) {
       scene.add(...copy.children.slice());
       scene.updateMatrixWorld(true)
     }
-    const bytes=await new GLTFExporter().register(sharedSkinWriter).register(exactImageLengths).parseAsync(scene,{
-      binary:true, onlyVisible:true, animations:clips,
-      maxTextureSize:8192
-    });
-    ensure(bytes?.byteLength > 28, '模型导出失败。');
-    return new Blob([bytes],{type:'model/gltf-binary'});
+    return await encodeGLB(scene,clips);
   } finally {
     for (const item of tracked) item.dispose();
   }

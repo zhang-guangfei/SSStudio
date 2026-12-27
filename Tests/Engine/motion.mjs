@@ -5,7 +5,34 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import serveModule from '../Shared/serve-module.cjs';
 const {chromium}=await loadDependency('playwright');
-import {checkPose,checkMotion,poseControls,posePresets} from '../../SSS/Core/Engine/Motion/motion-data.mjs';
+import {checkPose,checkMotion,checkLook,poseControls,posePresets} from '../../SSS/Core/Engine/Motion/motion-data.mjs';
+import {HeadFollow} from '../../SSS/Core/Engine/Motion/head-follow.mjs';
+
+// The viewport clock is independent of clip FPS, playback speed and seeking.
+const {Quaternion,Vector3,MathUtils}=await loadDependency('three');
+const turn=degrees=>new Quaternion().setFromAxisAngle(new Vector3(0,1,0),MathUtils.degToRad(degrees/2));
+const near=(a,b)=>assert.ok(a.angleTo(b)<1e-6,'incorrect head follow angle');
+for(const fps of [30,60,120]){
+ const follow=new HeadFollow();
+ const step=(goal,tracking,n)=>{
+  for(let i=0;i<n;i++)follow.solve(goal,tracking,1/fps);
+  return follow.swing.clone()
+ };
+ near(step(turn(40),true,fps/2),turn(30));
+ near(step(turn(40),true,fps/2),turn(40));
+ assert.ok(!follow.active);
+ const middle=step(turn(-40),true,fps/2);
+ near(middle,turn(-40+80*Math.exp(-1)));
+ // An edit or a seek without a clock tick cannot move the head.
+ near(follow.solve(turn(40),true),middle);
+ const changed=step(turn(40),true,1);
+ assert.ok(changed.y>middle.y&&changed.angleTo(middle)<.1);
+ near(step(turn(0),false,fps/2),changed.clone().slerp(turn(0),.75));
+ near(step(turn(0),false,fps/2),turn(0));
+ assert.ok(!follow.active);
+ step(turn(40),true,fps/2);follow.reset();
+ near(follow.swing,turn(0));assert.ok(!follow.active&&!follow.tracking)
+}
 
 for(const {pose} of posePresets)checkPose(pose);
 for(const c of poseControls){
@@ -13,6 +40,7 @@ for(const c of poseControls){
  assert.throws(()=>checkPose({[c.key]:c.max+1}))
 }
 for(const p of [null,[],{headYaw:NaN},{headPitch:'1'},{wrong:0}])assert.throws(()=>checkPose(p));
+for(const bad of [null,[],{head:'front'},{eyes:'pose'},{look:1},{eyes:0}])assert.throws(()=>checkLook(bad));
 for(const m of [null,[],{id:'unknown'},{speed:0},{strength:2},{physics:1},{clearance:'true'},{noBlink:'true'},{wrong:true}])
  assert.throws(()=>checkMotion(m));
 
@@ -147,7 +175,63 @@ async function run(){
   }
   idle(false);expect(identical(rigidFrames[7],capture(times[7])),'disable hair physics');
   layer();expect(close(original,stable()),'native reset');
-  return {presets:current,controls:'independent hands',blink:true,sampleCount,lagMm:lag*1000,shoulders,swingMm}
+  const iris=['L','R'].map(side=>head.meshes.find(m=>m.name==='cf_O_hitomi_'+side).geometry.attributes.uv);
+  const uv=()=>iris.flatMap(a=>[a.getX(0),a.getY(0)]),initial=uv();
+  const camera=new T.Vector3(1,2,2);
+  model.apply({...doc,look:{eyes:'camera'}});
+  const revision=model.poseRevision;
+  model.setViewpoint(camera);
+  const shifted=uv();
+  for(const i of [0,2])expect(shifted[i]<initial[i]&&shifted[i+1]>initial[i+1],'gaze points away from camera');
+  expect(model.poseRevision===revision&&close(original,stable()),'iris movement altered the skeleton');
+  model.apply({...doc,look:{head:'camera'}});
+  const forward=()=>new T.Vector3(0,0,1).transformDirection(joint('head').matrixWorld);
+  expect(forward().x>.33&&forward().y>.1&&close(uv(),initial),'head missed the target or changed the iris');
+  const turned=stable();
+  model.setViewpoint(new T.Vector3(0,1.5,-2));
+  expect(close(original,stable()),'turned toward a camera behind the body');
+  model.setViewpoint(camera);
+  expect(close(turned,stable()),'camera motion accumulated on a still pose');
+  model.apply({...doc,clip:'Default_Loop_003',look:{eyes:'camera',head:'camera'}});
+  model.sample(.36);const paused=[...stable(),...uv()];
+  model.setViewpoint(new T.Vector3(-1,1.2,2));
+  expect(forward().x<-.25,'camera move ignored while paused');
+  model.setViewpoint(camera);
+  expect(close(paused,[...stable(),...uv()]),'changed playhead while following');
+  model.setViewpoint(null);model.apply(doc);
+  expect(close(original,stable())&&close(initial,uv()),'stale look offsets');
+  // Exercise the live viewport clock on the actual iris UVs. A stationary
+  // camera still gets frames until the eyes settle, without resampling bones.
+  const {HeadFollow}=await import('/Core/Engine/Motion/head-follow.mjs');
+  model.headFollow=new HeadFollow();
+  for(const fps of [30,60,120]){
+   model.apply({...doc,look:{eyes:'camera'}});
+   const before=model.poseRevision;
+   const tick=()=>model.setViewpoint(camera,false,1/fps);
+   model.setViewpoint(camera);
+   expect(model.lookActive&&close(uv(),initial),'zero-time gaze advanced');
+   for(let i=0;i<fps/10;i++)tick();
+   const at100=initial.map((v,i)=>shifted[i]+(v-shifted[i])*Math.exp(-3.8));
+   expect(close(uv(),at100),'gaze rate at '+fps+' FPS');
+   for(let i=0;i<fps/4;i++)tick();
+   expect(!model.lookActive&&close(uv(),shifted),'gaze did not settle');
+   expect(model.poseRevision===before&&close(original,stable()),'eye easing changed pose');
+   model.apply({...doc,look:{eyes:'front'}});
+   expect(model.lookActive&&close(uv(),shifted),'front gaze snapped');
+   tick();
+   expect(d(uv(),initial)>0&&d(uv(),initial)<d(shifted,initial),'return direction');
+   for(let i=0;i<fps/3;i++)tick();
+   expect(!model.lookActive&&close(initial,uv()),'front gaze did not settle')
+  }
+  model.apply({...doc,look:{eyes:'camera'}});
+  model.sample(0,false,1/60);
+  const first=uv();
+  expect(d(first,initial)>0&&d(first,initial)<d(shifted,initial),'playing gaze snapped');
+  model.sample(0);
+  expect(close(first,uv()),'seek advanced eye smoothing');
+  model.setViewpoint(null);
+  expect(!model.lookActive&&close(uv(),initial),'detached camera left gaze offsets');
+  return {presets:current,controls:'independent hands',blink:true,look:true,sampleCount,lagMm:lag*1000,shoulders,swingMm}
  }finally{model.dispose()}
 }
 

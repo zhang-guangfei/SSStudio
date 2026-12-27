@@ -31,7 +31,14 @@ function fingerprint() {
       hash.update(path.relative(app,file).split(path.sep).join('/')).update('\0').update(fs.readFileSync(file));
     }
   }
-  for (const file of ['package-lock.json','dev.cjs','editor-inputs.cjs']) hash.update(fs.readFileSync(path.join(app,file)));
+  for (const file of ['package-lock.json','dev.cjs','editor-inputs.cjs','Tools/Builtin/payload.cjs','Tools/Builtin/startup-face.cjs'])
+    hash.update(fs.readFileSync(path.join(app,file)));
   return hash.digest('hex');
 }
-module.exports = {url,fingerprint};
+// Camera presets start collapsed. Exercise the same disclosure as the user.
+async function showCamera(page) {
+  const toggle=page.locator('#maker-controls-toggle');
+  if (await toggle.getAttribute('aria-expanded')==='false') await toggle.click();
+  await page.locator('#maker-controls').waitFor({state:'visible'});
+}
+module.exports = {url,fingerprint,showCamera};

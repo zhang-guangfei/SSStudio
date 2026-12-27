@@ -38,9 +38,22 @@ playwright-report/
 # New content-addressed files require explicit registration before tracking.
 /SSS/abdata/source/*
 !/SSS/abdata/source/README.md
+!/SSS/abdata/source/configurations/
+/SSS/abdata/source/configurations/*
+!/SSS/abdata/source/configurations/0000/
+/SSS/abdata/source/configurations/0000/*
+!/SSS/abdata/source/configurations/0000/ill_Default_Female__33947696230833374.bytes
+!/SSS/abdata/source/configurations/0000/ill_Default_Female__-8049414255271642089.bytes
 !/SSS/abdata/source/manifests/
 /SSS/abdata/source/manifests/samples-*.json
-/SSS/abdata/standard/
+/SSS/abdata/standard/*
+!/SSS/abdata/standard/wardrobe/
+/SSS/abdata/standard/wardrobe/**
+!/SSS/abdata/standard/wardrobe/manifest.json
+!/SSS/abdata/standard/wardrobe/meshes/
+!/SSS/abdata/standard/wardrobe/textures/
+!/SSS/abdata/standard/wardrobe/meshes/*.glb
+!/SSS/abdata/standard/wardrobe/textures/*.png
 /SSS/abdata/material/shaders/
 /SSS/abdata/bundles/
 /SSS/abdata/reports/

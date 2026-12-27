@@ -1,0 +1,9234 @@
+{
+ "version": 1,
+ "source": "05_Text/TextAsset/abdata/custom/colorsample.unity3d/ColorPresets__-4262426568179513773.txt",
+ "samplesSHA256": "c1833f2e80111235d5e56a103f18da3c5a4cf0145c58ad1f203a895d8be9a2e1",
+ "entries": {
+  "bottom/1": {
+   "root": "p_cf_bot_skirt_00",
+   "bundle": "chara/co_bot_000_02.unity3d",
+   "component": "3488304393805428226",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#383d70",
+     "#ececec",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   }
+  },
+  "bottom/10": {
+   "root": "p_cf_top_plitsskilt_00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-1520638960921265707",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#493d40",
+     "#493d40",
+     "#493d40",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 1,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   },
+   "options": [
+    [
+     "o_cf_bot_huriru_00_op"
+    ],
+    []
+   ]
+  },
+  "bottom/11": {
+   "root": "p_cf_bot_neat",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-2070271148026700005",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ddc0a8",
+     "#ddc0a8",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   },
+   "options": [
+    [
+     "o_bot_neat_a_op1"
+    ],
+    []
+   ]
+  },
+  "bottom/12": {
+   "root": "p_cf_bot_denim00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "7905924350847624692",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#4b5b73",
+     "#baa984",
+     "#a69780",
+     "#fff9e8"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/13": {
+   "root": "p_cf_bot_tsk01",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "3420113250100903354",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#464646",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/14": {
+   "root": "p_cf_bot_skirt_flare00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "8930984718867399734",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#2f323f",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 0,
+    "136": 1
+   }
+  },
+  "bottom/15": {
+   "root": "p_cf_bot_buruma00",
+   "bundle": "chara/co_bot_000_02.unity3d",
+   "component": "-6425169091414266153",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3a4872",
+     "#f2f2f2",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/16": {
+   "root": "p_cf_bot_pants00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "5912415496466276502",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#9a816f",
+     "#ababab",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/17": {
+   "root": "p_cf_bot_pants01",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "7881098085476719639",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#e9d78e",
+     "#b49b32",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/18": {
+   "root": "p_cf_bot_denim01",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-2612270332141843929",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#323d62",
+     "#baa984",
+     "#f1f1f1",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/19": {
+   "root": "p_cf_bot_halloween1",
+   "bundle": "chara/co_bot_000_02.unity3d",
+   "component": "9042079008633109721",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/2": {
+   "root": "p_cf_bot_fincent00",
+   "bundle": "chara/co_bot_000_02.unity3d",
+   "component": "-2304692286120853555",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#67a691",
+     "#363b42",
+     "#e5d0b6",
+     "#efefef"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   },
+   "options": [
+    [
+     "o_cf_bot_fincent01a"
+    ],
+    []
+   ]
+  },
+  "bottom/20": {
+   "root": "p_cf_bot_tundere00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "3643168522271892292",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#354b66",
+     "#cdeef1",
+     "#dddddd",
+     "#ababab"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   },
+   "options": [
+    [
+     "o_cf_bot_tundere00op"
+    ],
+    []
+   ]
+  },
+  "bottom/21": {
+   "root": "p_cf_bot_yamato00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-4878676037572939919",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#903b3b",
+     "#903b3b",
+     "#414141",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   },
+   "options": [
+    [
+     "o_cf_bot_yamato00op_a"
+    ],
+    []
+   ]
+  },
+  "bottom/22": {
+   "root": "p_cf_bot_casual_01",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-5443997367839916229",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#826d5b",
+     "#a98468",
+     "#e8e8e8",
+     "#d2a888"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 0,
+    "128": 0,
+    "136": 1
+   }
+  },
+  "bottom/23": {
+   "root": "p_cf_bot_xmas00",
+   "bundle": "chara/co_bot_000_02.unity3d",
+   "component": "-5415635185877536848",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ca4f4f",
+     "#433b3b",
+     "#ffeeb1",
+     "#eeeeee"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 0,
+    "136": 1
+   },
+   "options": [
+    [
+     "o_cf_bot_xmas00op1"
+    ],
+    [
+     "o_cf_bot_xmas00op2_a"
+    ]
+   ]
+  },
+  "bottom/24": {
+   "root": "p_cf_bot_naveldenim00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-5583809204207006768",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#4883a1",
+     "#ffde99",
+     "#f3ebf5",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/25": {
+   "root": "p_bot_pleated_skirt02",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "9206237350518175348",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#434754",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   }
+  },
+  "bottom/26": {
+   "root": "p_cf_bot_lifeguard00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "8630639774411726118",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3f3f3f",
+     "#ffffff",
+     "#4d4d4d",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   },
+   "options": [
+    [
+     "o_bot_lifeguard00_ribon_op"
+    ],
+    []
+   ]
+  },
+  "bottom/27": {
+   "root": "p_cf_bot_miko00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "1220198867256861900",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ab3939",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   }
+  },
+  "bottom/28": {
+   "root": "p_cf_bot_zipperopendenim00",
+   "bundle": "chara/co_bot_005_00.unity3d",
+   "component": "4570901548447957100",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#4883a1",
+     "#ffde99",
+     "#f3ebf5",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/29": {
+   "root": "p_cf_bot_jerseypants00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-1572447102845703914",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ff94e1",
+     "#e2e2e2",
+     "#f3ebf5",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/3": {
+   "root": "p_cf_bot_pants_short00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "5309276565029121708",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffd2a2",
+     "#fff2ce",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/30": {
+   "root": "p_cf_bot_slimjerseypants00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "392453639901024145",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#535171",
+     "#efdec5",
+     "#403b4f",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/31": {
+   "root": "p_cm_bot_04",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-1676262410723787626",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#496b85",
+     "#f8e8d1",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/32": {
+   "root": "p_cm_bot_towelwrap",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-7131467818755888262",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#f2f1eb",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 1
+   }
+  },
+  "bottom/33": {
+   "root": "p_cf_bot_ssg00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "253394386680016477",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#454055",
+     "#684d4d",
+     "#b2b2b2",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 0,
+    "136": 1
+   }
+  },
+  "bottom/34": {
+   "root": "p_cf_bot_cheerskirt00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "4066919592046557297",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#63aeca",
+     "#f4e48d",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   }
+  },
+  "bottom/35": {
+   "root": "p_cf_bot_kunoichi",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-183198363974318213",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#585987",
+     "#bcbcbc",
+     "#434343",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 0
+   },
+   "options": [
+    [
+     "o_bot_op1_ribon_box"
+    ],
+    []
+   ]
+  },
+  "bottom/36": {
+   "root": "p_cf_bot_cowg00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "2806122443902159026",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#594e4e",
+     "#404040",
+     "#b2b2b2",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 0
+   }
+  },
+  "bottom/37": {
+   "root": "p_cf_bot_gothicskirt00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-4543068919155512435",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#383535",
+     "#dbe4e5",
+     "#1c1616",
+     "#2e2626"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   },
+   "options": [
+    [
+     "o_bot_gothicskirt00_a_op1"
+    ],
+    [
+     "o_bot_gothicskirt00_a_op2"
+    ]
+   ]
+  },
+  "bottom/38": {
+   "root": "p_cf_bot_work00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "410585762490490583",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#848c67",
+     "#e5e5e5",
+     "#9a9a9a",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   },
+   "options": [
+    [
+     "o_cf_bot_pants_work_op_a"
+    ],
+    []
+   ]
+  },
+  "bottom/39": {
+   "root": "p_cf_bot_sexysailorskirt00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-8129749063661673058",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ff94b6",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   }
+  },
+  "bottom/4": {
+   "root": "p_cf_bot_roll-up_pants_00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "7131997628040570107",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#d19958",
+     "#dedfed",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/40": {
+   "root": "p_cf_bot_shortnurse00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-8749267454882160016",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#eddae0",
+     "#e63e2e",
+     "#ff4433",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   },
+   "options": [
+    [
+     "o_bot_shortnurse00_a_op1"
+    ],
+    [
+     "o_bot_shortnurse00_a_op2"
+    ]
+   ]
+  },
+  "bottom/41": {
+   "root": "p_cf_bot_chinajersey00",
+   "bundle": "chara/co_bot_005_00.unity3d",
+   "component": "1379880213478857465",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#5bc5e5",
+     "#ededed",
+     "#f2c2e3",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/42": {
+   "root": "p_cf_bot_cyberpunk00",
+   "bundle": "chara/co_bot_005_00.unity3d",
+   "component": "-4224943415045046716",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3f3f3f",
+     "#333333",
+     "#8e8e8e",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   },
+   "options": [
+    [
+     "o_bot_cyberpunk00_op"
+    ],
+    []
+   ]
+  },
+  "bottom/43": {
+   "root": "p_cf_bot_dirndlskirt00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-762247829969591491",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#29adba",
+     "#edf5f5",
+     "#2f2d3a",
+     "#ffdc2a"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   },
+   "options": [
+    [
+     "o_bot_dirndlskirt00_a_op1"
+    ],
+    []
+   ]
+  },
+  "bottom/44": {
+   "root": "p_cm_bot_seabread00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-5183608284320312315",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#6e7aa1",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/45": {
+   "root": "p_cf_bot_devilpants00",
+   "bundle": "chara/co_bot_008_00.unity3d",
+   "component": "-2964722524978945600",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#844771",
+     "#c4bdc5",
+     "#909090",
+     "#a00d38"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   },
+   "options": [
+    [
+     "o_bot_devilpants00_op1"
+    ],
+    [
+     "o_bot_devilpants00_op2"
+    ]
+   ]
+  },
+  "bottom/46": {
+   "root": "p_cf_bot_gardenskirt00",
+   "bundle": "chara/co_bot_013_00.unity3d",
+   "component": "-8562221619389383722",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#4d6051",
+     "#404f3d",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 2,
+    "136": 1
+   }
+  },
+  "bottom/5": {
+   "root": "p_cm_bot_00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "5304362205430571108",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#545960",
+     "#6f6f6f",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/6": {
+   "root": "p_cm_bot_01",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "800554621664677882",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#898778",
+     "#f8e8d1",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/7": {
+   "root": "p_cm_bot_02",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "6829256351858505586",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#636363",
+     "#897070",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/8": {
+   "root": "p_cm_bot_03",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "8798543522148727263",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#787d89",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "105": 1,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "bottom/9": {
+   "root": "p_cf_bot_tsk00",
+   "bundle": "chara/co_bot_000_00.unity3d",
+   "component": "-7933202301654343174",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#383d4b",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "105": 0,
+    "128": 0,
+    "136": 0
+   }
+  },
+  "gloves/1": {
+   "root": "p_gloves_short_00",
+   "bundle": "chara/co_gloves_000_00.unity3d",
+   "component": "8285851621561412109",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f3dbbf",
+     "#b9ab9f",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "gloves/10": {
+   "root": "p_cf_gloves_xmas00",
+   "bundle": "chara/co_gloves_000_02.unity3d",
+   "component": "-1027051518704757702",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ca4f4f",
+     "#eeeeee",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "gloves/11": {
+   "root": "p_cf_gloves_robo_00",
+   "bundle": "chara/co_gloves_000_02.unity3d",
+   "component": "-6536577444113162285",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#676767",
+     "#12bfff",
+     "#262626"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "gloves/12": {
+   "root": "p_cf_gloves_svsp1",
+   "bundle": "chara/co_gloves_003_00.unity3d",
+   "component": "-1732401634508415335",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#bd404d",
+     "#3d455a",
+     "#9a885d",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "gloves/13": {
+   "root": "p_cf_gloves_yubinuki00",
+   "bundle": "chara/co_gloves_000_00.unity3d",
+   "component": "2767243930057453413",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#56534f",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "gloves/14": {
+   "root": "p_cf_gloves_devilgloves00",
+   "bundle": "chara/co_gloves_008_00.unity3d",
+   "component": "6645486900202674435",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#844771",
+     "#4d2638",
+     "#959393",
+     "#a00d38"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   },
+   "options": [
+    [
+     "o_gloves_devilgloves00_op1"
+    ],
+    []
+   ]
+  },
+  "gloves/15": {
+   "root": "p_cf_gloves_mummy00",
+   "bundle": "chara/co_gloves_011_00.unity3d",
+   "component": "-6384871515141480705",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#d8cda7",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   },
+   "options": [
+    [
+     "o_gloves_mummy00_op"
+    ],
+    []
+   ]
+  },
+  "gloves/16": {
+   "root": "p_cloth_fujin_gloves",
+   "bundle": "chara/co_gloves_021_00.unity3d",
+   "component": "-8451019469714913831",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#70b358",
+     "#456575",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   },
+   "options": [
+    [
+     "o_fujin_gloves_op"
+    ],
+    []
+   ]
+  },
+  "gloves/17": {
+   "root": "p_cf_gloves_xmas01",
+   "bundle": "chara/co_gloves_027_00.unity3d",
+   "component": "7733647834614151428",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#c24040",
+     "#eaa834",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   },
+   "options": [
+    [
+     "o_cf_gloves_xmas_02_b"
+    ],
+    []
+   ]
+  },
+  "gloves/2": {
+   "root": "p_cf_gloves_long_03",
+   "bundle": "chara/co_gloves_000_00.unity3d",
+   "component": "7235811734783960455",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "gloves/3": {
+   "root": "p_cf_gloves_long_02",
+   "bundle": "chara/co_gloves_000_00.unity3d",
+   "component": "-4398238331268794789",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "gloves/4": {
+   "root": "p_cf_gloves_long_01",
+   "bundle": "chara/co_gloves_000_00.unity3d",
+   "component": "4338698776827005810",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "gloves/6": {
+   "root": "p_cf_gloves_halloween1",
+   "bundle": "chara/co_gloves_000_02.unity3d",
+   "component": "-4293744103262063859",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#573d3d",
+     "#ffffff",
+     "#ffbd49",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "gloves/7": {
+   "root": "p_cf_gloves_yamato00",
+   "bundle": "chara/co_gloves_000_00.unity3d",
+   "component": "-4189961178314899261",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f2f2f2",
+     "#9f4b4b",
+     "#9f4b4b",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   },
+   "options": [
+    [
+     "o_cf_gloves_yamato00op"
+    ],
+    []
+   ]
+  },
+  "gloves/8": {
+   "root": "p_cf_gloves_bondage1",
+   "bundle": "chara/co_gloves_000_02.unity3d",
+   "component": "-3912231049611109391",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#414141",
+     "#636363",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "innerBottom/1": {
+   "root": "p_cf_shorts_base00",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "7948996476278872279",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f1f1f1",
+     "#a6a6a6",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/10": {
+   "root": "p_cf_shorts_base01_seal00",
+   "bundle": "chara/co_shorts_000_01.unity3d",
+   "component": "-7157326217164782353",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#1a1a1a",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/11": {
+   "root": "p_cf_shorts_base01_seal00",
+   "bundle": "chara/co_shorts_000_01.unity3d",
+   "component": "-7157326217164782353",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#1a1a1a",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/12": {
+   "root": "p_cf_shorts_base00_08",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "2799673027618769281",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#9a4545",
+     "#0e0e0e",
+     "#673d3d",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/13": {
+   "root": "p_cf_shorts_yamato00",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "-3324247241806608042",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#6a6a6a",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/14": {
+   "root": "p_cf_shorts_bondage1",
+   "bundle": "chara/co_shorts_008_02.unity3d",
+   "component": "4319009243579126394",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#414141",
+     "#656565",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/15": {
+   "root": "p_cf_shorts_microbikini00",
+   "bundle": "chara/co_shorts_000_02.unity3d",
+   "component": "8345521072538086279",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#5afffa",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   },
+   "options": [
+    [
+     "o_shorts_ribon_a"
+    ],
+    []
+   ]
+  },
+  "innerBottom/16": {
+   "root": "p_cf_shorts_gantaibikini00",
+   "bundle": "chara/co_shorts_000_02.unity3d",
+   "component": "3917766276507419625",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#9ce752",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   },
+   "options": [
+    [
+     "o_shorts_ribon_a"
+    ],
+    []
+   ]
+  },
+  "innerBottom/17": {
+   "root": "p_cf_shorts_athlete00",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "8408267777194728429",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ed8b8b",
+     "#c15a5a",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/18": {
+   "root": "p_cf_shorts_laceup00",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "-5835607828126790396",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#b95b90",
+     "#a44070",
+     "#822747",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/19": {
+   "root": "p_cf_shorts_openbackfundoshi00",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "5796836463242872199",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f5e8e2",
+     "#ff869e",
+     "#c6e4ff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/2": {
+   "root": "p_cf_shorts_bikini00",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "7072855739174329459",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   },
+   "options": [
+    [
+     "o_shorts_ribon_a"
+    ],
+    []
+   ]
+  },
+  "innerBottom/20": {
+   "root": "p_cf_shorts_gather00",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "-7199295573648711192",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffe8f2",
+     "#ff9eca",
+     "#fd90ad",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/21": {
+   "root": "p_cf_shorts_frilllace00",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "2855961809526346222",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#d69d88",
+     "#ffffff",
+     "#c6e4ff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/22": {
+   "root": "p_cf_shorts_swim_ring",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "8307951905974043340",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#5de8ff",
+     "#545454",
+     "#e5bc7a",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/23": {
+   "root": "p_cf_shorts_band00",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "4256694195853413714",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#fdc07a",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/24": {
+   "root": "p_cf_shorts_kunoichi",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "9202762753191582802",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#2b2b2b",
+     "#6a6a6a",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/25": {
+   "root": "p_cf_shorts_mummy00",
+   "bundle": "chara/co_shorts_011_00.unity3d",
+   "component": "4568580128167898832",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#d8cda7",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   },
+   "options": [
+    [
+     "n_shorts_op"
+    ],
+    []
+   ]
+  },
+  "innerBottom/26": {
+   "root": "p_cf_shorts_choco00",
+   "bundle": "chara/co_shorts_030_00.unity3d",
+   "component": "-2685568873438100262",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#6e3f34",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/27": {
+   "root": "p_cf_shorts_ribbonT00",
+   "bundle": "chara/co_shorts_033_00.unity3d",
+   "component": "1672441960019934946",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3b3b3b",
+     "#4c454c",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/3": {
+   "root": "p_cf_shorts_base00_01",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "-1063557412601184688",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#a7d2ff",
+     "#c6e4ff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/4": {
+   "root": "p_cf_shorts_base00_02",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "6519340456730952746",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#dfffe9",
+     "#84d9a1",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/5": {
+   "root": "p_cf_shorts_base00_03",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "-4207466364942825290",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#ffffff",
+     "#e596af",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/6": {
+   "root": "p_cf_shorts_base00_04",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "1505898285118410157",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#7e7e7e",
+     "#656565",
+     "#f2f2f2",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/7": {
+   "root": "p_cf_shorts_base00_05",
+   "bundle": "chara/co_shorts_000_00.unity3d",
+   "component": "4560341296948555149",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#dcc7e2",
+     "#8c87ec",
+     "#646182",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/8": {
+   "root": "p_cf_shorts_base00_06",
+   "bundle": "chara/co_shorts_000_01.unity3d",
+   "component": "-3700379181426979368",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#2e2e2e",
+     "#ffc2c2",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerBottom/9": {
+   "root": "p_cf_shorts_base00_07",
+   "bundle": "chara/co_shorts_000_01.unity3d",
+   "component": "4711438031227344573",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#262626",
+     "#262626",
+     "#ffc2c2",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 0
+   }
+  },
+  "innerTop/1": {
+   "root": "p_cf_bra_base00",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "-663353925300746851",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f1f1f1",
+     "#a6a6a6",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/10": {
+   "root": "p_cf_bra_base00_05",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "869121337992223334",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#dcc7e2",
+     "#8c87ec",
+     "#646182",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/11": {
+   "root": "p_cf_bra_base00_06",
+   "bundle": "chara/co_bra_000_01.unity3d",
+   "component": "-3837652972413323130",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#2e2e2e",
+     "#ffc2c2",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/12": {
+   "root": "p_cf_bra_base00_07",
+   "bundle": "chara/co_bra_000_01.unity3d",
+   "component": "291125967366870036",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#262626",
+     "#262626",
+     "#ffc2c2",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/13": {
+   "root": "p_cf_bra_base01_seal00",
+   "bundle": "chara/co_bra_000_01.unity3d",
+   "component": "8771179639453527169",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#1a1a1a",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "104": 0
+   }
+  },
+  "innerTop/14": {
+   "root": "p_cf_bra_base01_seal01",
+   "bundle": "chara/co_bra_000_01.unity3d",
+   "component": "4554598610818000623",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#1a1a1a",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "104": 0
+   }
+  },
+  "innerTop/15": {
+   "root": "p_cf_bra_base00_08",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "8583052185619946576",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#7d3838",
+     "#7d3838",
+     "#673d3d",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/16": {
+   "root": "p_cf_bra_bunny",
+   "bundle": "chara/co_bra_000_02.unity3d",
+   "component": "-2136689626800731974",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3f3f3f",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/17": {
+   "root": "p_cf_bra_bondage1",
+   "bundle": "chara/co_bra_000_02.unity3d",
+   "component": "2972364105869133534",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#414141",
+     "#656565",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/19": {
+   "root": "p_cf_bra_sexyonepiece00",
+   "bundle": "chara/co_bra_000_02.unity3d",
+   "component": "-8745541927263759117",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#cfeff3",
+     "#4a4b4d",
+     "#ffcf51",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "104": 0
+   },
+   "options": [
+    [
+     "o_bra_ribon_a"
+    ],
+    []
+   ]
+  },
+  "innerTop/2": {
+   "root": "p_cf_bra_fincent00",
+   "bundle": "chara/co_bra_000_02.unity3d",
+   "component": "-6572777534553995086",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#a6678b",
+     "#363b42",
+     "#e5d0b6",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/20": {
+   "root": "p_cf_bra_microbikini00",
+   "bundle": "chara/co_bra_000_02.unity3d",
+   "component": "153782939231905852",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#5afffa",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   },
+   "options": [
+    [
+     "o_bra_ribon_a"
+    ],
+    []
+   ]
+  },
+  "innerTop/21": {
+   "root": "p_cf_bra_robo_00",
+   "bundle": "chara/co_bra_000_02.unity3d",
+   "component": "3067063509917579480",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#e5e5e5",
+     "#656565",
+     "#00b6ff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 1,
+    "104": 0
+   }
+  },
+  "innerTop/22": {
+   "root": "p_cf_bra_gantaibikini00",
+   "bundle": "chara/co_bra_000_02.unity3d",
+   "component": "-4417774968981184506",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#9ce752",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   },
+   "options": [
+    [
+     "o_bra_ribon_a"
+    ],
+    []
+   ]
+  },
+  "innerTop/23": {
+   "root": "p_cf_bra_lifeguard00",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "-8394232266922215559",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#626262",
+     "#b9b9b9",
+     "#75d5e0"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/24": {
+   "root": "p_cf_bra_athlete00",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "-2648024551716558976",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ed8b8b",
+     "#ff919f",
+     "#c15a5a",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/25": {
+   "root": "p_cf_bra_laceup00",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "-9151246496779812920",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#b95b90",
+     "#a44070",
+     "#822747",
+     "#747384"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/26": {
+   "root": "p_cf_bra_sarashi00",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "3796529363372027046",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f5e8e2",
+     "#a7d2ff",
+     "#daecff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/27": {
+   "root": "p_cf_bra_gather00",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "-1861990309519518909",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffe8f2",
+     "#ff9eca",
+     "#daecff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/28": {
+   "root": "p_cf_bra_frilllace00",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "-882893930905381941",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#d69d88",
+     "#ffffff",
+     "#c58976",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/29": {
+   "root": "p_cf_bra_swim_ring",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "8452056117233235685",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#5de8ff",
+     "#545454",
+     "#e5bc7a",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   },
+   "options": [
+    [
+     "o_bra_ribon_a_op_ring"
+    ],
+    []
+   ]
+  },
+  "innerTop/3": {
+   "root": "p_cf_bra_bikini00",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "-1940275156604949750",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   },
+   "options": [
+    [
+     "o_bra_ribon_a"
+    ],
+    []
+   ]
+  },
+  "innerTop/30": {
+   "root": "p_cf_bra_swim_oonepi",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "-7256704910595436616",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#414141",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/31": {
+   "root": "p_cf_bra_swim_band00",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "-4167423527958925482",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#fdc07a",
+     "#fafafa",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   },
+   "options": [
+    [
+     "o_bra_a_band00_op"
+    ],
+    []
+   ]
+  },
+  "innerTop/32": {
+   "root": "p_cf_bra_mummy00",
+   "bundle": "chara/co_bra_011_00.unity3d",
+   "component": "-1132597998297119870",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#d8cda7",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   },
+   "options": [
+    [
+     "o_bra_op"
+    ],
+    []
+   ]
+  },
+  "innerTop/33": {
+   "root": "p_cf_bra_choco00",
+   "bundle": "chara/co_bra_030_00.unity3d",
+   "component": "3689050700099724812",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#6e3f34",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/4": {
+   "root": "p_cf_bra_scswim00",
+   "bundle": "chara/co_bra_000_02.unity3d",
+   "component": "-3063063065048527504",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3d5595",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/5": {
+   "root": "p_cf_bra_cpswim00",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "-2013444207100104756",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3d4b56",
+     "#bd6049",
+     "#e2e2e2",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/6": {
+   "root": "p_cf_bra_base00_01",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "468438522024941491",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#a7d2ff",
+     "#daecff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/7": {
+   "root": "p_cf_bra_base00_02",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "-3197847446345301303",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#dfffe9",
+     "#84d9a1",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/8": {
+   "root": "p_cf_bra_base00_03",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "-5855201390895704121",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#ffffff",
+     "#e596af",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "innerTop/9": {
+   "root": "p_cf_bra_base00_04",
+   "bundle": "chara/co_bra_000_00.unity3d",
+   "component": "1409348543500478351",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#7e7e7e",
+     "#656565",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "104": 0
+   }
+  },
+  "legwear/1": {
+   "root": "p_cf_panst_base00",
+   "bundle": "chara/co_panst_005_00.unity3d",
+   "component": "3521209314982016096",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#4d403d",
+     "#4d403d",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     0.800000011920929,
+     0.9490196108818054,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "legwear/10": {
+   "root": "p_cf_panst_ribbongarter00",
+   "bundle": "chara/co_panst_033_00.unity3d",
+   "component": "672366514474354880",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3b3b3b",
+     "#3d3939",
+     "#e7e6dc",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "legwear/2": {
+   "root": "p_cf_panst_heroine00",
+   "bundle": "chara/co_panst_008_00.unity3d",
+   "component": "1980279538257342080",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#4f4949",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "legwear/3": {
+   "root": "p_cf_panst_base00_01",
+   "bundle": "chara/co_panst_005_00.unity3d",
+   "component": "-7383258767660755279",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#4d403d",
+     "#4d403d",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     0.800000011920929,
+     0.9490196108818054,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "legwear/4": {
+   "root": "p_cf_panst_base00_02",
+   "bundle": "chara/co_panst_000_00.unity3d",
+   "component": "3608932737473728702",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#4d403d",
+     "#4d403d",
+     "#4d403d",
+     "#ffffff"
+    ],
+    "alpha": [
+     0.800000011920929,
+     0.9490196108818054,
+     0.9019607901573181,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     true,
+     true,
+     true,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "legwear/5": {
+   "root": "p_cf_panst_garter00_01",
+   "bundle": "chara/co_panst_000_00.unity3d",
+   "component": "-4807791176291243936",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#262626",
+     "#262626",
+     "#333333",
+     "#ffffff"
+    ],
+    "alpha": [
+     0.6980392336845398,
+     0.9019607901573181,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "legwear/6": {
+   "root": "p_cf_panst_garter00_02",
+   "bundle": "chara/co_panst_000_00.unity3d",
+   "component": "3490729906931313671",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#1a1a1a",
+     "#4d4d4d",
+     "#4d4d4d",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     0.9490196108818054,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     true,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "legwear/7": {
+   "root": "p_cf_panst_spats00_01",
+   "bundle": "chara/co_panst_000_00.unity3d",
+   "component": "8942036538246387949",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#404040",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "legwear/8": {
+   "root": "p_cf_panst_base00_06",
+   "bundle": "chara/co_panst_000_02.unity3d",
+   "component": "7984409188870568761",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "legwear/9": {
+   "root": "p_cf_panst_cowgarter00_01",
+   "bundle": "chara/co_panst_000_00.unity3d",
+   "component": "4593612782295158355",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#635353",
+     "#c5c5c5",
+     "#b2b2b2",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/1": {
+   "root": "p_cf_shoes_casual_00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "-6640082960929663261",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#6ad1df",
+     "#c4cdce",
+     "#687071",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/10": {
+   "root": "p_cf_shoes_sneaker00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "8290090156331543769",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f77781",
+     "#e7e7e7",
+     "#75535f",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/12": {
+   "root": "p_cf_shoes_bonesandal00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "7391623976466895805",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#795655",
+     "#b79c78",
+     "#dbbfa0",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/14": {
+   "root": "p_cf_shoes_bunny",
+   "bundle": "chara/co_shoes_000_02.unity3d",
+   "component": "6139385099331506544",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   },
+   "options": [
+    [
+     "o_shoes_bunny_op1"
+    ],
+    []
+   ]
+  },
+  "shoes/15": {
+   "root": "p_cf_shoes_halloween1",
+   "bundle": "chara/co_shoes_000_02.unity3d",
+   "component": "-9137396553928266258",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3f3f3f",
+     "#ffd936",
+     "#ffd283",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/16": {
+   "root": "p_cf_shoes_tundere00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "1421808486611027821",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f3f3f3",
+     "#ffedf3",
+     "#e29fba",
+     "#d08ba5"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/17": {
+   "root": "p_cf_shoes_yamato00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "6938463999652199186",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#494949",
+     "#903b3b",
+     "#2e2e2e",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/18": {
+   "root": "p_cf_shoes_nurse1",
+   "bundle": "chara/co_shoes_013_00.unity3d",
+   "component": "964304044728950906",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#474747",
+     "#ffbdc2",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/19": {
+   "root": "p_cf_shoes_bondage1",
+   "bundle": "chara/co_shoes_000_02.unity3d",
+   "component": "-4380059286030604987",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#414141",
+     "#595959",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/2": {
+   "root": "p_cf_shoes_loafer_00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "4759475146615921778",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#664040",
+     "#4b323b",
+     "#6c7375",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/20": {
+   "root": "p_cf_shoes_boots1",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "3911351307028095835",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#71564e",
+     "#3f3f3f",
+     "#4f4848",
+     "#909090"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/22": {
+   "root": "p_cf_shoes_xmas00",
+   "bundle": "chara/co_shoes_000_02.unity3d",
+   "component": "8489480905214793346",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ca4f4f",
+     "#413435",
+     "#ececec",
+     "#eeeeee"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/23": {
+   "root": "p_cf_shoes_robo_00",
+   "bundle": "chara/co_shoes_000_02.unity3d",
+   "component": "5400034066626348543",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#737373",
+     "#00c1ff",
+     "#262626"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/24": {
+   "root": "p_cf_shoes_showersandal00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "4490615509260750896",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#39383a",
+     "#4e6a84",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/25": {
+   "root": "p_cf_shoes_cafeclerk00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "-3766226230450732883",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#404040",
+     "#7299d7",
+     "#b49a89",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/26": {
+   "root": "p_cf_shoes_lifeguard00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "-9045511466990983058",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#568964",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/27": {
+   "root": "p_cf_shoes_svsp1",
+   "bundle": "chara/co_shoes_003_00.unity3d",
+   "component": "3031343786117714486",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#bd4040",
+     "#9a885d",
+     "#3d455a",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/28": {
+   "root": "p_cf_shoes_cowg00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "-8702318334734526170",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#5e5151",
+     "#8e7668",
+     "#4b4b4b",
+     "#b2b2b2"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   },
+   "options": [
+    [
+     "o_shoes_cowg00_op"
+    ],
+    []
+   ]
+  },
+  "shoes/29": {
+   "root": "p_cf_shoes_cyberpunk00",
+   "bundle": "chara/co_shoes_005_00.unity3d",
+   "component": "425026939053744200",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#b95f3b",
+     "#4d4d4d",
+     "#808080"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/3": {
+   "root": "p_cf_shoes_heroine00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "8275249897488285534",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#47494d",
+     "#494949",
+     "#f0ce8f",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/30": {
+   "root": "p_cf_shoes_devilshoes00",
+   "bundle": "chara/co_shoes_008_00.unity3d",
+   "component": "-7702988644154676951",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3b2a2a",
+     "#bc4068",
+     "#959393",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/31": {
+   "root": "p_cf_shoes_gardenshoes00",
+   "bundle": "chara/co_shoes_013_00.unity3d",
+   "component": "6539701134151617937",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#755549",
+     "#756062",
+     "#989898",
+     "#9d6868"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/32": {
+   "root": "p_cloth_fujin_shoes",
+   "bundle": "chara/co_shoes_021_00.unity3d",
+   "component": "-2735632145026858251",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#b8a482",
+     "#5bc32a",
+     "#fffcba",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/33": {
+   "root": "p_cf_shoes_xmas01",
+   "bundle": "chara/co_shoes_027_00.unity3d",
+   "component": "-548617019687709397",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#d00101",
+     "#dcb777",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   },
+   "options": [
+    [
+     "o_shoes_xmas01_b"
+    ],
+    []
+   ]
+  },
+  "shoes/4": {
+   "root": "p_cf_shoes_fincent00",
+   "bundle": "chara/co_shoes_000_02.unity3d",
+   "component": "-4849587942451157012",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#525252",
+     "#67a691",
+     "#e5d0b6",
+     "#414141"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/5": {
+   "root": "p_cm_shoes_01",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "-453326305376565951",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f3f3f3",
+     "#6cb5d1",
+     "#be966e",
+     "#f3f3f3"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/6": {
+   "root": "p_cm_shoes_00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "981818802061102671",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ab9675",
+     "#7b7673",
+     "#8c8c8c",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/7": {
+   "root": "p_cm_shoes_03",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "5858794512360107396",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#8c6969",
+     "#808080",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/8": {
+   "root": "p_cm_shoes_02",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "7734317113260633323",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#333333",
+     "#b0968a",
+     "#000000"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "shoes/9": {
+   "root": "p_cf_shoes_pumps00",
+   "bundle": "chara/co_shoes_000_00.unity3d",
+   "component": "-465442318747620142",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#383d4b",
+     "#3c3c3c",
+     "#a68b73",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/1": {
+   "root": "p_cf_socks_high_00",
+   "bundle": "chara/co_socks_000_00.unity3d",
+   "component": "-7946057781482025018",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/10": {
+   "root": "p_cf_socks_yamato00",
+   "bundle": "chara/co_socks_000_00.unity3d",
+   "component": "-6724864607902090741",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f3f3f3",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/11": {
+   "root": "p_cf_socks_tundere00",
+   "bundle": "chara/co_socks_000_00.unity3d",
+   "component": "7546305136882800602",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#4b5363",
+     "#acb5c5",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/12": {
+   "root": "p_cf_socks_robo_00",
+   "bundle": "chara/co_socks_000_02.unity3d",
+   "component": "9049864914223598981",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#676767",
+     "#12bfff",
+     "#262626"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/13": {
+   "root": "p_cf_socks_high_01",
+   "bundle": "chara/co_socks_000_00.unity3d",
+   "component": "864052678148791244",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     0.501960813999176,
+     0.9490196108818054,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     true,
+     true,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/14": {
+   "root": "p_cf_socks_svsp1",
+   "bundle": "chara/co_socks_003_00.unity3d",
+   "component": "-5076815071339316605",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3d455a",
+     "#9a885d",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/15": {
+   "root": "p_cf_socks_cyberpunk00",
+   "bundle": "chara/co_socks_005_00.unity3d",
+   "component": "7392952741546277372",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#72655c",
+     "#414141",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/16": {
+   "root": "p_cf_socks_devilsocks00",
+   "bundle": "chara/co_socks_008_00.unity3d",
+   "component": "2160654681159065193",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#844771",
+     "#32222a",
+     "#4d293b",
+     "#4d2638"
+    ],
+    "alpha": [
+     1,
+     0.9490196108818054,
+     0.686274528503418,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     true,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/17": {
+   "root": "p_cf_socks_mummy00",
+   "bundle": "chara/co_socks_011_00.unity3d",
+   "component": "7609280840742351316",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#d8cda7",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   },
+   "options": [
+    [
+     "o_socks_mummy00_op1"
+    ],
+    []
+   ]
+  },
+  "socks/18": {
+   "root": "p_cloth_fujin_socks",
+   "bundle": "chara/co_socks_021_00.unity3d",
+   "component": "4312287852964713032",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#70b358",
+     "#456575",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   },
+   "options": [
+    [
+     "o_fujin_socks_op"
+    ],
+    []
+   ]
+  },
+  "socks/19": {
+   "root": "p_cf_socks_fhigh00",
+   "bundle": "chara/co_socks_033_00.unity3d",
+   "component": "5827650601674151173",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f2f2f2",
+     "#404040",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/2": {
+   "root": "p_cf_socks_heroine00",
+   "bundle": "chara/co_socks_000_00.unity3d",
+   "component": "8492526544030781084",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f4f4f4",
+     "#1c1c22",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/3": {
+   "root": "p_cf_socks_fincent00",
+   "bundle": "chara/co_socks_000_02.unity3d",
+   "component": "-3771545511316490694",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#efefef",
+     "#67a691",
+     "#363b42",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/4": {
+   "root": "p_cm_socks_00",
+   "bundle": "chara/co_socks_000_00.unity3d",
+   "component": "757411275888073394",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#808080",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/5": {
+   "root": "p_cm_socks_01",
+   "bundle": "chara/co_socks_000_00.unity3d",
+   "component": "3778349224936389158",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#808080",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/6": {
+   "root": "p_cm_socks_02",
+   "bundle": "chara/co_socks_000_00.unity3d",
+   "component": "5432653279471991126",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#808080",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/7": {
+   "root": "p_cf_socks_loose00",
+   "bundle": "chara/co_socks_000_02.unity3d",
+   "component": "-4847668355293902929",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#fafafa",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "socks/9": {
+   "root": "p_cf_socks_bunny",
+   "bundle": "chara/co_socks_000_02.unity3d",
+   "component": "4771599583695465855",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#333333",
+     "#3f3f3f",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "62": 1
+   }
+  },
+  "top/1": {
+   "root": "p_cf_top_sailor_00",
+   "bundle": "chara/co_top_000_02.unity3d",
+   "component": "-9131700634076793150",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#383d70",
+     "#ececec",
+     "#ff7575",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/10": {
+   "root": "p_cm_top_04",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "3153780812199268855",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#e2e5e9",
+     "#c3c3c3",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "128": 1
+   }
+  },
+  "top/11": {
+   "root": "p_cf_top_suit00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "4814389195470200595",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#383d4b",
+     "#f3f3f3",
+     "#6a6a6a",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/12": {
+   "root": "p_cf_top_gothloli_00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "8468230887059418785",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f7adad",
+     "#d0d0d0",
+     "#493d40",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/13": {
+   "root": "p_cf_top_neat",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-2074187656071582073",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f1c1cd",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/14": {
+   "root": "p_cf_top_nosleeves",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-3594329867205196005",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f3f3f3",
+     "#f3f3f3",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/15": {
+   "root": "p_cf_top_camisole00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-7781361572282712560",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#4d4d4d",
+     "#7e7e7e",
+     "#ffffff",
+     "#000000"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "in",
+    "out",
+    "skout"
+   ]
+  },
+  "top/16": {
+   "root": "p_cf_top_taisou00",
+   "bundle": "chara/co_top_000_02.unity3d",
+   "component": "-7346137093888817032",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3a4872",
+     "#f1f1f1",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "in",
+    "out",
+    "skout"
+   ]
+  },
+  "top/17": {
+   "root": "p_cf_top_parker00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "1523055450503555713",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f4f4f4",
+     "#4d827e",
+     "#b2aeae",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "out",
+    "skout"
+   ]
+  },
+  "top/18": {
+   "root": "p_cf_top_parker01",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "1617840982367890201",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#aadb62",
+     "#e2e2e2",
+     "#f1f1f1",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "out",
+    "skout"
+   ]
+  },
+  "top/19": {
+   "root": "p_cf_top_blous00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "4855518962952034105",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f3f3f3",
+     "#ffffff",
+     "#eeeeee",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "in",
+    "out",
+    "skout"
+   ]
+  },
+  "top/20": {
+   "root": "p_cf_top_onepiece00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "8564011677092388846",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#787db7",
+     "#32407d",
+     "#f9f9f9",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 2
+   }
+  },
+  "top/21": {
+   "root": "p_cf_top_highwaist_00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-4641887430859325036",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#83cbe3",
+     "#e1ecee",
+     "#e1ecee",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 2
+   }
+  },
+  "top/23": {
+   "root": "p_cf_top_parkerop",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "355941406538812690",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#b6d5f1",
+     "#d2e5e9",
+     "#c3c3c3",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "out",
+    "skout"
+   ]
+  },
+  "top/24": {
+   "root": "p_cf_top_suit01_loose",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "6471759534342113134",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#383d4b",
+     "#f3f3f3",
+     "#6a6a6a",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "out",
+    "skout"
+   ]
+  },
+  "top/25": {
+   "root": "p_cm_top_suit00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-5007660834304352329",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#474757",
+     "#f3f3f3",
+     "#464646",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "128": 0
+   }
+  },
+  "top/26": {
+   "root": "p_cm_top_suit01",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-8106314255118386017",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#474757",
+     "#f3f3f3",
+     "#464646",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "128": 0
+   }
+  },
+  "top/27": {
+   "root": "p_cf_top_halloween1",
+   "bundle": "chara/co_top_000_02.unity3d",
+   "component": "-5033884235721174797",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#3f3f3f",
+     "#ffffff",
+     "#ffbc3b",
+     "#ffcf00"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_top_halloween_t_a_op1"
+    ],
+    []
+   ],
+   "hemModes": [
+    "out",
+    "skout"
+   ]
+  },
+  "top/28": {
+   "root": "p_cf_top_tundere00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "446961337474913394",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#e898b6",
+     "#a0d9dd",
+     "#424d5f",
+     "#3d404b"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_cf_top_tundere00op_a"
+    ],
+    []
+   ]
+  },
+  "top/29": {
+   "root": "p_cf_top_yamato00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-5298962350736935781",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f2f2f2",
+     "#9f4b4b",
+     "#ffffff",
+     "#6c707d"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 2
+   },
+   "options": [
+    [
+     "o_cf_top_yamato00op_a"
+    ],
+    []
+   ]
+  },
+  "top/3": {
+   "root": "p_cf_top_tshirt00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "4118741600667996245",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#eff2f4",
+     "#eff2f4",
+     "#eff2f4",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "in",
+    "out",
+    "skout"
+   ]
+  },
+  "top/30": {
+   "root": "p_cf_top_nurse1",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-1039586219982974567",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#ffbdc2",
+     "#474747",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 2
+   }
+  },
+  "top/31": {
+   "root": "p_cf_top_negligee1",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-5540362461658729672",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#8962a6",
+     "#76607a",
+     "#464646",
+     "#ffffff"
+    ],
+    "alpha": [
+     0.9490196108818054,
+     0.9490196108818054,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 2
+   },
+   "options": [
+    [
+     "o_top_negligee1_t_a_op"
+    ],
+    [
+     "o_top_negligee1_b_a_op"
+    ]
+   ]
+  },
+  "top/32": {
+   "root": "p_cf_top_bondage1",
+   "bundle": "chara/co_top_000_02.unity3d",
+   "component": "5495286725580361408",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#414141",
+     "#5b5b5b",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "out",
+    "skout"
+   ]
+  },
+  "top/33": {
+   "root": "p_cf_top_china1",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "2977407241715370637",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#963540",
+     "#a68753",
+     "#000000",
+     "#000000"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 2
+   }
+  },
+  "top/34": {
+   "root": "p_cf_top_casual_01",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-63592069208374878",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#e8e8e8",
+     "#494f60",
+     "#9b7f6c",
+     "#f0f0f0"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/36": {
+   "root": "p_cf_top_xmas00",
+   "bundle": "chara/co_top_000_02.unity3d",
+   "component": "-5332237815857591005",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ca4f4f",
+     "#42825d",
+     "#ffeeb1",
+     "#eeeeee"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_cf_top_xmas00op1_a"
+    ],
+    []
+   ]
+  },
+  "top/37": {
+   "root": "p_cf_top_cafeclerk00",
+   "bundle": "chara/co_top_011_00.unity3d",
+   "component": "-4286389647063192519",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#7cafff",
+     "#0086fc",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 2
+   }
+  },
+  "top/38": {
+   "root": "p_cf_top_navelcamisole00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "2433096175218576331",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#c4efff",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/39": {
+   "root": "p_top_scknitvest00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "3370360276150064214",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#c3b994",
+     "#675858",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/4": {
+   "root": "p_cf_top_heroine00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "203840197358966982",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f4f4f4",
+     "#2a496d",
+     "#8482a4",
+     "#fff1b8"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 2
+   }
+  },
+  "top/40": {
+   "root": "p_cf_top_lifeguard00_00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-1804783270828687179",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#e9a35e",
+     "#575757",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_top_lifguard00_02_a"
+    ],
+    []
+   ],
+   "hemModes": [
+    "out",
+    "skout"
+   ]
+  },
+  "top/41": {
+   "root": "p_cf_top_frillsummeronepiece00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "5228506369943509272",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#effbff",
+     "#d1ebf5",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 2
+   },
+   "options": [
+    [
+     "o_top_frillsummeronepiece_t_a_op1"
+    ],
+    []
+   ]
+  },
+  "top/42": {
+   "root": "p_cf_top_overall00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "936470616024062553",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#708c9f",
+     "#ffffff",
+     "#bc9b6d",
+     "#f3f3f3"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 2
+   }
+  },
+  "top/43": {
+   "root": "p_cf_top_miko00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "252716299489992253",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#b04141",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 2
+   },
+   "options": [
+    [
+     "o_cf_top_miko00_op1_b_a",
+     "o_cf_top_miko00_op1_t_a"
+    ],
+    []
+   ],
+   "hemModes": [
+    "out",
+    "skout"
+   ]
+  },
+  "top/44": {
+   "root": "p_cf_top_overall01",
+   "bundle": "chara/co_top_000_01.unity3d",
+   "component": "2700500555137713671",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#708c9f",
+     "#ffffff",
+     "#bc9b6d",
+     "#f3f3f3"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 2
+   }
+  },
+  "top/45": {
+   "root": "p_cf_top_lifeguard00_01",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-4395836439260691041",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ffffff",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/46": {
+   "root": "p_cf_top_jerseytops00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-4688899195434284977",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ff94e1",
+     "#e2e2e2",
+     "#cc759e",
+     "#c3c0c0"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "out",
+    "skout"
+   ]
+  },
+  "top/47": {
+   "root": "p_cf_top_slimjerseytops00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "6659246768191139095",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#efdec5",
+     "#535171",
+     "#403b4f",
+     "#a1977a"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/48": {
+   "root": "p_cf_top_svsp1",
+   "bundle": "chara/co_top_003_00.unity3d",
+   "component": "-669575691088339253",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#bd404d",
+     "#3d455a",
+     "#b89d5d",
+     "#eeeeee"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 2
+   },
+   "options": [
+    [
+     "o_top_svsp1_op_b_a",
+     "o_top_svsp1_op_t_a"
+    ],
+    []
+   ]
+  },
+  "top/49": {
+   "root": "p_cm_top_05",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "2773019460794728738",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#92a6c3",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "128": 1
+   }
+  },
+  "top/5": {
+   "root": "p_cf_top_fincent00",
+   "bundle": "chara/co_top_005_02.unity3d",
+   "component": "5051844006815658706",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#67a691",
+     "#363b42",
+     "#e5d0b6",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_cf_top_fincent00a"
+    ],
+    []
+   ]
+  },
+  "top/50": {
+   "root": "p_cf_top_blous01",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "4307652345934196550",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#f3f3f3",
+     "#ffffff",
+     "#eeeeee",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "in",
+    "out",
+    "skout"
+   ]
+  },
+  "top/51": {
+   "root": "p_cf_top_lnit00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "6400712410935049416",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#c1a28d",
+     "#c1a28d",
+     "#e3e3e3",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "in",
+    "out",
+    "skout"
+   ]
+  },
+  "top/52": {
+   "root": "p_cf_top_ssg00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-3937125587860898466",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#cdedfa",
+     "#4f4f68",
+     "#9f8a4f",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "in",
+    "out",
+    "skout"
+   ]
+  },
+  "top/53": {
+   "root": "p_cf_top_cheertop00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "752183829218484049",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#63aeca",
+     "#f5e090",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/54": {
+   "root": "p_cf_top_kunoichi",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "7327875691925600224",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#585987",
+     "#bcbcbc",
+     "#434343",
+     "#1a1a1a"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_in_a"
+    ],
+    []
+   ]
+  },
+  "top/55": {
+   "root": "p_cf_top_cowg00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-6702955779186706924",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#665858",
+     "#535353",
+     "#b2b2b2",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/56": {
+   "root": "p_cf_top_chinajersey00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "5947640947583278097",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#5bc5e5",
+     "#ededed",
+     "#f2c2e3",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "hemModes": [
+    "out",
+    "skout"
+   ]
+  },
+  "top/57": {
+   "root": "p_cf_top_gothictops00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "7846334715602443080",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#383535",
+     "#dbe4e5",
+     "#1c1616",
+     "#685b0d"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_top_gothictops00_op1"
+    ],
+    [
+     "o_top_gothictops00_op2_a"
+    ]
+   ]
+  },
+  "top/58": {
+   "root": "p_cf_top_sexysailortops00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-431979874317761798",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ff94b6",
+     "#f5edf4",
+     "#fd7d9f",
+     "#f5edf4"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_top_sexysailortops00_op1_a"
+    ],
+    []
+   ]
+  },
+  "top/59": {
+   "root": "p_cf_top_shortnurse00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-3540031374023348710",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#eddade",
+     "#e62e3d",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/6": {
+   "root": "p_cf_top_nosleeven_00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "1676411834373067057",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#b9e6ff",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/60": {
+   "root": "p_cf_top_cyberpunk00",
+   "bundle": "chara/co_top_005_00.unity3d",
+   "component": "-3436880197993279681",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#404040",
+     "#333333",
+     "#808080",
+     "#766f66"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_top_cyberpunk00_op_lp"
+    ],
+    []
+   ]
+  },
+  "top/61": {
+   "root": "p_cf_top_dirndltops00",
+   "bundle": "chara/co_top_005_00.unity3d",
+   "component": "-1946453311584592136",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#323240",
+     "#edf5f5",
+     "#ee364a",
+     "#fffc88"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_top_dirndltops00_op1"
+    ],
+    []
+   ]
+  },
+  "top/62": {
+   "root": "p_cf_top_deviltops00",
+   "bundle": "chara/co_top_008_00.unity3d",
+   "component": "-4874910955991575477",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#844771",
+     "#4d2638",
+     "#959393",
+     "#a00d38"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_top_deviltops00_op1"
+    ],
+    [
+     "o_top_deviltops00_op2_a"
+    ]
+   ]
+  },
+  "top/63": {
+   "root": "p_cf_top_gardentops00",
+   "bundle": "chara/co_top_013_00.unity3d",
+   "component": "-1597346499229695372",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#efecd9",
+     "#4d6051",
+     "#5b6a4f",
+     "#868922"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_top_gardentops00_a_op1"
+    ],
+    []
+   ]
+  },
+  "top/64": {
+   "root": "p_cloth_fujin_top",
+   "bundle": "chara/co_top_021_00.unity3d",
+   "component": "-2687457941720752926",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#75b963",
+     "#f2f2f2",
+     "#8c4949",
+     "#b8b181"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_top_fujin_op_b_a",
+     "o_top_fujin_op_t_a"
+    ],
+    []
+   ]
+  },
+  "top/65": {
+   "root": "p_cf_top_xmas01",
+   "bundle": "chara/co_top_027_00.unity3d",
+   "component": "4081266537034596281",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#c24040",
+     "#e6bc46",
+     "#f0f0f0",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 2,
+    "62": 0,
+    "128": 0
+   },
+   "options": [
+    [
+     "o_cf_tops_christmas00_cape"
+    ],
+    [
+     "o_cf_bot_xmas_00_far_a"
+    ]
+   ]
+  },
+  "top/66": {
+   "root": "p_cf_top_fcami00",
+   "bundle": "chara/co_top_033_00.unity3d",
+   "component": "-3404172457060207886",
+   "male": false,
+   "palette": {
+    "colors": [
+     "#ededed",
+     "#474747",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 0,
+    "128": 0
+   }
+  },
+  "top/7": {
+   "root": "p_cm_top_00",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-1702963614619768097",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#dcdfe2",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     false,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "128": 1
+   }
+  },
+  "top/8": {
+   "root": "p_cm_top_01",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "-2049122790640831027",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#40677d",
+     "#7691a6",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     false,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "128": 1
+   }
+  },
+  "top/9": {
+   "root": "p_cm_top_02",
+   "bundle": "chara/co_top_000_00.unity3d",
+   "component": "8798060667554115222",
+   "male": true,
+   "palette": {
+    "colors": [
+     "#92a6c3",
+     "#636363",
+     "#ffffff",
+     "#ffffff"
+    ],
+    "alpha": [
+     1,
+     1,
+     1,
+     1
+    ],
+    "enabled": [
+     true,
+     true,
+     true,
+     false
+    ],
+    "accessory": [
+     false,
+     false,
+     false,
+     false
+    ]
+   },
+   "flags": {
+    "7": 0,
+    "62": 1,
+    "128": 1
+   }
+  }
+ }
+}

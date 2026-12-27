@@ -1,6 +1,9 @@
 import {Euler,MathUtils,Quaternion,Vector3} from 'three';
 import {hairContact} from '../Collision/hair-contact.mjs';
+import {facialBlink} from '../Expression/face-pose.mjs';
 import {nativeHair} from '../Physics/hair-inertia.mjs';
+import {bodySprings} from '../Physics/jump-response.mjs';
+import {createLookDirection} from './look-direction.mjs';
 import {checkPose,checkMotion,poseControls,motions} from './motion-data.mjs';
 export {checkPose,checkMotion,poseControls,motions,posePresets} from './motion-data.mjs';
 
@@ -99,7 +102,9 @@ function hairChains(units){
 }
 
 function eyelids(assembly){
- if(assembly.units.get('head')?.gagActive)return [];
+ const head=assembly.units.get('head');
+ if(head?.gagActive)return [];
+ if(head&&assembly.doc.facials)return facialBlink(head,assembly.doc.facials);
  const channels=assembly.units.get('head')?.source.morphs??[];
  const preset=assembly.doc.expressions?.find(e=>e.id==='blink');
  const targets=new Map((preset?.targets??[]).filter(t=>t.slot==='head').map(t=>[t.target,t.value]));
@@ -119,9 +124,14 @@ export function createMotion(assembly,native){
  const {id='',speed=1,strength=1,physics=true}=settings;
  // No motion and no preference keeps the original still image. An explicit
  // false schedules standalone blinking, true never suppresses a blink clip.
- const automatic=!id&&settings.noBlink===false;
- const duration=automatic?4.8:motions.find(c=>c.id===id)?.duration??0;
+ const eyeUnit=assembly.units.get('head');
+ const animateEyes=eyeUnit?.gagActive&&eyeUnit.gag?.animate;
+ const automatic=!id&&settings.noBlink===false&&!eyeUnit?.gagActive;
+ const duration=automatic?4.8:motions.find(c=>c.id===id)?.duration??(animateEyes?1:0);
  const period=native?.period??duration/speed;
+ // Complete a whole number of UV cycles per body loop. An animated eye
+ // pattern also plays by itself when the body track is set to still.
+ const eyeCycles=Math.max(1,Math.round(period*speed));
  const evaluate=t=>{
   const time=period?(t%period)*speed:0,state=frame(pose,id,duration,time,strength);
   // Synchronise the short clip's blink independently of the hair/body clock.
@@ -132,6 +142,7 @@ export function createMotion(assembly,native){
  const rig=assembly.units.get('base')?.names;
  const joint=name=>rig?.get('cf_j_'+name);
  const neck=joint('neck'),head=joint('head'),lower=joint('spine02'),upper=joint('spine03');
+ const look=createLookDirection(assembly,neck,head);
  const arms=['Left','Right'].map((side,i)=>{
   const suffix=side[0],sign=i?-1:1,arm=joint('arm00_'+suffix);
   const fingers=['thumb','index','middle','ring','little'].flatMap((name,k)=>
@@ -143,32 +154,64 @@ export function createMotion(assembly,native){
  const eyes=period?eyelids(assembly):[];
  const strands=physics?hairChains(assembly.units):[];
  const contact=strands.length&&hairContact(assembly.units,!!native);
- const sway=native&&strength&&strands.length?nativeHair(native,assembly.doc.clip,strands,strength):null;
+ const sway=native&&strength&&strands.length?nativeHair(native,assembly,strands,strength):null;
  const rest=new Map();
  for(const b of [neck,head,lower,upper,...arms.flatMap(a=>[a.arm,a.elbow,a.wrist,...a.fingers.map(f=>f.bone)]),...strands.map(s=>s.bone)])
   if(b)rest.set(b,b.quaternion.clone());
  const chestY=upper?.position.y;
+ // BreastRoot is a pose correction on the shared pivot. It reads the
+ // authored spine rotation before inertia, including for a paused frame.
+ const pivot=assembly.plan?.chestRoot&&upper&&rig.get('cf_d_bust00');
+ const pivotRest=pivot&&{position:pivot.position.clone(),rotation:pivot.quaternion.clone()};
  const euler=new Euler(),q=new Quaternion();
- let lag;
+ let lag,lastTime=0;
  function turnJoint(b,x,y,z){
   if(b&&(x||y||z))b.quaternion.multiply(q.setFromEuler(euler.set(degToRad(x),degToRad(y),degToRad(z),'YXZ')))
  }
+ function torso({pose:p,breath}){
+  for(const [b,w] of [[lower,.55],[upper,.45]])turnJoint(b,p.torsoPitch*w,p.torsoYaw*w,p.torsoRoll*w);
+  if(upper)upper.position.y=chestY+.0035*breath;
+  if(pivot){
+   // The source reads YZX, then writes a Unity Euler rotation (YXZ).
+   // Reflection across X commutes with the common angular multiplier.
+   euler.setFromQuaternion(upper.quaternion,'YZX');
+   const pitch=radToDeg(euler.x);
+   pivot.position.set(pivotRest.position.x,pivotRest.position.y-.0003*pitch,
+    pivotRest.position.z+Math.abs(pitch)*(pitch>0?.0005:.0003));
+   pivot.quaternion.copy(pivotRest.rotation).multiply(q.setFromEuler(euler.set(-.3*euler.x,-.3*euler.y,-.3*euler.z,'YXZ')))
+  }
+ }
+ // Sample only the authored torso. The response must not advance head
+ // following, collision solvers, the editor clock or the eye animation.
+ const body=bodySprings(assembly,native,period,t=>{
+  if(native)native.pose(t);
+  else for(const b of [lower,upper])if(b)b.quaternion.copy(rest.get(b));
+  torso(evaluate(t))
+ });
  function restore(){
   for(const [b,rotation] of rest)b.quaternion.copy(rotation);
   if(upper)upper.position.y=chestY;
+  if(pivot){
+   pivot.position.copy(pivotRest.position);
+   pivot.quaternion.copy(pivotRest.rotation)
+  }
+  body?.restore();
   for(const {m,base} of eyes)m.set(base)
  }
- function sample(seconds){
+ function sample(seconds,lookDelta=0){
   if(!Number.isFinite(seconds)||seconds<0)throw Error('动作时间必须为非负秒数。');
+  lastTime=seconds;
   const state=evaluate(seconds),p=state.pose;
   restore();
+  if(animateEyes)animateEyes((seconds%period)/period*eyeCycles);
   if(native){
    native.pose(seconds);native.clearance();
    for(const [bone,rotation] of rest)rotation.copy(bone.quaternion)
   }
+  torso(state);
+  look?.turn(assembly.viewpoint,lookDelta);
   for(const [b,w] of [[neck,.35],[head,.65]])turnJoint(b,p.headPitch*w,p.headYaw*w,p.headRoll*w);
-  for(const [b,w] of [[lower,.55],[upper,.45]])turnJoint(b,p.torsoPitch*w,p.torsoYaw*w,p.torsoRoll*w);
-  if(upper)upper.position.y+=.0035*state.breath;
+  body?.sample(seconds);
   for(const {side,sign,arm,elbow,wrist,fingers} of arms){
    // Keep the existing arm-lowering parameter. Raising the arm changes
    // the elbow's bending plane, rotating the palm towards the viewer.
@@ -206,11 +249,18 @@ export function createMotion(assembly,native){
    sway?.(seconds)
   }
   assembly.group.updateMatrixWorld(true);
+  look?.gaze(assembly.viewpoint,lookDelta);
   // Native clips already contain neck rotations even when the manual
   // sliders all read zero. Re-evaluate contact on every deformed frame.
   state.contacts=contact?contact():0;
   return state
  }
  sample(0);
- return {sample,restore,period}
+ return {sample,restore,period,eyeOffsets:look?.surfaces,get eyesMoving(){return !!look?.eyesMoving},
+ retarget:look&&((lookDelta,cameraChanged=true)=>{
+  // Camera-only changes must never advance the motion clock or cloth.
+  if(look.followHead&&(cameraChanged||assembly.headFollow?.active)){sample(lastTime,lookDelta);return true}
+  look.gaze(assembly.viewpoint,lookDelta);
+  return false
+ })}
 }

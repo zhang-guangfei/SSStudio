@@ -2,9 +2,23 @@ const deps=require('../Shared/deps.cjs');
 const preview=require('../Shared/preview.cjs');
 const {chromium}=deps('playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path');
 const {readCard,defaultSV}=require('../../SSS/Core/IO/Cards/cards.mjs');
-const template={svCard:require('../../SSS/Tools/Builtin/sv-card.cjs')()};
+const {writeSV}=require('../../SSS/Core/IO/Cards/Codec/sv.mjs');
+const {default:codec}=require('../../SSS/Core/IO/Cards/Codec/codec.js');
+const {entries:presets}=require('../../SSS/DefaultData/Character/0000/wardrobe-presets.json');
+const source02=path.resolve(__dirname,'../../SSS/abdata/source/configurations/0000/ill_Default_Female__-8049414255271642089.bytes');
+const template={svCard:fs.readFileSync(source02,'base64')};
 const garmentSlots=['top','bottom','innerTop','innerBottom','gloves','legwear','socks','shoes'];
 const wardrobe=[0,1,2].map(i=>defaultSV(template,i).slots);
+// New drafts use the garment's registered palette on the casual coordinate.
+// Office and swim keep the source card's own colors.
+for(const slot of garmentSlots){
+ const entry=wardrobe[0][slot];
+ if(!entry.id)continue;
+ const {palette}=presets[slot+'/'+entry.id];
+ for(const [i,key] of ['color','color2','color3','color4'].entries()){
+  entry[key]=palette.colors[i];entry[key+'Alpha']=palette.alpha[i]
+ }
+}
 const root=path.resolve(__dirname,'../..'),out=path.join(root,'Tests/Reports/sss/0000');
 const input=n=>path.join(out,n);
 
@@ -61,7 +75,9 @@ async function run(){
   assert.ok(Math.abs(base.light.azimuth-11.85978)<.00001&&Math.abs(base.light.elevation-25.16196)<.00001);
   for(const slot of garmentSlots)assert.deepEqual(base.sv.slots[slot],wardrobe[0][slot],'initial '+slot);
   for(const section of ['face','body']){
-   await tab(section);await group('变形');
+   await tab(section);
+   if(section==='body')await click('[data-isolate]');
+   await group('变形');
    const list=await page.locator('#maker-content input[type=range]:enabled').evaluateAll(nodes=>nodes.map(el=>el.dataset.edit.slice(6)));
    keys.push(...list);
    const checks=await page.evaluate(async names=>{
@@ -86,9 +102,9 @@ async function run(){
   await group('化妆');await style('eyeshadowId',4);
   await field('sv:face:eyeshadowColorAlpha:both',.73);
   await group('眼睛');assert.equal(await page.locator('.tiles .tile').count(),15);
-  await click('.eye-preset summary');await page.selectOption('[data-eye-preset]','3');await idle();
+  await click('.eye-preset summary');await click('[data-style-grid=cardEyes] [data-style-id="3"]');
   assert.equal((await project()).sv.face.leftId,3);
-  await click('.eye-preset summary');await click('[data-act=auto-eye]');
+  await click('[data-act=auto-eye]');
   await style('leftId',5);await shot('eye-picker');
   await click('[data-eye-side=right]');await style('rightId',3,'right');
   await click('[data-style-layer=rightHighlight2Id]');await style('rightHighlight2Id',8,'right');
@@ -98,14 +114,15 @@ async function run(){
   for(const i of [0,1,2,4,5])assert.notEqual(edited.parts[1].materials[i].map,base.parts[1].materials[i].map);
   console.log('PASS eyebrow, makeup, lashes and eyes');
   await tab('hair');await click('[data-act=wear][data-ref="front:1"]');
-  await field('wear:front:color','#8a4979');await click('[data-act=sync-hair]');
+  await field('wear:front:color','#8a4979');await click('[data-act=sync-hair][data-ref=front]');
   for(const k of ['back','side','otherHair']){
    await group(k);await click('[data-act=wear][data-ref="'+k+':'+(k==='back'?1:0)+'"]')
   }
   await tab('items');await group('item1');await click('[data-act=wear][data-ref="item1:0"]');
   await shot('accessories');
+  await preview.showCamera(page);
   await tab('clothes');await click('[data-camera=front]');
-  assert.equal(await page.locator('.maker-groups [data-maker-group]').count(),8);
+  assert.deepEqual(await page.locator('.maker-groups [data-maker-group]').evaluateAll(nodes=>nodes.map(n=>n.dataset.makerGroup)),[...garmentSlots,'outfit']);
   await field('wear:top:color','#a376a8');await group('gloves');await click('[data-act=wear][data-ref="gloves:0"]');
   await shot('wardrobe');
   const before=await project();
@@ -147,9 +164,10 @@ async function run(){
   const original=await readCard(new File([card],'original.png'));assert.equal(original.sv.slots.front.id,3);
   const source=await readCard(new File([Buffer.from(template.svCard,'base64')],'template.png'));
   assert.equal(source.sv.coordinate,1);assert.equal(original.sv.coordinate,0);
+  const expected=codec.parse(writeSV(source.source.card,base.sv));
   for(const n of [1,2,3]){
    const key='搭配 '+n+' · 衣物';
-   assert.deepEqual(original.source.card.groups.get(key),source.source.card.groups.get(key),key)
+   assert.deepEqual(original.source.card.groups.get(key),expected.groups.get(key),key)
   }
   await load('card',input('charaAuto-0000-SVChara.png'));
   const after=await project();
@@ -165,6 +183,9 @@ async function run(){
   assert.deepEqual(errors,[]);
   fs.writeFileSync(input('editor-p3.json'),JSON.stringify({parameters:keys,styles:true,wardrobe:true,outfits:3,diagnostics:true,sv:true,errors},null,2));
   console.log('PASS P3 editor')
- }catch(e){await shot('p3-failure');throw e}finally{await b.close()}
+ }catch(e){
+  if(!await page.locator('[data-isolate][aria-pressed=true]').count())await shot('p3-failure');
+  throw e
+ }finally{await b.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

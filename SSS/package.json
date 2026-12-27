@@ -1,6 +1,6 @@
 {
   "name": "sss-chara-auto",
-  "version": "3.1.0",
+  "version": "1.12.1",
   "private": true,
   "scripts": {
     "dev": "node dev.cjs",
@@ -14,6 +14,7 @@
     "test:p3": "node ../Tests/Parameters/body-retarget.cjs && node ../Tests/Assembly/wardrobe.cjs && node ../Tests/Cards/sv-cards.mjs && node ../Tests/Cards/sv-card-preview.mjs && node ../Tests/UI/editor-p3.cjs",
     "test:rig": "node ../Tests/Assembly/rig-seam.cjs",
     "test:engine": "node ../Tests/Parameters/parameters.mjs && node ../Tests/Parameters/definitions.mjs && node ../Tests/Engine/geometry.mjs",
+    "test:body": "node Tools/Builtin/body-curves.cjs --check && node ../Tests/Parameters/parameters.mjs --0000 && node ../Tests/Parameters/body-shape.cjs && node ../Tests/Engine/body-physics.cjs && node ../Tests/Cards/wear-values.cjs && node ../Tests/Shaders/body-size.cjs && node ../Tests/Engine/look-boundaries.mjs && node ../Tests/Parameters/parameter-coverage.mjs",
     "test:automation": "node ../Tests/Engine/automation.cjs",
     "solve": "node Core/Automation/solve.mjs",
     "test:uploaded": "node ../Tests/Release/uploaded-default.cjs",
@@ -21,8 +22,14 @@
     "test:static-preview": "node ../Tests/Rendering/static-preview.cjs",
     "test:svs": "node ../Tests/Rendering/svs-editor.cjs",
     "test:presets": "node ../Tests/UI/maker-presets.cjs",
+    "test:choices": "node ../Tests/UI/maker-choices.cjs",
+    "test:page-reset": "node ../Tests/UI/maker-reset.cjs",
+    "test:preview-library": "node ../Tests/Assembly/svs-poses.cjs && node ../Tests/UI/preview-library.cjs && node ../Tests/UI/look-direction.cjs",
     "test:camera": "node ../Tests/UI/camera-controls.cjs",
     "bench:camera": "node ../Tests/Performance/camera-performance.cjs",
+    "bench:startup": "node ../Tests/Performance/startup.cjs",
+    "test:payload": "node ../Tests/Performance/model-filter.cjs && node ../Tests/Performance/startup-face.cjs && node ../Tests/Performance/payload.cjs",
+    "test:wardrobe": "node ../Tests/Assembly/full-wardrobe.cjs",
     "test:svs:wardrobe": "node ../Tests/Shaders/svs-socks.cjs && node ../Tests/Shaders/svs-transparent.cjs && node ../Tests/Shaders/svs-cloth.cjs --report && node ../Tests/Assembly/default-outfits.cjs",
     "build:shaders": "node Tools/Builtin/svs-package.cjs",
     "test:studio": "node ../Tests/UI/studio.cjs",
@@ -57,6 +64,7 @@
     "test:full": "node ../Tests/run.cjs full",
     "test:report": "node ../Tests/run.cjs report",
     "assets:index": "node Tools/Library/catalog.mjs",
+    "assets:wardrobe": "node Tools/Builtin/wardrobe-library.cjs && node Tools/Library/catalog.mjs",
     "assets:check": "node Tools/Library/catalog.mjs --check",
     "assets:verify:0000": "node Tools/Builtin/samples.cjs --check"
   },

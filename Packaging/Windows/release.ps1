@@ -12,10 +12,9 @@ if (!$package.StartsWith($expected,[StringComparison]::OrdinalIgnoreCase)) { thr
 if ((Get-Item -LiteralPath $releases).Attributes -band [IO.FileAttributes]::ReparsePoint) { throw 'Linked release folder' }
 $target = if ($Personal) { Join-Path $releases 'charaAuto-0000-Windows.zip' } else { Join-Path $releases 'SSS.zip' }
 $library = 'abdata'
+$core = @('app/index.html','app/charaAuto.css','app/charaAuto.js','assets/THIRD_PARTY.txt')
 $allowed = @(
-    'charaAuto.exe', 'README.md',
-    'app/index.html', 'app/charaAuto.css', 'app/charaAuto.js',
-    'assets/manifest.json', 'assets/THIRD_PARTY.txt',
+    'charaAuto.exe', 'README.md', 'assets/manifest.json',
     "$library/README.md", "$library/plans/layout.json", "$library/plans/requirements-0000.json"
 )
 $empty = @(
@@ -34,8 +33,38 @@ function Get-BinaryDigest([IO.Stream]$fileStream) {
     try { return [BitConverter]::ToString($sha.ComputeHash($fileStream)).Replace('-','').ToLowerInvariant() }
     finally { $fileStream.Dispose() }
 }
+function Get-AppEntries($manifest) {
+    if ($manifest.format -cne 'charaAuto.Library' -or $manifest.version -ne 1) {throw 'Invalid application manifest'}
+    $registered = @{}
+    foreach ($item in $manifest.files) {
+        $name = $item.path
+        if ($name -isnot [string] -or $registered.ContainsKey($name) -or
+            $item.sha256 -cnotmatch '\A[a-f0-9]{64}\z' -or $item.bytes -le 0) {throw 'Invalid manifest entry'}
+        if ($core -cnotcontains $name) {
+            if (!$Personal -or $name -cnotmatch '\Aapp/library/[a-f0-9]{64}\.(bin|png)\z' -or
+                $name.Substring('app/library/'.Length,64) -cne $item.sha256) {throw "Unexpected application asset $name"}
+        }
+        $registered.Add($name,$item)
+    }
+    foreach ($name in $core) {
+        if (!$registered.ContainsKey($name)) {throw "Missing application entry $name"}
+    }
+    return $registered
+}
 try {
     if ((Get-Item -LiteralPath $package).Attributes -band [IO.FileAttributes]::ReparsePoint) {throw 'Linked app folder'}
+    foreach ($relative in @('app','assets','assets/manifest.json')) {
+        if ((Get-Item -LiteralPath (Join-Path $package $relative)).Attributes -band [IO.FileAttributes]::ReparsePoint) {throw "Linked input $relative"}
+    }
+    $manifest = [IO.File]::ReadAllText((Join-Path $package 'assets/manifest.json')) | ConvertFrom-Json
+    $registered = Get-AppEntries $manifest
+    if ($registered.Count -gt $core.Count -and
+        ((Get-Item -LiteralPath (Join-Path $package 'app/library')).Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw 'Linked library folder'
+    }
+    # Never enumerate the app or user directories. Only this build's assets
+    # may join the launcher, docs and empty folders in the release archive.
+    $allowed += @($manifest.files.path)
     # The model bytes can be inside the application script itself.
     $prefix = 'const __CA_START__=/*CA_FOUNDATION*/null/*CA_END*/;'
     $reader = [IO.File]::OpenText((Join-Path $package 'app/charaAuto.js'))
@@ -66,6 +95,10 @@ try {
             $digest = Get-BinaryDigest $entry.Open()
             $actual = Get-BinaryDigest ([IO.File]::OpenRead((Join-Path $package $file)))
             if ($digest -ne $actual) {throw "Mismatch $file"}
+            if ($registered.ContainsKey($file)) {
+                $record = $registered[$file]
+                if ($entry.Length -ne $record.bytes -or $digest -cne $record.sha256) {throw "Manifest mismatch $file"}
+            }
         }
         foreach ($d in $empty) {
             if ($read.GetEntry("SSS/"+$d).Length -ne 0) {throw "Expected empty folder $d"}

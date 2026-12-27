@@ -17,7 +17,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("charaAuto")]
 [assembly: AssemblyProduct("charaAuto")]
-[assembly: AssemblyVersion("3.1.0.0")]
+[assembly: AssemblyVersion("1.0.0.0")]
 
 internal static partial class Launcher
 {

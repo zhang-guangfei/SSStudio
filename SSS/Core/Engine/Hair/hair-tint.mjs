@@ -119,11 +119,53 @@ function prepare(source,extra){
 
 // Apply before MToon copies its shade texture. A CanvasTexture also follows
 // the existing GLB exporter's snapshot path, without shader-only overrides.
-export function applyHairTint(active,edit,extra){
+export function applyHairTint(active,edit,extra,slot,pigment){
  if(edit.role!=='hair'||!active.map||edit.layerMask)return;
  const source=sources.get(active.map)??active.map;
- if(!edit.tints){active.map=source;return}
- if(!caches.has(source))caches.set(source,prepare(source,extra));
- const paint=caches.get(source);
- if(paint)active.map=paint(edit.tints)
+ active.map=source;
+ if(edit.tints){
+  if(!caches.has(source))caches.set(source,prepare(source,extra));
+  const paint=caches.get(source);
+  if(paint)active.map=paint(edit.tints)
+ }
+ if(!slot||!pigment?.image)return;
+ const shadow=slot.shadowColor&&slot.shadowColor!=='#4f1d00'?slot.shadowColor:null;
+ if(!slot.useMesh&&!slot.useInner&&!shadow)return;
+ active.map=overlay(active.map,pigment,slot,shadow)
+}
+
+// Read the original R/A strand masks and the G shadow channel once per
+// selected part. Edits never feed the last tinted surface back into itself.
+const layers=new WeakMap();
+function overlay(source,pigment,slot,shadow){
+ const id=[source.version,pigment.uuid,slot.useMesh,slot.meshColor,slot.useInner,slot.innerColor,shadow].join('/');
+ const prev=layers.get(source);
+ if(prev?.id===id)return prev.map;
+ const {width:w,height:h}=source.image;
+ const canvas=prev?.map.image??document.createElement('canvas');
+ canvas.width=w;canvas.height=h;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ ctx.drawImage(pigment.image,0,0,w,h);
+ const mask=ctx.getImageData(0,0,w,h).data;
+ ctx.drawImage(source.image,0,0,w,h);
+ const image=ctx.getImageData(0,0,w,h),dst=image.data;
+ const colors=[slot.useMesh&&slot.meshColor,slot.useInner&&slot.innerColor,shadow];
+ for(const [channel,hex] of colors.entries()){
+  if(!hex)continue;
+  const tint=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16));
+  for(let i=0;i<dst.length;i+=4){
+   const a=mask[i+channel]/255;
+   if(!a)continue;
+   for(let k=0;k<3;k++)dst[i+k]+=(tint[k]-dst[i+k])*a
+  }
+ }
+ ctx.putImageData(image,0,0);
+ const map=prev?.map??new CanvasTexture(canvas);
+ if(!prev){
+  for(const key of ['colorSpace','flipY','minFilter','magFilter','wrapS','wrapT','anisotropy'])map[key]=source[key];
+  map.name='HairHighlights';sources.set(map,sources.get(source)??source);
+  const release=()=>{source.removeEventListener('dispose',release);layers.delete(source);map.dispose()};
+  source.addEventListener('dispose',release)
+ }
+ map.needsUpdate=true;layers.set(source,{id,map});return map
 }

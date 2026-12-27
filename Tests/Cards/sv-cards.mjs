@@ -32,6 +32,7 @@ assert.throws(()=>checkSV({face:{leftEye01Color:'#zzzzzz'}}));
 assert.throws(()=>checkSV({hair:{glossSize:NaN}}));
 assert.throws(()=>checkSV({body:{nipId:1.4}}));
 assert.throws(()=>checkSV({coordinate:3}));
+assert.throws(()=>checkSV({slots:{top:{shirtType:2}}}));
 assert.throws(()=>checkSV({slots:{front:{id:0,extra:1}}}));
 await assert.rejects(saveGameCard(doc,null,null));
 await assert.rejects(saveGameCard(doc,null,start,file(original)));
@@ -54,12 +55,27 @@ for(const [index,ids] of originalClothes.entries()){
 }
 for(const [i,slot] of attire.entries()){
  assert.equal(data.sv.slots[slot].visible,true);
+ assert.equal(data.sv.slots[slot].hideOpt1,false);
+ assert.equal(data.sv.slots[slot].hideOpt2,false);
  const hidden=codec.parse(writeSV(before,{slots:{[slot]:{visible:false}}}));
  assert.equal(readSV(hidden).slots[slot].visible,false);
  assert.deepEqual(hidden.status.clothesState,before.status.clothesState.with(i,2));
  assert.deepEqual(codec.compare(before,hidden).changed,['Status']);
  assert.ok(original.equals(writeSV(hidden,{slots:{[slot]:{visible:true}}})))
 }
+const optEdited=codec.parse(writeSV(before,{slots:{top:{hideOpt1:true},bottom:{hideOpt2:true}}}));
+assert.equal(readSV(optEdited).slots.top.hideOpt1,true);
+assert.equal(readSV(optEdited).slots.top.hideOpt2,false);
+assert.equal(readSV(optEdited).slots.bottom.hideOpt1,false);
+assert.equal(readSV(optEdited).slots.bottom.hideOpt2,true);
+assert.deepEqual(codec.compare(before,optEdited).changed,['Coordinate','搭配 2 · 衣物']);
+assert.ok(original.equals(writeSV(optEdited,{slots:{top:{hideOpt1:false},bottom:{hideOpt2:false}}})));
+assert.equal(data.sv.slots.top.shirtType,1);
+assert.equal(defaultSV(start,0).slots.top.shirtType,0);
+const shirtEdited=codec.parse(writeSV(before,{slots:{top:{shirtType:0}}}));
+assert.equal(readSV(shirtEdited).slots.top.shirtType,0);
+assert.deepEqual(codec.compare(before,shirtEdited).changed,['Coordinate','搭配 2 · 衣物']);
+assert.ok(original.equals(writeSV(shirtEdited,{slots:{top:{shirtType:1}}})));
 for(const state of [1,253]){
  const bytes=before.bytes.slice();
  bytes[readBlock(before,'Status').v.get('clothesState').v.byteOffset]=state;

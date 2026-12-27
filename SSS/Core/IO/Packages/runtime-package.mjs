@@ -64,8 +64,9 @@ export async function readRuntime(data,files=archive(data,true)){
  return {doc,pending,manifest}
 }
 export async function openRuntime(file,lib,files){
- demand(file.size<=256*MiB,'标准化资产包不能超过 256 MiB。')
- const {doc,pending,manifest}=await readRuntime(files?null:new Uint8Array(await file.arrayBuffer()),files)
+ const bytes=file instanceof Uint8Array
+ demand((bytes?file.byteLength:file.size)<=256*MiB,'标准化资产包不能超过 256 MiB。')
+ const {doc,pending,manifest}=await readRuntime(files?null:bytes?file:new Uint8Array(await file.arrayBuffer()),files)
  const {Assembly}=await import('../../Engine/Assembly/assembly.mjs')
  const scratch=new Assembly({check(){},async file(id,kind){
   const entry=pending.get(id)

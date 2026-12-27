@@ -2,11 +2,31 @@ import * as T from 'three';
 import {installSocks} from './socks.mjs';
 import {installTransparent} from './transparent.mjs';
 import {installClothShadow} from '../Shadow/cloth-shadow.mjs';
+import {surfaceGeometry} from '../Skin/body-surface.mjs';
 import {ClothPass} from '../Vendor/svs.mjs';
+import {pngSource} from '../../../Core/IO/Packages/assets.mjs';
 
 const tintRows=[15,10,7,12],forwardRows=[14,11,6,12];
+const alphaKeys=['colorAlpha','color2Alpha','color3Alpha','color4Alpha'];
 const channels={map:'baseMap',layerMask:'zoneMask',normalMap:'clothNormal',
  clothDetail:'detail1',clothExtra:'detail2',clothCapMask:'capMask'};
+const transparent=spec=>spec.family==='transparent'||spec.family==='socksAlpha';
+
+// The ruffled stocking narrows at the seam under the trim. Leave room
+// for the strap there, tapering to zero over 3 cm of the upper leg.
+function easeStockingCuff(geometry){
+ const {position}=geometry.attributes;
+ const v=new T.Vector3();
+ for(let i=0;i<position.count;i++){
+  const w=T.MathUtils.smoothstep(position.getY(i),.69,.72);
+  if(!w)continue;
+  // Coincident UV seams have different normals. Expand radially so the
+  // cuff stays welded even where it turns back on itself.
+  const x=position.getX(i),z=position.getZ(i);
+  v.set(x-Math.sign(x)*.081,0,z+.026).setLength(.00065*w);
+  position.setXYZ(i,x+v.x,position.getY(i),z+v.z)
+ }
+}
 
 // Reuse decoded pixels but never change the host texture, its sampler or
 // the GLB material. The delivery module uses Unity UVs and linear colours.
@@ -48,6 +68,11 @@ function prepare(renderer,data,unit,spec,sources,images){
  const maps={};
  for(const [key,id] of Object.entries(spec.aux))maps[key]=texture(images[id],key,spec);
  for(const [key,tex] of sources)maps[key]=texture(tex.image,key,spec);
+ if(spec.reference===97&&!maps.capMask){
+  // Unity defaults an unbound _Matcap_mask to white, not black.
+  const white=new T.DataTexture(new Uint8Array([255,255,255,255]),1,1);
+  white.needsUpdate=true;maps.capMask=white
+ }
  if(!maps.clothNormal){
   // shoes/1 has no normal map. The encoded neutral tangent normal is (.5,.5).
   const flat=new T.DataTexture(new Float32Array([.5,.5,1,1]),1,1,T.RGBAFormat,T.FloatType);
@@ -61,8 +86,8 @@ function prepare(renderer,data,unit,spec,sources,images){
  // opaque-black fallback would subtract .3 in linear RGB from the fabric
  // and stitches. Zero alpha bypasses only the absent layers, preserving
  // the real middle MatCap on the button and the original card colours.
- if(spec.key==='bottom/12'){
-  for(const key of ['cap1','cap3'])if(!maps[key])pass.uniforms[key].value=pass.empty
+ if(spec.key==='bottom/12'||spec.index!=null){
+  for(const key of ['cap1','cap2','cap3'])if(!maps[key])pass.uniforms[key].value=pass.empty
  }
  const dispose=()=>{pass.dispose();for(const g of proxies)g.dispose();for(const tex of Object.values(maps))tex.dispose()};
  try{
@@ -72,13 +97,28 @@ function prepare(renderer,data,unit,spec,sources,images){
    minFilter:T.LinearMipmapLinearFilter,magFilter:T.LinearFilter});
   // A swimsuit can have UV1 on one layer only. Bind temporary aliases,
   // then isolate missing layers without touching the geometry used by GLB export.
-  const missing=unit.meshes.filter(m=>!m.geometry.hasAttribute('uv1'));
-  const allMissing=missing.length===unit.meshes.length;
+  const missing=unit.meshes.filter(m=>spec.names.includes(m.name)&&!m.geometry.hasAttribute('uv1'));
+  const allMissing=missing.length===spec.names.length;
   try{
    for(const m of missing)m.geometry.setAttribute('uv1',m.geometry.getAttribute('uv'));
-   pass.bind(unit.node)
+   // ClothPass supports stand-alone models with their own transform tree.
+   // Here all layers read the live Assembly matrices, solved once per pose.
+   // Resolve the actual meshes but leave world updates to the pose owner.
+   pass.bind({getObjectByName:name=>unit.node.getObjectByName(name),updateMatrixWorld(){}})
   }finally{
    for(const m of missing)m.geometry.deleteAttribute('uv1')
+  }
+  // These fitted shells follow the body's thigh topology. The garter sits
+  // only 0.7 mm above skin, less than the 1.2 mm close-up refinement.
+  // Keep the trim and cuff on the same surface across material seams.
+  for(const layer of pass.layers){
+   const name=layer.source.name;
+   const ruffled=spec.key==='socks/19';
+   if((spec.slot==='legwear'&&(name==='o_garter00_a'||name==='o_panst_a'))||
+      spec.key==='socks/13'||ruffled){
+    layer.detail=surfaceGeometry(layer.source,ruffled?easeStockingCuff:undefined);
+    proxies.push(layer.detail)
+   }
   }
   if(!allMissing)for(const layer of pass.layers){
    if(!missing.includes(layer.source))continue;
@@ -93,9 +133,8 @@ function prepare(renderer,data,unit,spec,sources,images){
    mat.fragmentShader=mat.fragmentShader.replaceAll('n.r*n.a,n.g','n.r,1.-n.g')
     .replaceAll('t.r*t.a,t.g','t.r,1.-t.g')
   }
-  // The registered garments have no active liquid-region map (asserted
-  // during registration). The exact zero coverage path frees two samplers
-  // for the skinned, three-MatCap program on 16-unit WebGL2 devices.
+  // The editor exposes wetness and sweat, not liquid-region paint. Keep
+  // the dry base normal for this stage and free two samplers on WebGL2.
   const surface=pass.materials.surface;
   const start=surface.fragmentShader.indexOf('FilmData clothFilm(');
   const end=surface.fragmentShader.indexOf('vec3 filmColor(',start);
@@ -109,8 +148,23 @@ function prepare(renderer,data,unit,spec,sources,images){
   pass.materials.caster.vertexShader=pass.materials.caster.vertexShader
    .replace('dot(N,lightAxis)','abs(dot(N,lightAxis))')
    .replace('N*(bias.y*slope)','(dot(N,lightAxis)<0.?-N:N)*(bias.y*slope)');
-  if(spec.family==='socks')installSocks(pass,spec);
-  if(spec.family==='transparent')installTransparent(pass,spec);
+  if(spec.family==='socks'||spec.family==='socksAlpha')installSocks(pass,spec);
+  if(spec.family==='transparent'){
+   installTransparent(pass,spec);
+   // The editor composites a backdrop using target alpha as coverage.
+   // Source-over RGB must not punch holes in an already opaque leg.
+   if(spec.slot==='legwear')for(const mat of [surface,pass.materials.ink])mat.blendSrcAlpha=T.OneFactor
+  }
+  if(spec.doubleSided)surface.side=T.DoubleSide;
+  if(spec.emission!=null){
+   // COLORBASE uses the blue channel of Detail 01, after the dye and cap
+   // stages, and takes the component-wise max with the shaded result.
+   surface.uniforms.caEmission={value:spec.emission};
+   surface.fragmentShader='uniform float caEmission;\n'+surface.fragmentShader.replaceAll(
+    'return clamp(mix(lit,d.r*ink,d.r),0.,.95);',
+    'float boost=clamp(1.+caEmission*(10.-6.*dot(C,vec3(.212673,.715152,.072175))),1.,99.);'+
+    'return max(clamp(mix(lit,d.r*ink,d.r),0.,.95),C*boost*d.b);')
+  }
   // PS10 uses ceil(width - .01) as an on/off gate. A floating-point HDR
   // target does not saturate alpha, so wide lines could write 2 and break
   // the final background composite. Keep full width for extrusion and UVs.
@@ -119,6 +173,17 @@ function prepare(renderer,data,unit,spec,sources,images){
    'float alpha=float(m[21].z>.01);');
   const updateShadow=installClothShadow(surface);
   const item={angle:0,ink:true,layers:spec.names.map(()=>true),c:[...data.create],m:[...spec.m]};
+  // The editor never animates the Create pass. Avoid parsing four colours
+  // and serialising all 88 constants for each material on every camera tick.
+  const tintCache=[],dye=new T.Color(),multiply=new T.Color();
+  const bake=pass.update.bind(pass);
+  let previousColor,hasTints=false,dirty=true,lastBase=-1,lastMask=-1;
+  pass.update=(c,revision)=>{
+   if(!dirty&&lastBase===maps.baseMap.version&&lastMask===maps.zoneMask.version)return pass.created;
+   const result=bake(c,revision);
+   dirty=false;lastBase=maps.baseMap.version;lastMask=maps.zoneMask.version;
+   return result
+  };
   const meshes=new Set(pass.layers.map(layer=>layer.source));
   // Anchor the local cascade to the corresponding body region. The head
   // projector has a different frustum and cannot cover socks or shoes.
@@ -127,14 +192,21 @@ function prepare(renderer,data,unit,spec,sources,images){
    legwear:.45,socks:.18,shoes:.06}[spec.slot];
   const spine=spec.slot==='top'&&pass.layers[0].source.skeleton.bones.find(b=>b.name==='cf_j_spine02');
   let shadowKey=null;
-  function invalidate(){shadowKey=null;pass.last=null}
-  function render(target,camera,doc,lightDirection,environment,poseRevision,lamp){
+  function invalidate(){shadowKey=null;pass.last=null;dirty=true}
+  function render(target,camera,doc,lightDirection,environment,poseRevision,lamp,refined=false){
    const part=doc.parts.find(p=>p.slot===spec.slot);
    if(!unit.node.visible||!part?.visible||part.asset!==unit.id)return;
-   const mat=part.materials[0],light=doc.light;
+   const mat=part.materials[spec.index??0],light=doc.light;
    for(const [i,layer] of pass.layers.entries()){
     const m=layer.source;
     item.layers[i]=m.visible&&!part.hidden.includes(unit.meshes.indexOf(m));
+    if(layer.detail&&item.layers[i]){
+     const geometry=refined?layer.detail.sync():m.geometry;
+     if(layer.surface.geometry!==geometry){
+      layer.surface.geometry=layer.ink.geometry=layer.caster.geometry=geometry;
+      shadowKey=null
+     }
+    }
     // Assembly.sync can replace a shared skeleton. Three also recomputes
     // bindMatrixInverse on each world update, so a detached proxy of an
     // attached mesh would apply the character's root offset twice.
@@ -146,18 +218,23 @@ function prepare(renderer,data,unit,spec,sources,images){
    if(!item.layers.some(Boolean))return;
    const current=doc.sv?.slots?.[spec.slot];
    const palette=spec.key===spec.slot+'/'+current?.id?current:null;
-   for(const [i,row] of tintRows.entries()){
+   for(let i=0;i<4;i++){
+    const row=tintRows[i];
     const tint=i===3?palette?.color4:mat.tints?.[i];
-    const color=tint?new T.Color(tint):new T.Color().fromArray(spec.m,4*forwardRows[i]);
-    if(mat.color)color.multiply(new T.Color(mat.color));
-    color.toArray(item.c,row*4);
-    item.c[row*4+3]=palette?.[i===0?'colorAlpha':'color'+(i+1)+'Alpha']??spec.m[4*forwardRows[i]+3]
+    const alpha=palette?.[alphaKeys[i]]??spec.m[4*forwardRows[i]+3];
+    if(hasTints&&tintCache[i]===tint&&previousColor===mat.color&&item.c[row*4+3]===alpha)continue;
+    if(tint)dye.set(tint);else dye.fromArray(spec.m,4*forwardRows[i]);
+    if(mat.color)dye.multiply(multiply.set(mat.color));
+    dye.toArray(item.c,row*4);item.c[row*4+3]=alpha;
+    tintCache[i]=tint;dirty=true
    }
+   previousColor=mat.color;hasTints=true;
    item.m[64]=light.svsWet??0;
    item.m[65]=light.svsSweat??0;
    item.m[72]=mat.opacity??spec.m[72];
    item.m[82]=mat.normalScale??spec.m[82];
    item.m[86]=spec.m[86]*(1+(light.outline??0));
+   item.ink=item.m[86]>.01;
    item.shadow=updateShadow(light,lamp);
    control.sun=lightDirection.toArray();
    control.energy=environment?.mainRGB?.slice(0,3)??new T.Color(light.keyColor).multiplyScalar(light.key/2.15).toArray();
@@ -167,11 +244,11 @@ function prepare(renderer,data,unit,spec,sources,images){
    // without an explicit pose revision always start with fresh shadows.
    // PS107 reads opacity, the outline dilation radius and the four alphas
    // of the composite. RGB changes alone never affect this depth pass.
-   // The three registered parallax garments have opaque base textures.
+   // The three original parallax garments have opaque base textures.
    // Their projected coverage depends on the eye only if the zone alphas
    // differ. Transparent PS97 tests the composite directly at UV0.
    const {m,c}=item,cutout=spec.family!=='transparent';
-   const parallax=cutout&&m[84]&&(c[63]!==c[43]||c[63]!==c[31]||c[63]!==c[51]);
+   const parallax=cutout&&m[84]&&(spec.index!=null||c[63]!==c[43]||c[63]!==c[31]||c[63]!==c[51]);
    const view=parallax?camera.getWorldPosition(eye):null;
    const key=item.shadow&&poseRevision!=null?JSON.stringify([poseRevision,control.sun,item.layers,
     cutout&&m[72],cutout&&m[86],c[63],c[43],c[31],c[51],maps.baseMap.version,maps.zoneMask.version,
@@ -196,21 +273,87 @@ function prepare(renderer,data,unit,spec,sources,images){
  }catch(error){dispose();throw error}
 }
 
-export async function createSVSCloth(renderer,data){
- const images={};
- await Promise.all(Object.entries(data?.images??{}).map(async([id,encoded])=>{
+function bindings(assembly,part,group){
+ const result=[];
+ for(const spec of group.passes??[group]){
+  const index=spec.index??0,mat=part.materials[index];
+  if(mat?.role!=='clothes'||mat.unlit||!mat.tints)return;
+  const sources=new Map();
+  const bind=(channel,key)=>{
+   const texture=assembly.textures.get(part.slot+'|'+index+'|'+channel)?.texture;
+   if(texture)sources.set(key,texture)
+  };
+  for(const [channel,key] of Object.entries(channels))bind(channel,key);
+  if(spec.index!=null&&spec.reference===97){
+   if(spec.m[76])bind('clothCap','cap1');
+   if(spec.m[75])bind('clothCap2','cap2')
+  }
+  if(!sources.has('baseMap')||!sources.has('zoneMask')||
+     (spec.normal&&!sources.has('clothNormal'))||(spec.detail&&!sources.has('detail1'))||
+     (spec.reference===97&&spec.capMask!==false&&!sources.has('capMask')))return;
+  result.push({spec,sources})
+ }
+ return result
+}
+
+function buildGroup(renderer,data,unit,spec,inputs,images){
+ const layers=[];
+ const dispose=()=>layers.forEach(l=>l.dispose());
+ try{
+  for(const input of inputs)layers.push(prepare(renderer,data,unit,input.spec,input.sources,images))
+ }catch(error){dispose();throw error}
+ return {unit,spec,layers,dispose,
+  invalidate:()=>layers.forEach(l=>l.invalidate()),
+  compile:camera=>layers.forEach(l=>l.compile(camera)),
+  matches:next=>next.length===layers.length&&next.every(({spec,sources},i)=>{
+   const old=layers[i];
+   return old.spec===spec&&old.sources.size===sources.size&&[...sources].every(([k,v])=>old.sources.get(k)===v)
+  })}
+}
+
+function garment(data,part){
+ const base=data?.garments?.[part.asset];
+ return base?.alternatives?.[part.materials[0]?.map]??base
+}
+
+export async function createSVSCloth(renderer,data,doc){
+ const images={},pending=new Map();
+ async function load(id){
+  if(images[id])return;
+  if(pending.has(id))return pending.get(id);
   const image=new Image();
-  image.src='data:image/png;base64,'+encoded;
-  await image.decode();images[id]=image
- }));
- const active=new Map(),parked=new Map(),meshes=new Set();
+  image.src=pngSource(data.images[id]);
+  const work=image.decode().then(()=>{images[id]=image});
+  pending.set(id,work);
+  try{await work}finally{pending.delete(id)}
+ }
+ async function prepareOutfit(current){
+  // Standalone shader tools can bind arbitrary units without a document.
+  if(!current)return Promise.all(Object.keys(data?.images??{}).map(load));
+  const ids=new Set();
+  for(const part of current.parts){
+   const spec=garment(data,part);
+   if(!spec||spec.slot!==part.slot)continue;
+   for(const pass of spec.passes??[spec])for(const id of Object.values(pass.aux))ids.add(id)
+  }
+  await Promise.all([...ids].map(load))
+ }
+ await prepareOutfit(doc);
+ const active=new Map(),parked=new Map(),meshes=new Set(),queue=[],byMesh=new Map();
  let closed=false;
  const refresh=()=>{
-  meshes.clear();
-  for(const layer of active.values())for(const m of layer.meshes)meshes.add(m)
+  meshes.clear();byMesh.clear();queue.length=0;
+  for(const group of active.values())for(const layer of group.layers){
+   queue.push(layer);
+   for(const m of layer.meshes){meshes.add(m);byMesh.set(m,layer.spec)}
+  }
+  // Sort only on changes to the assembly. A single garment can have both
+  // a solid panel and lace that must be blended after *all* opaque pieces.
+  const rank=spec=>spec.queue??(transparent(spec)?3001:2000);
+  queue.sort((a,b)=>rank(a.spec)-rank(b.spec))
  };
  return {
-  meshes,
+  meshes,byMesh,prepare:prepareOutfit,
   get visible(){
    return [...active.values()].filter(l=>l.unit.node.visible&&l.unit.meshes.some(m=>m.visible)).map(l=>l.spec)
   },
@@ -222,24 +365,16 @@ export async function createSVSCloth(renderer,data){
     else layer.dispose()
    };
    for(const part of assembly.doc.parts){
-    const {slot}=part,unit=assembly.units.get(slot),spec=unit&&data?.garments?.[unit.id];
-    const mat=part.materials[0];
-    if(!spec||slot!==spec.slot||mat?.role!=='clothes'||mat.unlit||!mat.tints||
+    const {slot}=part,unit=assembly.units.get(slot),spec=unit&&garment(data,part);
+    if(!spec||slot!==spec.slot||
        spec.names.length!==unit.meshes.length||!spec.names.every(n=>unit.node.getObjectByName(n)?.isSkinnedMesh))continue;
-    const sources=new Map();
-    for(const [channel,key] of Object.entries(channels)){
-     const tex=assembly.textures.get(slot+'|0|'+channel)?.texture;
-     if(tex)sources.set(key,tex)
-    }
-    if(!sources.has('baseMap')||!sources.has('zoneMask')||
-       (spec.normal&&!sources.has('clothNormal'))||(spec.detail&&!sources.has('detail1'))||
-       (spec.reference===97&&!sources.has('capMask')))continue;
+    const inputs=bindings(assembly,part,spec);
+    if(!inputs)continue;
     next.add(slot);
     const old=active.get(slot),prior=old?.unit===unit?old:parked.get(unit);
-    const match=prior&&prior.sources.size===sources.size&&
-       [...sources].every(([k,v])=>prior.sources.get(k)===v);
+    const match=prior?.matches(inputs);
     if(match&&prior===old)continue;
-    const layer=match?prior:prepare(renderer,data,unit,spec,sources,images);
+    const layer=match?prior:buildGroup(renderer,data,unit,spec,inputs,images);
     if(old)retire(old);
     if(parked.delete(unit)&&!match)prior.dispose();
     active.set(slot,layer)
@@ -250,15 +385,11 @@ export async function createSVSCloth(renderer,data){
   },
   compile(camera){for(const layer of active.values())layer.compile(camera)},
   invalidate(){for(const layer of active.values())layer.invalidate();for(const layer of parked.values())layer.invalidate()},
-  render(...args){
-   // Queue 3001 is composited after opaque clothing, with depth writes enabled.
-   for(const layer of active.values())if(layer.spec.family!=='transparent')layer.render(...args);
-   for(const layer of active.values())if(layer.spec.family==='transparent')layer.render(...args)
-  },
+  render(...args){for(const layer of queue)layer.render(...args)},
   dispose(){
    for(const old of active.values())old.dispose();
    for(const old of parked.values())old.dispose();
-   parked.clear();active.clear();meshes.clear();closed=true
+   parked.clear();active.clear();refresh();closed=true
   }
  }
 }

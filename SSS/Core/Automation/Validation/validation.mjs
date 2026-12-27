@@ -67,15 +67,23 @@ async function measureChannels(assembly,doc,progress,slot,keys,label){
    assembly.apply(original)
   }
   row.max=Math.max(...row.probes.map(p=>p.max));
+  if(row.key==='body-4'&&assembly.plan.materialSize)row.material='bf._Nip_size';
   if(row.max>result.threshold)result.responding++;
   result.resetError=Math.max(result.resetError??0,read().max);
   done++;
-  if(performance.now()-tick>45){
+  if(progress&&performance.now()-tick>45){
    progress('检查'+label+'参数 '+done+' / '+result.linked);
    await nextFrame();tick=performance.now()
   }
  }
  return result
+}
+
+// Node audits use the same breakpoints and meshes as the live inspector.
+export async function measureShape(assembly,doc,progress){
+ const body=await measureChannels(assembly,doc,progress,'base',bodyKeys,'身体');
+ const face=await measureChannels(assembly,doc,progress,'head',faceKeys,'脸部');
+ return {body,face}
 }
 
 function inspectMaterials(assembly,doc){
@@ -146,8 +154,7 @@ function frame(stage){
 export async function validateScene(stage,doc,isDefault,progress=()=>{}){
  const a=stage.assembly;
  demand(!a.mixer,'请先暂停动作，再验证静止画面。');
- const body=await measureChannels(a,doc,progress,'base',bodyKeys,'身体');
- const face=await measureChannels(a,doc,progress,'head',faceKeys,'脸部');
+ const {body,face}=await measureShape(a,doc,progress);
  const materials=inspectMaterials(a,doc);
  const {render,canvas}=frame(stage);
  const report={format:'charaAuto.SceneValidation',version:1,time:new Date().toISOString(),target:doc.target,

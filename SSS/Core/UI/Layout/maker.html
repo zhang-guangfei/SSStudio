@@ -1,18 +1,12 @@
 <div id="maker-view">
  <div id="maker-missing" hidden></div>
- <button id="guide-replay" data-guide-voice hidden></button>
  <div class="maker-top row">
-  <button id="maker-panel-toggle" title="切换制作面板" aria-label="切换制作面板" aria-controls="maker-dock"><i data-icon="PanelLeft" data-size="17"></i><span>制作</span></button>
-  <span class="grow"></span>
-  <select id="maker-shading" data-edit="light:style" aria-label="材质预览" title="实时材质预览">
-  </select>
-  <button id="maker-bgm" aria-label="播放背景音乐" aria-pressed="false"><i data-icon="Music2" data-size="16"></i><span>BGM</span></button>
-  <button id="pv-open" aria-controls="pv-panel" aria-expanded="false" aria-label="预览设置"><i data-icon="SlidersHorizontal" data-size="16"></i><span>预览设置</span></button>
- </div>
- <aside id="pv-panel" aria-label="预览设置" hidden></aside>
- <div id="maker-camera-dock" role="group" aria-label="制作视角" hidden>
-  <div id="maker-controls">
-   <div class="row maker-angles">
+  <div id="maker-camera-dock" role="group" aria-label="制作视角" hidden>
+   <div class="maker-view-actions">
+    <button class="plain" id="maker-controls-toggle" aria-controls="maker-controls" aria-expanded="false" aria-label="展开视角栏" title="展开视角栏"><i data-icon="ChevronRight"></i></button>
+    <button class="plain" id="maker-fullscreen" aria-pressed="false" aria-label="全屏预览" title="全屏预览"><i data-icon="Maximize"></i></button>
+   </div>
+   <div id="maker-controls" class="row maker-angles" hidden>
     <button class="flat" data-camera="front">正面</button>
     <button class="flat" data-camera="left">左侧</button>
     <button class="flat" data-camera="right">右侧</button>
@@ -22,14 +16,14 @@
     <button class="flat" data-camera="bust" hidden>半身</button>
     <button class="flat" data-camera="head"><i data-icon="ScanFace"></i>头部</button>
    </div>
-   <div class="maker-hint row"><span><i data-icon="Orbit" data-size="14"></i>左键旋转</span>
-    <button class="plain small" id="maker-right" title="切换右键平移或缩放"><i data-icon="ArrowLeftRight" data-size="14"></i><span>右键平移</span></button>
-    <span><i data-icon="Mouse" data-size="14"></i>滚轮缩放</span></div>
   </div>
-  <div class="maker-view-actions">
-   <button class="plain" id="maker-controls-toggle" aria-controls="maker-controls" aria-expanded="true" aria-label="收起视角栏" title="收起视角栏"><i data-icon="ChevronDown"></i></button>
-   <button class="plain" id="maker-fullscreen" aria-pressed="false" aria-label="全屏预览" title="全屏预览"><i data-icon="Maximize"></i></button>
-  </div>
+  <button id="maker-panel-toggle" title="切换制作面板" aria-label="切换制作面板" aria-controls="maker-dock"><i data-icon="PanelLeft" data-size="17"></i><span>制作</span></button>
+  <span class="grow"></span>
+  <select id="maker-shading" data-edit="light:style" aria-label="材质预览" title="实时材质预览">
+  </select>
+  <button id="maker-bgm" aria-label="播放背景音乐" aria-pressed="false"><i data-icon="Music2" data-size="16"></i><span>BGM</span></button>
+  <button id="pv-open" aria-controls="pv-panel" aria-expanded="false" aria-label="预览设置"><i data-icon="SlidersHorizontal" data-size="16"></i><span>预览设置</span></button>
  </div>
+ <aside id="pv-panel" aria-label="预览设置" hidden></aside>
  <output id="maker-camera-info" aria-live="off" hidden></output>
 </div>

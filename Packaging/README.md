@@ -1,4 +1,4 @@
-# SSStudio 打包与发行
+# SSStudio 打包与发行（v1.12.1）
 
 [返回项目](../README.md) · [自动化测试](../Tests/README.md) · [Windows 用户说明](Windows/QUICKSTART.md)
 
@@ -21,7 +21,15 @@
 
 第 2、3、4、6 项共用一个单文件网页路径。若两种网页都要保留，请在覆盖前另存旧版。浏览器使用 IndexedDB，地址变化可能无法访问原存档。迁移人物请导出完整移交包。
 
+## 体积与资源加载
+
+v1.12 个人版保留完整衣橱。Windows 和单文件网页共用按摘要登记的资源。缩略图、身体彩绘、肉感图层和衣物辅助图按需加载。部分纹理按原始字节无损压缩，解压后仍按原卡引用的摘要校验。单文件网页将扩展文件分块写入 HTML，选款时才解码对应数据。Windows 版和网页部署版从 `app/library/` 按需读取文件。请完整解压 Windows ZIP 或完整复制 `Site/`，保留目录结构。静态服务器需允许同源读取 `.bin`、`.png` 和 `.mp3`，建议对 HTML、JS 和 CSS 开启 gzip 或 Brotli，只对文件名含完整内容摘要的静态资源启用长期缓存。部署目录专用于生成物，重新打包会移除过期的哈希文件。不要放入个人资料。
+
+历史实测数据和复测方法见[本地发行与性能复测](../Docs/Development/DELIVERY-PERFORMANCE.md)。
+
 ## 维护与自动化
+
+[GitHub Pages](https://zhang-guangfei.github.io/SSStudio/) 使用 `gh-pages` 分支根目录。更新时先运行 `npm.cmd --prefix SSS run build:site`，仅将当前版本的 `Site/` 目录内容和空的 `.nojekyll` 文件放在发布分支。保留文件的原始字节，避免换行转换令脚本校验失效。源码与构建输入保存在 `main` 分支。
 
 在项目根目录执行 `node Packaging/cli.cjs --check` 等同于第 7 项。也可只检查一种目标，例如 `node Packaging/cli.cjs site --check`。发版时才去掉 `--check`。六个发行目标依次为 `site`、`web`、`windows`、`empty`、`tools`、`all`。
 

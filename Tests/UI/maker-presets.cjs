@@ -4,6 +4,7 @@ const preview=require('../Shared/preview.cjs');
 // Local material checks read back numeric pixel deltas in the browser.
 const {chromium}=deps('playwright'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
+const {readCard,svForCoordinate}=require('../../SSS/Core/IO/Cards/cards.mjs');
 const sha=b=>require('node:crypto').createHash('sha256').update(b).digest('hex');
 const root=path.resolve(__dirname,'../..');
 const out=path.join(root,'Tests/Reports/sss/0000'),webpage=preview.fingerprint();
@@ -67,8 +68,30 @@ async function main(){
   const head=d=>d.parts.find(x=>x.slot==='head');
   await p.goto((await preview.url(browser)));await ready();
   const initial=await project();
+  // Compare the editor with the source card independently of maker defaults.
+  // The casual coordinate has its own makeup. The card opens on another one.
+  const path02=path.join(root,'SSS/abdata/source/configurations/0000/ill_Default_Female__-8049414255271642089.bytes');
+  const bytes=fs.readFileSync(path02),preset=await readCard(new Blob([bytes]));
+  const casual=svForCoordinate(preset.source,0);
+  assert.equal(initial.card,sha(bytes)+'.png');
+  assert.equal(initial.sv.coordinate,0);
+  assert.equal(Object.keys(preset.values).length,97);
+  for(const [key,value] of Object.entries(preset.values))assert.equal(initial.values[key],value,key);
+  assert.deepEqual(initial.sv.face,casual.face);
+  assert.deepEqual(initial.sv.body,casual.body);
   await tab('face');await group('脸部轮廓');
-  assert.equal(await p.locator('[data-act=head-kind]').count(),2);
+  assert.equal(initial.sv.face.headId,0);
+  const choices=p.locator('[data-act=head-kind]');
+  assert.deepEqual(await choices.evaluateAll(buttons=>buttons.map(b=>[b.dataset.ref,b.textContent.trim()])),
+   [['0','种类01'],['1','种类02']]);
+  const selected=()=>p.locator('[data-act=head-kind][aria-pressed=true]').getAttribute('data-ref');
+  assert.equal(await selected(),'0');
+  assert.ok(await p.locator('.head-kinds button').evaluateAll(buttons=>buttons.every(b=>{
+   const box=b.getBoundingClientRect();
+   return Array.from(b.children).every(e=>{
+    const rect=e.getBoundingClientRect();return rect.top>=box.top&&rect.bottom<=box.bottom
+   })
+  })),'head choices overflow their buttons');
   const shot=async n=>{
    await p.mouse.move(0,0);
    return sha(await p.screenshot({path:path.join(out,'head-'+n+'.png')}))
@@ -76,19 +99,61 @@ async function main(){
   const heads=[await shot(1)];
   await delta(true);await kind(1);
   const second=await project(),diff=await delta();
-  const plainCard=await file('save-card');
+  const plainCard=await file('save-card'),originalCard=await file('save-original');
   heads.push(await shot(2));
   assert.equal(second.sv.face.headId,1);
+  assert.equal(await selected(),'1');
   assert.notEqual(head(second).asset,head(initial).asset);
   for(const key of ['expressions','values','bindings'])assert.deepEqual(second[key],initial[key],key);
   assert.ok(diff>500,'head pixels did not change');
   await click('#undo');assert.equal(await delta(),0,'head reset');
+  assert.equal(await selected(),'0');
+  await click('#redo');assert.deepEqual(await project(),second);
+  for(const card of [originalCard,plainCard]){
+   await kind(0);await load(card);
+   const restored=await project();
+   assert.equal(await selected(),'1');
+   assert.equal(restored.sv.face.headId,1);assert.equal(restored.headVariant,undefined);
+   assert.equal(head(restored).asset,head(second).asset);
+   for(const [key,v] of Object.entries(second.values))if(/^face\d+$/.test(key))
+    assert.ok(Math.abs(restored.values[key]-v)<1e-6,key)
+  }
+  await kind(0);assert.deepEqual((await project()).values,initial.values);
+  const check=await p.evaluate(async()=>{
+   const c=await charaAuto.createCharacter('0000');
+   try{
+    const original=c.getSurfaceLandmarks().points,{card,profile,values}=c.getState();
+    await c.setHead(1);await c.update();
+    const before=JSON.stringify(c.getState());
+    const rejected=await c.setHead(2).then(()=>'',error=>error.message);
+    await c.update();
+    const unchanged=JSON.stringify(c.getState())===before;
+    await c.setHead(1);await c.update();
+    await c.setCoordinate(1);await c.update();
+    const kept=c.getState().sv.face.headId;
+    await c.setHead(0);await c.update();
+    return {card,profile,values,original,rejected,unchanged,kept,restored:c.getSurfaceLandmarks().points}
+   }finally{c.dispose()}
+  });
+  assert.equal(check.card,initial.card);assert.equal(check.profile,initial.profile);
+  assert.deepEqual(check.values,initial.values);
+  assert.match(check.rejected,/头型/);assert.ok(check.unchanged,'invalid head changed the character');
+  assert.equal(check.kept,1);
+  for(const key of ['eyeInnerLeft','eyeInnerRight','noseTip','mouth','chin'])
+   assert.ok(check.original[key].every((v,i)=>Math.abs(check.restored[key][i]-v)<1e-6),key);
+  console.log('PASS only heads 01 and 02, native and SVChara round trip, invalid head rejected');
+  if(process.argv.includes('--heads-only'))return;
   await edit('value:face0',.71);await kind(1);
   await group('化妆');await edit('sv:face:eyeshadowColor:both','#936572');
   await group('脸部轮廓');await kind(0);await kind(1);
   const custom=await project();assert.equal(custom.values.face0,.71);
   console.log('PASS two head meshes, undo, live makeup reprojection',diff);
-  await tab('body');await group('乳头');
+  await tab('body');await group('全身');
+  const groupNames=()=>p.locator('#maker-content [data-maker-group]').evaluateAll(nodes=>nodes.map(n=>n.dataset.makerGroup));
+  const dressed=['全身','快速操作','上半身','下半身','身体化妆','变形'];
+  assert.deepEqual(await groupNames(),dressed);
+  await group('变形');
+  assert.equal(await p.locator('#maker-content [data-edit^="value:body"]').count(),40);
   const exportMesh=async()=>{
    const bytes=await file('save-model');
    const {issues}=await deps('gltf-validator').validateBytes(bytes,{maxIssues:8});
@@ -99,43 +164,59 @@ async function main(){
    return layout
   };
   const layout=await exportMesh();
-  await group('乳头');await delta(true,'clothed');
+  await group('全身');await delta(true,'clothed');
   await click('[data-isolate]');
+  assert.deepEqual(await groupNames(),[...dressed,'乳头','阴毛','肉感']);
   const isolated=await delta(false,'clothed');
   assert.ok(isolated>2000,'outfit stayed visible');
   assert.deepEqual(await project(),custom,'temporary view modified the project');
   assert.deepEqual(await exportMesh(),layout,'temporary view changed the exported meshes');
   const body={};
-  for(const [field,label,ids,base] of [['nipId','乳头',7,2],['underhairId','阴毛',14,12]]){
+  for(const [field,label,ids,base] of [['nipId','乳头',7,6],['underhairId','阴毛',14,12]]){
    // Each subpanel explicitly focuses the full body. Compare at that camera.
+   assert.equal(custom.sv.body[field],base);
    await group(label);await delta(true);
-   assert.equal(await p.locator('[data-edit="sv:body:'+field+'"] option').count(),ids);
+   const grid='[data-style-grid="'+field+'"]';
+   assert.equal(await p.locator(grid+' button').count(),ids);
+   await p.locator(grid+' img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));
+   const pick=id=>click(grid+' [data-choice="'+id+'"]');
    const values=[];
    for(let i=0;i<ids;i++){
     if(i===base)continue;
-    await edit('sv:body:'+field,String(i));
+    await pick(i);
+    assert.equal(await p.getAttribute(grid+' [aria-pressed=true]','data-style-id'),String(i));
     values.push(await delta())
    }
    console.log(field,values);
    assert.ok(values.every(v=>v>0),'no local texture change · '+field);
-   await edit('sv:body:'+field,String(base));
+   await pick(base);
+   // Match the reference camera and settled pedestal pass after a material change.
+   assert.equal(await p.getAttribute(grid+' [aria-pressed=true]','data-style-id'),String(base));
+   await group(label);
    assert.equal(await delta(),0,'local texture failed to reset');
    const color=field==='nipId'?'nipColor':'underhairColor';
    await edit('sv:body:'+color,'#664433');
    const tint=await delta();assert.ok(tint>0,'no tint change · '+color);
-   await edit('sv:body:'+color,custom.sv.body[color]);assert.equal(await delta(),0);
+   await edit('sv:body:'+color,custom.sv.body[color]);await group(label);assert.equal(await delta(),0);
    body[field]={options:ids,pixelChanges:values,tint,reset:true}
   }
   await click('[data-isolate]');
+  assert.deepEqual(await groupNames(),dressed);
+  assert.equal(await p.getAttribute('[data-maker-group][aria-pressed=true]','data-maker-group'),'全身');
+  assert.equal(await p.locator('[data-style-grid]').count(),0);
+  await group('全身');
   // Subpixel edge coverage can vary after rebuilding GPU buffers for GLB export.
   // Compare against the original dressed pixels, not just a count of changes.
   const restoreDiff=await delta(false,'clothed');
   console.log('restored outfit pixel differences',restoreDiff);
   assert.ok(restoreDiff<=4,'outfit not restored');
-  await click('[data-isolate]');await tab('face');await tab('body');
+  await click('[data-isolate]');await group('乳头');await tab('face');await tab('body');
   assert.equal(await p.getAttribute('[data-isolate]','aria-pressed'),'false');
-  await group('阴毛');await edit('sv:body:underhairId','3');
-  await group('乳头');await edit('sv:body:nipId','5');
+  assert.deepEqual(await groupNames(),dressed);
+  await click('[data-isolate]');
+  await group('阴毛');await click('[data-style-grid=underhairId] [data-choice="3"]');
+  await group('乳头');await click('[data-style-grid=nipId] [data-choice="5"]');
+  await click('[data-isolate]');
   const expected=await project();
   const native=await file('save-card'),sv=await file('save-original');
   for(const card of [native,sv]){
@@ -167,6 +248,8 @@ async function main(){
   await fresh.click('#header [data-act=import]');
   const [picker]=await Promise.all([fresh.waitForEvent('filechooser'),fresh.click('#popover [data-act=card]')]);
   await picker.setFiles({name:'kind2.chara.png',mimeType:'image/png',buffer:plainCard});
+  await fresh.waitForFunction(()=>!document.querySelector('#app').inert);
+  assert.equal(await fresh.locator('#notice.bad:visible').count(),0,await fresh.textContent('#notice'));
   await fresh.waitForSelector('[data-act=head-kind][data-ref="1"][aria-pressed=true]');
   assert.deepEqual(errors,[]);
   assert.equal(webpage,preview.fingerprint());

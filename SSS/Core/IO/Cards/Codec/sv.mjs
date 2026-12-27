@@ -8,6 +8,7 @@ const clothesSlots=['top','bottom','innerTop','innerBottom','gloves','legwear','
 const face='Custom · 面部',body='Custom · 身体';
 const schemas=new Map();
 const unit=v=>Number.isFinite(v)&&v>=0&&v<=1;
+const shirtType=v=>v===0||v===1;
 const id=v=>Number.isInteger(v)&&v>=0&&v<=0x7fffffff;
 const offset=v=>Number.isFinite(v)&&Math.abs(v)<=1e4;
 const scale=v=>offset(v)&&v>=Math.fround(.0001);
@@ -94,6 +95,19 @@ function group(name,section,path=[],prefix=''){
  b.add(color,'skinMainColor skinHighlightColor skinShadowColor nipColor nipColor2 underhairColor');
  b.add(bool,'drawAddLine drawBustShadow');
  for(let i=0;i<3;i++)b.field('skinDetailColor'+(i+1),color,'skinDetailColors',i);
+ const makeup=group('body','指甲与身体彩绘');
+ for(const [name,key] of [['hand','nailInfo'],['foot','nailLegInfo']]){
+  makeup.field(name+'NailId',id,key,'ID');
+  makeup.field(name+'NailGloss',unit,key,'glossPower');
+  for(let i=0;i<3;i++)makeup.field(name+'NailColor'+(i+1),color,key,'colors',i)
+ }
+ for(let i=0;i<3;i++){
+  const prefix='paint'+(i+1);
+  makeup.field(prefix+'Id',id,'paintInfos',i,'ID');
+  makeup.field(prefix+'LayoutId',id,'paintInfos',i,'layoutID');
+  makeup.field(prefix+'Color',color,'paintInfos',i,'color');
+  for(const [j,key] of ['X','Y','Rotation','Size'].entries())makeup.field(prefix+key,unit,'paintInfos',i,'layout',j)
+ }
  const hair=group('hair','发型');
  hair.add(id,'kind glossId');hair.add(unit,'glossSize');
  for(const [i,slot] of hairSlots.entries()){
@@ -101,13 +115,16 @@ function group(name,section,path=[],prefix=''){
   h.add(id,'id');h.field('color',color,'baseColor');
   h.add(color,'startColor endColor outlineColor glossColor meshColor innerColor shadowColor');
   h.add(bool,'useMesh useInner')
+  for(let j=0;j<4;j++)h.field('accessoryColor'+(j+1),color,'acsColor',j)
  }
  for(const [i,slot] of clothesSlots.entries()){
   const c=group(slot,'衣物',['parts',i]);
   c.add(id,'id emblemeId emblemeId2 sleevesType');
+  for(let j=0;j<2;j++)c.field('hideOpt'+(j+1),bool,'hideOpt',j);
   for(let j=0;j<4;j++)c.field('color'+(j?j+1:''),color,'colorInfo',j,'baseColor');
   group(slot,'Status').field('visible',bool,'clothesState',i)
  }
+ group('top','衣物').field('shirtType',shirtType,'shirtType');
  for(let i=0;i<20;i++){
   const slot='item'+i,a=group(slot,'饰物',['parts',i]);
   a.add(id,'type id parentKeyType hideCategory');a.add(bool,'noShake');
@@ -121,9 +138,30 @@ function group(name,section,path=[],prefix=''){
 const areas=['face','body','hair'];
 const local=name=>areas.includes(name);
 const getGroup=(sv,name)=>local(name)?sv[name]:sv.slots?.[name];
+// Signed shape IDs include the four independent body fields. Other keys
+// and unclamped extension values survive in the original MessagePack.
+const coverKey=key=>/^body(?:-[1-4]|[0-9]|[1-3][0-9])$/.test(key);
+function readCovers(card,index){
+ const covers={};
+ for(const [path,node] of card.covers){
+  const [coordinate,i,id]=path.split('/'),slot=clothesSlots[i],key='body'+id;
+  if(+coordinate!==index||!card.flags.get(coordinate+'/'+i)?.v||!coverKey(key)||!unit(node.v))continue;
+  const garment=card.outfits[index].clothes[i];
+  if(garment>0)(covers[slot]??={id:garment,values:{}}).values[key]=node.v
+ }
+ return covers
+}
 export function checkSV(sv){
- ensure(record(sv)&&Object.keys(sv).every(k=>local(k)||k==='slots'||k==='coordinate'),'SVS 外观数据无效');
+ ensure(record(sv)&&Object.keys(sv).every(k=>local(k)||k==='slots'||k==='coordinate'||k==='bodyCovers'),'SVS 外观数据无效');
  if(Object.hasOwn(sv,'coordinate'))ensure(coordinate(sv.coordinate),'SVS 搭配序号必须为 0、1 或 2');
+ if(Object.hasOwn(sv,'bodyCovers')){
+  ensure(coordinate(sv.coordinate)&&record(sv.bodyCovers),'衣物体型修正表无效');
+  for(const [slot,entry] of Object.entries(sv.bodyCovers)){
+   ensure(clothesSlots.includes(slot)&&record(entry)&&Object.keys(entry).every(k=>['id','asset','values'].includes(k))&&
+    id(entry.id)&&entry.id>0&&(!Object.hasOwn(entry,'asset')||typeof entry.asset==='string'&&/^[0-9a-f]{64}\.glb$/.test(entry.asset))&&
+    record(entry.values)&&Object.entries(entry.values).every(([key,value])=>coverKey(key)&&unit(value)),'衣物体型修正无效 · '+slot)
+  }
+ }
  if(Object.hasOwn(sv,'slots'))ensure(record(sv.slots)&&Object.keys(sv.slots).every(k=>!local(k)&&schemas.has(k)),'未知 SVS 槽位');
  for(const name of [...areas,...Object.keys(sv.slots??{})]){
   const group=getGroup(sv,name);
@@ -187,6 +225,8 @@ export function readSV(card,index=card.status.coordinateType){
   }
   (local(name)?sv:sv.slots)[name]=values
  }
+ const covers=readCovers(card,index);
+ if(Object.keys(covers).length)sv.bodyCovers=covers;
  return sv
 }
 function scalar(node,value){
@@ -256,6 +296,18 @@ export function writeSV(parsed,sv={},portraits){
    }else changes.push({raw:hit.node.raw,data:scalar(hit.node,normalized)})
   }
  }
+ // An enabled correction belongs to the garment that supplied it. If that
+ // garment was replaced, keep the table bytes but deactivate its use flag.
+ // Read the original coordinates again instead of trusting project metadata.
+ const disabled=[];
+ for(const [slot,cover] of Object.entries(readCovers(card,index))){
+  const selected=sv.slots?.[slot]?.id;
+  if(selected===undefined||selected===cover.id)continue;
+  const flag=index+'/'+clothesSlots.indexOf(slot),node=card.flags.get(flag);
+  const key=sectionName('衣物',index);
+  outfit.get(key).push({raw:node.raw,data:scalar(node,false)});
+  disabled.push(flag)
+ }
  if(card.status.coordinateType!==index){
   const node=readBlock(card,'Status').v.get('coordinateType');
   status.push({raw:node.raw,data:scalar(node,index)})
@@ -273,6 +325,7 @@ export function writeSV(parsed,sv={},portraits){
  const result=rebuildCard(card,blocks,portraits?.outer);
  const actual=readSV(result);
  ensure(actual.coordinate===index,'搭配序号写出校验失败');
+ for(const key of disabled)ensure(result.flags.get(key)?.v===false,'衣物体型修正开关写出校验失败');
  for(const [name,key,value] of expected)
   ensure(getGroup(actual,name)[key]===value,'外观写出校验失败 · '+name+'.'+key);
  return result.bytes

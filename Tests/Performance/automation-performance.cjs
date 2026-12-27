@@ -37,12 +37,12 @@ async function exercise(catalogOnly){
  async function checkPerformance(){
   const base=await hash();
   const options=a.getPerformanceOptions(),{clips,motions,poseControls,posePresets,facialGroups}=options;
-  check(clips.length===9&&motions.length===5&&poseControls.length===14&&posePresets.length===5,'catalog');
+  check(clips.length===18&&motions.length===5&&poseControls.length===14&&posePresets.length===5,'catalog');
   facialGroups.eyes.pop();
-  check(a.getPerformanceOptions().facialGroups.eyes.length===11,'shared options');
+  check(a.getPerformanceOptions().facialGroups.eyes.length===25,'shared options');
   for(const fn of [()=>a.setPose('missing'),()=>a.setPose({headYaw:100}),()=>a.setMotion('missing'),
    ()=>a.setMotion('wave',{speed:-1}),()=>a.setClip('missing'),()=>a.setClip(clips[0].id,{id:'wave'}),
-   ()=>a.setFacials({eyes:11}),()=>a.setFacials({mouthOpen:1.1}),()=>a.sample(NaN),()=>a.setCoordinate(3)])
+   ()=>a.setFacials({eyes:25}),()=>a.setFacials({mouthOpen:1.1}),()=>a.sample(NaN),()=>a.setCoordinate(3)])
    await fails(fn);
   check(eq(initial,state()),'invalid edits leaked');
   const face={brow:2,eyes:1,eyeOpen:.75,mouth:2,mouthOpen:.7};
@@ -192,7 +192,7 @@ async function run(){
    return
   }
   console.log('PASS 24 new registered parts, arm clearance and game card export');
-  console.log('PASS offline API: facials, pose, motion, 9 clips, three coordinates, PNG assembly and SVChara')
+  console.log('PASS offline API: facials, pose, motion, 18 clips, three coordinates, PNG assembly and SVChara')
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

@@ -74,12 +74,23 @@ async function test(){
   const mode='#maker-shading';
   assert.equal(await page.inputValue(mode),'svs');
   const initial=parse(await read());
+  assert.ok(await page.isHidden('#maker-controls'));
+  assert.equal(await page.getAttribute('[data-camera=bust]','aria-pressed'),'true');
+  await preview.showCamera(page);
+  assert.deepEqual(initial,await focus('bust'));
   const full=await focus('front'),head=await focus('head');
-  assert.deepEqual(initial.angles,[0,5]);
+  assert.deepEqual(initial.angles,[0,0]);
+  assert.ok(head.distance<initial.distance&&initial.distance<full.distance);
   assert.deepEqual(full.angles,[0,5]);
   assert.deepEqual(head.angles,[0,0]);
   assert.ok(head.distance<full.distance,'head preset did not zoom in');
   assert.notDeepEqual(head.target,full.target);
+  for(const key of ['hair','face']){
+   await focus('front');
+   await click('[data-maker-tab='+key+']');
+   assert.deepEqual(parse(await read()),head);
+   assert.equal(await page.getAttribute('[data-camera=head]','aria-pressed'),'true')
+  }
   assert.deepEqual(await focus('front'),full);
   const [start,turned]=await gesture('left',86,46);
   assert.notDeepEqual(turned.angles,start.angles);
@@ -92,11 +103,15 @@ async function test(){
   const [c,d]=await gesture('wheel',0,146);
   assert.ok(d.distance>c.distance);
   assert.deepEqual(d.target,c.target);
-  await click('#maker-right');
+  async function toggleRight(){
+   await click('#pv-open');await click('[data-pv-tab=display]');
+   await click('#maker-right');await click('[data-pv-close]')
+  }
+  await toggleRight();
   const [e,f]=await gesture('right',0,-62);
   assert.ok(f.distance<e.distance);
   assert.deepEqual(f.target,e.target);
-  await click('#maker-right');
+  await toggleRight();
   assert.deepEqual(await focus('head'),head);
   await page.selectOption(mode,'mtoon');await ready();
   assert.equal(await page.inputValue(mode),'mtoon');

@@ -1,6 +1,6 @@
 import {BufferAttribute,BufferGeometry,Vector3} from 'three';
 
-// One adaptive Phong subdivision of the registered o_body in bind space.
+// One adaptive Phong subdivision of the body or a fitted shell in bind space.
 // Keep all source vertices. Only split shared, curved edges: the neck,
 // split UV islands and the active clothing cutouts stay exactly as authored.
 function refine(source){
@@ -115,23 +115,28 @@ function refine(source){
 
 // A change of pose uses the same buffers. Clothing may replace just the
 // index while a sculpt can change the attributes in place.
-export function bodySurface(source){
- const proxy=source.clone(false);
- proxy.matrixAutoUpdate=false;
+export function surfaceGeometry(source,adjust){
  let original,index,version,tracked,geometry;
  return {
-  proxy,
   sync(){
    const g=source.geometry;
-   if(original===g&&index===g.index&&version===index.version&&
-    tracked.every(({list,key,attr,v})=>list[key]===attr&&attr.version===v))return;
+   if(geometry&&original===g&&index===g.index&&version===index.version&&
+    tracked.every(({list,key,attr,v})=>list[key]===attr&&attr.version===v))return geometry;
    geometry?.dispose();
    original=g;index=g.index;version=index.version;
    tracked=[];
    for(const list of [g.attributes,...Object.values(g.morphAttributes)])
     for(const [key,attr] of Object.entries(list))tracked.push({list,key,attr,v:attr.version});
-   proxy.geometry=geometry=refine(g)
+   geometry=refine(g);
+   adjust?.(geometry);
+   return geometry
   },
   dispose(){geometry?.dispose();geometry=null}
  }
+}
+
+export function bodySurface(source){
+ const proxy=source.clone(false),surface=surfaceGeometry(source);
+ proxy.matrixAutoUpdate=false;
+ return {proxy,sync(){proxy.geometry=surface.sync()},dispose:surface.dispose}
 }

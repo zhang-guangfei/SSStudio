@@ -1,4 +1,5 @@
-import {unzlibSync} from 'three/addons/libs/fflate.module.js';
+import {assetBytes,preparePixels,maskPixels} from '../../IO/Packages/assets.mjs';
+import {bodyStamps,paintStamps,prepareStamps} from './makeup.mjs';
 // UV0 is already in GLB image space. Keep the dynamic colour separate from
 // the two authored detail channels so a different complexion can use the same map.
 export function skinPixels(base,mask,body){
@@ -16,7 +17,6 @@ export function skinPixels(base,mask,body){
  }
  return data
 }
-const inflate=s=>unzlibSync(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
 export async function paintSkin(doc,start,lib,missing=[]){
  const info=start?.looks?.skin,p=doc.parts.find(p=>p.slot==='base'),b=doc.sv?.body;
  if(!b||!info||p?.asset!==start.looks.base)return;
@@ -28,16 +28,19 @@ export async function paintSkin(doc,start,lib,missing=[]){
  if(style.normal&&!lib.assets.has(style.normal)){
   const recipe=start.looks.files[style.normal];
   if(!recipe)throw Error('请恢复内置 00 预设以载入身体法线。');
-  const {record}=await lib.add(new File([Uint8Array.from(atob(recipe.content),c=>c.charCodeAt(0))],recipe.name,{type:'image/png'}),'texture');
+  const {record}=await lib.add(new File([await assetBytes(recipe)],recipe.name,{type:'image/png'}),'texture');
   if(record.id!==style.normal)throw Error('身体法线摘要不符')
  }
  m.normalMap=style.normal??null;
- if(style.id===1&&b.detailPower===1&&!b.drawAddLine&&!b.drawBustShadow&&lib.assets.has(info.map)){
+ const stamps=bodyStamps(b,start.looks.female);
+ if(!stamps.length&&style.id===1&&b.detailPower===1&&!b.drawAddLine&&!b.drawBustShadow&&lib.assets.has(info.map)){
   m.map=info.map;return
  }
- const pixels=skinPixels(inflate(info.layers),style.mask&&inflate(style.mask),b);
+ await Promise.all([preparePixels(info.layers),preparePixels(style.mask),prepareStamps(b,start.looks.female)]);
+ const pixels=skinPixels(maskPixels(info.layers),style.mask&&maskPixels(style.mask),b);
  const canvas=document.createElement('canvas');canvas.width=canvas.height=2048;
  canvas.getContext('2d').putImageData(new ImageData(pixels,2048,2048),0,0);
+ if(stamps.length)paintStamps(canvas.getContext('2d'),stamps,b.skinMainColor);
  const png=await new Promise(ok=>canvas.toBlob(ok,'image/png'));
  if(!png)throw Error('无法生成身体材质。');
  m.map=(await lib.add(new File([png],'body-detail.png',{type:'image/png'}),'texture')).record.id

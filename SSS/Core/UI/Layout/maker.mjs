@@ -1,8 +1,10 @@
 import {renderStyles} from '../../Shared/document.mjs';
 import {createPreviewPanel} from '../Preview/maker-preview.mjs';
+import {physicsDebugPanel} from '../Preview/physics-debug.mjs';
 import {icon,esc} from '../Components/icons.mjs';
 import {shapes,parts,percent} from '../Controls/maker-controls.mjs';
 import {makerCamera} from '../Preview/maker-camera.mjs';
+import {createGarmentPicker} from '../Clothes/garment-picker.mjs';
 import {foundationStatus} from '../../Engine/Assembly/foundation.mjs';
 
 const categories=[
@@ -41,6 +43,8 @@ function layers(state){
 
 export function createMaker(stage,state,{openLibrary,themes}){
  const app=$('#app'),dock=$('#maker-dock'),content=$('#maker-content'),cam=makerCamera(stage,$('#maker-view'));
+ const garments=createGarmentPicker(content,__CA_START__?.looks?.previews,__CA_START__?.looks?.outfits);
+ const physics=physicsDebugPanel(stage,content);
  const compact=matchMedia('(max-width:780px), (max-height:520px)');
  let active=null,debugging=false,tab='face';
  const ui={groups:{},colors:true,eye:'both',layer:'',palette:''};
@@ -56,21 +60,58 @@ export function createMaker(stage,state,{openLibrary,themes}){
   app.classList.toggle('maker-folded',hide);
   toggle.setAttribute('aria-expanded',String(!hide))
  }
+ // Capture the controls in this drawer only. Style grids can move into the
+ // right-hand column, but their selected subtab always stays in the drawer.
+ function resetScope(){
+  const group=content.querySelector('[data-maker-group][aria-pressed=true]');
+  if(!active||debugging||!group)return null;
+  const slot=['hair','clothes','items'].includes(tab)?group.dataset.makerGroup:null;
+  const layer=content.querySelector('[data-style-layer][aria-pressed=true]');
+  const side=content.querySelector('[data-eye-side][aria-pressed=true]');
+  const expanded=!!content.querySelector('.eye-preset[open]');
+  const names=[group.textContent];
+  if(tab==='items')names.unshift('饰物');
+  if(side)names.push(side.textContent);
+  if(layer)names.push(side&&expanded?'眼睛预设':layer.textContent);
+  if(tab==='hair'&&expanded)names.push('高光');
+  const shapes=[],fields=new Set();
+  for(const el of content.querySelectorAll('[data-edit]')){
+   const [kind,key,name]=el.dataset.edit.split(':');
+   if(kind==='value')shapes.push(key);
+   if(kind==='sv'&&key===tab&&(tab!=='hair'||expanded))fields.add(name)
+  }
+  if(layer)fields.add(layer.dataset.styleLayer);
+  if(content.querySelector('[data-act=head-kind]'))fields.add('headId');
+  if(content.querySelector('[data-act=skin-detail]'))fields.add('detailId');
+  const expression=!!content.querySelector('[data-edit="expression:id"]');
+  if(!shapes.length&&!expression&&!fields.size&&!(slot&&state.look))return null;
+  return {area:tab,slot,shapes,fields,expression,eye:side?.dataset.eyeSide,eyePreset:!!side&&expanded,name:names.join(' · ')}
+ }
+ function updateReset(){
+  const page=resetScope();
+  resetButton.disabled=!state.doc.parts.length||!page;
+  resetButton.title=page?'仅重置「'+page.name+'」的参数、颜色和款式':'本页没有可重置的参数'
+ }
+ content.addEventListener('toggle',e=>{if(e.target.matches('.eye-preset'))updateReset()},true);
  function render(reset=false){
   themes.update(state.doc.light);
   if(!active)return;
   const top=reset?0:content.scrollTop;
-  const keepPreset=tab==='hair'&&!reset&&content.querySelector('.eye-preset')?.open;
+  const keepPreset=!reset&&content.querySelector('.eye-preset')?.open;
+  const expanded=reset?[]:[...content.querySelectorAll('details[data-colors][open]')].map(d=>d.dataset.colors);
   for(const b of dock.querySelectorAll('[data-maker-tab]'))b.setAttribute('aria-pressed',String(!debugging&&b.dataset.makerTab===tab));
   const [,label,symbol]=categories.find(([id])=>id===tab);
   $('#maker-badge').innerHTML=icon(debugging?'ScanEye':symbol,21);
   $('#maker-caption').textContent=debugging?'开发调试':label+(tab==='face'||tab==='body'?'调整':'部件');
   if(debugging||tab!=='body'||!state.look)stage.isolateBody=false;
-  ui.isolate=!!stage.isolateBody;
   preview.render();
   ui.palette='';
+  garments.remember();
   content.innerHTML=debugging?layers(state):['face','body'].includes(tab)?shapes(state,tab,ui):parts(state,tab,ui);
+  physics.mount(debugging&&state.developer);
+  if(tab==='clothes'&&!debugging)garments.mount();
   if(keepPreset&&content.querySelector('.eye-preset'))content.querySelector('.eye-preset').open=true;
+  for(const d of content.querySelectorAll('details[data-colors]'))d.open=expanded.includes(d.dataset.colors);
   const side=!!ui.palette&&wide.matches;
   app.classList.toggle('has-picks',side);
   palette.hidden=!side;
@@ -79,7 +120,7 @@ export function createMaker(stage,state,{openLibrary,themes}){
   if(side)palette.scrollTop=reset?0:old;
   else if(ui.palette)content.querySelector('.inline-picks').innerHTML=ui.palette;
   content.scrollTop=top;
-  resetButton.hidden=debugging;resetButton.disabled=!state.doc.parts.length;
+  resetButton.hidden=debugging;updateReset();
   back.hidden=!debugging;
   const visible=state.assembly.visible;
   const missing=$('#maker-missing');
@@ -95,6 +136,7 @@ export function createMaker(stage,state,{openLibrary,themes}){
  }
  // Diagnostics borrow the drawer, keeping the selected editing category and its groups intact.
  function setDebug(value){
+  if(!value)physics.close();
   debugging=value;app.classList.toggle('maker-debug',value);
   state.inspect=stage.inspect=null;stage.isolateBody=false;
   const name=value?'调试':'制作';
@@ -102,7 +144,7 @@ export function createMaker(stage,state,{openLibrary,themes}){
   toggle.title='切换'+name+'面板';toggle.setAttribute('aria-label',toggle.title)
  }
  function sync(request){
-  const next=location.hash!=='#advanced',switching=next!==active;
+  const next=!['#advanced','#catalog','#delivery'].includes(location.hash),switching=next!==active;
   const debug=next&&request==='layers';
   if(!switching&&debug===debugging&&!request)return;
   if(request&&!debug&&categories.some(([id])=>id===request))tab=request;
@@ -112,17 +154,14 @@ export function createMaker(stage,state,{openLibrary,themes}){
   if(switching){
    active=next;app.classList.toggle('maker',active);
    if(active){
-    app.classList.remove('focus','left-open','right-open');
+    app.classList.remove('left-open','right-open');
     $('#shade').hidden=true;
-    const expand=$('[data-act=expand]');
-    expand.innerHTML=icon('Maximize');expand.setAttribute('aria-pressed','false');
     if(stage.assembly.wireframe){
      stage.assembly.setWire(false);$('[data-act=wire]').setAttribute('aria-pressed','false')
     }
     fold(compact.matches&&!request);stage.stop()
    }else app.classList.remove('maker-folded','has-picks');
-   stage.size();cam.enable(active);
-   if(stage.backImage)stage.grid.visible=false
+   stage.size();cam.enable(active)
   }
   if(active){
    if(request)fold(false);
@@ -132,12 +171,11 @@ export function createMaker(stage,state,{openLibrary,themes}){
   stage.invalidate()
  }
  function open(request){
-  if(location.hash==='#advanced')history.replaceState(null,'','#maker');
+  if(!active)history.replaceState(null,'','#maker');
   sync(request)
  }
- function close(){
-  if(!active)return;
-  history.replaceState(null,'','#advanced');sync()
+ function close(route='#advanced'){
+  history.replaceState(null,'',route);sync()
  }
  function dismiss(){
   if(!active)return false;
@@ -154,8 +192,22 @@ export function createMaker(stage,state,{openLibrary,themes}){
   el.style.setProperty('--at',100*el.valueAsNumber+'%');
  }
  const pairedRange=box=>box.closest('.maker-param').querySelector('input[type=range]');
+ function choose(node,value){
+  const input=node.closest('.style-grid,.maker-colors').querySelector('input[data-edit]');
+  // In both-eyes mode the swatch reports the left eye, but the right eye
+  // can still have a different color after a single-eye edit.
+  if(value===input.value&&!/^sv:face:left\w+:both$/.test(input.dataset.edit))return;
+  input.value=value;
+  input.dispatchEvent(new Event('change',{bubbles:true}))
+ }
  content.addEventListener('change',({target:box})=>{
-  if(box.matches('[data-inc-color]')){ui.colors=box.checked;return}
+  if(box.matches('[data-inc-color]')){ui.colors=box.checked;render();content.querySelector('[data-inc-color]').focus({preventScroll:true});return}
+  if(box.matches('[data-custom-hex]')){
+   const text=box.value.trim().replace(/^#/,'').toLowerCase();
+   if(!/^(?:[a-f\d]{3}|[a-f\d]{6})$/.test(text)){box.value=box.defaultValue;return}
+   box.value='#'+(text.length===3?[...text].map(x=>x+x).join(''):text);
+   choose(box,box.value);return
+  }
   if(box.matches('[data-inspection],[data-weight]')){
    const mode=content.querySelector('[data-inspection]').value;
    state.inspect=stage.inspect=mode==='preview'?null:{mode,bone:content.querySelector('[data-weight]')?.value??'cf_s_arm02_L'};
@@ -170,21 +222,34 @@ export function createMaker(stage,state,{openLibrary,themes}){
  });
  content.addEventListener('keydown',e=>{
   const box=e.target;
-  if(!box.matches('[data-maker-number]')||e.isComposing||!['Enter','Escape'].includes(e.key))return;
+  if(!box.matches('[data-maker-number],[data-custom-hex]')||e.isComposing||!['Enter','Escape'].includes(e.key))return;
   e.preventDefault();e.stopPropagation();
-  if(e.key==='Escape')updateSlider(pairedRange(box));
+  if(e.key==='Escape'){
+   if(box.matches('[data-custom-hex]'))box.value=box.defaultValue;
+   else updateSlider(pairedRange(box))
+  }
   box.blur()
  });
  dock.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.makerTab)open(b.dataset.makerTab);
-  if(b.hasAttribute('data-isolate')){stage.isolateBody=!stage.isolateBody;render();stage.invalidate()}
+  if(b.hasAttribute('data-choice')){choose(b,b.dataset.choice);return}
+  if(b.hasAttribute('data-open-facials')){preview.show('face');return}
+  if(b.dataset.makerTab){
+   open(b.dataset.makerTab);
+   if(tab==='face'||tab==='hair')cam.focus('head')
+  }
+  if(b.hasAttribute('data-isolate')){stage.isolateBody=!stage.isolateBody;render(true);stage.invalidate()}
   if(b.dataset.makerGroup){
    ui.groups[tab]=b.dataset.makerGroup;ui.layer='';render(true);
    if(tab==='face'&&state.assembly.units.has('head'))cam.focus('head');
    if(tab==='body'&&state.assembly.visible)cam.focus('front')
   }
-  if(b.dataset.styleLayer){ui.layer=b.dataset.styleLayer;render()}
+  if(b.dataset.styleLayer){
+   // Selecting an individual layer leaves the combined eye preset scope.
+   const preset=content.querySelector('.eye-preset[open]');
+   if(preset)preset.open=false;
+   ui.layer=b.dataset.styleLayer;render()
+  }
   if(b.dataset.eyeSide){
    const side=b.dataset.eyeSide;
    ui.eye=side;ui.layer=ui.layer.replace(/^(left|right)/,side==='both'?'left':side);render()
@@ -199,5 +264,5 @@ export function createMaker(stage,state,{openLibrary,themes}){
  compact.addEventListener('change',()=>{if(active)fold(compact.matches)});
  window.addEventListener('hashchange',()=>sync());
  sync();
- return {open,close,dismiss,render,updateSlider,updateBackground:()=>themes.update(state.doc.light,true),get active(){return active},get debugging(){return debugging}}
+ return {open,close,dismiss,render,resetScope,updateSlider,updateBackground:()=>themes.update(state.doc.light,true),get active(){return active},get debugging(){return debugging}}
 }

@@ -7,6 +7,7 @@ const {pathToFileURL}=require('node:url');
 const {once}=require('node:events');
 const {chromium}=deps('playwright');
 const {fixture,png,triangle}=require('../Fixtures/fixtures.cjs');
+const orbit=require('./orbit.cjs');
 const {validateBytes}=deps('gltf-validator');
 const root=path.resolve(__dirname,'../..'),production=outputs.empty;
 fs.mkdirSync(path.join(root,'Tests/Reports/sss'),{recursive:true});
@@ -159,7 +160,10 @@ async function assertGLB(buffer,label){
  assert.equal(rec.info.materials[0].maps.map,0);assert.equal(rec.info.skins[0].joints.length,2);
  assert.equal(rec.info.lights.length,1);assert.equal(rec.info.animations.length,1);
  assert.ok(fs.readFileSync(path.join(library,'sources','glb',first.id.slice(0,2),first.id)).equals(main));
- await act('view');await act('set-view','angle');await screenshot('test-solid');
+ assert.deepEqual(await page.locator('#tools button:visible').evaluateAll(buttons=>buttons.map(b=>b.dataset.caLayer||b.id)),
+  ['clear','wire','texture','rig','weights','mask','bodies','ca-playback']);
+ assert.equal(await get('#ca-playback').getAttribute('aria-expanded'),'false');
+ await orbit(page);await screenshot('test-solid');
  await act('export');await click('#popover '+find('audit'));
  const auditEvent=page.waitForEvent('download');await act('save-audit');
  const fileAudit=JSON.parse(fs.readFileSync(await (await auditEvent).path()));
@@ -202,11 +206,17 @@ async function assertGLB(buffer,label){
  await act('add-rule');await get('#rule-key').selectOption('body0');await get('#rule-kind').selectOption('rotation');
  await get('#rule-target').selectOption('Pivot');await get('#rule-axis').selectOption('z');await act('apply-rule');
  await number('value:body0',.9);
- await act('frame');await screenshot('test-links');pass('动作预览、手动形态、撤销重做、参数驱动形态与局部骨骼轴');
+ await click('#stage canvas');await page.keyboard.press('f');await screenshot('test-links');
+ pass('动作预览、手动形态、撤销重做、参数驱动形态与局部骨骼轴');
  await tab('materials');await number('material:0:roughness',.36);
  await act('pick-map','0:map');
  await file('texture',png,'paint.png',page,'dialog '+find('texture'));
  assert.ok(!await uiDialog());assert.equal(await text('#asset-count'),'2 项');
+ const alphaRow=get('#inspector .tc-row[data-channel=alphaMap][data-empty=true]');
+ assert.equal(await alphaRow.count(),1);
+ assert.ok(await alphaRow.isHidden());
+ await click('#inspector .tc-table [data-empty-count][aria-expanded=false]');
+ assert.ok(await alphaRow.isVisible());
  await act('pick-map','0:alphaMap');await click('dialog '+find('use'));
  const masked=await exportFile('save-model','glb');
  const alpha=await assertGLB(masked,'alpha');
@@ -281,6 +291,8 @@ async function assertGLB(buffer,label){
  await act('revision',oldHead);assert.equal(await text('#title'),'QA 立方体');
  assert.ok(await get('#app.maker').isVisible());
  await advanced();
+ await click('#left [data-ca-action=empty]');
+ assert.ok(await get('#slots [data-slot=top][data-status=empty]').isVisible());
  await act('select','top');
  await act('slot-add','top');await file('model',main,'duplicate.glb',page,'#popover '+find('model'));
  assert.equal(await count('meshes'),2);assert.equal((await catalog()).assets.length,3);
@@ -303,7 +315,7 @@ async function assertGLB(buffer,label){
  await choose('mode','skin');assert.match(await text('#notice'),/初始姿态|逆绑定/);
  assert.equal(await get('[data-edit="mode"]').inputValue(),'world');
  await choose('mode','socket');await choose('anchor','Pivot');await number('position:0',1.3);
- await act('view');await act('set-view','angle');await screenshot('test-parts');
+ await orbit(page);await screenshot('test-parts');
  pass('重启恢复、历史版本、模型复用、共享蒙皮、错误绑定拒绝与挂点跟随');
  await act('save');const transfer=await exportFile('save-pack'),card=await exportFile('save-card'),project=await exportFile('save-project');
  assert.deepEqual(JSON.parse(project).parts.map(p=>p.mode),['world','socket']);
@@ -353,6 +365,7 @@ async function assertGLB(buffer,label){
  assert.equal(await text('#title',local),'QA Case');
  assert.ok(await get('#app.maker',local).isVisible());
  await advanced(local,'shape');
+ await act('tab','drivers',local);
  assert.equal(await local.locator('[data-param]').count(),97);
  await get('#param-search',local).fill('face31');await idle(local);
  assert.equal(await local.locator('[data-param]:visible').count(),1);

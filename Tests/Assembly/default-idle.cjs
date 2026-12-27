@@ -19,6 +19,8 @@ async function run(){
   const frame=async()=>sha(await page.locator('#stage canvas').screenshot());
   await page.goto((await preview.url(browser)));await ready();
   await click('#pv-open');await click('[data-pv-tab=motion]');
+  for(const key of ['eyes','head'])assert.equal(await page.locator(
+   '#pv-panel [data-edit-look="'+key+'"][aria-pressed=true]').getAttribute('data-value'),'camera');
   assert.equal(await track.inputValue(),'f_pose_00_01');
   assert.equal(await play.getAttribute('aria-label'),'暂停');
   const t=await value(),a=await frame();
@@ -32,14 +34,14 @@ async function run(){
   await track.selectOption('');await ready();assert.ok(await play.isDisabled());
   await click('#pv-open');await click('[data-act=maker-reset]');
   await click('#pv-open');await click('[data-pv-tab=motion]');
-  assert.equal(await track.inputValue(),'f_pose_00_01');assert.equal(await play.getAttribute('aria-label'),'暂停');
+  assert.equal(await track.inputValue(),'');assert.ok(await play.isDisabled(),'page reset restarted the idle animation');
   await click('#pv-open');await click('#header [data-act=export]');
   const [dl]=await Promise.all([page.waitForEvent('download'),click('#popover [data-act=save-project]')]);
   const doc=JSON.parse(fs.readFileSync(await dl.path()));
-  assert.equal(doc.clip,'f_pose_00_01');assert.equal(doc.sv.coordinate,0);
+  assert.ok(!doc.clip&&!doc.motion?.id);assert.equal(doc.sv.coordinate,0);
   assert.equal(source.shapes.size,97);for(const [key,v] of source.shapes)assert.equal(doc.values[key],v.v,key);
   assert.deepEqual(errors,[]);
-  console.log('PASS default idle, live frames, wrap, pause, switch, stop, reset, 97 original values');
+  console.log('PASS default idle, live frames, wrap, pause, switch, stop, page reset preserves playback choice, 97 original values');
  }finally{await browser.close()}
 }
 run().catch(e=>{console.error(e);process.exitCode=1})

@@ -28,6 +28,7 @@ function project({tri,uv,cheek,nose,lip},size,paint){
 export function faceMap(glb,read,baseColor,makeup){
  const [base,mask,shadow,cheek,lip,nose,line,flush]=['base','mask','shadow','cheek','lip','nose','line','flush'].map(k=>read(k));
  const skin=color(baseColor),mouth=color([.72,.38,.41,1]),eye=color(makeup.eyeshadowColor);
+ const shade=makeup.eyeShade,shadeColor=shade&&color(makeup.detailColor);
  const blush=color(makeup.cheekColor),lips=color(makeup.lipColor);
  const cheekLight=color(makeup.cheekHighlightColor),lipLight=color(makeup.lipHighlightColor);
  // Static preview gains, close to the validator's blush .14 and lip .17
@@ -39,9 +40,11 @@ export function faceMap(glb,read,baseColor,makeup){
   const u=(x+.5)/size,v=(y+.5)/size,i=4*(x+y*size);
   const m=mask.data[at(mask,u,v)]/255,t=at(base,u,v),s=shadow.data[at(shadow,u,v)]/255*eye[3];
   const warmth=.105*flush.data[at(flush,u,v)]/255;
+  const amount=shade?shade.data[at(shade,u,v)]/255*makeup.detailPower*shadeColor[3]:0;
   for(let k=0;k<3;k++){
    const shaded=mix(mix(skin[k],mouth[k],m)*base.data[t+k]/255,eye[k],s);
-   pixels[i+k]=mix(shaded,flushTint[k],warmth);
+   const value=mix(shaded,flushTint[k],warmth);
+   pixels[i+k]=amount?mix(value,shadeColor[k],amount):value;
   }
  }
  // SkinStudy, Forward 90. Decal coordinates and highlight gain use the

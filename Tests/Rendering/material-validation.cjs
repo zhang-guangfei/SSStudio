@@ -41,10 +41,22 @@ function largeMask({tintPixels,materialConfig}){
  return {tints,images:png.map(buffer=>buffer.toString('base64')),expected:deflateSync(out.data).toString('base64')}
 }
 
+function smallMask(tintPixels,divisor){
+ const tints=['#000000','#bb22dd','#22ffff']
+ const mask=new PNG({width:2,height:2}),base=new PNG({width:2*divisor,height:2*divisor})
+ mask.data.set([255,0,0,255,0,0,0,255,0,255,0,255,0,0,255,255])
+ base.data.fill(255)
+ const out=tintPixels(base,mask,tints)
+ assert.equal(out.data[0],0)
+ assert.equal(out.data[4*base.width-4],255)
+ assert.ok(out.data[4*divisor]>0&&out.data[4*divisor]<255)
+ return {tints,images:[base,mask].map(i=>PNG.sync.write(i).toString('base64')),expected:deflateSync(out.data).toString('base64')}
+}
+
 async function run(){
  const offline=await import('../../SSS/Tools/AssetPipeline/material.mjs')
  const {tintPixels}=offline
- const mismatches=[[2,2,4,2],[2,2,2,4],[2,2,3,3],[2,2,1,1],[2,1,6,3],[4097,1,8194,2],[4096,4096,8192,8192]]
+ const mismatches=[[2,2,4,2],[2,2,2,4],[2,2,3,3],[3,3,1,1],[4,4,2,1],[2,1,6,3],[4097,1,8194,2],[4096,4096,8192,8192]]
  for(const [width,height,w,h] of mismatches)
   assert.throws(()=>tintPixels({width,height},{width:w,height:h},['#ffffff','#ffffff','#ffffff']),/遮罩/)
  const fixture=largeMask(offline)
@@ -57,7 +69,8 @@ async function run(){
   page.on('pageerror',e=>errors.push(e.message))
   page.on('console',e=>{if(e.type()==='error')errors.push(e.text().slice(0,400))})
   await page.addScriptTag({content:code})
-  const {image,result}=await page.evaluate(data=>window.checkMaterials(data),{fixture,mismatches})
+  const smallMasks=[2,8,512].map(divisor=>smallMask(tintPixels,divisor))
+  const {image,result}=await page.evaluate(data=>window.checkMaterials(data),{fixture,mismatches,smallMasks})
   result.requestedBackend=auto?'auto':'swiftshader'
   assert.deepEqual(errors,[])
   assert.equal(result.webgl2,true)
@@ -67,6 +80,10 @@ async function run(){
   assert.equal(result.doubleMask.maxByteError<=2,true,JSON.stringify(result.doubleMask))
   assert.equal(result.doubleMask.alphaError,0)
   assert.equal(result.doubleMask.rejected,mismatches.length+1)
+  for(const row of result.smallMasks){
+   assert.ok(row.maxByteError<=2,JSON.stringify(row))
+   assert.equal(row.alphaError,0)
+  }
   const {colors,mask,base,tints,actual,draws}=result.composite
   assert.deepEqual(colors,['srgb','','','','srgb'])
   assert.equal(draws,1,'Repeated compositing must reuse the same target')

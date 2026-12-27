@@ -71,6 +71,32 @@ function makePart(slot,filename,bytes,setup,origin,hairPart){
 }
 
 function part(slot,...args){parts.set(slot,makePart(slot,...args))}
+// The immutable runtime stores the original 00 appearance schema. Newer
+// card controls come from the full 00/02 card when the editor opens it.
+// Project only at the package boundary, never on the card used for baking.
+function bundleAppearance(source){
+ const result=structuredClone(source);
+ for(const key of Object.keys(result.body)){
+  if(/^(handNail|footNail|paint[123])/.test(key))delete result.body[key]
+ }
+ for(const slot of ['front','back','side','otherHair']){
+  const hair=result.slots[slot];
+  for(const key of Object.keys(hair))if(/^accessoryColor[1-4](Alpha)?$/.test(key))delete hair[key]
+ }
+ for(const slot of require('../../Core/Engine/Clothes/wardrobe.mjs').clothesSlots){
+  delete result.slots[slot].hideOpt1;
+  delete result.slots[slot].hideOpt2
+ }
+ delete result.slots.top.shirtType;
+ return result
+}
+function serializeBundle(doc){
+ const snapshot=JSON.parse(serializeProject(doc));
+ // The editor now canonicalizes the historical 'mist' token to 'haze'.
+ // Keep the original wire value for both revision and package digests.
+ snapshot.light.background='mist';
+ return JSON.stringify(snapshot)
+}
 const sv=require('../../Core/IO/Cards/cards.mjs').defaultSV({svCard:require('./coordinates.cjs')()});
 const wardrobe=require('./wardrobe.cjs')({lib,standard,asset,look,preset});
 const outfitRecipes=wardrobe.map(w=>({...w,unit:makePart(w.slot,w.filename,w.bytes,w.setup,null,w.source)}));
@@ -195,13 +221,14 @@ const doc=newFoundation(parts.get('base').p.asset,parts.get('head').p.asset,conf
 doc.profile=asset('0000-profile.json','profile',json(config));
 doc.parts=[...parts.values()].map(r=>r.p);
 doc.name='女性基础预设 00';
-doc.sv=sv;
+doc.light.outline=0;
+doc.sv=bundleAppearance(sv);
 const catalog=[...['front','back'].map(slot=>({slot,selection:incoming.parts[slot].selection,
  name:slot==='front'?'轻盈刘海':'齐颈短发',default:true,p:parts.get(slot).p})),
  ...outfitRecipes.map(({slot,category,selection,name,unit,source,default:active})=>({slot,category,selection,name,default:active,p:unit.p,...(source.socket?{socket:source.socket}:{})}))];
-const library='samples-0000',revision=hash(serializeProject(doc)+JSON.stringify(catalog));
+const library='samples-0000',revision=hash(serializeBundle(doc)+JSON.stringify(catalog));
 doc.library={id:library,revision};
-const assembly=Buffer.from(serializeProject(doc)),ids=references(doc);
+const assembly=Buffer.from(serializeBundle(doc)),ids=references(doc);
 const records=ids.map(id=>files.get(id).record),prefabs=[...parts.values()].map(r=>r.prefab);
 const manifest={format:'SSS.RuntimeBundle',version:1,library,revision,assemblySHA256:hash(assembly),records,prefabs};
 manifest.manifestSHA256=hash(JSON.stringify(manifest));
@@ -266,13 +293,10 @@ async function publish(){
   assert.deepEqual(hairIds,current.hair,'Different hair selection');
   const saved=JSON.parse(Buffer.from(unzipSync(active)['assembly.json']).toString('utf8'));
   const candidate=JSON.parse(assembly.toString('utf8'));
-  // Older packages may have been assembled before the studio theme changed.
-  const background={active:saved.light.background,computed:candidate.light.background};
-  delete saved.light.background;delete candidate.light.background;
-  delete saved.library.revision;delete candidate.library.revision;
   assert.deepEqual(candidate,saved,'Active 0000 character differs from the recipe');
+  assert.equal(sha256,current.sha256,'Active 0000 package differs from the recipe');
   console.log('Verified 0000 in memory',{parameters:board.parameters.length,models:checks.length,
-   identicalPackage:sha256===current.sha256,background});
+   identicalPackage:sha256===current.sha256,background:candidate.light.background});
   return
  }
  const dir=path.join(root,'Tests/Reports/sss/0000');

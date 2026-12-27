@@ -10,7 +10,7 @@ const pointer=require('../../SSS/DefaultData/Character/0000/runtime.json');
 const source=fs.readFileSync(path.join(root,'SSS/abdata/bundles',pointer.sha256+'.sss.zip'));
 assert.equal(pointer.sha256,digest(source));
 
-async function exercise(){
+async function exercise(makerValues){
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
  const engine=globalThis.charaAuto;
  const a=await engine.createCharacter('0000'),b=await engine.createCharacter('0000');
@@ -41,6 +41,13 @@ async function exercise(){
    files[mode+'.png']=await encode(await a.capture('front',{mode,bone:'cf_s_arm02_L'}));
   check(new Set(Object.values(files)).size===7,'diagnostic captures');
   check(files['front.png']===await encode(await a.capture('front')),'diagnostic mode leaked into preview');
+  a.setLook({eyes:'camera'});a.setLook({head:'camera'});await a.update();
+  check(a.getState().look.eyes==='camera'&&a.getState().look.head==='camera','independent look options');
+  const fixed=a.getLandmarks();
+  check(files['side.png']!==await encode(await a.capture('side')),'camera follow missing from capture');
+  check(JSON.stringify(fixed)===JSON.stringify(a.getLandmarks()),'capture changed the live pose');
+  a.setLook({eyes:'front',head:'pose'});await a.update();
+  check(files['side.png']===await encode(await a.capture('side')),'camera follow reset');
   files['sample.chara.png']=await encode(await a.exportCard());
   files['sample.glb']=await encode(await a.exportGLB());
   await a.setHair({front:null});await a.update();
@@ -58,7 +65,10 @@ async function exercise(){
   }
   a.reset();await a.update();
   check(JSON.stringify(a.getMeasurements())===JSON.stringify(baseline),'combined reset drift');
-  return {baseline,edited,landmarks,definitions,files,plan,reset:true,combined:18,weightBone:'cf_s_arm02_L'}
+  // The bare runtime keeps its original defaults. Independently apply the
+  // card values on that rig for comparison with the full editor build.
+  a.setParameters(makerValues);await a.update();
+  return {baseline,makerBaseline:a.getMeasurements(),edited,landmarks,definitions,files,plan,reset:true,combined:18,weightBone:'cf_s_arm02_L'}
  }finally{a.dispose();b.dispose()}
 }
 async function run(){
@@ -75,11 +85,17 @@ async function run(){
   await page.goto('https://sss.test/');await page.context().setOffline(true);
   await page.addScriptTag({content:bundle.outputFiles[0].text});
   await page.evaluate(data=>{globalThis.charaAuto=createEngine(data)},{runtime:source.toString('base64'),hair:pointer.hair});
-  const {files,plan,definitions,...report}=await page.evaluate(exercise);
+  const cardFile=fs.readFileSync(path.join(root,'SSS/abdata/source/configurations/0000/ill_Default_Female__-8049414255271642089.bytes'));
+  const {values}=await require('../../SSS/Core/IO/Cards/cards.mjs').readCard(new Blob([cardFile]));
+  const {files,plan,definitions,...report}=await page.evaluate(exercise,values);
   assert.equal(await page.locator('canvas').count(),0);
   assert.equal(plan.issues.length,0);
   const {unzipSync}=deps('three/addons/libs/fflate.module.js');
-  assert.equal(plan.drives.length,JSON.parse(Buffer.from(unzipSync(source)['assembly.json'])).bindings.length);
+  const bindings=JSON.parse(Buffer.from(unzipSync(source)['assembly.json'])).bindings;
+  assert.ok(plan.bodySprings);
+  assert.equal(plan.drives.filter(d=>d.key==='body9').length,33);
+  assert.deepEqual(new Set(plan.linked),new Set(bindings.map(b=>b.key)));
+  assert.equal(plan.drives.filter(d=>d.slot!=='base').length,bindings.filter(b=>b.slot!=='base').length);
   assert.equal(new Set([files['front.png'],files['side.png'],files['back.png']]).size,3);
   const hashes={};
   for(const [name,encoded] of Object.entries(files)){
@@ -98,14 +114,22 @@ async function run(){
    }
    hashes[name]=digest(bytes);fs.writeFileSync(path.join(out,name),bytes)
   }
-  // Smoke test the public API against the same data, without saving.
+  // Public API includes maker defaults and the three original coordinates.
   await page.unrouteAll();await page.context().setOffline(false);await page.goto((await preview.url(browser)));
   await page.waitForSelector('#app.maker',{timeout:20000});
   const check=await page.evaluate(async()=>{
    const ch=await globalThis.charaAuto.createCharacter('0000');
-   try{return ch.getMeasurements()}finally{ch.dispose()}
+   try{
+    const original=ch.getState(),measurements=ch.getMeasurements();
+    const defaults=ch.getParameterDefinitions();
+    const missing=await ch.setCoordinate(1);await ch.update();
+    ch.reset();await ch.update();
+    return {measurements,defaults,missing,restored:JSON.stringify(ch.getState())===JSON.stringify(original)}
+   }finally{ch.dispose()}
   });
-  assert.deepEqual(check,report.baseline);assert.deepEqual(errors,[]);
+  assert.deepEqual(check.measurements,report.makerBaseline);
+  assert.deepEqual(check.defaults,definitions.map(d=>({...d,value:values[d.key]})));
+  assert.deepEqual(check.missing,[]);assert.ok(check.restored);assert.deepEqual(errors,[]);
   fs.writeFileSync(path.join(out,'parameters.json'),JSON.stringify(definitions,null,2)+'\n');
   fs.writeFileSync(path.join(out,'verification.json'),JSON.stringify({...report,source:pointer.sha256,hashes,
    uiIndependent:true,drives:plan.drives.length,errors},null,2)+'\n');

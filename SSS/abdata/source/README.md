@@ -8,7 +8,8 @@
 | --- | --- |
 | [models/0000/edited/samples.zip](models/0000/edited/samples.zip) | 上传的身体、头部、侧发、上装 GLB 和对应 JSON。个人版使用身体与头部，原包内的侧发和上装留作结构核对 |
 | [models/0000/original/hair](models/0000/original/hair/) | 附件 `sources` 的[后发](models/0000/original/hair/bo_hair_b_000_00.unity3d/)和[前发](models/0000/original/hair/bo_hair_f_000_00.unity3d/)各有一个 CAB 和配套的 `.resS` 数据流 |
-| [00 女性预设](configurations/0000/ill_Default_Female__33947696230833374.bytes) | 当前搭配的发型编号为 `[11, 3, 0, 0]`，依次为后发、前发、侧发、其他发件。后两项为空。该文件还提供配色与 97 项初始值 |
+| [基础表 000_00 女性预设](configurations/0000/ill_Default_Female__33947696230833374.bytes) | 原始运行包、烘焙贴图和旧工程的参考卡。后发、前发、侧发、其他发件依次为 `[11, 3, 0, 0]` |
+| [覆盖表 000_02 女性预设](configurations/0000/ill_Default_Female__-8049414255271642089.bytes) | 来自 `custom/presets_f_00_02.unity3d` 的 `ill_Default_Female`。新建角色使用该卡的 97 项形态值、妆容、身体外观与三套搭配。[底卡登记](../../Tools/Builtin/sv-card.cjs)校验文件长度及 SHA-256 |
 | [rig-0000.json](manifests/rig-0000.json) | 核对 `samples.zip` 与 SVS 索引中的骨骼层级、蒙皮顺序、材质引用和相机视野 |
 | [hair-0000.json](manifests/hair-0000.json) | 记录预设摘要、原件路径、目录编号、预制体、模型与贴图编号。后发 11 对应 `p_cf_hair_b_12_00`，前发 3 对应 `p_cf_hair_f_03_00` |
 | [face-0000.json](manifests/face-0000.json) | 记录 51 项脸部参数的原始轨道来源、局部轴曲线及跳过的眼镜挂点 |
@@ -16,7 +17,7 @@
 
 查找标准化文件时，将发型记录中对应部件的 `glb` 文件名放到 [standard/meshes](../standard/meshes/) 下查找，贴图的 `id` 对应 [standard/textures](../standard/textures/) 下的文件。标准化原件与运行时描边、合成贴图可能有不同摘要。当前构建使用的文件见[来源登记](../../../Tests/Reports/sss/0000/source.json)和[装配单](../../../Tests/Reports/sss/0000/assembly.json)。
 
-97 项中，51 项脸部参数使用原曲线，40 项身体使用源曲线重定向，附加的 2 项眉毛和 4 项身体参数采用静态近似。重新转换时，依次更新骨架、面部曲线、发型与预设、外观贴图的记录，再重建个人版。详见[重建步骤](../../../Docs/Development/DEVELOPMENT.md)。
+97 项中，51 项脸部参数使用原曲线，40 项身体使用源曲线重定向，2 项眉毛使用静态近似。运行包为 4 项附加身体参数保留兼容绑定。内置 00 号应用[身体校准表](../../DefaultData/Character/0000/body-curves.json)后，3 项交给身体弹簧，1 项在 SVS 下使用材质。更新来源及重建步骤见[开发说明](../../../Docs/Development/DEVELOPMENT.md)。
 
 ## 研究和编辑资料
 

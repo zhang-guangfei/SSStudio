@@ -34,7 +34,7 @@ assert.ok(sizes.checks.every(r=>r.issues.length===0));assert.ok(!audit.files.len
 const verify=execFileSync(path.join(outputs.empty,'charaAuto.exe'),['--verify'],{windowsHide:true,encoding:'utf8'}).trim();
 assert.match(verify,/ISSUES 0/);
 const lines=[
- '# SSS 3.1 · 交付验证','',
+ '# SSS '+outputs.version+' · 交付验证','',
  '三维装配测试使用临时几何件和合成卡片。角色 0 尚未装入三维人物，也未完成实机画面对比。','',
  '另见[身体形变、材质、实测帧与默认人物专项验证](validation/README.md)。','',
  '## 可运行版本','',

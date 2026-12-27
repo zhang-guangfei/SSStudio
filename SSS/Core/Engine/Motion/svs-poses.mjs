@@ -1,21 +1,26 @@
 // Local-space retargeting for the 00 skeleton. The caller restores the
 // parametric rig before this layer, then applies user pose and hair edits.
 import {Euler,MathUtils,Quaternion} from 'three';
+import {unzlibSync} from 'three/addons/libs/fflate.module.js';
+import {bytesOf} from '../../IO/Packages/assets.mjs';
 import clips from './svs-pose-data.mjs';
 
 export {svsPoses} from './clip-list.mjs';
 const byId=new Map(clips.map(clip=>[clip.id,clip]));
 const decoded=new WeakMap(),bindings=new WeakMap();
 
+export function rotationBytes(clip){
+ const raw=unzlibSync(bytesOf(clip.rotationsZ));
+ if(raw.byteLength!==clip.hips.length*clip.joints.length*8)throw Error('动作旋转轨道长度不匹配 · '+clip.id);
+ return raw
+}
+
 function rotations(clip){
  let data=decoded.get(clip);
  if(!data){
-  const raw=atob(clip.rotations);
+  const raw=rotationBytes(clip),view=new DataView(raw.buffer,raw.byteOffset,raw.byteLength);
   data=new Float32Array(raw.length/2);
-  for(let i=0;i<data.length;i++){
-   const pair=raw.charCodeAt(2*i)|(raw.charCodeAt(2*i+1)<<8);
-   data[i]=((pair<<16)>>16)/32767
-  }
+  for(let i=0;i<data.length;i++)data[i]=view.getInt16(2*i,true)/32767;
   decoded.set(clip,data)
  }
  return data
@@ -48,6 +53,7 @@ export function applySvsPose(unit,id,time=0,weight=1,arms=1){
  const strength=MathUtils.clamp(weight,0,1);
  const phase=MathUtils.euclideanModulo(time,clip.duration)/clip.duration*clip.hips.length;
  const a=Math.floor(phase)%clip.hips.length,b=(a+1)%clip.hips.length,t=phase-Math.floor(phase);
+ unit.groundLift=clip.lift?strength*MathUtils.lerp(clip.lift[a],clip.lift[b],t):0;
  const data=rotations(clip),stride=clip.joints.length*4;
  for(const {bone,rest,arm,index} of tracks){
   // The imported rotations are absolute. The arm control defines the

@@ -54,6 +54,7 @@
 
 [新建流程](../../SSS/Core/Engine/Character/starter.mjs)在原始运行包的副本上选取常服（0），保留底包和 SVS 原卡的职业装（1）。[打光换算](../../SSS/Core/Renderer/Lighting/light.mjs)读取第 28 阶段肖像输入的 `mainDir`，将主光方向换算为水平角约 11.86°、仰角约 25.16°。新建内置 00 号和「恢复预设打光」使用同一函数。见[网页局部误差和复测方法](../Shaders/SVS-RENDER.md#本机正脸比较)。
 
+- SVS 的 `000_00` 为基础表，`000_01` 对应追加内容，`000_02` 为本机启用的版本覆盖表。[默认女性条目](../../Research/SVS/editor-study/data/outfit.json)中，`000_00` 和 `000_02` 都登记了 `cha_sample_f` 的 ID 0。两张卡均使用种类01。编辑器新建时采用 `000_02` 的 53 项面部参数、44 项身体参数和各搭配的妆容。`000_00` 保留为运行包参考。
 - [头型登记](../../SSS/abdata/source/manifests/heads-0000.json)将种类01、种类02对应到卡内编号 0、1。两者共用形态键索引，网格不同。种类02单独替换 SVS 的 `face3` 细节输入。参考图拟合的表面顶点只登记了种类01。
 - [身体局部材质登记](../../SSS/abdata/source/manifests/body-layers-0000.json)从第 30 阶段的 `controls.json` 追溯 20 张 512 × 512 贴图。SVS 0418 用第二套 UV 和顶点红通道读取 `neck6`、`neck7`。乳头对应 7 款，阴毛对应 13 款和「无」。在身体页临时隐藏服装可查看材质，MToon 与导出 GLB 不包含这两层。辅色和光泽只保留卡片字段。
 

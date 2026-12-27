@@ -1,8 +1,13 @@
 import {applySvsPose,svsPoses} from '../Motion/svs-poses.mjs';
 import {createMotion} from '../Motion/motion.mjs';
-import {applyFacials,isGagEyes} from '../Expression/face-pose.mjs';
+import {prepareCloth} from '../Physics/cloth-rig.mjs';
+import {clothSimulation} from '../Physics/cloth-simulation.mjs';
+import {applyFacials,facialSourceIds} from '../Expression/face-pose.mjs';
 import {updateGagEyes} from '../Expression/gag-eyes.mjs';
+import {syncNails,prepareStamps} from '../Body/makeup.mjs';
+import {preparePixels} from '../../IO/Packages/assets.mjs';
 import {applyCoverage,fittedTop} from '../Parameters/coverage.mjs';
+import {prepareHem,resetHem} from '../Clothes/shirt-hems.mjs';
 import {garmentContact} from '../Collision/garment-contact.mjs';
 import * as T from 'three';
 import {applyAppearance,textureKey,textureFor} from '../../Renderer/Materials/appearance.mjs';
@@ -13,6 +18,7 @@ import {readModel,writeModel} from '../../IO/Models/models.mjs';
 import {indexScene,indexed,decodeTexture} from '../../Automation/Validation/inspection.mjs';
 import {demand,resourceChannels,slotName,checked} from '../../Shared/document.mjs';
 import {solveParameters,blendExpression} from '../Parameters/parameters.mjs';
+import {effectiveBodyValues} from '../Parameters/wear-values.mjs';
 const radians=T.MathUtils.degToRad;
 const identity=p=>p.scale===1&&[...p.position,...p.rotation].every(v=>v===0);
 const nearMatrix=(a,b)=>a.elements.every((v,i)=>Math.abs(v-b.elements[i])<=1e-4*(1+Math.abs(v)));
@@ -55,13 +61,23 @@ function makeUnit(source,part,compositor){
  const unit={id:part.asset,slot:part.slot,node,source,...index,names,rest,skins,inverses,originals,settings,defaults,linked:[],sculpt:null,sculptIndex:null,
   get anchors(){return [...names.keys()].filter(key=>names.get(key))},
   detach(){
+   resetHem(unit);
+   unit.cloth?.detach();unit.cloth=null;
    node.removeFromParent();
    for(const [mesh,s] of skins)mesh.skeleton=s;
    for(const s of unit.linked)s.dispose();unit.linked=[]
   },
+  releaseMaterials(){
+   for(const m of settings){
+    compositor?.release(m);
+    if(m.active!==m.source){m.active.dispose();m.active=m.source}
+   }
+   for(const [mesh,original] of originals)mesh.material=original
+  },
   dispose(){
    unit.detach();unit.sculpt?.reset();unit.gag?.dispose();
-   for(const m of settings){compositor?.release(m);if(m.active!==m.source)m.active.dispose()}
+   if(unit.nails)for(const n of unit.nails.values())n.dispose();
+   unit.releaseMaterials();
    source.dispose();node.clear()
   }
  };
@@ -94,7 +110,16 @@ function linkPlan(u,base,p){
 
 export class Assembly {
  constructor(lib,looks){
+  this.looks=looks;
+  this.physics=looks?.physics;
+  this.hems=looks?.hems;
+  this.skirtTypes=new Map(looks?.catalog?.filter(r=>r.slot==='bottom'&&r.skirtType).map(r=>[r.p.asset,r.skirtType])??[]);
   this.gagEyes=looks?.gagEyes;
+  this.coverage=looks?.coverage;
+  this.fullLength=new Set(looks?.catalog?.filter(r=>r.coversBottom).map(r=>r.p.asset));
+  this.openHems=new Set(looks?.catalog?.filter(r=>r.openHem).map(r=>r.p.asset));
+  this.layerOver=new Map(looks?.catalog?.filter(r=>r.layerOver).map(r=>[r.p.asset,r.layerOver]));
+  this.garmentOptions=new Map(looks?.catalog?.filter(r=>r.options?.some(list=>list.length)).map(r=>[r.p.asset,r.options])??[]);
   this.lib=lib;this.group=new T.Group();this.group.name='charaAuto';
   this.units=new Map();this.textures=new Map();this.wireframe=false;this.serial=0;
   this.warnings=[];this.doc=null;this.rig={};
@@ -109,6 +134,7 @@ export class Assembly {
   const bones=new Set();
   for(const u of this.units.values()){
    count.morphs+=u.source.morphs.length;
+   if(u.cloth)for(const bone of u.cloth.bones)bones.add(bone);
    if(!u.linked.length)for(const bone of u.bones)bones.add(bone)
   }
   // Count the geometry exported after outfit visibility and body coverage are applied.
@@ -129,6 +155,14 @@ export class Assembly {
   const images=new Map([...this.textures.values()].map(t=>[t.id,t.texture.source]));
   const guard=()=>demand(tag===this.serial,'已跳过旧的加载任务。');
   try{
+   if(doc.sv?.body){
+    // A restored project can bypass paintSkin entirely. The SVS pass
+    // still consumes the active alternate style's two-channel mask.
+    const style=this.looks?.skin?.styles?.[doc.sv.body.detailId];
+    await Promise.all([prepareStamps(doc.sv.body,this.looks?.female),
+     style?.id!==1&&preparePixels(style?.mask)]);
+    guard()
+   }
    const ordered=[...doc.parts].sort((a,b)=>Number(b.slot==='base')-Number(a.slot==='base'));
    for(const p of ordered){
     let u=this.units.get(p.slot);
@@ -136,7 +170,8 @@ export class Assembly {
      const cached=cache?.lookup(p);
      if(cached){
       u=cached.unit;borrowed.set(u,cached.textures);
-      for(const t of cached.textures.values())images.set(t.id,t.texture.source)
+      if(cached.images)for(const [id,image] of cached.images)images.set(id,image);
+      else for(const t of cached.textures.values())images.set(t.id,t.texture.source)
      }else{
       const obj=await readModel(await this.lib.file(p.asset,'model'));
       u=makeUnit(obj,p,this.compositor);fresh.push(u);guard()
@@ -149,7 +184,16 @@ export class Assembly {
     }
     demand(p.hidden.every(i=>u.meshes[i]),'隐藏的网格编号无效。');
     demand(Object.keys(p.morphs).every(i=>u.source.morphs[i]),'形态键编号超出范围。');
-    next.set(p.slot,u);plans.set(p.slot,linkPlan(u,next.get('base'),p));
+    next.set(p.slot,u);
+    const base=next.get('base'),plan=linkPlan(u,base,p);
+    if(plan.bindings&&this.physics?.base===base.id&&this.physics.rigs[u.id]){
+     plan.cloth=await prepareCloth(this.physics.rigs[u.id],u,base,plan.bindings);
+     guard()
+    }
+    if(p.slot==='top'&&this.hems?.[u.id]&&!u.hem){
+     u.hem=await prepareHem(this.hems[u.id]);guard()
+    }
+    plans.set(p.slot,plan);
     for(const [idx,edit] of Object.entries(p.materials)){
      const m=u.settings[idx];demand(m,'材质编号超出范围。');
      const channels=resourceChannels.filter(ch=>edit[ch]);
@@ -216,8 +260,9 @@ export class Assembly {
     u.sculpt?.reset();u.sculpt=brush?.target||null;u.sculptIndex=brush?.index??null
    }
    if(attached.has(u))continue;
-   const {parent,bindings}=plans.get(key);
+   const {parent,bindings,cloth}=plans.get(key);
    (parent||this.group).add(u.node);
+   if(cloth){u.cloth=cloth;cloth.attach()}
    for(const {mesh,joints,inverses} of bindings||[]){
     const s=new T.Skeleton(joints,inverses);
     u.linked.push(s);mesh.skeleton=s
@@ -253,7 +298,7 @@ export class Assembly {
   for(const p of doc.parts){
    const u=this.units.get(p.slot);
    for(const lamp of u.lights)lamp.visible=p.visible&&doc.light.embedded;
-   applyAppearance(u,p,this.textures,this.wireframe,doc.light,this.compositor)
+   applyAppearance(u,p,this.textures,this.wireframe,doc.light,this.compositor,doc.sv?.slots?.[p.slot])
   }
  }
  apply(doc,solved,shapeOnly=false){
@@ -267,9 +312,13 @@ export class Assembly {
    node.rotation.set(...transform.rotation.map(radians));
    node.scale.setScalar(transform.scale);
    if(transform.axisScale)node.scale.fromArray(transform.axisScale).multiplyScalar(transform.scale);
+   const opts=doc.library?.id==='samples-0000'&&doc.sv?.slots?.[p.slot]?this.garmentOptions.get(u.id):null;
+   const svSlot=opts?doc.sv.slots[p.slot]:null;
    const hidden=new Set(p.hidden);
    for(const [i,m] of u.meshes.entries()){
-    m.visible=p.visible&&!hidden.has(i);
+    let show=!hidden.has(i);
+    if(show&&opts&&((svSlot.hideOpt1&&opts[0].includes(m.name))||(svSlot.hideOpt2&&opts[1].includes(m.name))))show=false;
+    m.visible=show;
     if(m.isSkinnedMesh)m.boundingBox=m.boundingSphere=null
    }
    for(const l of u.lights)l.visible=p.visible&&doc.light.embedded;
@@ -280,36 +329,67 @@ export class Assembly {
     for(const b of doc.bindings)if(b.slot===p.slot)delete values[b.key];
     u.sculpt.apply(values)
    }
-   if(!shapeOnly)applyAppearance(u,p,this.textures,this.wireframe,doc.light,this.compositor)
+   if(!shapeOnly)applyAppearance(u,p,this.textures,this.wireframe,doc.light,this.compositor,doc.sv?.slots?.[p.slot])
   }
-  updateGagEyes(this.units.get('head'),this.gagEyes,isGagEyes(doc.facials),this.wireframe);
-  // Do not layer two fitted surfaces over the same body region.
-  if(doc.library?.id==='samples-0000'){
-   for(const [inner,outer] of [['innerTop','top'],['innerBottom','bottom'],['legwear','bottom'],['legwear','socks']]){
-    if(this.units.get(outer)?.meshes.some(m=>m.visible))
-     for(const mesh of this.units.get(inner)?.meshes??[])mesh.visible=false
+  updateGagEyes(this.units.get('head'),this.gagEyes,facialSourceIds.eyes[doc.facials?.eyes],this.wireframe);
+  // A single-part preview keeps mesh edits, garment options and expression
+  // switches, even when the part as a whole is hidden or covered below.
+  for(const p of doc.parts){
+   const u=this.units.get(p.slot);
+   u.partMeshes??=new Set();
+   u.partMeshes.clear();
+   for(const m of u.meshes)if(m.visible){
+    u.partMeshes.add(m);
+    m.visible=p.visible
    }
   }
-  this.covered=applyCoverage(this.units,doc);
+  // Occlusion affects the draw list, never the user's saved wear switches.
+  // A skirt or a summer dress remains open at its hem. Keep lower layers
+  // beneath it and let the actual surfaces occlude each other.
+  if(doc.library?.id==='samples-0000'){
+   const visible=slot=>this.units.get(slot)?.meshes.some(m=>m.visible);
+   const hide=slot=>{for(const mesh of this.units.get(slot)?.meshes??[])mesh.visible=false};
+   const upper=visible('top')?'top':'innerTop',top=this.units.get(upper);
+   const layered=(outer,inner)=>this.layerOver.get(this.units.get(outer)?.id)?.includes(this.units.get(inner)?.id);
+   if(upper==='top'&&!layered('top','innerTop'))hide('innerTop');
+   if(visible(upper)&&this.fullLength.has(top.id)){
+    if(upper==='top')hide('bottom');
+    if(!this.openHems.has(top.id))hide('innerBottom')
+   }
+   if(visible('bottom')&&!this.openHems.has(this.units.get('bottom').id)){
+    hide('innerBottom');hide('legwear')
+   }
+   if(visible('socks')&&!layered('socks','legwear'))hide('legwear')
+  }
+  syncNails(this,doc);
+  this.covered=applyCoverage(this.units,doc,this.coverage,this.skirtTypes);
   const plan=this.plan=solved??solveParameters(doc,this.rig);
+  this.bodyValues=plan.bodySprings?effectiveBodyValues(doc):null;
   for(const item of plan.issues){
    this.warnings.push(item.reason==='missing-expression'?'表情缺少目标 · '+item.slot+' #'+item.target:
     slotName(item.slot)+' · '+item.key+' 未找到独立目标 '+item.target)
   }
+  const angles=new T.Euler();
   for(const b of plan.drives){
    const u=this.units.get(b.slot);
    const channel=b.kind==='morph'?u.source.morphs[b.target]:u.names.get(b.target);
    const v=b.value;
    if(b.kind==='morph')channel.set(v);
-   else if(b.kind==='rotation')channel.rotation[b.axis]+=radians(v);
-   else if(b.kind==='scale')channel.scale[b.axis]*=v;
+   else if(b.kind==='rotation'&&b.order){
+    angles.setFromQuaternion(channel.quaternion,b.order);
+    angles[b.axis]+=radians(v);
+    channel.quaternion.setFromEuler(angles)
+   }else if(b.kind==='rotation')channel.rotation[b.axis]+=radians(v);
+   else if(b.kind==='scale')channel.scale[b.axis]=b.additive?channel.scale[b.axis]+v:channel.scale[b.axis]*v;
    else channel.position[b.axis]+=v
   }
   const eyeShift=plan.drives.find(b=>b.target==='cf_J_Eye_tx_L'&&b.kind==='position'&&b.axis==='y')?.value;
   if(eyeShift)for(const p of doc.parts)if(p.prefab==='samples.glasses')this.units.get(p.slot).node.position.y+=eyeShift;
   this.express();
+  this.cloth=clothSimulation(this,this.physics);
   this.motionLayer=this.performanceLayer();
-  this.group.updateMatrixWorld(true)
+  this.group.updateMatrixWorld(true);
+  this.cloth?.sample(0)
  }
  performanceLayer(){
   const {clip,motion={},values}=this.doc;
@@ -322,10 +402,23 @@ export class Assembly {
   const fit=motion.clearance===false?undefined:fittedTop(this.units);
   // Keep a single hair solver and contact probe set for the whole loop.
   const pose=t=>applySvsPose(base,clip,t*speed,strength,values['body.pose']??1);
-  return createMotion(this,{period:native.duration/speed,pose,
+  return createMotion(this,{period:native.duration/speed,pose,fit,
    clearance:()=>garmentContact(this.group,base,fit,clip,strength)})
  }
- sample(time){this.poseRevision++;return this.motionLayer?.sample(time)}
+ get lookActive(){return !!(this.headFollow?.active||this.motionLayer?.eyesMoving)}
+ setViewpoint(point,sampling=false,lookDelta=0){
+  const cameraChanged=point?!this.viewpoint?.equals(point):!!this.viewpoint;
+  if(!cameraChanged&&!this.lookActive)return;
+  if(cameraChanged)this.viewpoint=point?(this.viewpoint??new T.Vector3()).copy(point):null;
+  if(!sampling&&!this.mixer&&this.motionLayer?.retarget?.(lookDelta,cameraChanged))this.poseRevision++
+ }
+ sample(time,looping=false,lookDelta=0){
+  this.poseRevision++;
+  this.cloth?.restore();
+  const frame=this.motionLayer?.sample(time,lookDelta);
+  if(this.cloth&&frame)frame.cloth={...this.cloth.sample(time,looping?this.motionLayer.period:0)};
+  return frame
+ }
  express(){
   this.expressionRestore=[];
   if(this.doc.facials){applyFacials(this);return}
@@ -339,8 +432,10 @@ export class Assembly {
   if(!this.mixer)return;
   this.poseRevision++;
   for(const [m,value] of this.expressionRestore||[])m.set(value);
+  this.cloth?.restore();
   this.pose.restore();this.mixer.update(dt);this.pose.apply();
-  this.express();this.group.updateMatrixWorld(true)
+  this.express();this.group.updateMatrixWorld(true);
+  this.cloth?.sample(this.mixer.time)
  }
  setWire(v){
   this.wireframe=v;
@@ -375,6 +470,7 @@ export class Assembly {
  }
  dispose(){
   this.serial++;this.stop();this.garments?.trim(true);
+  this.cloth=null;
   for(const u of this.units.values())u.detach();
   for(const u of this.units.values())u.dispose();
   for(const v of this.textures.values())v.texture.dispose();

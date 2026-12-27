@@ -73,6 +73,7 @@ async function run(){
   assert.deepEqual(styles,['svs','mtoon']);
   const initialStyle=await page.inputValue('#maker-shading');
   assert.equal(initialStyle,'svs');
+  await preview.showCamera(page);
   await click('#maker-controls [data-camera=head]');
   await capture('svs-head');await style('mtoon');await capture('mtoon-head');
   assert.notEqual(screenshots['mtoon-head'],screenshots['svs-head']);

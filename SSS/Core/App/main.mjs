@@ -3,25 +3,29 @@ import {openReferencePanel} from '../UI/Reference/reference-panel.mjs';
 import {makerActions} from '../UI/Controls/maker-actions.mjs';
 import {shadowSettings} from '../Renderer/Materials/display.mjs';
 import {svsPoses} from '../Engine/Motion/svs-poses.mjs';
-import {dress,undress,recipes,placeAccessory,recipeFor,clothesSlots} from '../Engine/Clothes/wardrobe.mjs';
+import {lookDefaults} from '../Engine/Motion/motion-data.mjs';
+import {attachHairMasks,dress,undress,recipes,placeAccessory,recipeFor,clothesSlots,restoreCatalogParts,selectGarment} from '../Engine/Clothes/wardrobe.mjs';
 import {Library} from '../Storage/library.mjs';
 import {createBrowserEngine} from '../Automation/browser.mjs';
 import {Stage} from '../Renderer/Scene/stage.mjs';
 import {createThemes,rememberedTheme,rememberTheme} from '../UI/Themes/themes.mjs';
 import {createMaker} from '../UI/Layout/maker.mjs';
+import {createWorkspaces} from './workspaces.mjs';
+import {exportSharedGLB} from '../IO/Models/share.mjs';
 import {isLightAngle,previewValue} from '../UI/Preview/maker-preview.mjs';
 import {validateScene,compareFrame} from '../Automation/Validation/validation.mjs';
 import {validationHTML,showComparison} from '../UI/Advanced/validation-panel.mjs';
 import {restoreHead} from '../Engine/Face/heads.mjs';
 import {installedFoundation,ensureParts,restorePreviousProfile} from './embedded.mjs';
-import {resetFoundation,foundationReview} from '../Engine/Assembly/foundation.mjs';
+import {restoreMakerSources} from '../Engine/Character/starter.mjs';
+import {foundationReview} from '../Engine/Assembly/foundation.mjs';
 import {empty,changePart,checked,demand,parseProject,serializeProject,parseProfile,strictJSON,snapshotHistory,slotName,standardLight,channels,references} from '../Shared/document.mjs';
 import {readCard,saveCard,saveGameCard,params} from '../IO/Cards/cards.mjs';
 import {mergeShape,exportShape} from '../Engine/Parameters/parameters.mjs';
 import {pack,unpack} from '../IO/Packages/portable.mjs';
 import {extension,shortName} from '../Automation/Validation/inspection.mjs';
 import {esc,icon,fillIcons} from '../UI/Components/icons.mjs';
-import {btn,inspectHTML,tabsHTML,statsHTML,slotsHTML,percent,views,field,stack,note} from '../UI/Advanced/panels.mjs';
+import {btn,inspectHTML,statsHTML,slotsHTML,percent,field,stack,note} from '../UI/Advanced/panels.mjs';
 import {auditAssembly} from '../Automation/Validation/audit.mjs';
 import {auditHTML,dateLabel,defaultHTML,menuHTML,libraryHTML,libraryRows,historyHTML,recordHTML,ruleHTML,targetsHTML,helpHTML} from '../UI/Components/dialogs.mjs';
 
@@ -31,16 +35,15 @@ const $=s=>document.querySelector(s);
 const ui={app:$('#app'),panel:$('#inspector'),slots:$('#slots'),view:$('#viewport'),dialog:$('#dialog'),modal:$('#modal'),menu:$('#popover'),picker:$('#picker')};
 const history=snapshotHistory(empty()),lib=new Library();
 const state={lib,sel:'base',tab:'assets',items:1,material:0,folded:new Set(),mapTarget:null,paramSearch:'',openGroups:new Set(),
- developer:false,get inMaker(){return maker?.active},
+ developer:false,get inMaker(){return maker?.active},get isolateBody(){return !!stage?.isolateBody},
  get doc(){return history.value},get assembly(){return stage.assembly}};
 const controls=makerActions(state,__CA_START__,{change,run,message,selectSlot,filePrompt});
 let stage,lastAudit=null,working=false,ready=false,timer=null,menuAnchor=null,task=null,modalKind='',loadedId='',ruleIndex=-1;
-let atDefault=false,defaultInfo=null,sheet=null,maker,validation=null;
+let atDefault=false,defaultInfo=null,sheet=null,maker,workspaces,validation=null;
 const objectURLs=[];
 const part=(doc=state.doc,key=state.sel)=>doc.parts.find(p=>p.slot===key);
 const nameFor=()=>state.doc.name.replace(/[\\/:*?"<>|]/g,'_').trim().replace(/[. ]+$/,'')||'charaAuto';
 const safeJSON=doc=>new Blob([JSON.stringify(doc,null,2)],{type:'application/json'});
-const viewButton=id=>document.querySelector('button[data-act="'+id+'"]');
 const types={'whole-model':'.glb,.gltf,.obj',model:'.glb,.gltf,.obj',card:'.png,.json',profile:'.json',texture:'.png,.jpg,.jpeg,.webp',batch:'.glb,.gltf,.obj,.png,.jpg,.jpeg,.webp,.json','open-pack':'.zip','choose-default':'.glb,.zip'};
 
 function message(text,bad=false){
@@ -77,11 +80,11 @@ function closeMenu(){
 function menu(node,action){
  if(menuAnchor===node&&!ui.menu.hidden){closeMenu();return}
  closeMenu();menuAnchor=node;node.setAttribute('aria-expanded','true');
- ui.menu.className=action==='settings'?'settings-menu':action==='slot-add'||action==='view'?'short':'';
+ ui.menu.className=action==='settings'?'settings-menu':action==='slot-add'?'short':'';
  ui.menu.innerHTML=menuHTML(action,state);ui.menu.hidden=false;
  ui.menu.scrollTop=0;
  const r=node.getBoundingClientRect(),mw=ui.menu.offsetWidth,mh=ui.menu.offsetHeight;
- const left=action==='slot-add'?r.right+7:action==='view'?r.left:r.right-mw;
+ const left=action==='slot-add'?r.right+7:r.right-mw;
  const top=r.bottom+6+mh<=innerHeight-8?r.bottom+6:r.top-6-mh;
  ui.menu.style.top=Math.max(8,Math.min(top,innerHeight-mh-8))+'px';
  ui.menu.style.left=Math.max(8,Math.min(left,innerWidth-mw-8))+'px';
@@ -103,11 +106,7 @@ function mobile(side=''){
  ui.app.classList.toggle('left-open',side==='left');ui.app.classList.toggle('right-open',side==='right');
  $('#shade').hidden=side!=='left'&&side!=='right'
 }
-function focusMode(){
- mobile();const active=ui.app.classList.toggle('focus');
- viewButton('expand').innerHTML=icon(active?'Minimize':'Maximize');viewButton('expand').setAttribute('aria-pressed',active)
-}
-function rotate(q,azimuth){
+function rotate(q){
  const axes=[['X','#cc6371',1,0,0],['Y','#279b77',0,1,0],['Z','#4284c5',0,0,1]];
  const inv=q.clone().invert();
  const points=axes.map(([label,color,x,y,z])=>{
@@ -116,9 +115,6 @@ function rotate(q,azimuth){
  }).sort((a,b)=>a.z-b.z);
  $('#axis').innerHTML='<svg viewBox="0 0 70 70">'+points.map(p=>'<line x1="35" y1="35" x2="'+p.x+'" y2="'+p.y+'" stroke="'+p.color+'" stroke-width="1.6"/>'+
   '<circle cx="'+p.x+'" cy="'+p.y+'" r="7.4" fill="'+p.color+'"/><text x="'+p.x+'" y="'+(p.y+3.6)+'" font-size="10" font-weight="600" text-anchor="middle" fill="white">'+p.label+'</text>').join('')+'</svg>';
- const polar=stage.controls.getPolarAngle(),yaw=Math.sin(azimuth),front=Math.cos(azimuth);
- const key=polar<.012?'top':Math.abs(polar-Math.PI/2)>.012?'angle':Math.abs(yaw)<.012?front>0?'front':'back':Math.abs(front)<.012?yaw>0?'right':'left':'angle';
- $('#view-label').textContent=views[key]
 }
 let lastStatus='';
 function summary(editOnly=false){
@@ -127,12 +123,12 @@ function summary(editOnly=false){
  if(editOnly&&lastStatus===status)return;
  lastStatus=status;
  const doc=state.doc,visible=state.assembly.visible,filled=doc.parts.length>0;
- $('#title').textContent=doc.name;document.title=(history.dirty?'* ':'')+doc.name+' · charaAuto';
+ $('#title').textContent=doc.name;
  $('#dirty').hidden=!history.dirty;
  $('#undo').disabled=!history.undo;$('#redo').disabled=!history.redo;
  $('#part-count').textContent=doc.parts.length;$('#asset-count').textContent=lib.assets.size+' 项';
- $('#save').disabled=!ready||!visible;viewButton('capture').disabled=!visible;
- $('#welcome').hidden=filled;$('#invisible').hidden=!filled||visible;
+ $('#save').disabled=!ready||!visible;
+ $('#welcome').hidden=filled;$('#invisible').hidden=!filled||visible||!!state.assemblyView?.solo;
  ui.view.classList.toggle('filled',filled);
  $('#statistics').innerHTML=statsHTML(state.assembly.stats);
  const revision=lib.versions.find(v=>v.id===loadedId);
@@ -160,10 +156,10 @@ function render(top=false){
   state.inspect=stage.inspect=null;stage.invalidate()
  }
  const y=ui.panel.scrollTop,sy=ui.slots.scrollTop;
- $('#selection').textContent=slotName(state.sel);$('#tabs').innerHTML=tabsHTML(state.tab);
+ $('#selection').textContent=slotName(state.sel);
  ui.slots.innerHTML=slotsHTML(state);ui.slots.scrollTop=sy;
  ui.panel.innerHTML=inspectHTML(state);filterParameters();ui.panel.scrollTop=top?0:y;
- maker?.render()
+ maker?.render();workspaces?.sync()
 }
 function selectSlot(key){
  state.sel=key;state.material=0;
@@ -188,7 +184,7 @@ async function load(doc,id='',origin='import',startup=false){
  loadedId=id;state.sel=doc.parts.find(p=>p.slot==='base')?.slot||doc.parts[0]?.slot||'base';state.tab='assets';state.material=0;
  state.folded.clear();state.items=1;state.paramSearch='';state.openGroups.clear();mobile();close();
  // Only an explicit startup link may open the advanced editor.
- if(!startup)maker.open();
+ if(!startup){workspaces?.leave();maker.open()}
  render(true)
 }
 async function travel(back){
@@ -265,7 +261,11 @@ function applyMakerIdle(doc){
     !doc.parts.some(p=>p.slot==='base'&&p.asset===__CA_START__.looks.base)||
     matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const clip=svsPoses.find(clip=>clip.sourceId===idle.sourceId);
- if(clip)doc.clip=clip.id
+ if(clip){
+  doc.clip=clip.id;
+  doc.look={eyes:'camera',head:lookDefaults.head,...doc.look};
+  (doc.motion??={}).speed??=idle.speed
+ }
 }
 async function newCharacter({requireDefault=false,startup=false}={}){
  if(!startup){
@@ -329,13 +329,25 @@ async function useAsset(record,data){
    await change(async d=>{
     const item=recipes(__CA_START__,sel).find(r=>r.p.asset===id);
     if(item&&clothesSlots.includes(sel)&&d.library?.id==='samples-0000'&&d.sv?.slots?.[sel]){
+     selectGarment(d,__CA_START__,sel,item);
      d.sv.slots[sel].visible=true;
      await dress(d,sel,item,__CA_START__,lib,controls.ref);return
     }
-    lib.parts.install(d,sel,id);
-    if(d.sv?.slots?.[sel]&&item)d.sv.slots[sel].id=item.selection
+    lib.parts.install(d,sel,id,__CA_START__?.maker);
+    if(d.sv?.slots?.[sel]&&item){
+     d.sv.slots[sel].id=item.selection;
+     // The original runtime predates pigment maps. Complete just the
+     // restored built-in prefab without touching other slots or imports.
+     const installed=part(d,sel);
+     if(d.library?.id==='samples-0000'&&installed.prefab&&installed.prefab===item.p.prefab)
+      await attachHairMasks(lib,d,__CA_START__,[installed])
+    }
    },{frame:first||sel==='base',select:sel,tab:'assets'})
-  }else if(part()&&!part().visible)await change(d=>part(d).visible=true);
+  }else if(part()&&!part().visible)await change(d=>{
+   part(d).visible=true;
+   const setting=d.sv?.slots?.[sel];
+   if(setting?.visible!==undefined)setting.visible=true
+  });
   close();mobile();return
  }
  if(kind==='texture'&&state.mapTarget){
@@ -363,14 +375,14 @@ async function useAsset(record,data){
      if(card.sv)missing=await controls.importAppearance(doc,card.sv)
     },{tab:'shape',frame:true})
    }catch(e){await stage.sync(previous,true);throw e}
-   stage.isolateBody=false;close();maker.open();maker.render();controls.notify(missing);return
+   stage.isolateBody=false;close();workspaces?.leave();maker.open();maker.render();controls.notify(missing);return
   }
   await change(async doc=>{
    doc.card=id;doc.values={...doc.values,...card.values};
    if(card.name.trim())doc.name=shortName(card.name,64);
    if(card.sv)missing=await controls.importAppearance(doc,card.sv)
   },{tab:'shape'});
-  stage.isolateBody=false;close();maker.open();maker.render();
+  stage.isolateBody=false;close();workspaces?.leave();maker.open();maker.render();
   if(state.look)controls.notify(missing);else message('已载入 '+Object.keys(card.values).length+' 个参数。');return
  }
  if(kind==='profile'){
@@ -408,8 +420,13 @@ async function batch(files){
    const result=await lib.add(file,kind);if(result.reused)reused++;else imported++
   }catch(e){failures.push(file.name+' · '+e.message)}
  }
- await openLibrary(null,false);
- if(failures.length)$('#asset-rows').insertAdjacentHTML('beforebegin',note(failures.join('　'),'warn'));
+ if(workspaces?.current==='catalog'&&!ui.dialog.open){
+  await workspaces.assets.refresh();
+  if(failures.length)modal('batch','未登记的文件',note(failures.join('　'),'warn'))
+ }else{
+  await openLibrary(null,false);
+  if(failures.length)$('#asset-rows').insertAdjacentHTML('beforebegin',note(failures.join('　'),'warn'))
+ }
  message('新登记 '+imported+' 项，已存在 '+reused+' 项'+(failures.length?'，未登记 '+failures.length+' 项。':''),!!failures.length)
 }
 async function openFiles(files,action){
@@ -443,13 +460,19 @@ async function openFiles(files,action){
   if(data.format!=='SVChara'){
    await lib.refresh();
    if(!confirmNew())return;
-   await restorePreviousProfile(lib,data);await restoreHead(lib,data,__CA_START__);await load(data);message('已根据装配单恢复角色。');return
+   await restorePreviousProfile(lib,data);
+   await restoreMakerSources(lib,data,__CA_START__);
+   await restoreHead(lib,data,__CA_START__);
+   await restoreCatalogParts(lib,data,__CA_START__);
+   await controls.restoreLayers(data);
+   await load(data);message('已根据装配单恢复角色。');return
   }
   const {record}=await lib.add(file,'card');await useAsset(record,data);return
  }
  const {record,data,reused}=await lib.add(file,action);
  if(action==='texture'&&!state.mapTarget){
-  await openLibrary(null,false);
+  if(workspaces.current==='catalog'&&!ui.dialog.open)await workspaces.assets.refresh();
+  else await openLibrary(null,false);
  }else await useAsset(record,data);
  if(action!=='profile')message((reused?'复用已登记原件 · ':'已登记 · ')+record.name)
 }
@@ -515,9 +538,11 @@ function editInput(el,gesture=false){
   else if(key==='expression'){delete d.facials;(d.expression??={id:'',weight:1})[id]=v}
   else if(key==='facials')(d.facials??={})[id]=Number(v);
   else if(key==='pose')(d.pose??={})[id]=v;
-  else if(key==='motion')(d.motion??={})[id]=v;
+  else if(key==='look')(d.look??={})[id]=v;
+  else if(key==='motion')(d.motion??={speed:idle.speed})[id]=v;
   else if(key==='track'){
    const settings=d.motion??={};
+   settings.speed??=idle.speed;
    if(svsPoses.some(c=>c.id===v)){d.clip=v;settings.id=''}
    else{delete d.clip;settings.id=v}
   }
@@ -610,9 +635,17 @@ async function applyRule(){
 
 async function act(action,ref,node){
  if(working)return;
- if(!['settings','import','export','view','slot-add','developer'].includes(action))closeMenu();
+ if(!['settings','import','export','slot-add','developer'].includes(action))closeMenu();
  if(action==='close'){close();return}
  if(action==='import-slot')return controls.action(action,ref);
+ if(action==='look'){
+  const {editLook:key,value}=node.dataset;
+  if((state.doc.look?.[key]??lookDefaults[key])===value)return;
+  live(d=>{(d.look??={})[key]=value});
+  render();
+  document.querySelector('#pv-panel [data-edit-look="'+key+'"][aria-pressed=true]')?.focus({preventScroll:true});
+  return
+ }
  if(action==='background'){
   // Background swaps touch only the light record. Preserve the active slider,
   // palette scroll, camera and motion rather than rebuilding the assembly.
@@ -622,20 +655,42 @@ async function act(action,ref,node){
   return
  }
  if(action==='fit-reference')return openReferencePanel({assembly:stage.assembly,modal,close,change,message});
- if(['reset-one','reset-area','limit-area','item-copy','item-clear','wear-reset','coordinate','wear','wear-state','copy-outfits','skin-detail','set-pose','reset-facial','reset-display','reset-light','sync-hair','head-kind','face-style','copy-eye','auto-eye','eye-preset'].includes(action))
+ if(action==='body-cover-preview'){
+  return run('切换衣物体型修正',()=>change(d=>{
+   if(d.bodyCoverPreview===false)delete d.bodyCoverPreview;
+   else d.bodyCoverPreview=false
+  }))
+ }
+ if(action==='maker-reset'||action==='reset-area'){
+  const page=maker.resetScope();
+  if(page)return run('重置本页参数',()=>controls.resetPage(page));
+  return
+ }
+ if(['reset-one','limit-area','item-copy','item-clear','wear-outfit','wear-shirt','wear-option','wear-reset','wear-scheme','coordinate','wear','wear-state','copy-outfits','skin-detail','set-pose','reset-facial','reset-display','reset-light','sync-hair','head-kind','face-style','copy-eye','auto-eye','eye-preset'].includes(action))
   return run('更新人物外观',()=>controls.action(action,ref));
  if(action==='maker-open'||action==='debug-tools'){
   if(!maker)return;
-  if(ui.dialog.open)close();mobile();maker.open(action==='debug-tools'?'layers':undefined);return
+  if(ui.dialog.open)close();mobile();workspaces.leave();maker.open(action==='debug-tools'?'layers':undefined);return
  }
- if(action==='advanced'){
-  if(ui.app.classList.contains('focus'))focusMode();
-  state.tab=ref;maker.close();render(true);
-  mobile(innerWidth<=860?(ref==='assets'?'left':'right'):'');
-  return
+ if(action==='advanced'||action==='workspace'||action==='source-recipe'){
+  const key=action==='advanced'?'assembly':action==='source-recipe'?'catalog':ref;
+  const options=action==='advanced'?{tab:ref,drawer:true}:action==='source-recipe'?{slot:ref}:{};
+  return run('打开工作区',()=>workspaces.enter(key,options))
+ }
+ if(['check-workspace','filter-results','check-report','check-target'].includes(action)){
+  return run('读取验证结果',()=>workspaces.delivery.handle(action,ref))
+ }
+ if(action==='share-model'){
+  return run('正在生成并回读 GLB',async()=>{
+   let contents;
+   const blob=await exportSharedGLB(state.assembly,ref,info=>{contents=info});
+   download(blob,nameFor()+'-'+ref+'.glb');
+   workspaces.delivery.received(ref,blob,contents);stage.invalidate()
+  })
  }
  if(action==='developer'){
   setDeveloper(!state.developer);
+  render();
   node.setAttribute('aria-checked',String(state.developer));
   try{localStorage.setItem(developerKey,String(state.developer))}catch{ /* Local preferences may be disabled. */ }
   return
@@ -671,18 +726,14 @@ async function act(action,ref,node){
   }
   menu(node,action);return
  }
- if(['settings','import','export','view'].includes(action)){menu(node,action);return}
- if(action==='expand'){focusMode();return}
+ if(['settings','import','export'].includes(action)){menu(node,action);return}
  if(action==='save-sheet'&&sheet){download(sheet,nameFor()+'-三视图.png');return}
  if(action==='compare-frame'&&validation){$('#validation-file').click();return}
- if(action==='set-view'){
-  if(state.assembly.units.size)stage.frame(ref);
-  else message('装入模型后可切换视角。');
-  return
- }
  if(action==='frame'||action==='frame-part'){stage.frame('keep',ref||undefined);return}
- if(action==='grid'){stage.toggleGrid();ui.view.classList.toggle('nogrid',!stage.showGrid);viewButton('grid').setAttribute('aria-pressed',stage.showGrid);return}
- if(action==='wire'){stage.wire();viewButton('wire').setAttribute('aria-pressed',state.assembly.wireframe);return}
+ if(action==='wire'){
+  if(state.assemblyView?.active)return state.assemblyView.toggle('wire');
+  stage.wire();$('#tools [data-act=wire]').setAttribute('aria-pressed',state.assembly.wireframe);return
+ }
  if(action==='play'){
   const play=state.assembly.playing;
   if(play?.slot===state.sel&&play.index===Number(ref))stage.stop();else stage.play(state.sel,Number(ref));
@@ -704,10 +755,6 @@ async function act(action,ref,node){
   }],
   'maker-report':['核对头身、参数与场景',async()=>{
    download(safeJSON(foundationReview(state.doc,state.assembly,lib)),nameFor()+'-四层检查.json')
-  }],
-  'maker-reset':['恢复起始参数',async()=>{
-   const cfg=state.doc.profile?parseProfile(await (await lib.file(state.doc.profile,'profile')).text()):null;
-   await change(d=>{resetFoundation(d,cfg);delete d.pose;delete d.clip;delete d.motion;delete d.facials;applyMakerIdle(d);if(cfg?.values?.['body.pose']!==undefined)d.values['body.pose']=cfg.values['body.pose']});message('已恢复起始参数，可撤销。')
   }],
   'open-release':['核验本机发布版本',async()=>{
    if(!confirmNew())return;
@@ -831,7 +878,6 @@ document.addEventListener('change',e=>{
   })
  }
  if(el.matches('[data-item-destination]')&&el.value)return act('item-copy',el.value,el).catch(failure);
- if(el.matches('[data-eye-preset]')&&el.value)return act('eye-preset',el.value+':'+el.dataset.side+':'+Number(document.querySelector('[data-inc-color]').checked),el).catch(failure);
  if(el.id==='filter'){redrawLibrary();return}
  if(el.id==='rule-kind'){refreshRule();return}
  if(!el.dataset.edit||working)return;
@@ -854,21 +900,24 @@ window.addEventListener('resize',()=>{closeMenu();if(innerWidth>860)mobile()});
 window.addEventListener('beforeunload',e=>{if(history.dirty||working){e.preventDefault();e.returnValue=true}});
 window.addEventListener('keydown',e=>{
  const key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey;
- if(working)return;
+ if(working||e.defaultPrevented)return;
  if(ui.dialog.open){if(key==='enter'&&modalKind==='rename')act('apply-name').catch(failure);return}
+ if(document.querySelector('dialog[open]'))return;
  if(key==='escape'){
   if(e.isComposing||e.defaultPrevented)return;
   if(menuAnchor){const anchor=menuAnchor;closeMenu();anchor.focus()}
   else if(maker?.active)maker.dismiss();
-  else if(ui.app.classList.contains('focus'))focusMode();
   else if(!$('#shade').hidden)mobile();
-  else maker?.open();
+  else if(state.assemblyView?.solo)state.assemblyView.toggle('solo');
+  else {workspaces?.leave();maker?.open()}
   return
  }
  if(['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)&&!['range','checkbox'].includes(e.target.type))return;
  if(e.altKey)return;
- if(maker?.active&&!ctrl&&['v','w','g'].includes(key))return;
- let cmd=ctrl?({z:e.shiftKey?'redo':'undo',y:'redo',s:'save'})[key]:({f:'frame',g:'grid',w:'wire',v:'expand'})[key];
+ if(workspaces?.current==='catalog'&&key!=='s')return;
+ if(workspaces?.current==='delivery'&&!ctrl)return;
+ if(maker?.active&&!ctrl&&key==='w')return;
+ const cmd=ctrl?({z:e.shiftKey?'redo':'undo',y:'redo',s:'save'})[key]:({f:'frame',w:'wire'})[key];
  if(!cmd)return;
  e.preventDefault();
  if(cmd==='save'&&$('#save').disabled)return;
@@ -889,14 +938,18 @@ async function start(){
  const themes=createThemes();
  try{setDeveloper(localStorage.getItem(developerKey)==='true')}catch{setDeveloper(false)}
  try{
+  await welcome.prepared;
   welcome.stage('正在准备三维视口');
   stage=new Stage($('#stage'),lib,rotate,failure,__CA_START__);
-  rotate(stage.camera.quaternion,0);await stage.sync(state.doc);render();
+  rotate(stage.camera.quaternion);await stage.sync(state.doc);render();
   welcome.stage('正在读取本地资料库');
   await lib.init();ready=true;
   maker=createMaker(stage,state,{themes,
    openLibrary:slot=>{selectSlot(slot);act('library','part').catch(failure)}
   });
+  workspaces=createWorkspaces({stage,state,maker,source:__CA_START__,render,selectSlot,act,message,mobile,
+   change,run,useAsset,filePrompt,download,nameFor,controls,getRevision:()=>loadedId,
+   progress:text=>$('#wait-text').textContent=text});
   if(lib.head){
    welcome.stage('正在恢复上次保存的角色');
    try{await load(await lib.version(lib.head),lib.head,'saved',true)}
@@ -907,7 +960,10 @@ async function start(){
    try{await newCharacter({startup:true})}
    catch(e){message('默认人物未载入。'+e.message,true)}
   }
-  render();document.body.dataset.ready='yes'
+  render();await workspaces.fromHash();
+  welcome.stage('正在准备首次绘制');
+  await stage.firstFrame();await welcome.waitForVoice();
+  document.body.dataset.ready='yes'
  }catch(error){
   document.body.dataset.ready='failed';$('.signal').classList.add('off');$('#storage').textContent='启动异常';
   const text=stage?error.message:'浏览器未能创建 WebGL 2 画布。请开启硬件加速并使用新版 Chrome 或 Edge。';

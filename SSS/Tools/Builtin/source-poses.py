@@ -2,7 +2,7 @@
 # requires-python = ">=3.11"
 # dependencies = ["UnityPy==1.25.4", "numpy==2.4.6"]
 # ///
-"""Compile normal standing gestures from the supplied custom animation CAB."""
+"""Compile the female creator's complete motion menu from its list and animation CAB."""
 from argparse import ArgumentParser
 from base64 import b64encode
 from contextlib import ExitStack
@@ -21,8 +21,14 @@ import UnityPy
 ROOT = Path(__file__).resolve().parents[3]
 LIB = ROOT / 'SSS/abdata'
 AB = 'custom/animation/f/000_00.unity3d'
-STANDING = {0:'默认待机', 1:'A 字站姿', 3:'自然待机', 4:'轻快待机', 5:'冷静待机',
-            13:'站姿 02', 15:'站姿 03', 16:'站姿 04', 17:'站姿 05'}
+LABELS = {
+    'デフォルト待機':'默认待机', 'Aポーズ':'A 字站姿', '胸揺れ':'原地轻跳 · 胸部晃动',
+    '待機：普通':'自然待机', '待機：生意気':'轻快待机', '待機：クール':'冷静待机',
+    '待機：ギャル':'辣妹待机', '待機：健気':'坚毅待机', '待機：妖艶':'妩媚待机',
+    '待機：純粋無垢':'天真待机', '待機：母性':'温柔待机', '待機：小悪魔':'小恶魔待机',
+    '待機：ヤンキー':'不良少女待机',
+    **{f'立ちポーズ{i:02}':f'站姿 {i:02}' for i in range(2, 7)}
+}
 JOINTS = re.compile(r'cf_(?:j_(?:hips|waist|spine|neck|head|shoulder|arm|forearm|hand|thumb|index|middle|ring|little|thigh|leg|foot|toes)|d_(?:arm|forearm|elbo|leg|thigh|knee))')
 
 
@@ -41,9 +47,10 @@ def catalog(raw):
         v = stream.read(~n).decode()
         require(len(v.encode('utf-16-le')) == 2*units, 'Pose label')
         return v
-    require(unpack('<BI') == (1, 18), 'Pose table')
+    version, count = unpack('<BI')
+    require(version == 1 and 0 < count <= 1024, 'Pose table')
     rows = {}
-    for i in range(18):
+    for i in range(count):
         require(unpack('<IBI') == (i, 5, i), 'Pose order')
         bundle, label, table, clip = [text() for _ in range(4)]
         require(bundle == AB and table == 'custom_pose_f', 'Pose source')
@@ -183,30 +190,47 @@ def compile_poses(root):
         for path in sorted((root/'01_Unity/abdata'/AB).glob('CAB-*')):
             env.load_file(stack.enter_context(source(path).open('rb')), name=path.name)
         clips = {o.m_Name:o for obj in env.objects if obj.type.name == 'AnimationClip' for o in [obj.read()]}
-        for index, name in STANDING.items():
-            key, label = rows[index]
+        require(len({key for key, _ in rows.values()}) == len(rows), 'Duplicate creator motion')
+        for index, (key, label) in rows.items():
+            name = LABELS.get(label, label)
             clip = clips[key]
-            duration = round(clip.m_MuscleClip.m_StopTime*30)/30
-            require(clip.m_SampleRate == 30 and abs(duration-4/3)<1e-5, 'Unexpected sample rate or duration')
-            times = np.arange(0,40,4)/30
-            poses = [rig.evaluate(sample) for sample in channels(clip, times)]
+            motion, fps = clip.m_MuscleClip, clip.m_SampleRate
+            length = motion.m_StopTime - motion.m_StartTime
+            count = round(length*fps)
+            require(motion.m_LoopTime and 0 < fps <= 120 and 1 < count <= 3600
+                    and abs(count/fps-length)<1e-5, 'Invalid loop: '+key)
+            # Exclude only the duplicated endpoint. Keep all 15 distinct
+            # frames of the short jump and all 40 frames of each idle.
+            times = motion.m_StartTime + np.arange(count)/fps
+            samples = list(channels(clip, times))
+            poses = [rig.evaluate(sample) for sample in samples]
+            extra = {}
+            if key == 'action_f_00_22':
+                # Align the first planted frame to the retargeted rig. Ground
+                # the feet only while in contact, preserving the airborne arc.
+                hip_y = [s[rig.tracks['cf_j_hips'], 1][1] for s in samples]
+                offset = poses[0][0][1] - hip_y[0]
+                lift = [max(0., y+offset-p[1]) for y, (p, _) in zip(hip_y, poses)]
+                for dy, (p, _) in zip(lift, poses):
+                    p[1] += dy
+                extra['lift'] = np.round(lift, 6).tolist()
             tracks = list(poses[0][1])
-            require(len(tracks)>75, 'Incomplete standing rig')
+            require(len(tracks)==100 and all(list(q)==tracks for _,q in poses), 'Incomplete rig: '+key)
             packed = np.array([[v for k in tracks for v in quats[k]] for _, quats in poses])
             raw = np.rint(packed*32767).astype('<i2').tobytes()
-            entries.append(dict(id=key, name=name, sourceId=index, duration=duration,
+            entries.append(dict(id=key, name=name, sourceId=index, duration=count/fps,
                                 hips=[np.round(p,6).tolist() for p,_ in poses], joints=tracks,
-                                rotations=b64encode(raw).decode()))
+                                rotationsZ=b64encode(zlib.compress(raw, 9)).decode(), **extra))
             records.append(dict(id=key, sourceId=index, sourceName=label, name=name,
-                                pathID=str(clip.object_reader.path_id), frames=len(times), joints=len(tracks)))
+                                pathID=str(clip.object_reader.path_id), fps=fps, frames=count, joints=len(tracks)))
     body = json.dumps(entries, ensure_ascii=False, separators=(',',':')).encode()
     digest = sha256(body).hexdigest()
     standard = LIB/'standard/presets'/(digest+'.json')
     if not standard.exists():
         standard.write_bytes(body)
     require(standard.read_bytes()==body, 'Pose library mismatch')
-    report = dict(format='charaAuto.StandingClips',version=1,digest=digest,sources=sources,
-                  menuSize=len(rows),clips=records,notes='Local joint rotations and grounded hips only. No IK or physics.')
+    report = dict(format='charaAuto.StandingClips',version=2,digest=digest,sources=sources,
+                  menuSize=len(rows),clips=records,notes='Zlib-compressed int16 XYZW rotations, hip offsets and optional airborne lift in meters. No baked IK or physics.')
     (LIB/'source/manifests/poses-0000.json').write_bytes((json.dumps(report,indent=2,ensure_ascii=False)+'\n').encode())
     (ROOT/'SSS/Core/Engine/Motion/svs-pose-data.mjs').write_bytes(b'// Generated by builtin/source-poses.py\nexport default '+body+b';\n')
     print(digest,len(body),'bytes',len(records),'poses')

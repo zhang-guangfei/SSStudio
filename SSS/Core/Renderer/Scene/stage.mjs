@@ -3,19 +3,20 @@ import {mainLight,studioOrientation} from '../Lighting/light.mjs';
 import {shaderFor} from '../../../Shaders/Registry/index.mjs';
 import {normalizeBackground,studios} from '../Lighting/studios.mjs';
 import {sceneImage,drawScene} from './scenes.mjs';
-import {bodyInspection,outlinePass,backdrop} from '../Materials/display.mjs';
+import {bodyInspection,partInspection,outlinePass,backdrop} from '../Materials/display.mjs';
 import {inspectView} from '../../../Shaders/Debug/inspection-views.mjs';
 import {createPedestal,pedestalRadius} from './pedestal.mjs';
 import {poseBounds} from '../../Engine/Measurement/geometry.mjs';
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {Assembly} from '../../Engine/Assembly/assembly.mjs';
+import {HeadFollow} from '../../Engine/Motion/head-follow.mjs';
 import {GarmentCache} from '../../Engine/Clothes/garment-cache.mjs';
 import {Compositor} from '../Materials/compositor.mjs';
 import {demand} from '../../Shared/document.mjs';
 
 const V=T.Vector3,deg=T.MathUtils.degToRad;
-import {directions,fov,fullBodyFront,fitDistance} from '../Camera/framing.mjs';
+import {directions,fov,fullBodyFront,fitDistance,portraitNear} from '../Camera/framing.mjs';
 const tones={aces:T.ACESFilmicToneMapping,neutral:T.NeutralToneMapping,none:T.LinearToneMapping};
 
 const blobPNG=canvas=>new Promise((ok,fail)=>canvas.toBlob(blob=>blob?ok(blob):fail(Error('画布导出失败。')),'image/png'));
@@ -47,11 +48,21 @@ export class Stage {
   this.onError=onError;
   this.outlines=outlinePass();this.paused=false;this.timeline=0;
   this.mount=mount;this.assembly=new Assembly(lib,source?.looks);this.scene=new T.Scene();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)this.assembly.headFollow=new HeadFollow();
   this.scene.add(this.assembly.group);
+  // Assembly.apply, sample and animate already finish the live pose, including
+  // hair contacts. The stage has an identity root. Update lights, grid and
+  // any temporary drawing helpers without walking every joint again on
+  // camera-only frames or repeating that work for the outline pass.
+  this.scene.matrixWorldAutoUpdate=false;
+  this.scene.onBeforeRender=()=>{
+   for(const child of this.scene.children)if(child!==this.assembly.group)child.updateMatrixWorld()
+  };
   this.camera=new T.PerspectiveCamera(fov,1,.001,1000);this.camera.position.z=5;
   const renderer=this.renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:false});
   this.assembly.compositor=new Compositor(renderer);this.assembly.cachePalettes=true;
-  const catalog=source?.svsShaders?.cloth?.garments;
+  const catalog=source?.looks?.catalog?Object.fromEntries(source.looks.catalog
+   .filter(r=>r.p.mode==='skin').map(r=>[r.p.asset,r])):source?.svsShaders?.cloth?.garments;
   if(catalog)this.assembly.garments=new GarmentCache(catalog,navigator.deviceMemory>=8?512*1024**2:96*1024**2);
   this.svs=new SVSView(renderer,source,status=>{
    const notice=document.querySelector('[data-svs-info]');
@@ -88,40 +99,119 @@ export class Stage {
   this.pedestal=createPedestal(renderer);
   this.resizeObserver=new ResizeObserver(()=>this.size());
   this.resizeObserver.observe(mount);this.size();
-  this.frameTime=performance.now();this.showGrid=true
+  this.frameTime=performance.now()
  }
  invalidate(){
-  if(this.raf||this.disposed)return;
+  if(this.raf||this.disposed||this.suspended)return;
   this.raf=requestAnimationFrame(now=>{
    this.raf=null;
+   if(this.suspended)return;
    const dt=Math.max(0,Math.min((now-this.frameTime)/1000,.1));this.frameTime=now;
-   if(this.assembly.mixer){this.assembly.animate(dt);this.invalidate()}
-   else if(!this.paused&&this.period>0){
+   const sampling=!this.physicsDebug?.paused&&!this.assembly.mixer&&!this.paused&&this.period>0;
+   this.assembly.setViewpoint((this.solo?.camera??this.camera).position,sampling,dt);
+   if(this.physicsDebug?.paused){/* The developer panel owns the fixed step. */}
+   else if(this.assembly.mixer){this.assembly.animate(dt);this.invalidate()}
+   else if(sampling){
     this.timeline=(this.timeline+dt)%this.period;
-    this.assembly.sample(this.timeline);this.onTime?.(this.timeline,this.period);this.invalidate()
+    this.assembly.sample(this.timeline,true,dt);this.onTime?.(this.timeline,this.period);this.invalidate()
    }
+   // Finish both eye and head motion after input stops, even on pause.
+   if(this.assembly.lookActive&&!this.assembly.mixer)this.invalidate();
    if(this.cameraChanged){
     this.cameraChanged=false;
     if(this.cameraFeedback)this.cameraFeedback();
-    else this.rotate(this.camera.quaternion,this.controls.getAzimuthalAngle())
+    else this.rotate(this.camera.quaternion)
    }
-   const render=()=>this.renderer.render(this.scene,this.camera);
-   if(this.isolateBody)bodyInspection(this.assembly,()=>this.draw());
-   else if(this.inspect){
-    try{inspectView(this.scene,this.assembly,this.inspect,render)}
-    catch(e){this.inspect=null;render()}
-   }else this.draw()
+   this.previewGeometry(()=>{
+    const render=()=>this.renderer.render(this.scene,this.camera);
+    if(this.isolateBody)bodyInspection(this.assembly,()=>this.draw(this.camera,this.controls.target,undefined,true));
+    else if(this.inspect){
+     try{inspectView(this.scene,this.assembly,this.inspect,render)}
+     catch(e){this.inspect=null;render()}
+    }else this.draw(this.camera,this.controls.target,this.solo?.unit.slot)
+   });
+   this.physicsDebug?.draw()
   })
  }
- draw(camera=this.camera){
+ previewGeometry(draw){
+  const unit=this.solo?.unit;
+  return unit&&this.assembly.units.get(unit.slot)===unit?partInspection(this.assembly,unit,draw):draw()
+ }
+ async firstFrame(){
+  if(this.suspended||this.disposed||!this.assembly.units.size)return;
+  if(this.svs.pass){
+   this.suspended=true;
+   try{
+    this.camera.updateMatrixWorld(true);
+    const basis=studioOrientation(this.camera,this.lightBasis);
+    this.orientLights(this.assembly.doc.light,basis);
+    await this.svs.warmup(this.scene,this.camera,this.assembly,basis,this.sun)
+   }catch(e){this.fallback(e)}
+   finally{this.suspended=false}
+   this.size()
+  }
+  this.invalidate();
+  // Insert a fence after the scheduled draw. Poll without blocking or
+  // delaying the next frame. Background tabs can stop receiving frames.
+  const gl=this.renderer.getContext();
+  if(document.hidden||gl.isContextLost())return;
+  await new Promise(resolve=>{
+   let id,fence;
+   const done=()=>{
+    document.removeEventListener('visibilitychange',done);
+    clearTimeout(timeout);
+    if(fence)gl.deleteSync(fence);
+    cancelAnimationFrame(id);resolve()
+   };
+   const poll=()=>{
+    if(fence&&!gl.isContextLost()&&gl.clientWaitSync(fence,0,0)===gl.TIMEOUT_EXPIRED){
+     id=requestAnimationFrame(poll)
+    }else done()
+   };
+   const timeout=setTimeout(done,5000);
+   document.addEventListener('visibilitychange',done);
+   id=requestAnimationFrame(()=>{
+    fence=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);
+    if(fence)gl.flush();
+    id=requestAnimationFrame(poll)
+   })
+  })
+ }
+ // Keep the original orbit for screenshots and for returning to the outfit.
+ isolatePart(unit){
+  if(this.solo?.unit===unit)return;
+  const {camera,controls}=this;
+  if(unit){
+   this.solo??={camera:camera.clone(),target:controls.target.clone(),trackHead:this.trackHead,
+    min:controls.minDistance,max:controls.maxDistance};
+   this.solo.unit=unit;
+   this.frame('keep')
+  }else if(this.solo){
+   const {camera:previous,target,trackHead,min,max}=this.solo;
+   this.solo=null;
+   this.trackHead=trackHead;
+   controls.minDistance=min;controls.maxDistance=max;controls.target.copy(target);
+   camera.position.copy(previous.position);camera.near=previous.near;camera.far=previous.far;
+   camera.updateProjectionMatrix();controls.update();controls.saveState()
+  }
+  this.invalidate()
+ }
+ draw(camera=this.camera,target=this.controls.target,soloSlot,bodyOnly=false){
+  if(camera.isPerspectiveCamera&&this.hasPortrait()){
+   const scale=this.assembly.units.get('base')?.node.scale.x||1;
+   const near=portraitNear(camera.position.distanceTo(target),scale);
+   if(Math.abs(near-camera.near)>1e-7){
+    camera.near=near;camera.updateProjectionMatrix()
+   }
+  }
   camera.updateMatrixWorld(true);
   const basis=studioOrientation(camera,this.lightBasis);
   if(this.assembly.doc)this.orientLights(this.assembly.doc.light,basis);
   const studio=normalizeBackground(this.assembly.doc?.light.background);
-  const display=!this.inspect&&!this.assembly.wireframe&&this.hasPortrait()&&
-   this.pedestal.prepare(this.assembly,studio,camera,basis)?this.pedestal:null;
+  const display=!soloSlot&&!this.inspect&&!this.assembly.wireframe&&this.hasPortrait()&&
+   this.pedestal.prepare(this.assembly,studio,camera,basis,bodyOnly)?this.pedestal:null;
   if(shaderFor(this.assembly.doc?.light.style).portrait){
-   try{if(this.svs.render(this.scene,camera,this.assembly,display,basis,this.sun))return}
+   try{if(this.svs.render(this.scene,camera,this.assembly,display,basis,this.sun,soloSlot))return}
    catch(e){this.fallback(e)}
   }
   this.outlines.draw(this.renderer,this.scene,camera,this.assembly);
@@ -133,6 +223,8 @@ export class Stage {
   this.svs.report(msg);this.onError(msg)
  }
  size(){
+  // Keep the last actual viewport for captures while a workspace covers it.
+  if(this.suspended)return;
   const w=Math.max(1,this.mount.clientWidth),h=Math.max(1,this.mount.clientHeight);
   this.renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2,Math.sqrt(4800000/w/h)));
   this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();
@@ -191,7 +283,7 @@ export class Stage {
    viewport.classList.toggle('with-studio',image instanceof HTMLCanvasElement);
    viewport.style.setProperty('--ca-image',studios[background]?.css??(image?'url("'+image.src+'")':'none'))
   }
-  this.grid.visible=!!this.assembly.units.size&&this.showGrid&&!image;
+  this.grid.visible=!!this.assembly.units.size&&!image&&!this.mount.closest('#app:not(.maker)');
   this.controls.enabled=!!this.assembly.units.size;
   this.invalidate()
  }
@@ -212,7 +304,9 @@ export class Stage {
   });
   return bounds
  }
- initialView(){return 'front'}
+ // A full model import may not have a separate head. Preserve fit-to-model
+ // framing there and in the advanced workspace.
+ initialView(){return this.hasPortrait()&&this.mount.closest('#app.maker')?'bust':'front'}
  hasPortrait(){
   const doc=this.assembly.doc;
   return doc?.library?.id==='samples-0000'&&doc.parts.some(p=>p.slot==='head'&&p.visible)
@@ -234,7 +328,7 @@ export class Stage {
   this.controls.target.add(shift);this.camera.position.add(shift);
   this.controls.update()
  }
- frame(view='front',slot){
+ frame(view='front',slot=this.solo?.unit.slot){
   if(view==='bust'||slot==='bust'){
    const head=this.bounds('head');
    if(!head.isEmpty()){
@@ -253,7 +347,7 @@ export class Stage {
     controls.update();controls.saveState();this.invalidate();return
    }
   }
-  const box=this.bounds(slot);if(box.isEmpty())return;
+  const box=this.previewGeometry(()=>this.bounds(slot));if(box.isEmpty())return;
   this.trackHead=slot==='head'?'head':null;
   const center=box.getCenter(new V()),size=box.getSize(new V());
   const camera=this.camera,controls=this.controls;
@@ -263,11 +357,11 @@ export class Stage {
   if(fullPreview&&view==='front')fullBodyFront(dir);
   let fit=fitDistance(camera,size,dir,camera.aspect)*(portrait&&slot==='head'?1.1:1);
   if(fullPreview){
-   // Keep the near rim of the studio plinth clear of the camera toolbar.
+   // Keep the near rim of the studio plinth visible on short screens.
    const height=Math.max(1,this.mount.clientHeight);
    const bottom=Math.min(.29,(height<560?77:115)/height),tan=Math.tan(deg(camera.fov/2));
    const rim=pedestalRadius+.05; // Include the foot-to-model centre offset.
-   // Fit the head and the rim above the toolbar, including on portrait screens.
+   // Fit the head and rim inside the portrait viewport as well.
    const tilt=Math.max(0,dir.y),flat=Math.hypot(dir.x,dir.z);
    const above=.5-Math.min(.18,65/height),below=.5-bottom;
    const head=size.y/2,foot=head+.061;
@@ -310,13 +404,18 @@ export class Stage {
  }
  async sync(doc,reframe=false){
   const before=this.assembly.units.size;
-  const anchor=reframe?null:this.portraitAnchor();
+  if(reframe){
+   this.assembly.headFollow?.reset();
+   this.assembly.viewpoint=null
+  }
+  const anchor=reframe||this.assembly.doc?.look?.head!==doc.look?.head?null:this.portraitAnchor();
   await this.assembly.sync(doc);this.motionChanged(doc,reframe);
   try{await this.svs.prepare(doc)}catch(e){this.fallback(e)}
   this.followPortrait(anchor);
   this.light(doc.light);
   if(reframe||!before){
-   this.frame(this.initialView())
+   const view=this.initialView();
+   this.frame(view);this.onReframe?.(view)
   }
   this.invalidate()
  }
@@ -327,13 +426,12 @@ export class Stage {
   if(section==='light'){
    this.assembly.stop();this.assembly.relight(doc);this.light(doc.light);return
   }
-  const anchor=this.portraitAnchor();
+  const anchor=this.assembly.doc?.look?.head!==doc.look?.head?null:this.portraitAnchor();
   this.assembly.stop();this.assembly.apply(doc,undefined,section==='values');this.motionChanged(doc,false);
   this.followPortrait(anchor);this.light(doc.light)
  }
  play(slot,index){this.assembly.play(slot,index);this.frameTime=performance.now();this.invalidate()}
  stop(){this.assembly.stop();this.invalidate()}
- toggleGrid(){this.showGrid=!this.showGrid;this.grid.visible=this.showGrid&&!this.backImage&&!!this.assembly.units.size;this.invalidate()}
  wire(){this.assembly.setWire(!this.assembly.wireframe);this.invalidate()}
  async showcase(){
   const {assembly,renderer,scene,grid}=this;
@@ -353,6 +451,7 @@ export class Stage {
   const size=renderer.getSize(new T.Vector2()),ratio=renderer.getPixelRatio();
   const viewport=renderer.getViewport(new T.Vector4()),show=grid.visible,wire=assembly.wireframe;
   try{
+   if(this.physicsDebug)this.physicsDebug.suppressed=true;
    grid.visible=false;if(wire)assembly.setWire(false);
    renderer.setDrawingBufferSize(panelWidth,panelHeight,1);
    // Finish every view synchronously before the next animation tick.
@@ -366,6 +465,7 @@ export class Stage {
     ctx.drawImage(renderer.domElement,i*panelWidth,0)
    }
   }finally{
+   if(this.physicsDebug)this.physicsDebug.suppressed=false;
    grid.visible=show;if(wire)assembly.setWire(true);
    renderer.setDrawingBufferSize(size.x,size.y,ratio);renderer.setViewport(viewport);
    this.invalidate()
@@ -377,30 +477,37 @@ export class Stage {
   if(backgroundImage?.decode)await backgroundImage.decode();
   demand(this.assembly.visible,'没有可见网格，请检查部件的显示状态。');
   const {renderer,grid,scene,assembly}=this,size=renderer.getSize(new T.Vector2()),ratio=renderer.getPixelRatio();
-  const show=grid.visible,camera=this.camera.clone();
+  const show=grid.visible,camera=(this.solo?.camera??this.camera).clone();
+  let target=this.solo?.target??this.controls.target;
+  if(this.solo){
+   camera.aspect=this.camera.aspect;camera.fov=this.camera.fov;camera.updateProjectionMatrix()
+  }
   const canvas=document.createElement('canvas');
   try{
+   if(this.physicsDebug)this.physicsDebug.suppressed=true;
    if(card){
-    const box=this.bounds(),dir=camera.position.clone().sub(this.controls.target).normalize(),center=box.getCenter(new V());
+    const box=this.bounds(),dir=camera.position.clone().sub(target).normalize(),center=box.getCenter(new V());
+    target=center;
     camera.aspect=.8;camera.position.copy(center).addScaledVector(dir,fitDistance(camera,box.getSize(new V()),dir,camera.aspect));
     camera.lookAt(center);camera.updateProjectionMatrix();
     renderer.setPixelRatio(1);renderer.setSize(640,800,false)
    }
    grid.visible=false;
-   this.draw(camera);
+   this.draw(camera,target);
    const from=renderer.domElement;
    canvas.width=from.width;canvas.height=from.height;
    const ctx=canvas.getContext('2d');ctx.fillStyle=this.background;ctx.fillRect(0,0,canvas.width,canvas.height);
    drawScene(ctx,backgroundImage,canvas.width,canvas.height);
    ctx.drawImage(from,0,0)
   }finally{
+   if(this.physicsDebug)this.physicsDebug.suppressed=false;
    if(card){renderer.setPixelRatio(ratio);renderer.setSize(size.x,size.y,false)}
    grid.visible=show;this.invalidate()
   }
   return blobPNG(canvas)
  }
  dispose(){
-  this.disposed=true;cancelAnimationFrame(this.raf);this.resizeObserver.disconnect();this.svs.dispose();this.outlines.dispose();
+  this.disposed=true;this.physicsDebug?.dispose();cancelAnimationFrame(this.raf);this.resizeObserver.disconnect();this.svs.dispose();this.outlines.dispose();
   this.controls.dispose();this.grid.dispose();this.pedestal.dispose();this.lights.key.shadow.dispose();this.assembly.dispose();this.renderer.dispose()
  }
 }

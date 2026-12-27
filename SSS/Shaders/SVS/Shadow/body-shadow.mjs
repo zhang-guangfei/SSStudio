@@ -90,11 +90,12 @@ export function createBodyShadow(renderer,cells){
     if(spec.family==='transparent')continue;
     const unit=assembly.units.get(spec.slot),part=assembly.doc.parts.find(p=>p.slot===spec.slot);
     if(!part?.visible||!unit?.node.visible)continue;
-    const settings=part.materials[0];
-    if(settings.alphaMode==='blend'||settings.opacity===0)continue;
     for(const [i,mesh] of unit.meshes.entries()){
      if(!mesh.visible||part.hidden.includes(i)||!cloth.meshes.has(mesh))continue;
-     const map=mesh.material.map??assembly.textures.get(spec.slot+'|0|map')?.texture;
+     const route=cloth.byMesh?.get(mesh)??spec,index=route.index??0;
+     const settings=part.materials[index];
+     if(route.family==='transparent'||route.family==='socksAlpha'||settings.alphaMode==='blend'||settings.opacity===0)continue;
+     const map=mesh.material.map??assembly.textures.get(spec.slot+'|'+index+'|map')?.texture;
      const cutoff=map&&settings.alphaMode==='mask'?(settings.alphaTest??.5)/(settings.opacity??1):0;
      casters.push([mesh,cutoff?map:null,cutoff])
     }

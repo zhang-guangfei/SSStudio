@@ -54,8 +54,8 @@ export function createPedestal(renderer){
  key.shadow.camera.updateProjectionMatrix();
  scene.add(disk,sky,key,fill);
  const shadowDirection=new T.Vector3();
- let room,lastSole,points=[],lastPose=-1,preset,shadowPose=-1;
- function prepare(a,id,camera,basis){
+ let room,lastSole,points=[],lastPose=-1,preset,shadowPose=-1,lastBodyOnly=false;
+ function prepare(a,id,camera,basis,bodyOnly=false){
   const base=a.units.get('base'),shoes=a.units.get('shoes');
   const l=base?.names.get('cf_j_foot_L'),r=base?.names.get('cf_j_foot_R');
   if(lastSole&&lastSole!==base&&lastSole!==shoes){lastSole=null;points=[]}
@@ -66,7 +66,10 @@ export function createPedestal(renderer){
    material.color.setHex(surface);sky.color.setHex(up);sky.groundColor.setHex(down);
    key.color.setHex(main);fill.color.setHex(soft);scene.environmentIntensity=intensity
   }
-  const sole=shoes?.meshes.some(m=>m.visible)?shoes:base;
+  // Temporary clothing visibility changes the casters without editing the pose.
+  // A card capture also returns to the dressed state for just one draw.
+  if(lastBodyOnly!==bodyOnly){lastBodyOnly=bodyOnly;shadowPose=-1}
+  const sole=!bodyOnly&&shoes?.node.visible&&shoes.meshes.some(m=>m.visible)?shoes:base;
   if(lastPose!==a.poseRevision||lastSole!==sole){
    lastPose=a.poseRevision;
    l.getWorldPosition(left);r.getWorldPosition(right);
@@ -81,7 +84,11 @@ export function createPedestal(renderer){
    }
    if(!Number.isFinite(y))return false;
    disk.position.copy(left).lerp(right,.5);
-   disk.position.z+=.045;disk.position.y=y-.0305
+   // The soles leave the floor during the creator's short jump. Subtract
+   // their animated lift so the platform stays under the character.
+   const lift=a.doc.clip&&!a.mixer&&base.groundLift?
+    base.groundLift*base.names.get('cf_j_hips').parent.matrixWorld.elements[5]:0;
+   disk.position.z+=.045;disk.position.y=y-lift-.0305
   }
   if(!points.length||camera.position.y<=disk.position.y+.03)return false;
   if(!disk.geometry.boundingBox)disk.geometry.computeBoundingBox();
@@ -101,7 +108,6 @@ export function createPedestal(renderer){
   key.shadow.autoUpdate=false;
   key.shadow.needsUpdate=key.castShadow&&(shadowPose!==a.poseRevision||!shadowDirection.equals(key.position));
   if(key.shadow.needsUpdate){
-   a.group.updateMatrixWorld(true);
    casters.clear();
    a.group.traverseVisible(m=>{
     if(!m.isMesh)return;
@@ -123,10 +129,17 @@ export function createPedestal(renderer){
   }
   return true
  }
- // The proxies share the current skinned geometry. Three uses its normal
- // depth shader for shadows. The colour pass clips every proxy vertex.
+ // Three collects the colour list before projecting the shadow casters.
+ // Expose the proxies only when this light builds its shadow frustum so
+ // the colour pass never submits a second copy of the entire character.
  const casters=new T.Group(),proxies=new WeakMap();
  const shadowOnly=shadowOnlyMaterial();
+ casters.visible=false;
+ const updateShadow=key.shadow.updateMatrices.bind(key.shadow);
+ key.shadow.updateMatrices=(...args)=>{
+  updateShadow(...args);
+  casters.visible=true
+ };
  scene.add(casters);
  // SVS has already composited the character into the default framebuffer.
  // Apply the reference ACES pass only to visible platform pixels. MToon can
@@ -144,7 +157,7 @@ export function createPedestal(renderer){
    renderer.render(scene,camera);
    if(key.castShadow){shadowPose=lastPose;shadowDirection.copy(key.position)}
   }finally{
-   casters.clear();coverage.value=null;
+   casters.visible=false;casters.clear();coverage.value=null;
    Object.assign(renderer,{autoClear,toneMapping,toneMappingExposure});
    Object.assign(shadowMap,{autoUpdate,enabled})
   }

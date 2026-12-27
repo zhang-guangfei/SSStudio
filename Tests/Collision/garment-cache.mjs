@@ -37,4 +37,29 @@ assert.ok(cache.has(shirt));assert.equal(cache.entries.size,1);
 await scene.sync(wear(b));assert.equal(loads.get(b),2);
 assert.ok(!cache.has(scene.units.get('top'))&&!cache.entries.has(external));
 scene.dispose();assert.equal(cache.entries.size,0);assert.equal(cache.bytes,0);
+
+// Detaching a covered high-resolution layer must not force the previous
+// visible outfit out of the cache. Keep only decoded inputs for the layer.
+const MiB=1024**2,limited=new GarmentCache(cache.catalog,48*MiB);
+let released=0,disposed=0;
+const binding=(id,visible,size)=>{
+ const unit={id,slot:'top',meshes:[{visible}],releaseMaterials(){released++},dispose(){disposed++}};
+ const texture={image:{width:size,height:size},source:{},dispose(){released++}};
+ assert.ok(limited.retain(unit,new Map([['top|0|map',{unit,texture,id}]])));
+ return {unit,texture}
+};
+const light=binding(a,true,1024),heavy=binding(b,false,2048);
+limited.trim();
+assert.ok(limited.bytes<=limited.limit&&limited.has(light.unit));
+const entry=limited.lookup({slot:'top',asset:b});
+assert.equal(entry.unit,heavy.unit);
+assert.equal(entry.images.get(b),heavy.texture.source);
+assert.equal(entry.textures.size,0);
+assert.equal(limited.has(heavy.unit),false,'SVS must release the detached passes');
+assert.equal(released,2);
+assert.equal(disposed,0);
+assert.equal(limited.take(heavy.unit),entry);
+limited.trim(true);
+assert.equal(disposed,1);assert.equal(released,3);
+assert.equal(limited.bytes,0);
 console.log('PASS palette reuse, revision changes, relighting, rebind, rollback, LRU, external assets and disposal');

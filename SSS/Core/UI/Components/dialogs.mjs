@@ -1,5 +1,5 @@
 import {esc,icon} from './icons.mjs';
-import {btn,plain,field,options,emptyMsg,note,stack,kindIcon,kindName,statusBadge,views,paramName} from '../Advanced/panels.mjs';
+import {btn,plain,field,options,emptyMsg,note,stack,kindIcon,kindName,statusBadge,paramName} from '../Advanced/panels.mjs';
 import {visibleSize,extension} from '../../Automation/Validation/inspection.mjs';
 import {slotName,lerpRule} from '../../Shared/document.mjs';
 import {params} from '../../IO/Cards/cards.mjs';
@@ -9,14 +9,15 @@ const divider='<div class="menu-line"></div>';
 export function menuHTML(action,{doc,sel,assembly,lib,developer}){
  const has=assembly.visible;
  if(action==='settings')return '<div class="settings-caption">高级工具</div>'+
-  entry('library','Database','资产管理')+
-  entry('advanced','Layers','模型装配','','assets')+
-  entry('advanced','Bone','骨骼与形态键','','shape')+
-  entry('advanced','Palette','材质编辑','','materials')+
-  entry('advanced','SunMedium','灯光编辑','','light')+
-  entry('debug-tools','ScanEye','开发调试')+divider+
+  entry('workspace','Database','全部资产','查找原件、配方与引用','catalog')+
+  entry('advanced','Layers','角色装配','部件、骨骼与实时检查图层','assets')+
+  entry('workspace','FileDown','验证与导出','检查角色，导出 GLB、人物卡与图像','delivery')+divider+
+  '<div class="settings-caption">快捷入口</div><div class="ws-shortcuts">'+
+  entry('library','FolderOpen','选取原件')+entry('advanced','Bone','形态键','','shape')+
+  entry('advanced','Palette','材质','','materials')+entry('advanced','SunMedium','灯光','','light')+
+  entry('debug-tools','ScanEye','场景调试')+'</div>'+divider+
   '<button class="flat menu-entry" data-act="developer" role="switch" aria-label="开发者模式" aria-checked="'+developer+'">'+
-   icon('Braces')+'<span>开发者模式<small>显示网格统计与机位参数</small></span><i class="developer-switch" aria-hidden="true"></i></button>'+
+   icon('Braces')+'<span>开发者模式<small>显示款式编号、网格统计与机位参数</small></span><i class="developer-switch" aria-hidden="true"></i></button>'+
   divider+entry('help','CircleHelp','操作帮助');
  if(action==='import')return (matchMedia('(max-width:420px)').matches?entry('new','FilePlus2','新建角色')+divider:'')+entry('model','Box','模型部件','装入'+slotName(sel)+' · GLB / glTF / OBJ')+
   entry('whole-model','FileBox','Blender 整体模型','打开为独立装配 · GLB / glTF / OBJ')+
@@ -27,7 +28,8 @@ export function menuHTML(action,{doc,sel,assembly,lib,developer}){
   (lib?.local?'':entry('open-release','Package','打开本机发布版','读取 samabaka 资产库的当前版本'))+divider+
   entry('batch','FolderPlus','批量登记资产','添加到库中，保留当前装配')+
   entry('texture','ImagePlus','贴图','PNG / JPEG / WebP')+entry('profile','FileJson','联动与灯光配置','charaAuto.Profile · JSON');
- if(action==='export')return (doc.card||doc.library?.id==='samples-0000'&&typeof __CA_START__!=='undefined'&&__CA_START__?.svCard?entry('save-original','FileImage','SVS 互通角色卡','SVChara PNG · 形态、外观与三套搭配'):'')+
+ if(action==='export')return entry('workspace','FileDown','验证与导出','GLB 完整版、极简版与全部格式','delivery')+divider+
+  (doc.card||doc.library?.id==='samples-0000'&&typeof __CA_START__!=='undefined'&&__CA_START__?.svCard?entry('save-original','FileImage','SVS 互通角色卡','SVChara PNG · 形态、外观与三套搭配'):'')+
   entry('save-card','Copy','charaAuto 工程卡','含动作与灯光设置，依赖本地原件','',!has)+
   entry('save-shape','SlidersHorizontal','形态参数','97 项数值 · 不含模型、姿势和灯光','',
    !params.every(({key})=>doc.values[key]>=0&&doc.values[key]<=1))+
@@ -36,14 +38,12 @@ export function menuHTML(action,{doc,sel,assembly,lib,developer}){
   entry('audit','ListChecks','来源与缺件检查','按原件摘要核对 11 项需求')+
   entry('save-profile','SlidersHorizontal','参数与灯光配置','JSON · 可用于其他装配')+
   divider+
-  entry('save-model','Box','导出 GLB',doc.parts.length===1&&!doc.parts[0].hidden.length?'可见模型、蒙皮、形态键及内嵌动作':'可见装配、蒙皮及形态键，不含动作','glb',!has)+
+  entry('save-model','Box','基础 GLB',doc.parts.length===1&&!doc.parts[0].hidden.length?'可见模型、蒙皮、形态键及内嵌动作':'可见装配、蒙皮及形态键，不含动作','glb',!has)+
   entry('save-model','Triangle','导出 OBJ','当前形状与 UV，仅静态网格','obj',!has)+
   entry('showcase','LayoutGrid','人物三视图','同一比例 · 正面、右侧、背面','',!has)+
   entry('capture','Camera','视口截图','PNG · 隐藏辅助线','',!has);
  if(action==='slot-add')return entry('model','FileUp','导入到'+slotName(sel))+entry('library','FolderOpen','从资产库装入')+
   (assembly.units.has(sel)?divider+entry('remove','Trash2','移除当前部件','原件将保留在库中',sel):'');
- if(action==='view')return Object.entries(views).map(([key,label])=>entry('set-view',key==='angle'?'Cuboid':'Box',label,'',key)).join('')+
-  divider+entry('showcase','LayoutGrid','人物三视图','','',!has);
  return ''
 }
 export function defaultHTML(state,info,url,error){
@@ -140,10 +140,10 @@ export function targetsHTML(unit,kind,b){
 export function helpHTML(local){
  return stack('<div class="help stack"><h3>角色制作</h3><p>用面部、身体、发型、服装和饰物调整人物。在「预览设置 → 主题」中切换背景、展台和界面配色。预览设置也可以调整表情、动作与灯光。Esc 可关闭弹层或收起制作面板。</p>'+
   '<h3>默认人物与展示</h3><p>在「导入 → 默认人物」中指定一个起始版本。新建角色会恢复这个版本，重新打开时优先恢复上次保存的版本。选择「导出 → 人物三视图」同步查看当前姿态的正面、右侧和背面。</p>'+
-  '<h3>高级工具</h3><p>在「设置 → 模型装配」选中左侧槽位，再导入带内嵌资源的 GLB、自包含 glTF 或静态 OBJ。也可批量登记，再从资产库装入各部件。OBJ 不读取外部 MTL。模型单件 128 MiB 以内，OBJ 48 MiB 以内。通过「开发调试」查看装配和形变检查。开启「开发者模式」可显示网格统计与机位参数。</p>'+
+  '<h3>高级工具</h3><p>在「全部资产」查找配方和原件。在「角色装配」选中左侧槽位，查看绑定或装入 GLB、自包含 glTF 或静态 OBJ。OBJ 不读取外部 MTL。模型单件 128 MiB 以内，OBJ 48 MiB 以内。「验证与导出」可检查装配、导出人物卡和通用模型。开发者模式显示网格统计与机位参数。</p>'+
   '<h3>标准化运行包</h3><p>选择「导入 → 运行包或移交包」打开离线转换生成的 ZIP。程序将校验版本、依赖和摘要，再试装部件。'+(local?'':'也可以从本机资料库打开当前发布版本。')+'</p>'+
   '<h3>绑定与调节</h3><p>装入基础模型后，饰品可选骨骼挂点。共享骨架要求同名骨骼的父级、初始姿态和逆绑定矩阵一致。形态页可添加参数联动。</p>'+
-  '<h3>操作</h3><p>左键旋转，右键平移，滚轮缩放。按 F 居中。高级编辑中可用 G 切换网格，W 切换线框，V 切换专注模式。Ctrl Z 撤销，Ctrl Shift Z 重做，Ctrl S 保存版本。</p>'+
+  '<h3>操作</h3><p>左键旋转，右键平移，滚轮缩放，按 F 居中。在「角色装配」中按 W 切换纯线框，点击「贴图」切换无贴图白模。点击「骨骼」查看关节连线，蓝、紫、橙依次标出父级、当前关节和子级。需要截图时，展开「导出」菜单，选择「视口截图」。Ctrl Z 撤销，Ctrl Shift Z 重做，Ctrl S 保存版本。</p>'+
   '<h3>保存与移交</h3><p>'+(local?'当前文件使用浏览器本地存储。清除浏览器数据可能丢失版本。':'本机版把原件与装配保存在程序旁的 UserData/library，角色卡写入 UserData/chara/female。')+
   ' 原生 PNG 卡和装配单仅记录引用。换电脑或切换运行方式时，请用「完整移交包」转移原件。保存和模型导出会停止动作预览。</p>'+
   '<p>兼容底卡只提供字段。参数需要先和模型关联，才会驱动三维外观。无映射时保留原值。</p></div>')

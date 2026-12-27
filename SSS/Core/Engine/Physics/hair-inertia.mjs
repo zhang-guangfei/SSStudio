@@ -35,25 +35,58 @@ function response({positions,axes,depth},period,steps,strength){
  return result
 }
 
-export function nativeHair({period,pose},clip,strands,strength){
- const count=clips.find(c=>c.id===clip)?.hips.length;
- if(!count)return null;
- const segments=strands.filter(s=>s.child?.parent===s.bone&&s.child.position.lengthSq()>1e-6)
-  .map(({bone,child,depth})=>({bone,child,depth,positions:[],axes:[],local:new Vector3()}));
- if(!segments.length)return null;
+// Only the authored motion affects these tables. Keep one set per base,
+// without retaining old hair objects, collision state or playback time.
+const previous=new WeakMap();
+function trajectories(assembly,segments,pose,period,count,steps,strength){
+ const base=assembly.units.get('base'),{clip,values,motion}=assembly.doc;
+ const key=[clip,period,strength,motion?.speed,values['body.pose']],path=new Set();
+ for(const {bone,child,depth} of segments){
+  key.push(bone.id,child.id,depth);
+  const branch=[];
+  for(let node=child;node&&!path.has(node);node=node.parent)branch.push(node);
+  while(branch.length)path.add(branch.pop())
+ }
+ // applySvsPose has already restored frame zero. Compare local transforms
+ // along the actual chains, including socket offsets and body proportions.
+ for(const node of path){
+  key.push(node.id,node.parent?.id);
+  if(!node.matrixWorldAutoUpdate)key.push(...node.matrixWorld.elements);
+  else if(!node.matrixAutoUpdate)key.push(...node.matrix.elements);
+  else key.push(...node.position,...node.quaternion,...node.scale)
+ }
+ const old=previous.get(base);
+ if(old?.key.length===key.length&&key.every((v,i)=>v===old.key[i]))return old.tables;
+ const paths=segments.map(({depth})=>({depth,positions:[],axes:[]}));
  for(let i=0;i<count;i++){
   pose(period*i/count);
-  for(const {bone,child,positions,axes} of segments){
-   const end=child.getWorldPosition(new Vector3());
-   positions.push(end);
-   axes.push(end.clone().sub(new Vector3().setFromMatrixPosition(bone.matrixWorld)))
+  // Visit common ancestors just once per key, in parent-first order.
+  for(const node of path)node.updateWorldMatrix(false,false);
+  for(let j=0;j<segments.length;j++){
+   const {child,bone}=segments[j],p=paths[j];
+   const end=new Vector3().setFromMatrixPosition(child.matrixWorld);
+   p.positions.push(end);
+   p.axes.push(end.clone().sub(new Vector3().setFromMatrixPosition(bone.matrixWorld)))
   }
  }
  pose(0);
+ const tables=paths.map(p=>response(p,period,steps,strength));
+ previous.set(base,{key,tables});
+ return tables
+}
+
+export function nativeHair({period,pose},assembly,strands,strength){
+ const {clip}=assembly.doc;
+ const count=clips.find(c=>c.id===clip)?.hips.length;
+ if(!count)return null;
+ const segments=strands.filter(s=>s.child?.parent===s.bone&&s.child.position.lengthSq()>1e-6)
+  .map(({bone,child,depth})=>({bone,child,depth,local:new Vector3()}));
+ if(!segments.length)return null;
  const steps=Math.max(2*count,Math.ceil(period*hz));
+ const tables=trajectories(assembly,segments,pose,period,count,steps,strength);
  const byBone=new Map(segments.map(s=>[s.bone,s]));
- for(const segment of segments){
-  segment.table=response(segment,period,steps,strength);
+ for(const [i,segment] of segments.entries()){
+  segment.table=tables[i];
   segment.parent=byBone.get(segment.bone.parent)
  }
  const delta=new Vector3(),next=new Vector3(),q=new Quaternion();

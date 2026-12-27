@@ -132,8 +132,8 @@ async function doubleMask(compositor,{fixture,mismatches}){
   else maxByteError=Math.max(maxByteError,err)
  }
  compositor.release(key);base.dispose();mask.dispose()
- return {mask:[2048,2048],dimensions:[width,height],pixels:width*height,filter:'nearest',maxByteError,alphaError,rejected,
-  weighting:'四个线性遮罩样点各占四分之一，混合后再处理重叠权重。'}
+ return {mask:[mask.image.width,mask.image.height],dimensions:[width,height],pixels:width*height,filter:'nearest',maxByteError,alphaError,rejected,
+  weighting:mask.image.width<width?'在基础色像素中心双线性插值，边界夹紧。':'四个线性遮罩样点各占四分之一，混合后再处理重叠权重。'}
 }
 
 window.checkMaterials=async data=>{
@@ -254,6 +254,8 @@ window.checkMaterials=async data=>{
  mesh.removeFromParent()
  result.concurrent=concurrent(stage,camera)
  result.doubleMask=await doubleMask(compositor,data)
+ result.smallMasks=[]
+ for(const fixture of data.smallMasks)result.smallMasks.push(await doubleMask(compositor,{fixture,mismatches:[]}))
  result.glError=gl.getError()
  for(const {texture:t} of textures.values())t.dispose()
  mesh.material.dispose();source.dispose();flat.dispose();sphere.dispose();stage.dispose();mount.remove()

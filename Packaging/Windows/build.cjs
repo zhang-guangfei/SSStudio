@@ -3,7 +3,7 @@ const path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const {fromApp,windows,empty,emptyZip,personalZip,outputPath,writeOutput}=require('../paths.cjs');
 const {read,sha}=fromApp('./editor-inputs.cjs');
-const {splitFiles}=require('../Web/build.cjs');
+const {splitFiles,libraryEntries}=require('../Web/build.cjs');
 
 function windowsBuild(editor,{blank=false,zip=false,check=false}={}){
  const root=blank?empty:windows;
@@ -30,11 +30,18 @@ function windowsBuild(editor,{blank=false,zip=false,check=false}={}){
  if(zip)outputPath(blank?emptyZip:personalZip);
  scripts('compile.ps1',check?['-CheckOnly']:[]);
  if(check)return;
+ if(blank&&editor.files.size)throw Error('Empty build includes library assets');
+ const library=[...libraryEntries(editor.files)];
+ for(const {name} of library)file(name);
  const files=[];
  for(const [name,data] of Object.entries(splitFiles(editor,'/app/'))){
   const relative=name==='index.html'?'app/index.html':name;
   writeOutput(file(relative),data);
   files.push({path:relative,bytes:Buffer.byteLength(data),sha256:sha(data)});
+ }
+ for(const {name,data,id} of library){
+  writeOutput(file(name),data);
+  files.push({path:name,bytes:data.length,sha256:id})
  }
  for(const [name,data] of Object.entries(metadata))writeOutput(file(name),data);
  for(const dir of folders)fs.mkdirSync(file(dir),{recursive:true});

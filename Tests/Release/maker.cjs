@@ -185,6 +185,7 @@ async function verifyAssembly(browser,file){
  pass('修改已绑定的参数会改变视口像素，复位恢复配置中的 0.66');
 
  const states=new Set();
+ await require('../Shared/preview.cjs').showCamera(page);
  for(const name of ['front','right','back','angle','head']){
   await camera(name);states.add(await info())
  }
@@ -222,7 +223,8 @@ async function verifyAssembly(browser,file){
  }
  await motion('left');
  await motion('right');
- await el('#maker-right').click();await idle(page);
+ await el('#pv-open').click();await el('[data-pv-tab=display]').click();
+ await el('#maker-right').click();await el('[data-pv-close]').click();await idle(page);
  await motion('right');await motion('wheel');
  pass('正面、侧面、背面、斜面、头部取景及左右键拖动、切换右键模式、滚轮操作可用');
 
