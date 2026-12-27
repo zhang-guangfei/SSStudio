@@ -63,7 +63,8 @@ async function run(label,fn){
  const pending=setTimeout(()=>spinner.hidden=false,200);
  try{await fn()}catch(e){failure(e)}
  finally{
-  working=false;clearTimeout(pending);spinner.hidden=true;ui.app.inert=false;ui.modal.inert=false;
+  working=false;clearTimeout(pending);spinner.hidden=true;
+  ui.app.inert=document.body.dataset.ready==='failed'&&!!globalThis.charaSite?.failed;ui.modal.inert=false;
   summary()
  }
 }
@@ -933,7 +934,7 @@ window.addEventListener('drop',e=>{
  if(!working&&!ui.dialog.open&&files.length)run('正在验证文件',()=>openFiles(files,'auto'))
 });
 async function start(){
- const welcome=globalThis.charaWelcome;
+ const welcome=globalThis.charaWelcome,site=globalThis.charaSite;
  fillIcons();
  const themes=createThemes();
  try{setDeveloper(localStorage.getItem(developerKey)==='true')}catch{setDeveloper(false)}
@@ -953,18 +954,22 @@ async function start(){
   if(lib.head){
    welcome.stage('正在恢复上次保存的角色');
    try{await load(await lib.version(lib.head),lib.head,'saved',true)}
-   catch(e){message('保留存档，未载入当前版本。'+e.message,true)}
+   catch(e){if(site?.failed)throw e;message('保留存档，未载入当前版本。'+e.message,true)}
   }else if(lib.issues.length)message(lib.issues[0],true);
   else{
    welcome.stage('正在装配默认角色');
    try{await newCharacter({startup:true})}
-   catch(e){message('默认人物未载入。'+e.message,true)}
+   catch(e){if(site?.failed)throw e;message('默认人物未载入。'+e.message,true)}
   }
   render();await workspaces.fromHash();
+  site?.finishDownloads();
   welcome.stage('正在准备首次绘制');
   await stage.firstFrame();await welcome.waitForVoice();
+  await welcome.complete();
   document.body.dataset.ready='yes'
  }catch(error){
+  if(site?.failed){site.fail();return}
+  site?.finishDownloads();
   document.body.dataset.ready='failed';$('.signal').classList.add('off');$('#storage').textContent='启动异常';
   const text=stage?error.message:'浏览器未能创建 WebGL 2 画布。请开启硬件加速并使用新版 Chrome 或 Edge。';
   modal('error','启动未完成',stack(note(text,'warn')+btn('close','关闭提示')))

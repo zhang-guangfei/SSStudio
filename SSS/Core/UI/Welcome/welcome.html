@@ -18,9 +18,17 @@
     </button>
     <button id="guide-retry" hidden>重新加载</button>
    </div>
-   <div class="guide-loading" role="status">
-    <div class="guide-track" aria-hidden="true"></div>
-    <span id="guide-status">正在载入人物与资料库</span>
+   <div class="guide-loading">
+    <div class="guide-row">
+     <span id="guide-status" role="status">正在载入人物与资料库</span>
+     <b id="guide-percent" aria-hidden="true">0%</b>
+    </div>
+    <div class="guide-track" id="guide-progress" role="progressbar" aria-label="启动进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+    <div class="guide-row guide-details">
+     <span id="guide-size"></span>
+     <span id="guide-eta"></span>
+    </div>
+    <div id="guide-hint" role="status"></div>
    </div>
    <p id="maker-empty-message">当前装配没有可见网格</p>
   </div>

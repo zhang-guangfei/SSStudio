@@ -1,6 +1,8 @@
-# SSStudio · CharaAuto v1.12.2
+# SSStudio · CharaAuto v1.12.3
 
 [在线使用 CharaAuto](https://zhang-guangfei.github.io/SSStudio/) · [本机预览](http://127.0.0.1:8888/) · [更新日志](CHANGELOG.md)
+
+首次打开在线版可能需要几分钟。欢迎页显示启动进度和预计剩余下载时间，再次访问会优先复用已缓存的资源。
 
 网页版在浏览器本地保存角色。在线版和本机预览的存档相互独立，迁移前请导出完整移交包。
 

@@ -67,14 +67,23 @@ body>#guide~#busy,.maker #invisible{display:none!important}
 #guide button[aria-pressed=true]:hover:enabled,#guide button[data-act]:hover:enabled{color:white;filter:brightness(1.08)}
 #guide [aria-pressed=true] path{transform-origin:center;animation:guide-wave .65s alternate infinite ease-in-out}
 #guide [aria-pressed=true] path:nth-child(even){animation-delay:-.45s}
-.guide-loading{margin-top:clamp(30px,7.5cqh,90px);color:#685e8b;font-size:clamp(13px,1.62cqmin,17px);letter-spacing:.05em}
-.guide-track{height:4px;margin-bottom:1em;position:relative;border-radius:4px;background:#c4b8df66;overflow:hidden}
-.guide-track:after{
- content:"";position:absolute;height:100%;width:58%;border-radius:inherit;
- background:linear-gradient(90deg,#8c8af6,#bf88e5,#ffa994);
- animation:guide-load 1.75s ease-in-out infinite alternate
+.guide-loading{
+ margin-top:clamp(24px,6cqh,72px);width:clamp(min(38cqw,260px),32cqw,420px);max-width:100%;
+ color:#534578;font-size:clamp(13px,1.7cqmin,17px);font-variant-numeric:tabular-nums
 }
-.guide-failed .guide-track,#maker-missing .guide-loading,
+.guide-row{display:flex;align-items:baseline;justify-content:space-between;gap:.4em}
+#guide-status{font-weight:600;overflow-wrap:anywhere}
+#guide-percent{color:#6550b5;font-size:1.25em}
+.guide-track{height:7px;margin:.48em 0 .6em;border-radius:6px;background:#c4b8df66;overflow:hidden}
+.guide-track:after{
+ content:"";display:block;height:100%;border-radius:inherit;
+ background:linear-gradient(90deg,#7865dc,#b17cdc,#f5958c);
+ transform:scaleX(var(--progress,0));transform-origin:left;transition:transform .12s linear
+}
+.guide-details,#guide-hint{min-height:1.55em;font-size:max(12px,.92em);color:#685e8b}
+.guide-details{flex-wrap:wrap;row-gap:0}
+#guide-hint{margin-top:.25em}
+.guide-failed :is(.guide-track,#guide-percent,.guide-details,#guide-hint),#maker-missing .guide-loading,
 body>#guide:not(.guide-failed) .guide-actions,body>#guide [data-guide-voice],
 body>#guide [data-act],#maker-empty-message,
 #maker-missing.has-parts .guide-import,#maker-missing:not(.has-parts) .guide-show{display:none}
@@ -82,11 +91,10 @@ body>#guide [data-act],#maker-empty-message,
 #guide-settings{margin-top:16px}
 #guide-settings h4{margin-bottom:8px}
 #guide-settings label{gap:6px}
-@keyframes guide-load{to{transform:translateX(73%)}}
 @keyframes guide-wave{to{transform:scaleY(.38)}}
 @media(prefers-reduced-motion:reduce){
- .guide-track:after,#guide [aria-pressed=true] path{animation:none}
- .guide-track:after{width:100%}
+ #guide [aria-pressed=true] path{animation:none}
+ .guide-track:after{transition:none}
 }
 @container (max-width:950px){
  .guide-copy{left:6cqw;right:auto}
@@ -108,8 +116,7 @@ body>#guide [data-act],#maker-empty-message,
  .guide-copy h1{font-size:clamp(32px,5.8cqh,66px);margin:.25em auto .08em}
  .guide-line{font-size:1em}
  .guide-actions{margin-top:1.1em}
- .guide-loading{margin:3.4cqh auto 0;width:min(76%,340px)}
- .guide-track{margin-bottom:.7em}
+ .guide-loading{margin:2.6cqh auto 0;width:min(100%,340px)}
  #maker-missing .guide-copy{padding-bottom:3cqh}
 }
 @container (max-height:550px){

@@ -36,7 +36,9 @@ export function primeAsset(entry){
  if(!entry?.url||pending.has(entry))return;
  const request=assetBytes(entry);
  pending.set(entry,request);
- request.catch(()=>pending.delete(entry))
+ // The site loader has already exhausted its retries. Keep that rejection
+ // for the installer instead of starting a second round of requests.
+ request.catch(()=>{if(!globalThis.charaSite?.tracks(entry.url))pending.delete(entry)})
 }
 export async function assetBytes(entry){
  if(typeof entry==='string'||entry instanceof Uint8Array)return bytesOf(entry);
@@ -46,10 +48,10 @@ export async function assetBytes(entry){
  let data;
  if(entry.url&&globalThis.location?.protocol==='file:'){
   data=bytesOf(embedded(entry.url))
+ }else if(entry.url&&globalThis.charaSite?.tracks(entry.url)){
+  data=await globalThis.charaSite.load(entry)
  }else if(entry.url){
-  // Match the preload link's CORS mode without permitting external origins.
-  if(entry.preload&&new URL(entry.url,location.href).origin!==location.origin)throw Error('预载资源必须来自当前站点');
-  const response=await fetch(entry.url,{mode:entry.preload?'cors':'same-origin',redirect:'error',integrity:entry.integrity});
+  const response=await fetch(entry.url,{mode:'same-origin',redirect:'error',integrity:entry.integrity});
   if(!response.ok)throw Error('未能读取内置资源 · '+(entry.name??entry.url));
   data=new Uint8Array(await response.arrayBuffer())
  }else data=bytesOf(entry.content);

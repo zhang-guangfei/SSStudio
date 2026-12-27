@@ -1,4 +1,4 @@
-# SSStudio 打包与发行（v1.12.2）
+# SSStudio 打包与发行（v1.12.3）
 
 [返回项目](../README.md) · [自动化测试](../Tests/README.md) · [Windows 用户说明](Windows/QUICKSTART.md)
 
@@ -23,7 +23,9 @@
 
 ## 体积与资源加载
 
-v1.12.2 在线版先并行读取编辑器、人物基础包和 SVS 贴图。新建人物只预取当前常服和发色所需的部件，切换搭配或打开已有角色时再按引用读取其他资源。站点构建后可在项目根目录运行 `node Tests/Performance/payload.cjs --site` 核对内容，再运行 `node Tests/Performance/startup.cjs site --site` 检查初次访问的请求。
+v1.12.3 在线版先并行读取编辑器、人物基础包和 SVS 贴图。新建人物只预取当前常服和发色所需的部件，切换搭配或打开已有角色时再按引用读取其他资源。启动资源逐个校验 SHA-256，优先复用已验证的浏览器缓存。欢迎页显示进度和预计剩余下载时间。
+
+站点构建后，在项目根目录运行 `node Tests/Performance/payload.cjs --site` 核对清单、脚本校验值和资源内容，运行 `node Tests/Performance/startup.cjs site --site` 检查初次访问的请求，再运行 `node Tests/Performance/site-progress.cjs` 验证限速、缓存复用、失败重试和首帧完成时机。
 
 v1.12 个人版保留完整衣橱。Windows 和单文件网页共用按摘要登记的资源。缩略图、身体彩绘、肉感图层和衣物辅助图按需加载。部分纹理按原始字节无损压缩，解压后仍按原卡引用的摘要校验。单文件网页将扩展文件分块写入 HTML，选款时才解码对应数据。Windows 版和网页部署版从 `app/library/` 按需读取文件。请完整解压 Windows ZIP 或完整复制 `Site/`，保留目录结构。静态服务器需允许同源读取 `.bin`、`.png` 和 `.mp3`，建议对 HTML、JS 和 CSS 开启 gzip 或 Brotli，只对文件名含完整内容摘要的静态资源启用长期缓存。部署目录专用于生成物，重新打包会移除过期的哈希文件。不要放入个人资料。
 

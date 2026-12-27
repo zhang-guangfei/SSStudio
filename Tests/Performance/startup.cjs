@@ -12,7 +12,7 @@ const output=path.resolve(__dirname,'../Reports/sss/0000/performance');
 async function serveSite(){
  const types={html:'text/html',css:'text/css',js:'text/javascript',png:'image/png',mp3:'audio/mpeg'};
  const server=require('node:http').createServer((req,res)=>{
-  const name=req.url.slice('/SSS/'.length)||'index.html';
+  const name=req.url.split('?')[0].slice('/SSS/'.length)||'index.html';
   if(!req.url.startsWith('/SSS/')||!/^((index\.html)|(app\/charaAuto\.(css|js))|(app\/library\/[a-f0-9]{64}\.(bin|png|mp3)))$/.test(name)){
    res.writeHead(404).end();return
   }

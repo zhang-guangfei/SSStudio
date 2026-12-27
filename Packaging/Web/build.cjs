@@ -3,6 +3,21 @@ const {fromApp,web,site,outputPath,writeOutput}=require('../paths.cjs');
 const esbuild=fromApp('esbuild');
 const {read,sha,selectedFoundation,editorOptions,editorStyles,editorTemplate}=fromApp('./editor-inputs.cjs');
 const {packFoundation,serializeFoundation}=fromApp('./Tools/Builtin/payload.cjs');
+const {startupOutfit}=fromApp('./Core/App/embedded.mjs');
+
+function siteBootstrap({foundation:start,files},js){
+ const script={url:'app/charaAuto.js',bytes:Buffer.byteLength(js),integrity:'sha256-'+sha(js,'base64')};
+ const sizes={};
+ function measure({url}){
+  if(!files.has(url)||!/^app\/library\/[0-9a-f]{64}\.(bin|png)$/.test(url))throw Error('Invalid startup asset');
+  sizes[url]=files.get(url).length
+ }
+ const bundles=[start?.startupRuntime,start?.svsShaders?.portrait?.imagePack].filter(Boolean);
+ for(const entry of bundles)measure(entry);
+ if(start?.startupRuntime)for(const entry of startupOutfit(start))measure(entry);
+ const manifest={script,bundles,sizes};
+ return '('+read('Core/UI/Welcome/site-loader.js')+')('+JSON.stringify(manifest)+');'
+}
 
 async function compile({empty=false,deploy=false,check=false}={}){
  const foundation=empty?null:selectedFoundation();
@@ -29,28 +44,18 @@ async function compile({empty=false,deploy=false,check=false}={}){
  // Keep launcher's API/storage mode independent of asset placement. The
  // single-file page resolves the same hashes from inert HTML blocks.
  const packed=packFoundation(foundation,{external:true,portable:!deploy});
- if(deploy){
-  for(const [name,bytes] of art)packed.files.set(name,bytes);
-  // The two fetches are independent. Their consumers still check integrity
-  // through assetBytes (Chrome ignores integrity on as=fetch hints).
-  const hints=['<link rel="preload" as="script" href="./app/charaAuto.js">'];
-  const start=packed.foundation;
-  for(const item of [start?.startupRuntime,start?.svsShaders?.portrait?.imagePack]){
-   if(!item?.url)continue;
-   if(!packed.files.has(item.url)||!/^app\/library\/[0-9a-f]{64}\.bin$/.test(item.url))throw Error('Invalid preload URL');
-   item.preload=true;
-   hints.push('<link rel="preload" as="fetch" crossorigin="anonymous" href="./'+item.url+'">')
-  }
-  template=template.replace('<!--STYLES-->',hints.join('\n ')+'\n <!--STYLES-->')
- }
+ for(const [name,bytes] of art)packed.files.set(name,bytes);
  const embedded=serializeFoundation(packed.foundation);
  const js='const __CA_START__=/*CA_FOUNDATION*/'+embedded+'/*CA_END*/;\n'+result.outputFiles[0].text.trim().replace(/<\/script/gi,'<\\/script');
- return {js,css,licenses,files:packed.files,html:template.replace('__SCRIPT_HASH__',sha(js,'base64'))};
+ const bootstrap=deploy?siteBootstrap(packed,js):null;
+ if(bootstrap)template=template.replace("script-src 'self'", "script-src 'self' 'sha256-"+sha(bootstrap,'base64')+"'");
+ return {js,css,licenses,bootstrap,files:packed.files,html:template.replace('__SCRIPT_HASH__',sha(js,'base64'))};
 }
 
-function splitFiles({js,css,licenses,html},base){
- const index=html.replace('<!--STYLES-->','<link rel="stylesheet" href="'+base+'charaAuto.css">')
-  .replace('<!--SCRIPT-->','<script src="'+base+'charaAuto.js"></script>');
+function splitFiles({js,css,licenses,html,bootstrap},base){
+ const style=base+'charaAuto.css'+(bootstrap?'?v='+sha(css).slice(0,16):'');
+ const index=html.replace('<!--STYLES-->','<link rel="stylesheet" href="'+style+'">')
+  .replace('<!--SCRIPT-->',()=>bootstrap?'<script id="site-start">'+bootstrap+'</script>':'<script src="'+base+'charaAuto.js"></script>');
  return {'index.html':index,'app/charaAuto.css':css,'app/charaAuto.js':js,'assets/THIRD_PARTY.txt':licenses};
 }
 

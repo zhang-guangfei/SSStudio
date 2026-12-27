@@ -30,21 +30,21 @@ export async function restorePreviousProfile(lib,doc){
  await lib.register(entry)
 }
 
-// Prime the selected coordinate, never the whole wardrobe or the outfit
-// marked "default" by the original 00 card. Saved projects skip this path.
-function primeOutfit(lib,start){
+// The site build measures exactly the file set used by the new character.
+// A saved project skips this path and a populated library can skip individual files.
+export function* startupOutfit(start,assets){
  const {slots}=makerAppearance(start),looks=start.looks;
  const part=slot=>slots[slot]?.id?recipeFor(start,slot,slots[slot])?.p:undefined;
  const parts=clothesSlots.map(part).filter(Boolean);
  const ids=new Set(references({parts}));
  for(const slot of hairSlots)ids.add(part(slot)?.materials[0]?.hairPigment);
- for(const id of ids)if(id&&!lib.assets.has(id))primeAsset(looks.files[id]);
+ for(const id of ids)if(id&&!assets?.has(id)&&looks.files[id])yield looks.files[id];
  const top=parts.find(p=>p.slot==='top');
- if(top)primeAsset(looks.hems?.[top.asset])
+ if(top&&looks.hems?.[top.asset])yield looks.hems[top.asset]
 }
 export async function installedFoundation(lib,source){
  if(source.runtime){
-  if(source.startupRuntime)primeOutfit(lib,source);
+  if(source.startupRuntime)for(const entry of startupOutfit(source,lib.assets))primeAsset(entry);
   const bytes=await assetBytes(source.startupRuntime??source.runtime);
   const doc=await openRuntime(bytes,lib);
   // Preserve the full verified revision's part recipes for old cards even

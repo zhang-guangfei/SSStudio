@@ -8,6 +8,7 @@ const {inflateSync}=require('node:zlib');
 const {site,web,windows,fromApp}=require('../../Packaging/paths.cjs');
 const {selectedFoundation,sha,welcome,welcomePath}=fromApp('./editor-inputs.cjs');
 const {assetBytes,maskPixels,portraitPixels}=fromApp('./Core/IO/Packages/assets.mjs');
+const {startupOutfit}=fromApp('./Core/App/embedded.mjs');
 const {selectedStyleMasks}=fromApp('./Core/Engine/Character/styles.mjs');
 const {defaultSV}=fromApp('./Core/IO/Cards/cards.mjs');
 const defaults=fromApp('./DefaultData/Character/0000/character.json');
@@ -115,8 +116,19 @@ async function check(file,deployed){
   same(await read(source.startupRuntime),startup.bytes,'startup runtime');
   assert.deepEqual(source.startupClothes,startup.clothes);
   const html=fs.readFileSync(site,'utf8');
-  const hints=[...html.matchAll(/<link rel="preload" as="fetch" crossorigin="anonymous" href="\.\/([^"]+)">/g)];
-  assert.deepEqual(hints.map(m=>m[1]),[source.startupRuntime.url,source.svsShaders.portrait.imagePack.url]);
+  assert.doesNotMatch(html,/<link rel="preload"/,'A preload bypasses the startup cache');
+  const loader=html.match(/<script id="site-start">([\s\S]+?)<\/script>/)?.[1];
+  assert.ok(loader,'Missing site bootstrap');
+  const startupPlan=JSON.parse(loader.slice(loader.lastIndexOf(')(')+2,-2));
+  const {script,bundles,sizes}=startupPlan;
+  assert.deepEqual(script,{url:'app/charaAuto.js',bytes:js.length,integrity:'sha256-'+sha(js,'base64')});
+  assert.deepEqual(bundles,[source.startupRuntime,source.svsShaders.portrait.imagePack]);
+  const planned=[...bundles,...startupOutfit(source)];
+  assert.deepEqual(sizes,Object.fromEntries(planned.map(({url})=>[url,fs.statSync(path.join(root,url)).size])));
+  const csp=html.match(/script-src [^;]+/)[0];
+  for(const body of [loader,js,html.match(/<script id="guide-start">([\s\S]+?)<\/script>/)[1]])
+   assert.ok(csp.includes("'sha256-"+sha(body,'base64')+"'"),'Missing CSP digest');
+  assert.doesNotMatch(csp,/unsafe-(inline|eval)/);
   if(fs.existsSync(welcomePath(welcome.portrait))){
    const art=html.match(/<img id="guide-art"[^>]+data-src="([^"]+)"/);
    await png(art?.[1],fs.readFileSync(welcomePath(welcome.portrait)).toString('base64'),'welcome art')
